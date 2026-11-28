@@ -5,7 +5,7 @@ function score(actor, ability, skill) {
     let total = 0;
     if (sData) total += sData.bonus + 3 * sData.roll.mode;
     if (cData) total += cData.mod + cData.check.bonus + 3 * cData.check.roll.mode;
-    return total !== 0 ? total : -Infinity;
+    return total;
 }
 export async function swapSkillAbility({actor, config, item, skills, abilities}) {
     if (!skills.includes(config.skill)) return;

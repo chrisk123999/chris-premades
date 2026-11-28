@@ -119,7 +119,7 @@ export {exaltedMutation as 'exalted-mutation', mutagenNighteye as 'formulas-nigh
 /*********************************/
 export {channelDivinity as 'channel-divinity|class:cleric', channelDivinityClericActivity, turnUndead} from './legacy/classFeatures/cleric/channelDivinity.mjs';
 export {destroyUndead as 'destroy-undead'} from './legacy/classFeatures/cleric/destroyUndead.mjs';
-export {divineStrike as 'divine-strike'} from './legacy/classFeatures/cleric/divineStrike.mjs';
+export {divineStrike as 'divine-strike', divineStrikeSubclassDamage} from './legacy/classFeatures/cleric/divineStrike.mjs';
 export {harnessDivinePower as 'harness-divine-power'} from './legacy/classFeatures/cleric/harnessDivinePower.mjs';
 
 /*            Arcana             */
@@ -147,6 +147,11 @@ export {balmOfPeaceRegion} from './legacy/classFeatures/cleric/peace/balmOfPeace
 export {emboldeningBond as 'emboldening-bond', emboldeningBondEffect} from './legacy/classFeatures/cleric/peace/emboldeningBond.mjs';
 export {expansiveBond} from './legacy/classFeatures/cleric/peace/expansiveBond.mjs';
 export {protectiveBond as 'protective-bond', protectiveBondEffect} from './legacy/classFeatures/cleric/peace/protectiveBond.mjs';
+
+/*            Tempest            */
+export {destructiveWrath as 'channel-divinity-destructive-wrath'} from './legacy/classFeatures/cleric/tempest/destructiveWrath.mjs';
+export {thunderboltStrike as 'thunderbolt-strike'} from './legacy/classFeatures/cleric/tempest/thunderboltStrike.mjs';
+export {wrathOfTheStorm as 'wrath-of-the-storm'} from './legacy/classFeatures/cleric/tempest/wrathOfTheStorm.mjs';
 
 /*********************************/
 /*             Druid             */

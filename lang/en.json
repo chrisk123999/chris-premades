@@ -3059,6 +3059,7 @@
                 "DispatersSupremacy": {
                     "CriticalRange": "Critical Range Increase"
                 },
+                "DivineStrike": "Divine Strike could not find subclass damage types. Set them manually in the CatKit. (class) {class} (subclass) {subclass}",
                 "EyesOfTheGate": {
                     "Break": "{name}: Break Bond",
                     "NoBond": "You are not bound to a creature's awareness.",

@@ -105,11 +105,11 @@ async function retribution({document: effect, workflow}) {
     const activity = item ? itemUtils.getActivityByIdentifier(item, 'retribution') : undefined;
     if (activity) await workflowUtils.syntheticActivityRoll(activity, [workflow.token.document], {consumeResources: false, spellSlot: false});
 }
-async function flowers({regions, workflow}) {
+async function flowers({document: region, workflow}) {
     const marker = actorUtils.getEffectByIdentifier(workflow.actor, 'wildSurge');
     if (!marker) return;
     const enemy = -1 * workflow.token.document.disposition || -1;
-    await documentUtils.update(regions[0], {
+    await documentUtils.update(region, {
         'flags.dnd5e.dependentOn': marker.uuid,
         behaviors: [{
             type: 'dnd5e.difficultTerrain',
