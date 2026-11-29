@@ -3,6 +3,7 @@ import {register} from 'node:module';
 const stub = new Proxy(function () {}, {
     get: (target, prop) => {
         if (prop === Symbol.toPrimitive) return () => '';
+        if (prop === Symbol.iterator) return function* () {};
         if (prop === 'then' || typeof prop === 'symbol') return undefined;
         return stub;
     },
