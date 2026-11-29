@@ -43,7 +43,7 @@ async function completeActivityUse(activity, config = {}, dialog = {}, message =
         fixSets = true;
     }
     let workflow = await MidiQOL.completeActivityUse(activity, config, dialog, message);
-    workflow = workflow.workflow ?? workflow;
+    workflow = workflow?.workflow ?? workflow;
     if (fixSets) {
         if (workflow.failedSaves) workflow.failedSaves = new Set(workflow.failedSaves);
         if (workflow.hitTargets) workflow.hitTargets = new Set(workflow.hitTargets);
@@ -340,7 +340,7 @@ function addEntityRemoval(workflow, entities) {
     let current = workflow['chris-premades']?.removeEntityUuids ?? [];
     genericUtils.setProperty(workflow, 'chris-premades.removeEntityUuids', [...current, ...entities.map(i => i.uuid)]);
 }
-function isSustainedRoll(workflow) {    
+function isSustainedRoll(workflow) {
     let identifier = activityUtils.getIdentifier(workflow.activity);
     if (!identifier) return [
         'workflowOptions.isOverTime',

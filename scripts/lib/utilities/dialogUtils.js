@@ -1,5 +1,5 @@
 import {DialogApp} from '../../applications/dialog.js';
-import {constants, tokenUtils, genericUtils, itemUtils} from '../../utils.js';
+import {constants, tokenUtils, genericUtils, itemUtils, effectUtils} from '../../utils.js';
 import {socket, sockets} from '../sockets.js';
 async function buttonDialog(title, content, buttons, {displayAsRows = true, userId = game.user.id} = {}) {
     let inputs = [
@@ -16,7 +16,7 @@ async function buttonDialog(title, content, buttons, {displayAsRows = true, user
 }
 async function numberDialog(title, content, input = {label: 'Label', name: 'identifier', options: {}}, {buttons = 'okCancel', userId = game.user.id}={}) {
     let inputs = [
-        ['number', 
+        ['number',
             [{
                 label: input.label,
                 name: input.name,
@@ -156,6 +156,29 @@ async function confirm(title, content, {userId = game.user.id, buttons = 'yesNo'
 async function confirmUseItem(item, {userId = game.user.id, buttons = 'yesNo'} = {}) {
     return await dialogUtils.confirm(item.name, genericUtils.format('CHRISPREMADES.Dialog.Use', {itemName: item.name}), {userId, buttons});
 }
+// used locally only
+async function getDescription(document) {
+    let text, rollData;
+    switch (document.documentName) {
+        case 'Item':
+            text = document.system?.description.value;
+            rollData = document.getRollData();
+            break;
+        case 'Activity':
+            text = document.item.system.description.value;
+            rollData = document.getRollData();
+            break;
+        case 'ActiveEffect':
+            text = document.description;
+            rollData = (await effectUtils.getOriginItem())?.getRollData();
+            break;
+        case 'Actor':
+            text = document.system?.details.biography?.value;
+            rollData = document.getRollData();
+            break;
+    }
+    return await foundry.applications.ux.TextEditor.enrichHTML(text, {rollData});
+}
 async function selectDocumentDialog(title, content, documents, {displayTooltips = false, sortAlphabetical = false, sortCR = false, userId = game.user.id, addNoneDocument = false, showCR = false, showSpellLevel = false, showUses = false, displayReference = false} = {}) {
     if (sortAlphabetical) {
         documents = documents.sort((a, b) => {
@@ -173,18 +196,19 @@ async function selectDocumentDialog(title, content, documents, {displayTooltips 
         if (showCR) label += ` [${genericUtils.format('DND5E.CRLabel', {cr: doc.system?.details?.cr ?? '?'})}]`;
         if (showSpellLevel) label += ` [${genericUtils.translate('DND5E.SpellLevel')} ${doc.system?.level ?? '?'}]`;
         let uses = doc.system?.uses ?? doc.uses;
+        if (!uses?.max && doc.system?.activities?.size === 1) uses = doc.system.activities.contents[0].uses;
         if (showUses && uses?.max) label += ` [${uses.value ?? '?'}/${uses.max} ${genericUtils.translate('DND5E.Uses')}]`;
         return label + (doc.system?.linkedActivity ? ' (' + doc.system.linkedActivity.item.name + ')' : '');
     };
-    let inputFields = documents.map(i => ({
+    let inputFields = await Promise.all(documents.map(async i => ({
         label: buildLabel(i),
         name: isCompendiumDoc ? (i.uuid ?? i.actor?.uuid) : (i.id ?? i.actor?.id),
         options: {
             image: i.img + (i.system?.details?.cr != undefined ? ` (CR ${genericUtils.decimalToFraction(i.system?.details?.cr)})` : ``),
-            tooltip: displayTooltips ? i.system.description.value.replace(/<[^>]*>?|@UUID\[.*?\]{(.*?)}/gm, '$1') : undefined,
+            tooltip: displayTooltips ? await getDescription(i) : undefined,
             reference: (displayReference && i.reference) ? i.reference : undefined
         }
-    }));
+    })));
     if (addNoneDocument) {
         inputFields.push({
             label: genericUtils.translate('DND5E.None'),
@@ -220,20 +244,21 @@ async function selectDocumentsDialog(title, content, documents, {max = undefined
         if (showCR) label += ` [${genericUtils.format('DND5E.CRLabel', {cr: doc.system?.details?.cr ?? '?'})}]`;
         if (showSpellLevel) label += ` [${genericUtils.translate('DND5E.SpellLevel')} ${doc.system?.level ?? '?'}]`;
         let uses = doc.system?.uses ?? doc.uses;
+        if (!uses?.max && doc.system?.activities?.size === 1) uses = doc.system.activities.contents[0].uses;
         if (showUses && uses?.max) label += ` [${uses.value ?? '?'}/${uses.max} ${genericUtils.translate('DND5E.Uses')}]`;
         return label + (doc.system?.linkedActivity ? ' (' + doc.system.linkedActivity.item.name + ')' : '');
     };
-    let inputFields = documents.map(i => ({
+    let inputFields = await Promise.all(documents.map(async i => ({
         label: buildLabel(i),
         name: i.id ?? i._id,
         options: {
             image: i.img + (i.system?.details?.cr != undefined ? ` (CR ${genericUtils.decimalToFraction(i.system?.details?.cr)})` : ``),
-            tooltip: displayTooltips ? i.system.description.value.replace(/<[^>]*>?|@UUID\[.*?\]{(.*?)}/gm, '$1') : undefined,
+            tooltip: displayTooltips ? await getDescription(i) : undefined,
             minAmount: 0,
             maxAmount: maxes?.[i.id] ?? max,
             weight: weights?.[i.id] ?? 1
         }
-    }));
+    })));
     let inputs = [[checkbox ? 'checkbox' : 'selectAmount', inputFields, {displayAsRows: true, totalMax: max}]];
     let result;
     if (game.user.id != userId) {

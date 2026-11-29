@@ -408,9 +408,9 @@ async function rollFinished(workflow) {
         await conditionResistance.RollComplete(workflow);
         await conditionVulnerability.RollComplete(workflow);
     }
-    if (genericUtils.getCPRSetting('weaponMastery')) await masteries.RollComplete(workflow);
     await effects.specialDuration(workflow);
     await effects.removeWorkflowEffects(workflow);
+    if (genericUtils.getCPRSetting('weaponMastery')) await masteries.RollComplete(workflow);
     if (genericUtils.getCPRSetting('cleave')) await cleave(workflow);
     await executeMacroPass(workflow, 'post');
     if (genericUtils.getCPRSetting('devTools')) console.log(workflow);

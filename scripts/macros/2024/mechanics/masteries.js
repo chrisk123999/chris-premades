@@ -126,12 +126,14 @@ async function topple({workflow}) {
 async function vex({workflow}) {
     if (!workflow.damageItem) return;
     if (!workflow.hitTargets.size || (workflow.damageItem.oldHP === workflow.damageItem.newHP && workflow.damageItem.oldTempHP === workflow.damageItem.newTempHP)) return;
+    let target = workflow.targets.first()?.actor;
+    if (!target) return;
     let effectData = {
         changes: [
             {
-                key: 'flags.midi-qol.advantage.attack.all',
+                key: 'flags.midi-qol.grants.advantage.attack.all',
                 mode: 2,
-                value: 'workflow.targets.first().id === "' + workflow.targets.first().id + '"',
+                value: 'workflow.token.id === "' + workflow.token.id + '"',
                 priority: 20
             }
         ],
@@ -146,24 +148,17 @@ async function vex({workflow}) {
                 specialDuration: [
                     'turnEndSource',
                     'combatEnd'
-                ],
-                stackable: 'multi'
+                ]
             },
             'chris-premades': {
-                mastery: {
-                    vex: {
-                        target: workflow.targets.first().id
-                    }
-                }
+                specialDuration: ['attackedBySource']
             }
         }
     };
-    await effectUtils.createEffect(workflow.actor, effectData);
+    await effectUtils.createEffect(target, effectData);
 }
 async function RollComplete(workflow) {
     if (!workflow.targets.size || !workflow.item || !workflow.activity || !workflow.actor || !workflow.token) return;
-    let effects = actorUtils.getEffects(workflow.actor).filter(i => i.flags['chris-premades']?.mastery?.vex?.target === workflow.targets.first().id);
-    if (effects.length) await genericUtils.deleteEmbeddedDocuments(workflow.actor, 'ActiveEffect', effects.map(i => i.id));
     if (!workflowUtils.isAttackType(workflow, 'weaponAttack')) return;
     let masterySetting = genericUtils.getCPRSetting('weaponMastery');
     let mastery;

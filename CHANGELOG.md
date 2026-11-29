@@ -1,3 +1,11 @@
+# 1.5.54 Release
+## API Update Notes
+- Backported a CAT improvement: `dialogUtils.selectDocumentDialog` can show enriched descriptions in tooltips for items, activities, active effects and actors.
+- Mastery macros now run after effect special durations are checked in the `rollFinished` macro pass.
+## Bug Fixes
+- Shadowy Dodge
+- Vex Mastery
+
 # 1.5.53 Release
 ## Bug Fixes
 - Separate initiative for summons (Thanks Moto)
