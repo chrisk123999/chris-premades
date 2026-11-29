@@ -209,7 +209,16 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.3"
+        "version": "2.1.12"
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "chris-premades",
+            "rules": "2014",
+            "identifier": "divineStrikeSubclassDamage"
+          }
+        ]
       }
     }
   },
@@ -219,7 +228,7 @@
   "_stats": {
     "coreVersion": "14.369",
     "systemId": "dnd5e",
-    "systemVersion": "6.0.6"
+    "systemVersion": "6.1.1"
   },
   "_key": "!items!iAi5mUGMH7VkLFi7"
 }

@@ -6,7 +6,6 @@ const variants = {
     pushOnHit: {direction: 1, targets: 'hitTargets'}
 };
 async function getDistance(activity, config, sourceToken, targetToken, direction, maximum) {
-    if (config.maxSize && actorUtils.getSize(targetToken.actor) > CONFIG.DND5E.actorSizes[config.maxSize]?.numerical) return 0;
     let limit = maximum;
     if (direction < 0 && config.stopAdjacent) {
         const distance = tokenUtils.getDistance(sourceToken, targetToken);
@@ -16,7 +15,7 @@ async function getDistance(activity, config, sourceToken, targetToken, direction
     if (!config.choose) return limit;
     const steps = Array.from({length: Math.floor(limit / 5)}, (_, index) => (index + 1) * 5);
     if (!steps.length) return 0;
-    return await dialogUtils.distanceDialog(activity.item.name, _loc('CHRISPREMADES.Macros.Generic.PushOnFail.Prompt', {target: targetToken.name}), steps, {none: _loc('CHRISPREMADES.Config.None'), scene: sourceToken.parent});
+    return await dialogUtils.distanceDialog(activity.item.name, _loc('CHRISPREMADES.Macros.Generic.PushOnFail.Prompt', {target: dialogUtils.getTokenName(targetToken)}), steps, {none: _loc('CHRISPREMADES.Config.None'), scene: sourceToken.parent});
 }
 async function moveTarget(activity, config, sourceToken, targetToken, direction, maximum, {animation, options}, damageType) {
     const distance = await getDistance(activity, config, sourceToken, targetToken, direction, maximum);
@@ -33,9 +32,10 @@ async function moveTarget(activity, config, sourceToken, targetToken, direction,
 async function finished({document: activity, macroClass: {identifier}, workflow}) {
     if (!workflow.token) return;
     const {direction, targets} = variants[identifier];
-    const tokens = workflow[targets].tokens.filter(token => token.actor);
-    if (!tokens.length) return;
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', identifier, configKeys);
+    const size = CONFIG.DND5E.actorSizes[config.maxSize]?.numerical;
+    const tokens = workflow[targets].tokens.filter(t => t.actor && (size === undefined || actorUtils.getSize(t.actor) <= size));
+    if (!tokens.length) return;
     const maximum = (await rollUtils.rollDice(config.distance, {workflow}))?.total ?? 5;
     const animation = automationUtils.getResolvedAnimation(activity, 'animation', {source: 'chris-premades', identifier});
     const damageType = workflowUtils.getDamageTypes(workflow.damageRolls ?? []).first();
