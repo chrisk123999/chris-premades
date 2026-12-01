@@ -653,7 +653,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       },
       "macros": {
         "roll": [
@@ -696,7 +696,8 @@
                 "animation": {
                   "source": "chris-premades",
                   "identifier": "earthSummon"
-                }
+                },
+                "tokenImg": "jb2a.arcane_hand.rock, jb2a.arcane_hand.green"
               }
             ]
           }

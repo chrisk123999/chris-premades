@@ -5,7 +5,7 @@ const creatureTypes = {
     'primal-companion-sea': 'sea',
     'primal-companion-sky': 'sky'
 };
-const creatureNames = {
+export const creatureNames = {
     land: 'CHRISPREMADES.Summons.CreatureNames.BeastOfTheLand',
     sea: 'CHRISPREMADES.Summons.CreatureNames.BeastOfTheSea',
     sky: 'CHRISPREMADES.Summons.CreatureNames.BeastOfTheSky'
@@ -79,15 +79,15 @@ async function deleted({document, summon}) {
     if (summonUtils.getSummonsBySource(document).some(existing => existing !== summon)) return;
     await itemUtils.rehideActivities(document, [commandActivity], {favorite: true});
 }
-const summonConfig = (creatureType, animation) => ({
+export const summonConfig = (creatureType, animation, image = '') => ({
     [creatureType + 'Name']: {default: '', type: 'text', label: 'CHRISPREMADES.Config.CustomName', i18nOption: creatureNames[creatureType], category: 'summons'},
-    [creatureType + 'Token']: {default: '', type: 'file', label: 'CHRISPREMADES.Config.CustomToken', i18nOption: creatureNames[creatureType], category: 'summons'},
-    [creatureType + 'Avatar']: {default: '', type: 'file', label: 'CHRISPREMADES.Config.CustomAvatar', i18nOption: creatureNames[creatureType], category: 'summons'},
+    [creatureType + 'Token']: {default: image, type: 'file', label: 'CHRISPREMADES.Config.CustomToken', i18nOption: creatureNames[creatureType], category: 'summons'},
+    [creatureType + 'Avatar']: {default: image, type: 'file', label: 'CHRISPREMADES.Config.CustomAvatar', i18nOption: creatureNames[creatureType], category: 'summons'},
     [creatureType + 'Animation']: {default: {source: 'chris-premades', identifier: animation}, type: 'selectAnimation', inputs: ['summon', 'location', 'token'], label: 'CHRISPREMADES.Config.Animation', i18nOption: creatureNames[creatureType], category: 'animations'}
 });
 export const primalCompanion = {
     name: 'Primal Companion',
-    version: '2.0.0',
+    version: '2.1.12',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}
@@ -109,7 +109,7 @@ export const primalCompanion = {
             category: 'summons'
         },
         ...summonConfig('land', 'earthSummon'),
-        ...summonConfig('sea', 'waterSummon'),
-        ...summonConfig('sky', 'airSummon')
+        ...summonConfig('sea', 'waterSummon', 'systems/dnd5e/tokens/beast/Octopus.webp'),
+        ...summonConfig('sky', 'airSummon', 'systems/dnd5e/tokens/beast/GiantEagle.webp')
     }
 };

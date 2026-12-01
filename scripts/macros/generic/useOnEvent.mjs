@@ -58,13 +58,25 @@ function grappledTargets(activity, token) {
     if (!automationUtils.getGenericConfigValue(activity, 'chris-premades', 'useOnEvent', 'targetGrappled')) return;
     return token ? tokenUtils.getGrappled(token) : [];
 }
+function areaTargets(activity, token) {
+    const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'useOnEvent', ['areaTargets', 'range', 'disposition']);
+    if (!config.areaTargets) return;
+    const owner = token ?? actorUtils.getFirstToken(activity.actor);
+    if (!owner) return [];
+    return owner.parent.tokens.filter(target => {
+        if (target === owner || !target.actor || !tokenUtils.isWithinDistance(owner, target, Number(config.range), {wallsBlock: true})) return false;
+        if (config.disposition === 'enemy') return tokenUtils.isEnemy(owner, target);
+        if (config.disposition === 'ally') return !tokenUtils.isEnemy(owner, target);
+        return true;
+    });
+}
 async function turnStart({document, token}) {
-    const targets = grappledTargets(document, token);
+    const targets = grappledTargets(document, token) ?? areaTargets(document, token);
     if (targets && !targets.length) return;
     await use(document, undefined, 'turnStart', targets);
 }
 async function turnEnd({document, token}) {
-    const targets = grappledTargets(document, token);
+    const targets = grappledTargets(document, token) ?? areaTargets(document, token);
     if (targets && !targets.length) return;
     await use(document, undefined, 'turnEnd', targets);
 }
@@ -98,7 +110,7 @@ async function initiative({document, token}) {
  */
 export const useOnEvent = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.12',
     category: 'uses',
     generic: true,
     documents: ['activity'],
@@ -248,6 +260,13 @@ export const useOnEvent = {
             category: 'behavior',
             label: 'CHRISPREMADES.Config.Range',
             hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.Range.Hint'
+        },
+        areaTargets: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.AreaTargets.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.AreaTargets.Hint'
         },
         disposition: {
             default: 'any',

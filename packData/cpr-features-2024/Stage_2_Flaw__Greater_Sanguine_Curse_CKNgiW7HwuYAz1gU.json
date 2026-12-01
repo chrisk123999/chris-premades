@@ -1,0 +1,104 @@
+{
+  "name": "Stage 2 Flaw: Greater Sanguine Curse",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "stage-2-flaw-greater-sanguine-curse",
+    "source": {
+      "book": "GHPG",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
+        ],
+        "check": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
+        ],
+        "save": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
+        ],
+        "skill": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
+        ],
+        "tool": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "sunlightSensitivity": {
+            "lightLevel": "",
+            "confirm": true,
+            "attack": true,
+            "allRolls": true,
+            "skill": []
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
+  "folder": "VG5pGXJoZX17RByH",
+  "_id": "CKNgiW7HwuYAz1gU",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!CKNgiW7HwuYAz1gU"
+}

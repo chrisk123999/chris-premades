@@ -84,6 +84,7 @@ export {contestedCheck} from './generic/contestedCheck.mjs';
 export {contextAdvantage} from './generic/contextAdvantage.mjs';
 export {heroicInspiration} from './generic/heroicInspiration.mjs';
 export {checkModifier, saveModifier, skillModifier, toolModifier} from './generic/rollModifier.mjs';
+export {sunlightSensitivity} from './generic/sunlightSensitivity.mjs';
 
 /*============================*/
 /*          SUMMONS           */

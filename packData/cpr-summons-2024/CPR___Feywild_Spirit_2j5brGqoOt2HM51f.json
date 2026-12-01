@@ -2,7 +2,7 @@
   "name": "CPR - Feywild Spirit",
   "type": "npc",
   "_id": "2j5brGqoOt2HM51f",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/dnd5e/tokens/fey/Dryad.webp",
   "system": {
     "currency": {
       "pp": 0,
@@ -592,7 +592,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "icons/svg/mystery-man.svg",
+      "src": "systems/dnd5e/tokens/fey/Dryad.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -689,7 +689,7 @@
       "identifier": "feywildSpirit",
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       }
     }
   },

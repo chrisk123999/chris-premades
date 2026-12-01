@@ -306,7 +306,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       },
       "macros": {
         "move": [
@@ -405,7 +405,9 @@
                     "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.gDIXqXS4TPQM8fLg",
                     "name": "CHRISPREMADES.Macros.Modern.SummonAberration.Regeneration"
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/aberration/LimboFrogGreen.webp",
+                "avatarImg": "systems/dnd5e/tokens/aberration/LimboFrogGreen.webp"
               },
               {
                 "profile": "aberrantStarSpwn",
@@ -442,7 +444,9 @@
                     "name": "CHRISPREMADES.Macros.Modern.SummonAberration.WhisperingAura",
                     "matchDC": true
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/aberration/AlienBrute.webp",
+                "avatarImg": "systems/dnd5e/tokens/aberration/AlienBrute.webp"
               }
             ]
           }

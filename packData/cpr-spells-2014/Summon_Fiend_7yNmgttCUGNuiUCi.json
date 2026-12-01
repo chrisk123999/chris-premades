@@ -306,7 +306,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       },
       "macros": {
         "move": [
@@ -383,7 +383,9 @@
                       "damageBonus": "@castLevel"
                     }
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/fiend/Vrock.webp",
+                "avatarImg": "systems/dnd5e/tokens/fiend/Vrock.webp"
               },
               {
                 "profile": "fiendDevil000000",
@@ -488,7 +490,9 @@
                       "damageBonus": "3 + @castLevel"
                     }
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/fiend/Rakshasa.webp",
+                "avatarImg": "systems/dnd5e/tokens/fiend/Rakshasa.webp"
               }
             ]
           }

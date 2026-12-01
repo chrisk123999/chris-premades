@@ -1,7 +1,7 @@
 {
   "name": "CPR - Shadow Spirit",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/dnd5e/tokens/undead/Shadow.webp",
   "system": {
     "abilities": {
       "str": {
@@ -603,7 +603,7 @@
     "displayName": 30,
     "actorLink": false,
     "texture": {
-      "src": "icons/svg/mystery-man.svg",
+      "src": "systems/dnd5e/tokens/undead/Shadow.webp",
       "scaleX": 1,
       "scaleY": 1,
       "tint": "#ffffff",
@@ -717,7 +717,7 @@
       "identifier": "shadowSpirit",
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       }
     }
   },

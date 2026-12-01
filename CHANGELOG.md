@@ -1,7 +1,33 @@
 # 2.1.12 Pre-Release:
+## Update Notes:
+- New Critical And Fumble Mode setting in Homebrew Options. Critical hits and fumbles roll an item from a chosen compendium.
+- New Spotlight Omnisearch: Summons setting in Game Mechanic Options.
+- New Extinguish generic action (2024): drop prone to put out Burning.
+- Summons now have default token art from the system tokens, with variant art per summon form. Hands, Force Sculpture, Manifest Mind and Spectral Tentacle use JB2A art when it is installed.
 ## Automated Class Features:
 - 2014 Cleric: Tempest Domain and Twilight Domain.
-
+## Automated Misc Features:
+- 2014 Piety: Heliod's Devotee, Iroas's Devotee, Karametra's Devotee, Nylea's Devotee, Nylea's Votary and Phenax's Devotee.
+- 2024 Vampire Transformation: Fanged Bite, Strigoi Bloodline, The Sanguine Curse, Inhuman Reflexes, Undead Resilience and Greater Sanguine Curse.
+- Dagger of Dragon Detection embedded macro sample item.
+## Automated Monster Features:
+- 2014: Balor, Bronze Dragon Wyrmling, Duergar, Duergar Mind Master, Knight, Sahuagin, Swarm of Rats, Wolf and Zombie.
+- 2024: Balor, Berserker, Bronze Dragon Wyrmling, Fire Elemental, Knight, Sahuagin Warrior, Swarm of Rats, Wolf and Zombie.
+## Generic Macros:
+- New `sunlightSensitivity` generic.
+- `proneOnFail`: maximum size.
+- `preventDeath`: confirm toggle.
+- `useOnEvent`: turn events can target every creature within range.
+## Automation Improvements:
+- Sangromancy Specialist regains a spent die when Fanged Bite restores hit points.
+- Duergar Resilience: advantage against spells and being charmed, paralyzed or poisoned is automatic.
+## Bug Fixes:
+- `proneOnFail`, `pushOnFail` and `pullOnFail` on an attack activity only affect targets that were hit.
+- `preventDeath` damage type exclusions also read bonus and other-activity damage.
+- `useOnEvent` area targets are blocked by walls.
+- Strigoi Bloodline keeps other damage bonuses on Fanged Bite.
+- Critical And Fumble Mode uses a critical item only on the targets that were hit.
+- Eldritch Blast, Scorching Ray, Spellfire Flare, Darkbolt, Chromatic Orb's leap, extra unarmed strikes, Sudden Strike and the Pact of the Chain familiar attack show the attack roll dialog again, following each user's fast-forward settings.
 # 2.1.11 Pre-Release:
 ## Update Notes:
 - New Firearms setting in Game Mechanic Options. First Party: firearm weapon type, proficiency, Burst Fire and DMG/Exandria firearms. Third Party: Grim Hollow firearms and properties.

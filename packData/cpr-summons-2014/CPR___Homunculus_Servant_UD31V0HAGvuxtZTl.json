@@ -2,7 +2,7 @@
   "name": "CPR - Homunculus Servant",
   "type": "npc",
   "_id": "UD31V0HAGvuxtZTl",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/dnd5e/tokens/construct/Homonculus.webp",
   "system": {
     "currency": {
       "pp": 0,
@@ -683,7 +683,7 @@
     "height": 0.5,
     "depth": 1,
     "texture": {
-      "src": "icons/svg/mystery-man.svg",
+      "src": "systems/dnd5e/tokens/construct/Homonculus.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",

@@ -1,7 +1,7 @@
 {
   "name": "CPR - Wildfire Spirit",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/dnd5e/tokens/elemental/MagmaMephit.webp",
   "system": {
     "abilities": {
       "str": {
@@ -611,7 +611,7 @@
     "displayName": 30,
     "actorLink": false,
     "texture": {
-      "src": "icons/svg/mystery-man.svg",
+      "src": "systems/dnd5e/tokens/elemental/MagmaMephit.webp",
       "scaleX": 1,
       "scaleY": 1,
       "tint": "#ffffff",
@@ -717,7 +717,7 @@
       "identifier": "wildfireSpirit",
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       }
     }
   },

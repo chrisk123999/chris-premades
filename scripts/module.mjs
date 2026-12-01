@@ -1,7 +1,8 @@
 import constants from './constants.mjs';
+import {spotlightOmnisearch} from './integrations/spotlightOmnisearch.mjs';
 import {all, generic, legacy, modern} from './macros.mjs';
 import {genericActionsHooks} from './macros/all/actions/genericActions.mjs';
-import {alertHooks} from './macros/modern/feats/alert.mjs';
+import {critFumbleHooks} from './macros/all/homebrew/critFumble.mjs';
 import * as animations from './macros/animations.mjs';
 import {environmentHooks} from './macros/generic/environment.mjs';
 import {registerFirearms} from './macros/generic/firearm.mjs';
@@ -9,6 +10,7 @@ import {selectDamageTypeHooks} from './macros/generic/selectDamageType.mjs';
 import {crimsonRiteHooks} from './macros/legacy/classFeatures/bloodHunter/crimsonRite.mjs';
 import {bg3Hooks} from './macros/legacy/homebrew/bg3WeaponActions.mjs';
 import {dmgCleaveHooks} from './macros/legacy/homebrew/dmgCleave.mjs';
+import {alertHooks} from './macros/modern/feats/alert.mjs';
 import * as weaponMasteries from './macros/weaponMasteries.mjs';
 import {api, constants as catConstants} from './proxy.mjs';
 import {registerSettings} from './settings.mjs';
@@ -20,6 +22,8 @@ Hooks.once('catInit', () => {
     registerSettings();
     registerFirearms();
     Hooks.on(catConstants.workflowHookNames.rollFinished, dmgCleaveHooks.rollFinished);
+    Hooks.on(catConstants.workflowHookNames.attackRollComplete, critFumbleHooks.attackRollComplete);
+    if (game.settings.get('chris-premades', 'spotlightOmnisearchSummons') && game.modules.get('spotlight-omnisearch')?.active) Hooks.on('spotlightOmnisearch.indexBuilt', spotlightOmnisearch.registerSearchTerms);
 });
 Hooks.on('createToken', genericActionsHooks.createToken);
 Hooks.on('createActiveEffect', genericActionsHooks.createActiveEffect);

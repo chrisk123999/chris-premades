@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, documentUtils, Logging, workflowUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, constants, documentUtils, Logging, workflowUtils} from '../../proxy.mjs';
 async function skipProne({document: activity, workflow}) {
     if (!automationUtils.getGenericConfigValue(activity, 'chris-premades', 'proneOnFail', 'skipProne')) return;
     const proneTargets = workflow.targets.documents.filter(token => !token.actor || token.actor.statuses.has('prone') || actorUtils.checkTrait(token.actor, 'ci', 'prone'));
@@ -12,18 +12,23 @@ async function skipProne({document: activity, workflow}) {
 async function macroConditions({workflow}) {
     workflowUtils.addMacroConditions(workflow, 'prone');
 }
-async function fail({workflow}) {
-    await Promise.all(workflow.failedSaves.documents.map(async token => {
+async function fail({document: activity, workflow}) {
+    const maxSize = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'proneOnFail', 'maxSize');
+    const limit = maxSize ? CONFIG.DND5E.actorSizes[maxSize]?.numerical : undefined;
+    const failed = workflow.failedSaves.documents.filter(token => !workflow.activity?.attack || workflow.hitTargets.has(token));
+    await Promise.all(failed.map(async token => {
         if (!token.actor) return;
+        if (limit !== undefined && actorUtils.getSize(token.actor) > limit) return;
         await actorUtils.applyConditions(token.actor, ['prone']);
     }));
 }
 /**
- * Knocks prone each target that fails the activity's save. Adds `prone` to the workflow's `conditions` property.
+ * Knocks prone each target that fails the activity's save. On an attack activity, only targets it hit count. With a
+ * maximum size, larger targets are not knocked prone. Adds `prone` to the workflow's `conditions` property.
  */
 export const proneOnFail = {
     rules: 'all',
-    version: '2.1.0',
+    version: '2.1.12',
     category: 'conditions',
     generic: true,
     documents: ['activity'],
@@ -51,6 +56,14 @@ export const proneOnFail = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.ProneOnFail.SkipProne.Label',
             hint: 'CHRISPREMADES.Macros.Generic.ProneOnFail.SkipProne.Hint'
+        },
+        maxSize: {
+            default: '',
+            type: 'select',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Config.MaxSize',
+            hint: 'CHRISPREMADES.Macros.Generic.ProneOnFail.MaxSize.Hint',
+            get options() { return [{value: '', label: 'CHRISPREMADES.Config.None'}, ...constants.sizeOptions]; }
         }
     }
 };

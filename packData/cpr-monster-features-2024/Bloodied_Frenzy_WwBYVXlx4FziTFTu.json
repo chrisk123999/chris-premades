@@ -1,0 +1,140 @@
+{
+  "_id": "WwBYVXlx4FziTFTu",
+  "name": "Bloodied Frenzy",
+  "type": "feat",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "bloodied-frenzy",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Bloodied Frenzy",
+      "img": "icons/skills/wounds/injury-hand-blood-red.webp",
+      "origin": null,
+      "transfer": true,
+      "_id": "9PnfFwhiBChTwTrW",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "custom",
+            "key": "flags.midi-qol.advantage.attack.all",
+            "value": "1"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.abilities.str.save.roll.mode",
+            "value": "1"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.abilities.dex.save.roll.mode",
+            "value": "1"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.abilities.con.save.roll.mode",
+            "value": "1"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.abilities.int.save.roll.mode",
+            "value": "1"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.abilities.wis.save.roll.mode",
+            "value": "1"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.abilities.cha.save.roll.mode",
+            "value": "1"
+          }
+        ],
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 0,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "disableCondition": [
+            "!bloodied"
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!WwBYVXlx4FziTFTu.9PnfFwhiBChTwTrW"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/skills/wounds/injury-hand-blood-red.webp",
+  "folder": "9LX0gWZZdyNADp95",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!WwBYVXlx4FziTFTu"
+}
