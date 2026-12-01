@@ -2476,6 +2476,10 @@
                         "Label": "Only Spaces Visited This Turn",
                         "Hint": "On a self teleport, only allow spaces the user occupied earlier this turn."
                     },
+                    "AntimagicReaim": {
+                        "Label": "Re-aim Out of Antimagic",
+                        "Hint": "When the chosen space is in an area of antimagic, reopen the crosshair instead of failing the teleport."
+                    },
                     "NoVisited": "You haven't occupied any other space this turn.",
                     "CompanionMaxSize": {
                         "Label": "Companions No Larger Than User",
@@ -3128,6 +3132,7 @@
                     "TooFar": "The bound creature must be within 300 feet."
                 },
                 "EldritchCannon": {
+                    "Antimagic": "The cannon is in an area of antimagic.",
                     "CommandRange": "Command Range",
                     "Flamethrower": "Eldritch Cannon: Flamethrower",
                     "ForceBallista": "Eldritch Cannon: Force Ballista",
@@ -3577,6 +3582,7 @@
                     }
                 },
                 "DancingSword": {
+                    "Antimagic": "The weapon is in an area of antimagic.",
                     "TooFar": "The weapon can only fly 30 feet before it attacks."
                 },
                 "CloudRune": {

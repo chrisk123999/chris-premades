@@ -147,7 +147,7 @@
           "level": {},
           "requireAttunement": false,
           "requireIdentification": false,
-          "requireMagic": false
+          "requireMagic": true
         },
         "regionBehavior": {
           "enabled": false,
@@ -382,7 +382,7 @@
           "level": {},
           "requireAttunement": false,
           "requireIdentification": false,
-          "requireMagic": false
+          "requireMagic": true
         },
         "regionBehavior": {
           "enabled": false,
@@ -565,6 +565,9 @@
           "cat": {
             "hidden": true
           }
+        },
+        "visibility": {
+          "requireMagic": true
         }
       },
       "WWf0J6YBbLUv4rIl": {
@@ -643,7 +646,9 @@
       "subtype": ""
     },
     "requirements": "",
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "prerequisites": {
       "level": null,
       "repeatable": false
@@ -657,7 +662,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.1.12"
       },
       "macros": {
         "move": [

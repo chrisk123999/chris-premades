@@ -101,7 +101,10 @@
           "autoTargetAction": "default",
           "targetMustBeSeen": true
         },
-        "flags": {}
+        "flags": {},
+        "visibility": {
+          "requireMagic": true
+        }
       },
       "jhRuPxycNzaDZpNR": {
         "_id": "jhRuPxycNzaDZpNR",
@@ -200,6 +203,9 @@
               }
             }
           }
+        },
+        "visibility": {
+          "requireMagic": true
         }
       },
       "ZQ8AU5LyziGoKspB": {
@@ -296,6 +302,9 @@
             "bonus": ""
           },
           "includeBase": true
+        },
+        "visibility": {
+          "requireMagic": true
         }
       },
       "xEANFikPkYtQEM4J": {
@@ -383,6 +392,9 @@
             "bonus": ""
           },
           "includeBase": true
+        },
+        "visibility": {
+          "requireMagic": true
         }
       }
     },
@@ -391,7 +403,9 @@
       "subtype": ""
     },
     "requirements": "",
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "prerequisites": {
       "level": null,
       "repeatable": false
@@ -534,7 +548,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.1.12"
       }
     }
   },

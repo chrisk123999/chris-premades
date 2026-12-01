@@ -27,7 +27,7 @@ async function preCreate({document, updates}) {
 }
 async function swap({workflow}) {
     const echo = await pickEcho(workflow);
-    if (echo && workflow.token) await tokenUtils.swapTokens(workflow.token.document, echo);
+    if (echo && workflow.token) await tokenUtils.swapTokens(workflow.token.document, echo, {teleport: true});
 }
 export async function attackFromEcho({workflow}, meleeOnly = false) {
     if (!workflow.targets.count) return;
@@ -123,7 +123,7 @@ async function avatar({workflow}) {
 }
 export const manifestEcho = {
     name: 'Manifest Echo',
-    version: '2.1.3',
+    version: '2.1.12',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}

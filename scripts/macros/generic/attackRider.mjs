@@ -155,6 +155,7 @@ async function rider({document: activity, actor, token, workflow}) {
     let targets = selfOnly ? (token ? [token] : []) : withNearby(hitTargets, automationUtils.getGenericConfigValue(activity, 'chris-premades', 'attackRider', 'riderNearbyRange'));
     const viewer = actorUtils.getFirstToken(activity.actor);
     if (activity.midiProperties?.targetMustBeSeen && viewer) targets = targets.filter(target => tokenUtils.canSee(viewer, target));
+    if (documentUtils.isMagical(activity)) targets = targets.filter(target => !actorUtils.hasAntimagic(target.actor));
     if (!selfOnly && automationUtils.getGenericConfigValue(activity, 'chris-premades', 'attackRider', 'riderPick')) {
         const selection = await dialogUtils.selectTargetDialog(activity.name, 'CHRISPREMADES.Macros.Generic.AttackRider.RiderPickPrompt', targets, {skipDeadAndUnconscious: false, userId: queryUtils.firstOwner(activity.actor, true)});
         if (!selection?.result) return;
@@ -202,7 +203,7 @@ async function summonRider({document: activity, workflow}) {
  */
 export const attackRider = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.12',
     category: 'damage',
     generic: true,
     documents: ['activity'],

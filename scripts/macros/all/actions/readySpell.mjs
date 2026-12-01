@@ -1,5 +1,5 @@
 import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, queryUtils, workflowUtils} from '../../../proxy.mjs';
-const validActivity = types => activity => types.includes(activity.activation.type) && (activity.activation.value ?? 1) === 1 && !activity.flags.cat?.hidden;
+const validActivity = types => activity => activity.canUse && types.includes(activity.activation.type) && (activity.activation.value ?? 1) === 1 && !activity.flags.cat?.hidden;
 function getReadied(actor) {
     return actorUtils.getEffects(actor).find(effect => effect.flags['chris-premades']?.readySpell);
 }
@@ -104,7 +104,7 @@ async function lost({document: effect}) {
 }
 export const readySpell = {
     name: 'Ready Spell',
-    version: '2.1.9',
+    version: '2.1.12',
     rules: 'all',
     roll: [
         {

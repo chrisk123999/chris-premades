@@ -95,7 +95,7 @@
           },
           "requireAttunement": false,
           "requireIdentification": false,
-          "requireMagic": false,
+          "requireMagic": true,
           "identifier": ""
         },
         "roll": {
@@ -216,7 +216,9 @@
       "level": 2,
       "repeatable": false
     },
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "requirements": "",
     "type": {
       "value": "class",

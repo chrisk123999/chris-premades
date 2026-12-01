@@ -9,7 +9,9 @@ async function pickCompanions({document, workflow}) {
     let companions = getCompanions(workflow);
     if (!companions?.length || companions.length > max) {
         const casterSize = actorUtils.getSize(workflow.actor);
-        const nearby = tokenUtils.findNearby(workflow.token.document, config.companionRange, {disposition: 'ally'}).filter(token => !config.companionMaxSize || actorUtils.getSize(token.actor) <= casterSize);
+        const fitsSize = token => !config.companionMaxSize || actorUtils.getSize(token.actor) <= casterSize;
+        const nearby = tokenUtils.findNearby(workflow.token.document, config.companionRange, {disposition: 'ally'})
+            .filter(token => !actorUtils.hasAntimagic(token.actor) && fitsSize(token));
         if (!nearby.length) return;
         const preselected = nearby.reduce((obj, each) => (obj[each.id] = obj.count++ < max, obj), {count: 0});
         const selection = await dialogUtils.selectTargetDialog(workflow.item.name, 'CHRISPREMADES.Macros.Generic.Teleport.SelectCompanions', nearby, {
@@ -49,6 +51,7 @@ async function use({document, workflow}) {
     if (!workflow.token) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(workflow.item), 'No token on the scene.');
     const config = automationUtils.getGenericConfigValues(document, 'chris-premades', 'teleport', configKeys);
     const {animation, options} = automationUtils.getResolvedAnimation(document, 'animation', {source: 'chris-premades', identifier: 'teleport'});
+    const teleportOptions = {animation, options, requireSight: config.requireSight, antimagic: config.antimagicReaim ? 'reaim' : 'fail'};
     const rolledRange = config.rangeFromRoll ? workflow.utilityRolls?.[0]?.total : undefined;
     const configRange = config.range ? rollUtils.rollDiceSync(resolveCastFormula(String(config.range), workflow.castData), {document: workflow.activity}).total : undefined;
     const range = rolledRange || configRange || activityUtils.getRange(workflow.activity);
@@ -56,16 +59,21 @@ async function use({document, workflow}) {
         const targets = workflow.targets.tokens.map(token => token.document).filter(token => token !== workflow.token.document);
         const selection = targets.length > 1 ? await dialogUtils.selectTargetDialog(workflow.item.name, 'CHRISPREMADES.Macros.Generic.Teleport.SelectNear', targets, {skipDeadAndUnconscious: false, userId: queryUtils.firstOwner(workflow.actor, true)}) : {result: targets[0]};
         const target = selection?.result;
-        if (target) await tokenUtils.teleportToken(workflow.token.document, {animation, options, range: range + distanceUtils.fromGridSpaces(workflow.token.scene, (target.width + workflow.token.document.width) / 2), requireSight: config.requireSight, centerpoint: target.object.center, allowedPoints: getSpacesNear(workflow.token.document, target, range)});
+        if (!target) return;
+        const token = workflow.token.document;
+        const reach = range + distanceUtils.fromGridSpaces(token.parent, (target.width + token.width) / 2);
+        await tokenUtils.teleportToken(token, {...teleportOptions, range: reach, centerpoint: target.object.center, allowedPoints: getSpacesNear(token, target, range)});
         return;
     }
     if (config.targets === 'swap') {
         const target = workflow.failedSaves.tokens[0]?.document;
-        if (target) await tokenUtils.swapTokens(workflow.token.document, target, {animation, options});
+        if (target) await tokenUtils.swapTokens(workflow.token.document, target, {animation, options, teleport: true});
         return;
     }
     if (config.targets === 'targets') {
-        for (const target of workflow.targets.documents) await tokenUtils.teleportToken(target, {animation, options, range, requireSight: config.requireSight, centerpoint: target.object?.center, sightToken: workflow.token.document});
+        for (const target of workflow.targets.documents) {
+            await tokenUtils.teleportToken(target, {...teleportOptions, range, centerpoint: target.object?.center, sightToken: workflow.token.document});
+        }
         return;
     }
     if (config.targets !== 'failedSaves') {
@@ -75,14 +83,16 @@ async function use({document, workflow}) {
         const allowedPoints = config.visitedThisTurn ? token.movementHistory.map(point => token.getCenterPoint(point)).filter(point => point.x !== current.x || point.y !== current.y) : undefined;
         if (allowedPoints && !allowedPoints.length) return genericUtils.notify('CHRISPREMADES.Macros.Generic.Teleport.NoVisited', {type: 'warn'});
         const placement = Number(config.companionPlacement) || 0;
-        await tokenUtils.teleportToken(token, {animation, options, range, requireSight: config.requireSight, followers: placement ? [] : followers, allowedPoints});
+        await tokenUtils.teleportToken(token, {...teleportOptions, range, followers: placement ? [] : followers, allowedPoints});
         if (!placement) return;
         const userId = queryUtils.firstOwner(workflow.actor, true);
-        for (const follower of followers) await tokenUtils.teleportToken(follower, {animation, options, range: placement, requireSight: config.requireSight, centerpoint: token.getCenterPoint(), sightToken: token, userId});
+        for (const follower of followers) {
+            await tokenUtils.teleportToken(follower, {...teleportOptions, range: placement, centerpoint: token.getCenterPoint(), sightToken: token, userId});
+        }
         return;
     }
     for (const target of workflow.failedSaves.tokens) {
-        await tokenUtils.teleportToken(target.document, {animation, options, range, requireSight: config.requireSight, centerpoint: workflow.token.center});
+        await tokenUtils.teleportToken(target.document, {...teleportOptions, range, centerpoint: workflow.token.center});
     }
 }
 /**
@@ -92,7 +102,7 @@ async function use({document, workflow}) {
  */
 export const teleport = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.12',
     category: 'movement',
     generic: true,
     documents: ['activity'],
@@ -178,6 +188,13 @@ export const teleport = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.Teleport.VisitedThisTurn.Label',
             hint: 'CHRISPREMADES.Macros.Generic.Teleport.VisitedThisTurn.Hint'
+        },
+        antimagicReaim: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.Teleport.AntimagicReaim.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.Teleport.AntimagicReaim.Hint'
         },
         excludeUser: {
             default: false,

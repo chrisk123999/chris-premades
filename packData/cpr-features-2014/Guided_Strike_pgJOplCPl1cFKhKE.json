@@ -21,7 +21,9 @@
       "subtype": ""
     },
     "requirements": "",
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "prerequisites": {
       "level": null,
       "items": [],
@@ -104,7 +106,7 @@
           },
           "requireAttunement": false,
           "requireIdentification": false,
-          "requireMagic": false,
+          "requireMagic": true,
           "identifier": ""
         },
         "roll": {
@@ -135,7 +137,7 @@
           "triggeredActivityRollAs": "self",
           "confirmTargets": "default",
           "automationOnly": false,
-          "identifier": "",
+          "identifier": "guided-strike",
           "triggeredActivityConsume": true,
           "triggeredActivityConfigure": true,
           "autoConsume": false,
@@ -206,7 +208,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.4"
+        "version": "2.1.12"
       },
       "macros": {
         "roll": [

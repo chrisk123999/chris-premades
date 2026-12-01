@@ -62,8 +62,9 @@ function validate({document, workflow}) {
     const targetToken = workflow.targets.tokens[0]?.document;
     if (!targetToken) return;
     const reach = automationUtils.getConfigValue(document, 'reach');
-    if (getWeaponTokens(document).some(token => tokenUtils.isWithinDistance(token, targetToken, reach))) return;
+    if (getWeaponTokens(document).some(token => !actorUtils.hasAntimagic(token.actor) && tokenUtils.isWithinDistance(token, targetToken, reach))) return;
     Logging.addMacroWarning('chris-premades', 'spiritual-weapon', 'CHRISPREMADES.Macros.All.SpiritualWeapon.OutOfReach', {notify: 'info'});
+    workflow.aborted = true;
     return true;
 }
 async function late({document, workflow}) {
@@ -78,7 +79,7 @@ async function late({document, workflow}) {
 }
 export const spiritualWeapon = {
     name: 'Spiritual Weapon',
-    version: '2.1.3',
+    version: '2.1.12',
     rules: 'all',
     roll: [
         {

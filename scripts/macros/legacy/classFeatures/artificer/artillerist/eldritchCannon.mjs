@@ -19,17 +19,22 @@ async function second({document: item, workflow}) {
     await documentUtils.update(live, {'system.uses.spent': live.system.uses.spent + 1});
     await workflowUtils.completeActivityUse(workflow.activity, [], {options, consumeResources: []});
 }
-async function activate({workflow}) {
-    const summon = summonUtils.getSummonData(workflow.actor);
+async function activate({actor, token}) {
+    if (actorUtils.hasAntimagic(actor)) {
+        genericUtils.notify('CHRISPREMADES.Macros.Legacy.EldritchCannon.Antimagic', {type: 'warn'});
+        return true;
+    }
+    const summon = summonUtils.getSummonData(actor);
     const ownerToken = summon?.owner ? actorUtils.getFirstToken(summon.owner) : undefined;
-    if (!ownerToken || !workflow.token || !summon.sourceItem) return;
+    if (!ownerToken || !token || !summon.sourceItem) return;
     const distance = automationUtils.getConfigValue(summon.sourceItem, 'commandRange');
-    if (tokenUtils.isWithinDistance(ownerToken, workflow.token.document, distance)) return;
-    return abort(workflow, 'CHRISPREMADES.Macros.Legacy.EldritchCannon.TooFar', {distance});
+    if (tokenUtils.isWithinDistance(ownerToken, token, distance)) return;
+    genericUtils.notify('CHRISPREMADES.Macros.Legacy.EldritchCannon.TooFar', {type: 'warn', format: {distance}});
+    return true;
 }
 export const createEldritchCannon = {
     name: 'Create Eldritch Cannon',
-    version: '2.1.11',
+    version: '2.1.12',
     rules: '2014',
     roll: [
         {
@@ -58,7 +63,7 @@ export const eldritchCannonActivation = {
     rules: '2014',
     roll: [
         {
-            pass: 'itemPreItemRoll',
+            pass: 'itemPreTargeting',
             macro: activate,
             priority: 50
         }

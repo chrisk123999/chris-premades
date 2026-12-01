@@ -1,4 +1,4 @@
-import {animationUtils, automationUtils, documentUtils, genericUtils, itemUtils, Logging, summonUtils, tokenUtils} from '../../../proxy.mjs';
+import {actorUtils, animationUtils, automationUtils, documentUtils, genericUtils, itemUtils, Logging, summonUtils, tokenUtils} from '../../../proxy.mjs';
 import {pickFile} from '../../animations/generic/spellParts.mjs';
 import {getDamageType, getTargetResult} from '../../generic/spellAnimation.mjs';
 const attackIdentifier = 'dancing-attack';
@@ -21,8 +21,14 @@ async function fly({document, workflow}) {
     const sword = getSword(document);
     const target = workflow.targets.tokens[0]?.document;
     if (!sword || !target) return;
+    if (actorUtils.hasAntimagic(sword.actor)) {
+        Logging.addMacroWarning('chris-premades', 'dancing-sword', 'CHRISPREMADES.Macros.Legacy.DancingSword.Antimagic', {notify: 'info'});
+        workflow.aborted = true;
+        return true;
+    }
     if (!tokenUtils.isWithinDistance(sword, target, 35)) {
         Logging.addMacroWarning('chris-premades', 'dancing-sword', 'CHRISPREMADES.Macros.Legacy.DancingSword.TooFar', {notify: 'info'});
+        workflow.aborted = true;
         return true;
     }
     if (tokenUtils.isWithinDistance(sword, target, 5)) return;
@@ -46,7 +52,7 @@ async function returned({document, workflow}) {
 }
 export const dancingSword = {
     name: 'Dancing Sword',
-    version: '2.1.7',
+    version: '2.1.12',
     rules: 'all',
     roll: [
         {pass: 'itemPreambleComplete', macro: fly, priority: 50},

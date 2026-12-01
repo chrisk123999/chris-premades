@@ -21,7 +21,9 @@
       "subtype": ""
     },
     "requirements": "",
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "prerequisites": {
       "level": null,
       "items": [],
@@ -97,7 +99,7 @@
           },
           "requireAttunement": false,
           "requireIdentification": false,
-          "requireMagic": false
+          "requireMagic": true
         },
         "identifier": "divine-smite",
         "roll": {
@@ -123,7 +125,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.4"
+        "version": "2.1.12"
       },
       "macros": {
         "roll": [

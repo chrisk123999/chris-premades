@@ -21,7 +21,9 @@
       "subtype": ""
     },
     "requirements": "",
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "prerequisites": {
       "level": null,
       "items": [],
@@ -93,7 +95,7 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.0"
+        "version": "2.1.12"
       }
     }
   },

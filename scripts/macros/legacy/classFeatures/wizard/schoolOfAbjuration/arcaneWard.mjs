@@ -1,6 +1,6 @@
-import {automationUtils, constants, dialogUtils, documentUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 export async function arcaneWardHelper({document: item, ditem, projectedWard, token, targetToken}) {
-    if (!ditem.isHit) return;
+    if (!ditem.isHit || actorUtils.hasAntimagic(item.actor) || actorUtils.hasAntimagic(targetToken?.actor)) return;
     const temp = ditem.oldTempHP * automationUtils.getConfigValue(item, 'tempFirst');
     const hpDamage = ditem.totalDamage - temp;
     if (hpDamage <= 0) return;
@@ -12,7 +12,7 @@ export async function arcaneWardHelper({document: item, ditem, projectedWard, to
         if (!targetToken.object || !tokenUtils.isWithinDistance(token, targetToken, automationUtils.getConfigValue(projectedWard, 'range'))) return;
         const selection = await dialogUtils.confirm(item.name, _loc('CHRISPREMADES.Macros.Legacy.ArcaneWard.Protect', {tokenName: targetToken.name}), {userId: queryUtils.firstOwner(token.actor, true)});
         if (!selection) return;
-        await workflowUtils.completeItemUse(projectedWard);
+        if (!await workflowUtils.completeItemUse(projectedWard)) return;
     }
     await documentUtils.update(item, {'system.uses.spent': item.system.uses.spent + absorbed});
     workflowUtils.modifyDamageAppliedFlat(ditem, -absorbed);
@@ -40,7 +40,7 @@ async function longRest({document}) {
 }
 export const arcaneWard = {
     name: 'Arcane Ward',
-    version: '2.1.9',
+    version: '2.1.12',
     rules: '2014',
     roll: [
         {

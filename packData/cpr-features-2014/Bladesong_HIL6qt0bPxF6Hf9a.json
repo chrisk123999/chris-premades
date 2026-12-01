@@ -25,7 +25,9 @@
       "items": [],
       "repeatable": false
     },
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "requirements": "",
     "source": {
       "revision": 1,
@@ -139,7 +141,10 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "visibility": {
+          "requireMagic": true
+        }
       }
     },
     "identifier": "bladesong",
@@ -194,7 +199,7 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.0"
+        "version": "2.1.12"
       }
     }
   },

@@ -18,10 +18,16 @@
 - `proneOnFail`: maximum size.
 - `preventDeath`: confirm toggle.
 - `useOnEvent`: turn events can target every creature within range.
+- `teleport`: Re-aim Out of Antimagic option.
 ## Automation Improvements:
+- Antimagic Field: magical features, magic items and spell riders can't be used inside the field or against creatures inside it, and their costs are only spent on success.
 - Sangromancy Specialist regains a spent die when Fanged Bite restores hit points.
 - Duergar Resilience: advantage against spells and being charmed, paralyzed or poisoned is automatic.
 ## Bug Fixes:
+- Dancing Sword refunds the dancing attack when the sword can't fly to its target.
+- Spiritual Weapon refunds the bonus action when no weapon is in reach of the target.
+- Projected Ward no longer offers to protect the wizard.
+- Eldritch Cannon checks command range before its template is placed.
 - `proneOnFail`, `pushOnFail` and `pullOnFail` on an attack activity only affect targets that were hit.
 - `preventDeath` damage type exclusions also read bonus and other-activity damage.
 - `useOnEvent` area targets are blocked by walls.

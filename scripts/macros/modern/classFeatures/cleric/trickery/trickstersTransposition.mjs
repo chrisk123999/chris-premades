@@ -25,11 +25,11 @@ async function swap({macroClass: {identifier, source}, workflow}) {
         {skipDeadAndUnconscious: false}
     ))?.result;
     if (!summon) return;
-    await tokenUtils.swapTokens(workflow.token.document, summon.token ?? summon);
+    await tokenUtils.swapTokens(workflow.token.document, summon.token ?? summon, {teleport: true});
 }
 export const trickstersTransposition = {
     name: 'Trickster\'s Transposition',
-    version: '2.1.9',
+    version: '2.1.12',
     rules: '2024',
     roll: [
         {

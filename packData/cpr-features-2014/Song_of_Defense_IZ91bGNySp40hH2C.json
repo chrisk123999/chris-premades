@@ -20,7 +20,9 @@
       "items": [],
       "repeatable": false
     },
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "requirements": "",
     "source": {
       "custom": "",
@@ -145,7 +147,10 @@
         },
         "otherActivityId": "none",
         "img": "",
-        "appliedEffects": []
+        "appliedEffects": [],
+        "visibility": {
+          "requireMagic": true
+        }
       }
     },
     "identifier": "song-of-defense",
@@ -156,7 +161,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "2.0.3",
+        "version": "2.1.12",
         "source": "chris-premades"
       },
       "macros": {
