@@ -1,3 +1,7 @@
+# 2.1.12 Pre-Release:
+## Automated Class Features:
+- 2014 Cleric: Tempest Domain and Twilight Domain.
+
 # 2.1.11 Pre-Release:
 ## Update Notes:
 - New Firearms setting in Game Mechanic Options. First Party: firearm weapon type, proficiency, Burst Fire and DMG/Exandria firearms. Third Party: Grim Hollow firearms and properties.

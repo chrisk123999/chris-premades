@@ -66,13 +66,6 @@ export const magnificentFeast = {
             category: 'behavior',
             label: 'DND5E.TARGET.FIELDS.target.affects.count.label'
         },
-        mealTypes: {
-            default: '',
-            type: 'file',
-            fileType: 'image',
-            category: 'behavior',
-            label: 'CHRISPREMADES.Macros.Legacy.MagnificentFeast.Meals'
-        },
         subclassIdentifier: {
             default: 'community',
             type: 'text',

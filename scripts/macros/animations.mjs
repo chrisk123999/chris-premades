@@ -16,11 +16,14 @@ export {cunningActionDisengage} from './animations/features/cunningActionDisenga
 export {divineStrike} from './animations/features/divineStrike.mjs';
 export {elementalStrike} from './animations/features/elementalStrike.mjs';
 export {entanglingVines} from './animations/features/entanglingVines.mjs';
+export {eyesOfNight} from './animations/features/eyesOfNight.mjs';
 export {flurryOfBlows} from './animations/features/flurryOfBlows.mjs';
 export {instinctivePounce} from './animations/features/instinctivePounce.mjs';
 export {rageDefault, rageLightning, rageSaiyan} from './animations/features/rage.mjs';
 export {sneakAttack} from './animations/features/sneakAttack.mjs';
 export {stepOfTheWind} from './animations/features/stepOfTheWind.mjs';
+export {twilightSanctuary} from './animations/features/twilightSanctuary.mjs';
+export {vigilantBlessing} from './animations/features/vigilantBlessing.mjs';
 export {airDash, combo, energyBlast, knockOut} from './animations/features/warriorOfTheStreet.mjs';
 
 /*============================*/

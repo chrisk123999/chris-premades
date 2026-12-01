@@ -70,6 +70,7 @@
             "DivineStrike": "Divine Strike",
             "EarthSummon": "Earth Summon",
             "EldritchBlast": "Eldritch Blast",
+            "EyesOfNight": "Eyes of Night",
             "FiendSummon": "Fiend Summon",
             "FireSummon": "Fire Summon",
             "FlurryOfBlows": "Flurry of Blows",
@@ -299,6 +300,8 @@
                     "Hint": "Played on each strike."
                 }
             },
+            "TwilightSanctuary": "Twilight Sanctuary",
+            "VigilantBlessing": "Vigilant Blessing",
             "VortexWarp": "Vortex Warp",
             "WardingBond": "Warding Bond",
             "WitherAndBloom": "Wither and Bloom",
@@ -2172,6 +2175,7 @@
                 "RestoreUses": {
                     "NoneSpent": "You have no expended {item} uses to restore!",
                     "NotEmpty": "You still have {item} uses remaining!",
+                    "NoUses": "You have no remaining resources for {feature}!",
                     "OfferRestore": {
                         "Label": "Offer Restore When Empty",
                         "Hint": "When another activity needs a use and none remain, offer to run the restore activity first."
@@ -3356,7 +3360,6 @@
                     "Use": "Expend {count}"
                 },
                 "MagnificentFeast": {
-                    "Meals": "Meal Icons",
                     "Name": "Magnificent Feast",
                     "Prompt": "Hand out up to {maxAmount} meals."
                 },
@@ -3475,6 +3478,12 @@
                     "Select": "Apply a {itemName} benefit to {spellName}? (Attuned leyline: {terrain})",
                     "Unattuned": "Not attuned"
                 },
+                "TwilightSanctuary": {
+                    "AutoHP": "Temp HP applies automatically when there are no other options.",
+                    "Conditions": "<b>{condition}</b> was removed from {target}.",
+                    "Prompt": "End a condition on {target} or grant temp HP?"
+                },
+                "TwilightShroud": "Allies gain these conditions while within your Twilight Sanctuary.",
                 "UnbreakableMajesty": "You must choose a new target or waste the attack.",
                 "WailsFromTheGrave": {
                     "MustSpend": "{feature} has no uses remaining. You must spend {name} to activate it.",
