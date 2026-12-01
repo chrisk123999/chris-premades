@@ -181,7 +181,7 @@ async function castRider(activity, token, workflow) {
     const options = {config: {scaling}};
     if (workflowUtils.getWorkflowProperty(workflow, 'maximizeDamage')) options.options = {workflowOptions: {cat: {maximizeDamage: true}}};
     if (activity.item.system.linkedActivity) options.config.cause = {activity: activity.item.getFlag('dnd5e', 'cachedFor'), resources: true};
-    else if (scaling && activity.isSpell) options.atLevel = activity.item.system.level + scaling;
+    else if (activity.isSpell) options.atLevel = activity.item.system.level + scaling;
     playRiderAnimation(activity, 'attackRider', hitTargets, workflow.token?.document);
     const matchType = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'attackRider', 'matchDamageType') ? workflowUtils.getDamageTypes(workflow.damageRolls ?? []).first() : undefined;
     let riderWorkflow;
