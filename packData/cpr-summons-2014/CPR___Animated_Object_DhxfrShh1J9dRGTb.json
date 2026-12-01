@@ -2,7 +2,7 @@
   "name": "CPR - Animated Object",
   "type": "npc",
   "_id": "DhxfrShh1J9dRGTb",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/dnd5e/tokens/construct/AnimatedArmor.webp",
   "system": {
     "currency": {
       "pp": 0,
@@ -617,7 +617,7 @@
     "height": 1,
     "depth": 1,
     "texture": {
-      "src": "icons/svg/mystery-man.svg",
+      "src": "systems/dnd5e/tokens/construct/AnimatedArmor.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -718,7 +718,7 @@
       "identifier": "animatedObject",
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.0"
+        "version": "2.1.12"
       }
     }
   },

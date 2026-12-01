@@ -309,7 +309,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       },
       "macros": {
         "move": [
@@ -367,7 +367,9 @@
                     "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.8yc0eqgTipssm6V9",
                     "name": "CHRISPREMADES.Macros.All.SummonConstruct.BerserkLashing"
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/construct/ClayGolem.webp",
+                "avatarImg": "systems/dnd5e/tokens/construct/ClayGolem.webp"
               },
               {
                 "profile": "constructMetal00",
@@ -404,7 +406,9 @@
                     "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.TCt88RQ6nmDa7iVv",
                     "name": "CHRISPREMADES.Macros.All.SummonConstruct.HeatedBody"
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/construct/IronGolem.webp",
+                "avatarImg": "systems/dnd5e/tokens/construct/IronGolem.webp"
               },
               {
                 "profile": "constructStone00",

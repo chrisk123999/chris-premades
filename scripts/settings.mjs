@@ -1,5 +1,6 @@
 import {actions} from './macros/legacy/homebrew/bg3WeaponActions.mjs';
 import {applications, constants} from './proxy.mjs';
+const itemPackChoices = () => ({'': '', ...Object.fromEntries(game.packs.filter(pack => pack.documentName === 'Item').map(pack => [pack.collection, pack.title]))});
 const settings = {
     dmgCleave: {
         menu: 'mechanics',
@@ -39,6 +40,22 @@ const settings = {
     thirdPartyMasteries: {menu: 'mechanics', type: Boolean, default: false, requiresReload: true},
     healingSurge: {menu: 'mechanics', type: Boolean, default: false},
     bg3WeaponActions: {type: Boolean, default: false},
+    criticalFumbleMode: {
+        type: String,
+        default: 'off',
+        choices: {
+            off: 'CHRISPREMADES.Settings.CriticalFumbleMode.Off',
+            random: 'CHRISPREMADES.Settings.CriticalFumbleMode.Random',
+            selected: 'CHRISPREMADES.Settings.CriticalFumbleMode.Selected',
+            randomCritical: 'CHRISPREMADES.Settings.CriticalFumbleMode.RandomCritical',
+            selectedCritical: 'CHRISPREMADES.Settings.CriticalFumbleMode.SelectedCritical',
+            randomFumble: 'CHRISPREMADES.Settings.CriticalFumbleMode.RandomFumble',
+            selectedFumble: 'CHRISPREMADES.Settings.CriticalFumbleMode.SelectedFumble'
+        }
+    },
+    criticalCompendium: {type: String, default: '', choices: itemPackChoices},
+    fumbleCompendium: {type: String, default: '', choices: itemPackChoices},
+    spotlightOmnisearchSummons: {menu: 'mechanics', type: Boolean, default: false, requiresReload: true},
     bg3WeaponActionUses: {type: Number, default: 1},
     ...Object.fromEntries(Object.entries(actions).map(([key, action]) => ['bg3-' + key, {
         type: Array,

@@ -1,7 +1,7 @@
 {
   "name": "CPR - Forest Guard",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/dnd5e/tokens/plant/WoodWoad.webp",
   "system": {
     "abilities": {
       "str": {
@@ -614,7 +614,7 @@
     "displayName": 30,
     "actorLink": false,
     "texture": {
-      "src": "icons/svg/mystery-man.svg",
+      "src": "systems/dnd5e/tokens/plant/WoodWoad.webp",
       "scaleX": 0.8,
       "scaleY": 0.8,
       "tint": "#ffffff",
@@ -719,7 +719,7 @@
       "identifier": "forestGuard",
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       }
     }
   },

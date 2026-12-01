@@ -935,7 +935,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.1.12"
       },
       "macros": {
         "move": [
@@ -983,8 +983,6 @@
                 "name": "CHRISPREMADES.Summons.CreatureNames.SpiritTotemBear",
                 "identifier": "spirit-totem-bear",
                 "initiative": "none",
-                "tokenImg": "icons/creatures/abilities/bear-roar-bite-brown.webp",
-                "avatarImg": "icons/creatures/abilities/bear-roar-bite-brown.webp",
                 "animation": {
                   "source": "chris-premades",
                   "identifier": "natureSummon"
@@ -1002,8 +1000,8 @@
                 "name": "CHRISPREMADES.Summons.CreatureNames.SpiritTotemHawk",
                 "identifier": "spirit-totem-hawk",
                 "initiative": "none",
-                "tokenImg": "icons/creatures/birds/raptor-hawk-flying.webp",
-                "avatarImg": "icons/creatures/birds/raptor-hawk-flying.webp",
+                "tokenImg": "systems/dnd5e/tokens/beast/HawkPerched.webp",
+                "avatarImg": "systems/dnd5e/tokens/beast/HawkPerched.webp",
                 "animation": {
                   "source": "chris-premades",
                   "identifier": "natureSummon"
@@ -1020,8 +1018,8 @@
                 "name": "CHRISPREMADES.Summons.CreatureNames.SpiritTotemUnicorn",
                 "identifier": "spirit-totem-unicorn",
                 "initiative": "none",
-                "tokenImg": "icons/creatures/mammals/unicorn-horned-white.webp",
-                "avatarImg": "icons/creatures/mammals/unicorn-horned-white.webp",
+                "tokenImg": "systems/dnd5e/tokens/celestial/Unicorn.webp",
+                "avatarImg": "systems/dnd5e/tokens/celestial/Unicorn.webp",
                 "animation": {
                   "source": "chris-premades",
                   "identifier": "natureSummon"

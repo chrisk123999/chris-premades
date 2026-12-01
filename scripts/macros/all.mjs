@@ -290,3 +290,8 @@ export {wallOfThorns as 'wall-of-thorns'} from './all/spells/wallOfThorns.mjs';
 export {wallOfWater as 'wall-of-water'} from './all/spells/wallOfWater.mjs';
 export {wardingBond as 'warding-bond', wardingBondSource as 'warding-bond-source', wardingBondTarget as 'warding-bond-target'} from './all/spells/wardingBond.mjs';
 export {windWall as 'wind-wall'} from './all/spells/windWall.mjs';
+
+/*===============================*/
+/*         INTEGRATIONS          */
+/*===============================*/
+export {spotlightOmnisearchSummon as 'spotlight-omnisearch-summon'} from '../integrations/spotlightOmnisearch.mjs';

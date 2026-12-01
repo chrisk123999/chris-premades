@@ -1762,7 +1762,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.1.12"
       },
       "macros": {
         "called": [
@@ -1822,7 +1822,9 @@
                 "animation": {
                   "source": "chris-premades",
                   "identifier": "defaultSummon"
-                }
+                },
+                "tokenImg": "systems/dnd5e/tokens/fey/Sprite.webp",
+                "avatarImg": "systems/dnd5e/tokens/fey/Sprite.webp"
               }
             ]
           }

@@ -306,7 +306,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       },
       "macros": {
         "move": [
@@ -394,7 +394,9 @@
                     "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.2i5nx5o6zVC3D0W9",
                     "name": "CHRISPREMADES.Macros.All.SummonDraconicSpirit.SharedResistances"
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/dragon/YoungRedDragon.webp",
+                "avatarImg": "systems/dnd5e/tokens/dragon/YoungRedDragon.webp"
               },
               {
                 "profile": "draconicMetallic",
@@ -518,7 +520,9 @@
                     "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.2i5nx5o6zVC3D0W9",
                     "name": "CHRISPREMADES.Macros.All.SummonDraconicSpirit.SharedResistances"
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/dragon/TwilightDragon.webp",
+                "avatarImg": "systems/dnd5e/tokens/dragon/TwilightDragon.webp"
               }
             ]
           }

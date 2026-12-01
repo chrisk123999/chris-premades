@@ -68,6 +68,7 @@
             },
             "DefaultSummon": "Default Summon",
             "DivineStrike": "Divine Strike",
+            "DragonDetected": "Dragon Detected",
             "EarthSummon": "Earth Summon",
             "EldritchBlast": "Eldritch Blast",
             "EyesOfNight": "Eyes of Night",
@@ -1288,6 +1289,9 @@
                     "Water": "Water and air",
                     "Name": "Breathing"
                 },
+                "ContextualBonus": {
+                    "DuergarResilience": "Against poison or an illusion"
+                },
                 "Environment": {
                     "Always": "Always",
                     "BreathableAir": "Breathable Air",
@@ -1342,6 +1346,10 @@
                     },
                     "Underwater": "Underwater",
                     "Name": "Environment"
+                },
+                "KeenSenses": {
+                    "HearingSmell": "Relies on hearing or smell",
+                    "Smell": "Relies on smell"
                 },
                 "RequireTools": {
                     "Equipped": {
@@ -1928,6 +1936,10 @@
                     "Self": "Self"
                 },
                 "PreventDeath": {
+                    "Confirm": {
+                        "Hint": "Ask the owner before keeping the creature up. Off applies it on its own.",
+                        "Label": "Confirm"
+                    },
                     "DCFromDamage": "Add Damage Dealt to DC",
                     "DeathOnly": {
                         "Label": "Killed Outright Only",
@@ -2353,6 +2365,44 @@
                         "Hint": "Only modify summons created by items of these types. Leave empty for any item type."
                     }
                 },
+                "SunlightSensitivity": {
+                    "AllRolls": {
+                        "Hint": "Disadvantage on every ability check, saving throw, skill check and tool check.",
+                        "Label": "All Rolls"
+                    },
+                    "Attack": {
+                        "Hint": "Disadvantage on the owner's attack rolls.",
+                        "Label": "Attack Rolls"
+                    },
+                    "Check": {
+                        "Hint": "Ability checks that get disadvantage."
+                    },
+                    "Confirm": "Is {name} affecting this attack?",
+                    "ConfirmOption": {
+                        "Hint": "Offer disadvantage as a roll option and ask before attacks. Off applies it on its own.",
+                        "Label": "Confirm"
+                    },
+                    "Label": {
+                        "Hint": "Roll option label. Defaults to the item name."
+                    },
+                    "LightLevel": {
+                        "Any": "Any",
+                        "Bright": "Bright Light",
+                        "Dim": "Dim Light",
+                        "Hint": "Light the owner's token must stand in. Any applies everywhere.",
+                        "Label": "Light Level"
+                    },
+                    "Name": "Sunlight Sensitivity",
+                    "Save": {
+                        "Hint": "Saving throws that get disadvantage."
+                    },
+                    "Skill": {
+                        "Hint": "Skill checks that get disadvantage."
+                    },
+                    "Tool": {
+                        "Hint": "Tool checks that get disadvantage."
+                    }
+                },
                 "TouchDelivery": {
                     "InvalidSpell": "Only spells with a range of touch can be delivered this way.",
                     "NextAttack": "Next Attack",
@@ -2485,6 +2535,10 @@
                     }
                 },
                 "UseOnEvent": {
+                    "AreaTargets": {
+                        "Hint": "Turn start and turn end use the activity on every creature within Range of the owner, filtered by Disposition.",
+                        "Label": "Target Creatures in Range"
+                    },
                     "Empty": "All Empty",
                     "Events": {
                         "Label": "Events",
@@ -2584,6 +2638,9 @@
                     }
                 },
                 "ProneOnFail": {
+                    "MaxSize": {
+                        "Hint": "Targets larger than this size are not knocked prone."
+                    },
                     "SkipProne": {
                         "Label": "Skip Prone Targets",
                         "Hint": "Targets that are already prone or immune to prone are removed before the save. The use is canceled when no target is left."
@@ -3792,6 +3849,19 @@
                     "Conditions": "Conditions",
                     "Select": "Choose a condition to shake off."
                 },
+                "Vampire": {
+                    "FangedBite": {
+                        "HasBlood": "Does the target have blood?"
+                    },
+                    "SanguineCurse": {
+                        "Exhaustion": "Exhaustion Levels",
+                        "ExcludedTypesHint": "Creature types that can't be fed on.",
+                        "InvalidTarget": "Some targets can't be fed on.",
+                        "StatusesHint": "Conditions that let a creature be fed on. Charmed only counts when you charmed it."
+                    },
+                    "Stage": "Transformation Stage",
+                    "StageHint": "Adds to the Fanged Bite save DC. 0 uses the highest Stage boon or flaw the actor has."
+                },
                 "WrathOfTheSea": {
                     "Ally": "An Ally",
                     "Both": "Both (Expends Another Use of Wild Shape)",
@@ -4328,6 +4398,26 @@
                 "PlayerLinked": "Player Owned Linked Only",
                 "Player": "All Player Owned and Controlled"
             },
+            "CriticalCompendium": {
+                "Hint": "Item compendium used by Critical And Fumble Mode for critical hits.",
+                "Name": "Critical Compendium"
+            },
+            "CriticalFumbleMode": {
+                "Hint": "Critical hits and fumbled attack rolls also roll an item from the chosen compendiums.",
+                "Name": "Critical And Fumble Mode",
+                "Off": "Disabled",
+                "Random": "Random",
+                "RandomCritical": "Random - Critical Only",
+                "RandomFumble": "Random - Fumble Only",
+                "Select": "Select an item to roll.",
+                "Selected": "Selected",
+                "SelectedCritical": "Selected - Critical Only",
+                "SelectedFumble": "Selected - Fumble Only"
+            },
+            "FumbleCompendium": {
+                "Hint": "Item compendium used by Critical And Fumble Mode for fumbles.",
+                "Name": "Fumble Compendium"
+            },
             "GenericActionsItem": {
                 "Name": "Add as One Generic Actions Item",
                 "Hint": "Add actions as one item instead of one item each."
@@ -4342,6 +4432,10 @@
                 "Off": "Off",
                 "FirstParty": "First Party",
                 "ThirdParty": "First and Third Party"
+            },
+            "SpotlightOmnisearchSummons": {
+                "Hint": "Spotlight Omnisearch can summon creatures from the enabled monster compendiums. Requires a reload.",
+                "Name": "Spotlight Omnisearch: Summons"
             },
             "ThirdPartyMasteries": {
                 "Name": "Third-Party Weapon Masteries",
@@ -4377,6 +4471,19 @@
                 "Label": "Configure",
                 "Hint": "Weapons that grant each weapon action."
             }
+        },
+        "SpotlightOmnisearch": {
+            "Actor": "The selected token has no actor.",
+            "Concentration": "Concentration",
+            "Description": "Summon a {name} using Cauldron of Plentiful Resources.",
+            "NoConcentration": "No Concentration",
+            "Summon": "Summon",
+            "Time": {
+                "Day": "1 Day",
+                "Hour": "1 Hour",
+                "Minute": "1 Minute"
+            },
+            "Token": "Select a token first."
         },
         "Summons": {
             "CreatureNames": {

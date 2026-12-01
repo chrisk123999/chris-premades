@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, compendiumUtils, crosshairUtils, dialogUtils, documentUtils, effectUtils, Logging, queryUtils, summonUtils, tokenUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, compendiumUtils, dialogUtils, documentUtils, effectUtils, Logging, queryUtils, summonUtils, tokenUtils} from '../../../../../proxy.mjs';
 const mindActivities = ['manifestMindCast', 'manifestMindMove', 'manifestMindDismiss'];
 async function use({document: item, workflow}) {
     if (workflow.activity.identifier !== 'manifestMind') return;
@@ -83,7 +83,7 @@ async function early({activity, actor}) {
 }
 export const manifestMind = {
     name: 'Manifest Mind: Summon',
-    version: '2.1.3',
+    version: '2.1.12',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50},
@@ -96,7 +96,7 @@ export const manifestMind = {
     ],
     config: {
         name: {default: '', type: 'text', label: 'CHRISPREMADES.Config.CustomName', category: 'summons'},
-        token: {default: '', type: 'file', label: 'CHRISPREMADES.Config.CustomToken', category: 'summons'},
+        token: {default: 'jb2a.dancing_light.blueteal', type: 'file', label: 'CHRISPREMADES.Config.CustomToken', category: 'summons'},
         avatar: {default: '', type: 'file', label: 'CHRISPREMADES.Config.CustomAvatar', category: 'summons'},
         animation: {default: {source: 'chris-premades', identifier: 'defaultSummon'}, type: 'selectAnimation', inputs: ['summon', 'location', 'token'], label: 'CHRISPREMADES.Config.Animation', category: 'animations'}
     }

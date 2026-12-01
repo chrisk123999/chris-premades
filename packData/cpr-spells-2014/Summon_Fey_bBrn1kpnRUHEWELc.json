@@ -267,7 +267,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       },
       "macros": {
         "move": [
@@ -372,7 +372,9 @@
                     "name": "CHRISPREMADES.Macros.Legacy.SummonFey.Mirthful",
                     "matchDC": true
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/fey/Satyr.webp",
+                "avatarImg": "systems/dnd5e/tokens/fey/Satyr.webp"
               },
               {
                 "profile": "feySpiritTricksy",
@@ -414,7 +416,9 @@
                     "name": "CHRISPREMADES.Macros.Legacy.SummonFey.Tricksy",
                     "matchDC": false
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/fey/BlinkDog.webp",
+                "avatarImg": "systems/dnd5e/tokens/fey/BlinkDog.webp"
               }
             ]
           }

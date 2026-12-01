@@ -297,7 +297,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       },
       "macros": {
         "move": [
@@ -358,7 +358,9 @@
                       "healingBonus": "@castLevel"
                     }
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/celestial/SolarBow.webp",
+                "avatarImg": "systems/dnd5e/tokens/celestial/SolarBow.webp"
               },
               {
                 "profile": "celestialDefendr",

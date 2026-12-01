@@ -1,0 +1,99 @@
+{
+  "_id": "0PJtUI0ASpn7KUmK",
+  "name": "Blood Frenzy",
+  "type": "feat",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "blood-frenzy",
+    "source": {
+      "revision": 1,
+      "rules": "2014"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Blood Frenzy",
+      "img": "icons/magic/unholy/strike-beam-blood-large-red-blue.webp",
+      "origin": null,
+      "transfer": true,
+      "_id": "Into4jmy5y9huZRn",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "custom",
+            "key": "flags.midi-qol.advantage.attack.mwak",
+            "value": "workflow.targets.size === 1 && workflow.targets.first().actor?.system.attributes.hp.value < workflow.targets.first().actor?.system.attributes.hp.effectiveMax"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "custom",
+            "key": "flags.midi-qol.advantage.attack.msak",
+            "value": "workflow.targets.size === 1 && workflow.targets.first().actor?.system.attributes.hp.value < workflow.targets.first().actor?.system.attributes.hp.effectiveMax"
+          }
+        ],
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 0,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!0PJtUI0ASpn7KUmK.Into4jmy5y9huZRn"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/magic/unholy/strike-beam-blood-large-red-blue.webp",
+  "folder": "FvHN2ti8gXGAubOs",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!0PJtUI0ASpn7KUmK"
+}

@@ -1,5 +1,5 @@
 import {cpr} from '../../../../../module.mjs';
-import {automationUtils, compendiumUtils, constants, documentUtils, effectUtils, Logging, summonUtils} from '../../../../../proxy.mjs';
+import {automationUtils, compendiumUtils, documentUtils, effectUtils, Logging, summonUtils} from '../../../../../proxy.mjs';
 const attackActivity = 'tentacle-of-the-deeps-attack';
 function rangeOverrideData(item, parent) {
     return documentUtils.getBaseEffectData(item, {
@@ -67,7 +67,7 @@ async function late({document, workflow}) {
 }
 export const tentacleOfTheDeeps = {
     name: 'Tentacle of the Deeps',
-    version: '2.0.0',
+    version: '2.1.12',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50},
@@ -82,7 +82,7 @@ export const tentacleOfTheDeeps = {
             category: 'summons'
         },
         token: {
-            default: '',
+            default: 'jb2a.vine.loop.void.single.01.dark_pinkpurple.0',
             type: 'file',
             label: 'CHRISPREMADES.Config.CustomToken',
             category: 'summons'
