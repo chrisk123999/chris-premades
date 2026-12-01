@@ -18,19 +18,24 @@ function weaponMatches(config, workflow) {
 function isAttacked(effect, workflow) {
     return workflow.targets.documents.some(token => token.actor?.uuid === effect.parent?.uuid);
 }
+function isAntimagicBlocked(effect, token) {
+    return documentUtils.isMagical(effect) && actorUtils.hasAntimagic(token.actor);
+}
+function recordHit(workflow, effect, targetUuids) {
+    const riders = Object.fromEntries(workflowUtils.getWorkflowProperty(workflow, 'nextHitRider') ?? []);
+    workflowUtils.setWorkflowProperty(workflow, 'nextHitRider', Object.entries({...riders, [effect.uuid]: targetUuids}));
+}
 async function damage({document: effect, workflow}) {
     if (!workflow.hitTargets.count) return;
     const config = automationUtils.getGenericConfigValues(effect, 'chris-premades', 'nextHitRider', configKeys);
     if (!config.bonus || !workflowUtils.isAttackType(workflow, config.attackType || 'attack') || !weaponMatches(config, workflow)) return;
     if (config.incoming) return;
+    if (workflow.hitTargets.documents.every(token => isAntimagicBlocked(effect, token))) return recordHit(workflow, effect, []);
     const {item, scaling} = getSpell(effect);
     if (!item) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(effect), 'Origin spell not found.', {notify: 'warn'});
     const roll = new CONFIG.Dice.DamageRoll(config.bonus, {...item.getRollData(), scaling});
     const bonus = new DamageBonus(effect, {roll, optional: false, maxTargets: 1, maxScaling: 0, type: config.bonusDamageType})
-        .withOnUse(({workflow, bonus}) => {
-            const riders = Object.fromEntries(workflowUtils.getWorkflowProperty(workflow, 'nextHitRider') ?? []);
-            workflowUtils.setWorkflowProperty(workflow, 'nextHitRider', Object.entries({...riders, [effect.uuid]: Array.from(bonus.targets, token => token.uuid)}));
-        });
+        .withOnUse(({workflow, bonus}) => recordHit(workflow, effect, Array.from(bonus.targets, token => token.uuid)));
     bonus.targets = workflow.hitTargets.documents;
     return bonus;
 }
@@ -61,7 +66,7 @@ async function rider({document: effect, workflow}) {
     const {item, concentration, scaling} = getSpell(effect);
     const activity = config.rollActivity ? item?.system.activities.get(config.rollActivity) : undefined;
     const hitTokens = targetUuids.map(uuid => fromUuidSync(uuid, {strict: false})).filter(Boolean);
-    const targets = withNearby(hitTokens.filter(token => token.actor), config.riderNearbyRange);
+    const targets = withNearby(hitTokens.filter(token => token.actor), config.riderNearbyRange).filter(token => !isAntimagicBlocked(effect, token));
     playRiderAnimation(effect, 'nextHitRider', hitTokens, workflow.token?.document);
     const endFirst = config.endSpell === 'always';
     if (endFirst) await documentUtils.deleteDocument(concentration ?? effect);
@@ -87,7 +92,7 @@ async function rider({document: effect, workflow}) {
  */
 export const nextHitRider = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.12',
     category: 'damage',
     generic: true,
     documents: ['activeeffect'],

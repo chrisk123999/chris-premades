@@ -155,9 +155,9 @@
         "_id": "N4EumfAvDJdHqpNs",
         "sort": 0,
         "activation": {
-          "type": "bonus",
-          "value": 1,
-          "override": false
+          "type": "special",
+          "value": null,
+          "override": true
         },
         "consumption": {
           "scaling": {
@@ -470,10 +470,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.4"
+        "version": "2.1.12"
       },
       "macros": {
-        "roll": [
+        "called": [
           {
             "source": "chris-premades",
             "rules": "2024",

@@ -3,7 +3,8 @@ function isPactWeapon(item) {
     return documentUtils.getIdentifier(item) === 'pact-weapon' || !!documentUtils.getEffectByIdentifier(item, 'pactWeapon');
 }
 async function use({bonus, workflow}) {
-    await workflowUtils.completeItemUse(bonus.document, workflow.hitTargets.documents);
+    await actorUtils.spendSpellSlots(workflow.actor, 'pact');
+    await workflowUtils.completeItemUse(bonus.document, workflow.hitTargets.documents, {consumeResources: false});
     const targetActor = workflow.hitTargets.documents[0].actor;
     if (actorUtils.getSize(targetActor) > 4 || actorUtils.getEffectByStatusID(targetActor, 'prone')) return;
     const selection = await dialogUtils.confirm(bonus.document.name, _loc('CHRISPREMADES.Macros.Legacy.EldritchSmite.Prone'));
@@ -20,7 +21,7 @@ function damage({document, workflow}) {
 }
 export const eldritchSmite = {
     name: 'Eldritch Invocations: Eldritch Smite',
-    version: '2.0.0',
+    version: '2.1.12',
     rules: '2014',
     roll: [
         {

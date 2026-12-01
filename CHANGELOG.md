@@ -34,6 +34,8 @@
 - Strigoi Bloodline keeps other damage bonuses on Fanged Bite.
 - Critical And Fumble Mode uses a critical item only on the targets that were hit.
 - Eldritch Blast, Scorching Ray, Spellfire Flare, Darkbolt, Chromatic Orb's leap, extra unarmed strikes, Sudden Strike and the Pact of the Chain familiar attack show the attack roll dialog again, following each user's fast-forward settings.
+- Eldritch Smite (2014) spends a Pact Magic slot.
+- Smites: counterspelled or cancelled riders add no damage, 2014 smites discharge against targets in an Antimagic Field, and follow-up rolls no longer ask for a bonus action.
 # 2.1.11 Pre-Release:
 ## Update Notes:
 - New Firearms setting in Game Mechanic Options. First Party: firearm weapon type, proficiency, Burst Fire and DMG/Exandria firearms. Third Party: Grim Hollow firearms and properties.
