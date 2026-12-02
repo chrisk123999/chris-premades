@@ -32,6 +32,8 @@ async function damage({document, workflow}) {
     if (!config.bonus.length) return;
     if (config.excludeSelf && workflow.item && workflow.item.uuid === getSourceItem(document)?.uuid) return;
     if (config.ownTurn && workflow.token && !combatUtils.isOwnTurn(workflow.token.document)) return;
+    if (config.requireAdvantage && !workflow.attackRoll?.hasAdvantage) return;
+    if (config.combatRound && workflow.token?.document.combatant?.combat?.round !== config.combatRound) return;
     const combatData = (config.oncePerTurn || config.oncePerTurnPerTarget) && workflow.token ? tokenUtils.getCombatData(workflow.token.document) : undefined;
     const stamps = document.flags['chris-premades']?.damageBonusToOneRoll?.stamps ?? [];
     if (config.oncePerTurn && combatData && combatUtils.isStampedThisTurn(stamps, workflow.token.id, combatData)) return;
@@ -40,7 +42,7 @@ async function damage({document, workflow}) {
     const trackLastUse = !config.everyRoll && multiSingleTarget;
     if (trackLastUse && document.flags['chris-premades']?.lastUse === multiSingleTarget.rollID) return;
     const needsHit = config.everyRoll || config.useActivityCosts || multiSingleTarget?.remainingAttacks > 1;
-    const optional = !config.contextual && !config.everyRoll && needsHit;
+    let optional = config.prompt || (!config.contextual && !config.everyRoll && needsHit);
     if (needsHit && workflow.activity.hasAttack && !workflow.hitTargets.count) return;
     if (config.applyTo === 'damage' && !workflow.activity.hasDamage) return;
     if (config.applyTo === 'healing' && !workflow.activity.hasHealing) return;
@@ -88,11 +90,20 @@ async function damage({document, workflow}) {
     const hasType = actor => !config.targetCreatureTypes.length || config.targetCreatureTypes.includes(actorUtils.typeOrRace(actor));
     const fresh = token => !config.oncePerTurnPerTarget || !combatData || !combatUtils.isStampedThisTurn(stamps, token.id, combatData);
     const wounded = actor => !config.targetWounded || !actor || actorUtils.isWounded(actor);
-    const narrowed = config.requireHit || config.targetEffects.length || config.targetCreatureTypes.length || config.attackerRange || config.oncePerTurnPerTarget || config.targetWounded;
+    const statusMatch = actor => !config.targetStatuses.length || config.targetStatuses.some(status => actor.statuses.has(status));
+    const hasStatus = actor => config.askWithoutStatus || statusMatch(actor);
+    const grappled = workflow.token && config.targetGrappled ? tokenUtils.getGrappled(workflow.token.document) : [];
+    const isGrappled = token => !config.targetGrappled || grappled.some(other => other.id === token.id);
+    const attacker = workflow.token?.document;
+    const isAlly = other => other.id !== attacker.id && other.disposition === attacker.disposition;
+    const allyNear = token => !config.allyNearTarget || (!!attacker && tokenUtils.findNearby(token, config.allyNearTarget, {includeIncapacitated: false}).some(isAlly));
+    const narrowingKeys = ['requireHit', 'targetEffects', 'targetCreatureTypes', 'attackerRange', 'oncePerTurnPerTarget', 'targetWounded', 'targetStatuses', 'targetGrappled', 'allyNearTarget'];
+    const narrowed = narrowingKeys.some(key => Array.isArray(config[key]) ? config[key].length : config[key]);
     const targets = narrowed ? (config.requireHit ? workflow.hitTargets : workflow.targets).documents.filter(token =>
-        token.actor && hasEffect(token.actor) && hasType(token.actor) && inRange(token) && fresh(token) && wounded(token.actor)
+        token.actor && hasEffect(token.actor) && hasType(token.actor) && inRange(token) && fresh(token) && wounded(token.actor) && hasStatus(token.actor) && isGrappled(token) && allyNear(token)
     ) : undefined;
     if (targets && !targets.length) return;
+    if (config.askWithoutStatus && (targets ?? workflow.targets.documents).some(token => token.actor && !statusMatch(token.actor))) optional = true;
     const bonus = new DamageBonus(document, {
         roll: new CONFIG.Dice.DamageRoll(config.bonus, dataUtils.getFormulaData({document, workflow})),
         maxTargets: config.maxTargets || undefined,
@@ -127,7 +138,7 @@ async function damage({document, workflow}) {
  */
 export const damageBonusToOneRoll = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.12',
     category: 'damage',
     generic: true,
     documents: ['activeeffect', 'item'],
@@ -308,6 +319,35 @@ export const damageBonusToOneRoll = {
             label: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.TargetWounded.Label',
             hint: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.TargetWounded.Hint'
         },
+        targetStatuses: {
+            default: [],
+            type: 'select-many',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.TargetStatuses.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.TargetStatuses.Hint',
+            get options() { return constants.statusOptions; }
+        },
+        askWithoutStatus: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.AskWithoutStatus.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.AskWithoutStatus.Hint'
+        },
+        targetGrappled: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.TargetGrappled.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.TargetGrappled.Hint'
+        },
+        allyNearTarget: {
+            default: 0,
+            type: 'number',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.AllyNearTarget.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.AllyNearTarget.Hint'
+        },
         targetEffects: {
             default: [],
             type: 'selectIdentifiers',
@@ -357,6 +397,27 @@ export const damageBonusToOneRoll = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.OncePerTurnPerTarget.Label',
             hint: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.OncePerTurnPerTarget.Hint'
+        },
+        requireAdvantage: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.RequireAdvantage.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.RequireAdvantage.Hint'
+        },
+        combatRound: {
+            default: 0,
+            type: 'number',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.CombatRound.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.CombatRound.Hint'
+        },
+        prompt: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.Prompt.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.Prompt.Hint'
         },
         excludeSelf: {
             default: false,

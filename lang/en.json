@@ -1261,6 +1261,19 @@
                 }
             },
             "Generic": {
+                "AbilityDrain": {
+                    "Ability": {
+                        "Hint": "Ability score that is lowered."
+                    },
+                    "Expire": {
+                        "Hint": "The rest that ends the reduction. A short rest ending also covers long rests.",
+                        "Label": "Ends On"
+                    },
+                    "Formula": {
+                        "Hint": "Rolled for each target. Its total lowers the score."
+                    },
+                    "Name": "Ability Drain"
+                },
                 "ActionDismissal": {
                     "Summon": {
                         "Label": "Dismiss Summon",
@@ -1347,9 +1360,47 @@
                     "Underwater": "Underwater",
                     "Name": "Environment"
                 },
+                "GrappleOnHit": {
+                    "Name": "Grapple on Hit"
+                },
                 "KeenSenses": {
                     "HearingSmell": "Relies on hearing or smell",
                     "Smell": "Relies on smell"
+                },
+                "Lifesteal": {
+                    "DamageTypes": {
+                        "Hint": "Only damage of these types heals the attacker. Empty counts every type."
+                    },
+                    "Name": "Lifesteal"
+                },
+                "MovementBonusActivity": {
+                    "Bonus": {
+                        "Hint": "Damage added to the hit."
+                    },
+                    "ConsumeOnMiss": {
+                        "Hint": "A miss after the movement also spends it.",
+                        "Label": "Consume on Miss"
+                    },
+                    "Distance": {
+                        "Hint": "Feet the attacker must move in a straight line right before the hit."
+                    },
+                    "MaxSize": {
+                        "Hint": "Targets larger than this size get neither the bonus nor the activities."
+                    },
+                    "Name": "Movement Bonus Activity",
+                    "SizeLimitsBonus": {
+                        "Hint": "Max Size also limits the damage bonus. Off limits only the follow-up activities.",
+                        "Label": "Size Limits Bonus"
+                    },
+                    "TriggerActivities": {
+                        "Hint": "Activities on this item rolled against the hit targets.",
+                        "Label": "Trigger Activities"
+                    },
+                    "FollowUpItem": {
+                        "Hint": "Identifier of an item on the attacker offered against a prone target after the trigger activities.",
+                        "Label": "Follow-Up Item",
+                        "Prompt": "Use {item} against {target}?"
+                    }
                 },
                 "RequireTools": {
                     "Equipped": {
@@ -1716,6 +1767,10 @@
                     }
                 },
                 "DamageBonusToOneRoll": {
+                    "AllyNearTarget": {
+                        "Hint": "When above 0, only targets within this many feet of an ally of the attacker that isn't incapacitated get the bonus.",
+                        "Label": "Ally Near Target"
+                    },
                     "ApplyTo": {
                         "Label": "Apply To",
                         "Hint": "This bonus applies to damage, healing, or both."
@@ -1723,6 +1778,10 @@
                     "BonusDamageType": {
                         "Label": "Bonus Damage Type",
                         "Hint": "Damage types to offer as choices for this bonus."
+                    },
+                    "CombatRound": {
+                        "Hint": "When above 0, only applies while the attacker is in combat during this round.",
+                        "Label": "Combat Round"
                     },
                     "Contextual": {
                         "Label": "Contextual",
@@ -1752,6 +1811,14 @@
                         "Label": "Once Per Turn Per Target",
                         "Hint": "Each creature can take this bonus once per turn. Outside combat it is always offered."
                     },
+                    "Prompt": {
+                        "Hint": "Offer the bonus as an optional choice instead of adding it on its own.",
+                        "Label": "Always Ask"
+                    },
+                    "RequireAdvantage": {
+                        "Hint": "Only applies when the attack roll had advantage.",
+                        "Label": "Require Advantage"
+                    },
                     "SourceClasses": {
                         "Label": "Spell Classes",
                         "Hint": "Only trigger for spells from these comma-separated class identifiers."
@@ -1763,6 +1830,18 @@
                     "TargetEffects": {
                         "Label": "Target Effects",
                         "Hint": "Only apply this bonus to targets that carry one of these effects created by the attacker."
+                    },
+                    "TargetGrappled": {
+                        "Hint": "Only targets the attacker is grappling get the bonus.",
+                        "Label": "Target Grappled by Attacker"
+                    },
+                    "TargetStatuses": {
+                        "Hint": "Only targets with at least one of these statuses get the bonus.",
+                        "Label": "Target Statuses"
+                    },
+                    "AskWithoutStatus": {
+                        "Hint": "Targets without a Target Status still qualify, but the bonus is offered as an option instead of applied.",
+                        "Label": "Ask Without Status"
                     },
                     "TargetWounded": {
                         "Label": "Target Already Wounded",
@@ -1799,6 +1878,13 @@
                     "ActivityInfo": {
                         "Label": "Use Activity Info",
                         "Hint": "The grapple effects take their icon, rules and reach from this activity. Its save DC sets the escape DC."
+                    },
+                    "EscapeDisadvantage": {
+                        "Hint": "Checks to escape this grapple have disadvantage.",
+                        "Label": "Escape Disadvantage"
+                    },
+                    "MaxSize": {
+                        "Hint": "Targets larger than this size are not grappled."
                     },
                     "ReplaceActivity": {
                         "Label": "Replace Activity",
@@ -2378,6 +2464,7 @@
                         "Hint": "Ability checks that get disadvantage."
                     },
                     "Confirm": "Is {name} affecting this attack?",
+                    "ConfirmInitiative": "Is {name} affecting this initiative roll?",
                     "ConfirmOption": {
                         "Hint": "Offer disadvantage as a roll option and ask before attacks. Off applies it on its own.",
                         "Label": "Confirm"

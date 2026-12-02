@@ -1,32 +1,62 @@
-import {automationUtils, constants, documentUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
-async function doGrapple({document: activity, token, workflow}) {
-    const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'grapple', Object.keys(grapple.genericConfig));
+import {actorUtils, automationUtils, constants, documentUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+async function grappleTargets(activity, token, targets, identifier, {auto, replaceActivity} = {}) {
+    const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', identifier, Object.keys({grapple, grappleOnHit}[identifier].genericConfig));
     const data = {
         rules: documentUtils.getRules(activity.item),
         checkSize: config.checkSize,
-        contest: !config.auto,
-        conditions: config.conditions
+        contest: !(auto ?? config.auto),
+        conditions: config.conditions,
+        escapeDisadvantage: config.escapeDisadvantage
     };
     if (config.useActivityInfo) data.activity = activity;
     if (config.dc) data.flatDC = (await rollUtils.rollDice(config.dc, {document: activity}))?.total;
-    if (config.bonus) data.bonus = (await rollUtils.rollDice(config.bonus, {document: activity, message: true, flavor: activity.item.name}))?.total;
-    for (const target of workflow.targets.documents) {
-        if (target.actor) await tokenUtils.grapple(token, target, data);
+    if (config.bonus && !(auto ?? config.auto)) data.bonus = (await rollUtils.rollDice(config.bonus, {document: activity, message: true, flavor: activity.item.name}))?.roll.total;
+    const limit = config.maxSize ? CONFIG.DND5E.actorSizes[config.maxSize]?.numerical : undefined;
+    for (const target of targets) {
+        if (!target.actor || (limit !== undefined && actorUtils.getSize(target.actor) > limit)) continue;
+        await tokenUtils.grapple(token, target, data);
     }
-    if (config.replaceActivity) {
+    return replaceActivity ?? config.replaceActivity;
+}
+async function grappleOnHitTargets({document: activity, token, workflow}) {
+    if (!token) return;
+    const targets = workflow.activity.hasAttack ? workflow.hitTargets : workflow.targets;
+    const saved = workflow.activity.save ? workflow.failedSaves : undefined;
+    await grappleTargets(activity, token, targets.documents.filter(target => !saved || saved.has(target)), 'grappleOnHit', {auto: true, replaceActivity: false});
+}
+async function doGrapple({document: activity, token, workflow}) {
+    if (await grappleTargets(activity, token, workflow.targets.documents, 'grapple')) {
         workflowUtils.setWorkflowProperty(workflow, 'keepConsumption', true);
         workflow.aborted = true;
         return true;
     }
 }
+const onHitConfig = {};
 /**
- * Attempts to grapple each target before the activity rolls. The escape DC comes from Flat DC, then the activity's
- * save DC, then the grappler's Athletics check. With Replace Activity on, the activity's own roll is canceled and its
- * consumption is kept.
+ * Grapples each hit target, or each target that fails the save, without a contest. The escape DC is Flat DC or the
+ * activity's save DC.
+ */
+export const grappleOnHit = {
+    rules: 'all',
+    version: '2.1.12',
+    category: 'conditions',
+    generic: true,
+    documents: ['activity'],
+    roll: [
+        {
+            pass: 'activityRollFinished',
+            macro: grappleOnHitTargets,
+            priority: 50
+        }
+    ],
+    genericConfig: onHitConfig
+};
+/**
+ * Attempts to grapple each target before the activity rolls. Replace Activity cancels the activity's own roll.
  */
 export const grapple = {
     rules: 'all',
-    version: '2.1.9',
+    version: '2.1.12',
     category: 'conditions',
     generic: true,
     documents: ['activity'],
@@ -87,6 +117,22 @@ export const grapple = {
             category: 'behavior',
             label:'CHRISPREMADES.Macros.Generic.Grapple.ReplaceActivity.Label',
             hint:'CHRISPREMADES.Macros.Generic.Grapple.ReplaceActivity.Hint'
+        },
+        maxSize: {
+            default: '',
+            type: 'select',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Config.MaxSize',
+            hint: 'CHRISPREMADES.Macros.Generic.Grapple.MaxSize.Hint',
+            get options() { return [{value: '', label: 'CHRISPREMADES.Config.None'}, ...constants.sizeOptions]; }
+        },
+        escapeDisadvantage: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.Grapple.EscapeDisadvantage.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.Grapple.EscapeDisadvantage.Hint'
         }
     }
 };
+for (const key of ['checkSize', 'dc', 'conditions', 'useActivityInfo', 'maxSize', 'escapeDisadvantage']) onHitConfig[key] = grapple.genericConfig[key];

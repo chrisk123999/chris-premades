@@ -1,0 +1,75 @@
+{
+  "_id": "FMFt8dp650PnEtPH",
+  "name": "Surprise Attack",
+  "type": "feat",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "surprise-attack",
+    "source": {
+      "revision": 1,
+      "rules": "2014"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "damageBonusToOneRoll"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "damageBonusToOneRoll": {
+            "bonus": "2d6",
+            "attackType": "attack",
+            "requireHit": true,
+            "combatRound": 1,
+            "targetStatuses": [
+              "surprised"
+            ],
+            "askWithoutStatus": true,
+            "maxTargets": 1
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/skills/melee/blade-tip-chipped-blood-red.webp",
+  "folder": "Wns3S5pxc00X4k59",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!FMFt8dp650PnEtPH"
+}
