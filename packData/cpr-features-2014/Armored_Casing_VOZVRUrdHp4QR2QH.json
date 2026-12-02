@@ -1,0 +1,73 @@
+{
+  "name": "Armored Casing",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "armored-casing",
+    "source": {
+      "book": "SAiS",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "alternateAttributes": {
+        "ACFormula": [
+          {
+            "value": "13 + @abilities.dex.mod",
+            "restrictions": {
+              "Armor": {
+                "value": [
+                  "unarmored"
+                ],
+                "invert": false,
+                "requireAll": false
+              }
+            }
+          }
+        ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/creatures/magical/construct-stone-earth-gray.webp",
+  "folder": "JCs2MJZe7sLtAxun",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_id": "VOZVRUrdHp4QR2QH",
+  "_key": "!items!VOZVRUrdHp4QR2QH"
+}

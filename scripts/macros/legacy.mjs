@@ -448,6 +448,13 @@ export {remarkableRecovery as 'remarkable-recovery-regain-hit-points'} from './l
 export {sharpshooter} from './legacy/feats/sharpshooter.mjs';
 
 /*===============================*/
+/*       SPECIES FEATURES        */
+/*===============================*/
+
+/*           Autognome           */
+export {healingMachine as 'healing-machine'} from './legacy/speciesFeatures/autognome/healingMachine.mjs';
+
+/*===============================*/
 /*            SPELLS             */
 /*===============================*/
 export {deckOfIllusions2014 as 'deck-of-illusions'} from './all/equipment/deckOfIllusions.mjs';

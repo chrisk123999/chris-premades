@@ -3409,6 +3409,7 @@
                 "HarnessDivinePower": {
                     "Prompt": "Choose {maxAmount} slots to recover."
                 },
+                "HealingMachine": "Don't prompt for hit dice when allies use Mending.",
                 "HexbladesCurse": {
                     "CriticalThreshold": "Critical Threshold",
                     "Transfer": "Move your curse to another creature?",
