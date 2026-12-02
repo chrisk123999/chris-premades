@@ -64,16 +64,7 @@
           "override": false,
           "expiry": null
         },
-        "effects": [
-          {
-            "_id": "primalSeaGrapple",
-            "level": {
-              "min": null,
-              "max": null
-            },
-            "uuid": null
-          }
-        ],
+        "effects": [],
         "range": {
           "value": "5",
           "units": "ft",
@@ -184,7 +175,7 @@
               },
               "number": 1,
               "denomination": 6,
-              "bonus": "2 + @prof",
+              "bonus": "2",
               "types": [
                 "bludgeoning",
                 "piercing"
@@ -201,7 +192,26 @@
         "attackRollPerTarget": "default",
         "fumbleThreshold": 1,
         "behaviors": [],
-        "flags": {},
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "grappleOnHit"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "grappleOnHit": {
+                  "checkSize": false
+                }
+              }
+            }
+          }
+        },
         "visibility": {
           "level": {},
           "requireAttunement": false,
@@ -230,7 +240,8 @@
           "animationSpeed": 5,
           "animationIntensity": 5
         },
-        "otherActivityUuid": ""
+        "otherActivityUuid": "",
+        "identifier": "primal-companion-beasts-strike-sea"
       }
     },
     "identifier": "primal-companion-beasts-strike-sea",
@@ -238,57 +249,7 @@
     "advancement": {},
     "crewed": false
   },
-  "effects": [
-    {
-      "name": "Beast's Strike (Sea)",
-      "img": "icons/tools/fishing/net-tan.webp",
-      "origin": null,
-      "transfer": false,
-      "_id": "primalSeaGrapple",
-      "type": "base",
-      "system": {
-        "changes": [],
-        "rider": {
-          "statuses": []
-        },
-        "origin": {
-          "actor": null,
-          "behavior": null,
-          "effect": null,
-          "item": null,
-          "message": null
-        },
-        "conditions": "{}",
-        "magical": false
-      },
-      "disabled": false,
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "tint": "#ffffff",
-      "statuses": [
-        "grappled"
-      ],
-      "sort": 0,
-      "flags": {
-        "dnd5e": {
-          "riders": {}
-        }
-      },
-      "showIcon": 2,
-      "folder": null,
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "dnd5e",
-        "systemVersion": "6.0.6"
-      },
-      "_key": "!items.effects!Koxe7eHC6aSh0ijc.primalSeaGrapple"
-    }
-  ],
+  "effects": [],
   "flags": {
     "midi-qol": {
       "effectActivation": false,
@@ -333,7 +294,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.0"
+        "version": "2.1.12"
       },
       "macros": {
         "roll": [

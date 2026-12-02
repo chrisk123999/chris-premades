@@ -37,11 +37,15 @@ async function use({document, workflow}) {
     const items = [...features, ...actionItems];
     if (items.some(itemData => !itemData)) return Logging.addMacroWarning('chris-premades', 'primal-companion', 'CHRISPREMADES.Error.MissingPackItem', {notify: 'warn'});
     items.forEach(itemData => {
-        if (!Object.values(itemData.system.activities ?? {}).some(activityData => activityData.type === 'attack')) return;
+        const attacks = Object.values(itemData.system.activities ?? {}).filter(activityData => activityData.type === 'attack');
+        if (!attacks.length) return;
+        attacks.forEach(activityData => activityData.damage.parts.forEach(part => part.bonus = [part.bonus, wisdom].filter(Boolean).join(' + ')));
         const macros = genericUtils.getProperty(itemData, 'flags.cat.macros.roll') ?? [];
         macros.push({source: 'chris-premades', rules: 'all', identifier: 'selectDamageType'});
         genericUtils.setProperty(itemData, 'flags.cat.macros.roll', macros);
     });
+    const seaStrike = Object.values(features.find(itemData => itemData.system.identifier === 'primal-companion-beasts-strike-sea')?.system.activities ?? {}).find(activityData => activityData.type === 'attack');
+    if (seaStrike) genericUtils.setProperty(seaStrike, 'flags.cat.genericConfig.chris-premades.grappleOnHit.dc', String(workflow.actor.system.attributes.spell.dc));
     const hitPoints = creatureType === 'sky' ? 4 + (4 * levels) : 5 + (5 * levels);
     const updates = {
         system: {

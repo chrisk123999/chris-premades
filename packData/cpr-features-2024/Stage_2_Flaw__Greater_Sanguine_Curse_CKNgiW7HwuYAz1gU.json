@@ -77,6 +77,20 @@
             "rules": "all",
             "identifier": "sunlightSensitivity"
           }
+        ],
+        "combat": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
+        ],
+        "move": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
         ]
       },
       "genericConfig": {

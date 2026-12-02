@@ -1,0 +1,74 @@
+{
+  "_id": "4jipunbXvMUA5LPv",
+  "name": "Martial Advantage",
+  "type": "feat",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "martial-advantage",
+    "source": {
+      "revision": 1,
+      "rules": "2014"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12",
+        "monsterIdentifier": "hobgoblin-captain"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "damageBonusToOneRoll"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "damageBonusToOneRoll": {
+            "bonus": "3d6",
+            "attackType": "weaponAttack",
+            "requireHit": true,
+            "allyNearTarget": 5,
+            "oncePerTurn": true,
+            "maxTargets": 1,
+            "prompt": true
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/skills/melee/hand-grip-hammer-spiked-blue.webp",
+  "folder": "H3MuA0duSrr96bSZ",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!4jipunbXvMUA5LPv"
+}

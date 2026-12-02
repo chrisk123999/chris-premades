@@ -22,7 +22,7 @@ export {attackBonus, checkBonus, saveBonus, skillBonus, toolBonus} from './gener
 /*         CONDITIONS         */
 /*============================*/
 export {choiceRemoveCondition, conditionGainedChoiceRemoveCondition, turnEndChoiceRemoveCondition, turnStartChoiceRemoveCondition} from './generic/choiceRemoveCondition.mjs';
-export {grapple} from './generic/grapple.mjs';
+export {grapple, grappleOnHit} from './generic/grapple.mjs';
 export {proneOnFail} from './generic/proneOnFail.mjs';
 export {proneOnHit} from './generic/proneOnHit.mjs';
 
@@ -43,6 +43,7 @@ export {selfDamage} from './generic/selfDamage.mjs';
 /*============================*/
 /*         MECHANICS          */
 /*============================*/
+export {abilityDrain} from './generic/abilityDrain.mjs';
 export {banish} from './generic/banish.mjs';
 export {breathing} from './generic/breathing.mjs';
 export {conditionAutoSave} from './generic/conditionAutoSave.mjs';
@@ -57,6 +58,8 @@ export {ignoreCover} from './generic/ignoreCover.mjs';
 export {immuneAutoSucceed} from './generic/immuneAutoSucceed.mjs';
 export {inheritCastLevel} from './generic/inheritCastLevel.mjs';
 export {languageChoice} from './generic/languageChoice.mjs';
+export {lifesteal} from './generic/lifesteal.mjs';
+export {movementBonusActivity} from './generic/movementBonusActivity.mjs';
 export {moveTargets} from './generic/moveTargets.mjs';
 export {packTactics} from './generic/packTactics.mjs';
 export {preventDeath} from './generic/preventDeath.mjs';

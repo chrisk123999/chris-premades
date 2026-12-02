@@ -11,10 +11,13 @@
 - 2024 Vampire Transformation: Fanged Bite, Strigoi Bloodline, The Sanguine Curse, Inhuman Reflexes, Undead Resilience and Greater Sanguine Curse.
 - Dagger of Dragon Detection embedded macro sample item.
 ## Automated Monster Features:
-- 2014: Balor, Bronze Dragon Wyrmling, Duergar, Duergar Mind Master, Knight, Sahuagin, Swarm of Rats, Wolf and Zombie.
-- 2024: Balor, Berserker, Bronze Dragon Wyrmling, Fire Elemental, Knight, Sahuagin Warrior, Swarm of Rats, Wolf and Zombie.
+- 2014: Azer, Balor, Boar, Bronze Dragon Wyrmling, Bugbear, Duergar, Duergar Mind Master, Hobgoblin, Hobgoblin Captain, Hobgoblin Warlord, Knight, Kobold, Mimic, Sahuagin, Shadow, Swarm of Rats, Vampire, Vampire Spawn, Wolf and Zombie.
+- 2024: Balor, Berserker, Boar, Bronze Dragon Wyrmling, Bugbear Warrior, Fire Elemental, Goblin Boss, Goblin Warrior, Hobgoblin Warlord, Knight, Kobold Warrior, Mimic, Sahuagin Warrior, Shadow, Swarm of Rats, Vampire, Vampire Spawn, Wolf and Zombie.
 ## Generic Macros:
-- New `sunlightSensitivity` generic.
+- New `sunlightSensitivity`, `grappleOnHit`, `lifesteal`, `abilityDrain` and `movementBonusActivity` generics.
+- `grapple`: maximum size and disadvantage on escape checks.
+- `grappleAttackAdvantage`: item identifier limit.
+- `damageBonusToOneRoll`: advantage, combat round, target status, grappled target and nearby ally requirements, plus always-ask and ask-without-status options.
 - `proneOnFail`: maximum size.
 - `preventDeath`: confirm toggle.
 - `useOnEvent`: turn events can target every creature within range.
@@ -23,6 +26,7 @@
 - Antimagic Field: magical features, magic items and spell riders can't be used inside the field or against creatures inside it, and their costs are only spent on success.
 - Sangromancy Specialist regains a spent die when Fanged Bite restores hit points.
 - Duergar Resilience: advantage against spells and being charmed, paralyzed or poisoned is automatic.
+- Beast of the Land's Beast's Strike adds its charge damage and knocks a Large or smaller target prone. Beast of the Sea's Beast's Strike grapples with your spell save DC. Beast's Strike damage adds your Wisdom modifier instead of your proficiency bonus.
 ## Bug Fixes:
 - Dancing Sword refunds the dancing attack when the sword can't fly to its target.
 - Spiritual Weapon refunds the bonus action when no weapon is in reach of the target.
@@ -36,6 +40,7 @@
 - Eldritch Blast, Scorching Ray, Spellfire Flare, Darkbolt, Chromatic Orb's leap, extra unarmed strikes, Sudden Strike and the Pact of the Chain familiar attack show the attack roll dialog again, following each user's fast-forward settings.
 - Eldritch Smite (2014) spends a Pact Magic slot.
 - Smites: counterspelled or cancelled riders add no damage, 2014 smites discharge against targets in an Antimagic Field, and follow-up rolls no longer ask for a bonus action.
+- `grapple` adds its Bonus formula to the Athletics total.
 # 2.1.11 Pre-Release:
 ## Update Notes:
 - New Firearms setting in Game Mechanic Options. First Party: firearm weapon type, proficiency, Burst Fire and DMG/Exandria firearms. Third Party: Grim Hollow firearms and properties.

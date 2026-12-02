@@ -1,0 +1,177 @@
+{
+  "_id": "aTiP1F9q4qa9Rfst",
+  "name": "Sunlight Sensitivity",
+  "type": "feat",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "sunlight-sensitivity",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      },
+      "macros": {
+        "check": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
+        ],
+        "save": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
+        ],
+        "skill": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
+        ],
+        "tool": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
+        ],
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
+        ],
+        "combat": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
+        ],
+        "move": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sunlightSensitivity"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "sunlightSensitivity": {
+            "lightLevel": "bright",
+            "confirm": true,
+            "attack": true,
+            "check": [
+              "str",
+              "dex",
+              "con",
+              "int",
+              "wis",
+              "cha"
+            ],
+            "skill": [
+              "acr",
+              "ani",
+              "arc",
+              "ath",
+              "dec",
+              "his",
+              "ins",
+              "itm",
+              "inv",
+              "med",
+              "nat",
+              "prc",
+              "prf",
+              "per",
+              "rel",
+              "slt",
+              "ste",
+              "sur"
+            ],
+            "tool": [
+              "alchemist",
+              "bagpipes",
+              "brewer",
+              "calligrapher",
+              "card",
+              "carpenter",
+              "cartographer",
+              "chess",
+              "cobbler",
+              "cook",
+              "dice",
+              "disg",
+              "drum",
+              "dulcimer",
+              "flute",
+              "forg",
+              "glassblower",
+              "herb",
+              "horn",
+              "jeweler",
+              "leatherworker",
+              "lute",
+              "lyre",
+              "mason",
+              "navg",
+              "painter",
+              "panflute",
+              "pois",
+              "potter",
+              "shawm",
+              "smith",
+              "thief",
+              "tinker",
+              "viol",
+              "weaver",
+              "woodcarver"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/magic/nature/root-vine-thorned-fire-purple.webp",
+  "folder": "P271igwR2ogQmntY",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!aTiP1F9q4qa9Rfst"
+}

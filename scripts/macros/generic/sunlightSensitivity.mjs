@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, dialogUtils, itemUtils, queryUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, itemUtils, queryUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
 const configKeys = ['lightLevel', 'confirm', 'attack', 'allRolls', 'check', 'save', 'skill', 'tool', 'label'];
 function getConfig(document) {
     return automationUtils.getGenericConfigValues(document, 'chris-premades', 'sunlightSensitivity', configKeys);
@@ -37,6 +37,45 @@ async function attack({document, workflow}) {
     }
     workflow.tracker.disadvantage.add('sunlightSensitivity', document.name);
 }
+async function initiative({document, actor, token}) {
+    if (!itemUtils.getEquipmentState(document)) return;
+    const settings = getConfig(document);
+    if ((!settings.allRolls && !settings.check.includes('dex')) || !inLight(settings, token ?? actorUtils.getFirstToken(actor))) return;
+    if (settings.confirm) {
+        const content = _loc('CHRISPREMADES.Macros.Generic.SunlightSensitivity.ConfirmInitiative', {name: label(settings, document)});
+        if (!await dialogUtils.confirm(document.name, content, {userId: queryUtils.firstOwner(actor, true)})) return;
+    }
+    const effectData = documentUtils.getBaseEffectData(document, {
+        name: document.name,
+        img: document.img,
+        origin: document.uuid,
+        duration: {value: 1, units: 'seconds', expiry: 'combatStart'},
+        changes: [{key: 'system.attributes.init.roll.mode', type: 'add', value: '-1', phase: 'initial', priority: 20}],
+        specialDuration: ['isInitiative']
+    });
+    await effectUtils.createEffects(actor, [effectData]);
+}
+async function moved({document, token}) {
+    const actor = token?.actor;
+    if (!actor) return;
+    const settings = getConfig(document);
+    const skills = Object.entries(CONFIG.DND5E.skills).filter(([id, skill]) => settings.allRolls || settings.check.includes(skill.ability) || settings.skill.includes(id)).map(([id]) => id);
+    const active = skills.length && itemUtils.getEquipmentState(document) && inLight(settings, token);
+    const effect = documentUtils.getEffectByIdentifier(actor, 'sunlightSensitivityPassive', {multiple: true}).find(effect => effect.origin === document.uuid);
+    if (!active) {
+        if (effect) await documentUtils.deleteDocument(effect);
+        return;
+    }
+    if (effect) return;
+    const effectData = documentUtils.getBaseEffectData(document, {
+        name: document.name,
+        img: document.img,
+        origin: document.uuid,
+        identifier: 'sunlightSensitivityPassive',
+        changes: skills.map(id => ({key: 'system.skills.' + id + '.bonuses.passive', type: 'add', value: '-5', phase: 'initial', priority: 20}))
+    });
+    await effectUtils.createEffects(actor, [effectData]);
+}
 const rollPass = [
     {
         pass: 'actorContext',
@@ -50,11 +89,8 @@ const rollPass = [
     }
 ];
 /**
- * Gives the owner disadvantage on attack rolls and on the chosen ability checks, saving throws, skill checks and tool
- * checks while it stands in sunlight. With a light level set, it applies only while the owner's token stands in that
- * light. All Rolls covers every ability check, saving throw, skill check and tool check. With confirm on, checks and
- * saves offer disadvantage as a roll option and attacks ask the owner first. With confirm off, disadvantage applies on
- * its own.
+ * Gives disadvantage on attacks and the chosen checks and saves while the owner's token stands in the chosen light,
+ * and lowers the covered passive scores by 5. Initiative counts as a Dexterity check.
  */
 export const sunlightSensitivity = {
     rules: 'all',
@@ -70,6 +106,20 @@ export const sunlightSensitivity = {
         {
             pass: 'actorAttackRollConfig',
             macro: attack,
+            priority: 50
+        }
+    ],
+    combat: [
+        {
+            pass: 'actorPreInitiative',
+            macro: initiative,
+            priority: 50
+        }
+    ],
+    move: [
+        {
+            pass: 'actorMoved',
+            macro: moved,
             priority: 50
         }
     ],
