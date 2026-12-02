@@ -115,7 +115,7 @@
           "prompt": true,
           "affects": {
             "count": "",
-            "type": "",
+            "type": "ally",
             "choice": false,
             "special": ""
           },
@@ -173,7 +173,7 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "confirmTargets": "default",
+          "confirmTargets": "never",
           "automationOnly": false,
           "identifier": "",
           "triggeredActivityConsume": true,

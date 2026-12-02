@@ -63,7 +63,7 @@ export {bardicInspiration as 'bardic-inspiration', bardicInspirationEffect} from
 
 /*            Glamour            */
 export {mantleOfInspiration as 'mantle-of-inspiration'} from './all/classFeatures/bard/glamour/mantleOfInspiration.mjs';
-export {mantleOfMajesty as 'mantle-of-majesty', mantleOfMajestyCommand, mantleOfMajestyRecover} from './all/classFeatures/bard/glamour/mantleOfMajesty.mjs';
+export {mantleOfMajesty as 'mantle-of-majesty', mantleOfMajestyCommand} from './all/classFeatures/bard/glamour/mantleOfMajesty.mjs';
 
 /*             Lore              */
 export {cuttingWords as 'cutting-words'} from './all/classFeatures/bard/lore/cuttingWords.mjs';

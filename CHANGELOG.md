@@ -41,6 +41,7 @@
 - Eldritch Smite (2014) spends a Pact Magic slot.
 - Smites: counterspelled or cancelled riders add no damage, 2014 smites discharge against targets in an Antimagic Field, and follow-up rolls no longer ask for a bonus action.
 - `grapple` adds its Bonus formula to the Athletics total.
+
 # 2.1.11 Pre-Release:
 ## Update Notes:
 - New Firearms setting in Game Mechanic Options. First Party: firearm weapon type, proficiency, Burst Fire and DMG/Exandria firearms. Third Party: Grim Hollow firearms and properties.

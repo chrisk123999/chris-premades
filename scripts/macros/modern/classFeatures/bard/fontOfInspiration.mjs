@@ -1,27 +1,18 @@
-import {actorUtils, dialogUtils, Logging, workflowUtils} from '../../../../proxy.mjs';
-async function spendSpellSlot({document: activity, config}) {
+import {activityUtils, actorUtils, dialogUtils, Logging, workflowUtils} from '../../../../proxy.mjs';
+async function spendSpellSlot({document: activity, config, macroClass: {identifier, source}}) {
     if (config.fontOfInspiration) return;
     if (!actorUtils.hasSpellSlots(activity.actor)) {
-        Logging.addMacroWarning('chris-premades', 'font-of-inspiration', 'CHRISPREMADES.Macros.Modern.FontOfInspiration.NoSlots', {notify: 'warn'});
+        Logging.addMacroWarning(source, identifier, 'CHRISPREMADES.Macros.Modern.FontOfInspiration.NoSlots', {notify: 'warn'});
         return true;
     }
-    const selection = await dialogUtils.selectSpellSlots(activity.actor, activity.item.name, 'CHRISPREMADES.Macros.Modern.FontOfInspiration.Prompt', {maxAmount: 1, maxAmountMode: 'count'});
-    const target = activity.actor.system.spells[selection?.[0]?.key]?.level;
-    if (!target) return true;
-    const data = activity.toObject();
-    data.consumption.targets = [
-        {
-            target: 'bardic-inspiration',
-            type: 'itemUses',
-            value: '-1'
-        },
-        {
-            target,
-            type: 'spellSlots',
-            value: '1'
-        }
-    ];
-    await workflowUtils.syntheticActivityDataRoll(data, activity.item, [], {config: {fontOfInspiration: true}});
+    const recoveryTargets = activityUtils.getRecoveryPools(activity).filter(p =>
+        p.uses.spent ? true : Logging.addMacroWarning(source, identifier, 'CHRISPREMADES.Macros.Generic.RestoreUses.NoneSpent', {format: {item: p.document.name}, notify: 'warn'})
+    );
+    if (!recoveryTargets.length) return true;
+    const selection = (await dialogUtils.selectSpellSlots(activity.actor, activity.item.name, 'CHRISPREMADES.Macros.Modern.FontOfInspiration.Prompt', {maxAmount: 1, maxAmountMode: 'count'}))?.[0];
+    if (!selection) return true;
+    const scaling = (activity.actor.system.spells[selection.key]?.level ?? 1) - 1;
+    await workflowUtils.syntheticActivityRoll(activity, [], {config: {fontOfInspiration: true, scaling}});
     return true;
 }
 export const fontOfInspiration = {
