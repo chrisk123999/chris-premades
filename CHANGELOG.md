@@ -41,6 +41,7 @@
 - Eldritch Smite (2014) spends a Pact Magic slot.
 - Smites: counterspelled or cancelled riders add no damage, 2014 smites discharge against targets in an Antimagic Field, and follow-up rolls no longer ask for a bonus action.
 - `grapple` adds its Bonus formula to the Athletics total.
+- Superiority Dice (2024) uses the Player's Handbook identifier `combat-superiority`, so Battle Master features from the Player's Handbook pick up their automations.
 
 # 2.1.11 Pre-Release:
 ## Update Notes:

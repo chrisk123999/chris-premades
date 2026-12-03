@@ -1,6 +1,6 @@
 export const superiorityDice = {
     name: 'Superiority Dice',
-    version: '2.1.9',
+    version: '2.1.12',
     rules: 'all',
     config: {
         subclassIdentifier: {

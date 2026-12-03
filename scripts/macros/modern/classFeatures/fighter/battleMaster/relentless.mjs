@@ -1,10 +1,10 @@
 import {actorUtils, dialogUtils, documentUtils, effectUtils, queryUtils, workflowUtils} from '../../../../../proxy.mjs';
 function usesManeuver(activity, dice) {
     if (activity.item.system.type?.subtype !== 'maneuver' && activity.item !== dice) return false;
-    return activity.consumption.targets.some(target => target.type === 'itemUses' && [dice.id, 'feat:superiority-dice'].includes(target.target));
+    return activity.consumption.targets.some(target => target.type === 'itemUses' && [dice.id, 'feat:combat-superiority'].includes(target.target));
 }
 async function preItemRoll({document: item, workflow}) {
-    const dice = actorUtils.getItemByIdentifier(item.actor, 'superiority-dice');
+    const dice = actorUtils.getItemByIdentifier(item.actor, 'combat-superiority');
     if (!item.system.uses.value || !dice?.system.uses.spent || !usesManeuver(workflow.activity, dice)) return;
     if (!await dialogUtils.confirmUseItem(item, {userId: queryUtils.firstOwner(item.actor, true)})) return;
     await documentUtils.update(dice, {'system.uses.spent': dice.system.uses.spent - 1});
@@ -23,7 +23,7 @@ async function rollFinished({workflow}) {
 }
 export const relentless = {
     name: 'Relentless',
-    version: '2.1.9',
+    version: '2.1.12',
     rules: '2024',
     roll: [
         {
