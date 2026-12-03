@@ -11,11 +11,11 @@ async function createEffect(actor, item, identifier, {flags, ...options} = {}) {
 export function isSuffocating(actor) {
     return !!(actorUtils.getEffectByIdentifier(actor, 'suffocationHoldingBreath') || actorUtils.getEffectByIdentifier(actor, 'suffocationOutOfAir'));
 }
-export async function startHoldingBreath(actor, item, {flags, macros} = {}) {
+export async function startHoldingBreath(actor, item, {flags, macros, parentEntity} = {}) {
     if (isSuffocating(actor)) return;
-    if (automationUtils.getConfigValue(item, 'startsOutOfAir')) return await createEffect(actor, item, 'suffocationOutOfAir', {flags, macros});
+    if (automationUtils.getConfigValue(item, 'startsOutOfAir')) return await createEffect(actor, item, 'suffocationOutOfAir', {flags, macros, parentEntity});
     const seconds = rollUtils.rollDiceSync(automationUtils.getConfigValue(item, 'breathFormula') || holdBreath.config.breathFormula.default, {document: actor}).total;
-    await createEffect(actor, item, 'suffocationHoldingBreath', {duration: {value: seconds, units: 'seconds'}, flags, macros});
+    await createEffect(actor, item, 'suffocationHoldingBreath', {duration: {value: seconds, units: 'seconds'}, flags, macros, parentEntity});
 }
 async function use({document: item, workflow}) {
     await startHoldingBreath(workflow.actor, item);
@@ -25,8 +25,11 @@ async function breathRanOut({document: effect}) {
     const actor = effectUtils.getActor(effect);
     const item = (await fromUuid(effect.origin))?.parent;
     if (!actor || !item) return;
+    const parentUuid = effect.flags.dnd5e?.dependentOn;
+    const parentEntity = parentUuid ? await fromUuid(parentUuid) : undefined;
+    if (parentUuid && !parentEntity) return;
     const macros = Object.entries(effect.flags.cat?.macros ?? {}).map(([type, list]) => ({type, macros: list.filter(macro => macro.identifier === 'environmentEffect')}));
-    await createEffect(actor, item, 'suffocationOutOfAir', {flags: {'chris-premades': effect.flags['chris-premades']}, macros});
+    await createEffect(actor, item, 'suffocationOutOfAir', {flags: {'chris-premades': effect.flags['chris-premades']}, macros, parentEntity});
 }
 async function turnEnd({document: effect}) {
     const actor = effectUtils.getActor(effect);
@@ -58,7 +61,7 @@ async function turnStart({document: effect, token}) {
 }
 const holdBreath = {
     name: 'Hold Breath',
-    version: '2.1.8',
+    version: '2.1.12',
     roll: [
         {
             pass: 'itemRollFinished',

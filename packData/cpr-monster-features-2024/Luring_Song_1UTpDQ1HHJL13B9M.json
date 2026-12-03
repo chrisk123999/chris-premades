@@ -1,0 +1,407 @@
+{
+  "_id": "1UTpDQ1HHJL13B9M",
+  "name": "Luring Song",
+  "type": "feat",
+  "system": {
+    "activities": {
+      "lFhUOlVwHiKLU3vo": {
+        "type": "save",
+        "_id": "lFhUOlVwHiKLU3vo",
+        "img": null,
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "behaviors": [
+          {
+            "_id": "gnnqbcBnmyYSbJLI",
+            "name": "Region Display: Status Effect",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "type": "ddbDisplay",
+            "config": {
+              "profile": "status",
+              "pattern": "",
+              "textureSrc": "",
+              "textureColorMode": "",
+              "textureAnchor": "",
+              "textureFit": "",
+              "opacity": null,
+              "gapOpacity": null,
+              "borderOpacity": null,
+              "spacing": null,
+              "thickness": null,
+              "edgeWidth": null,
+              "dashed": "",
+              "dashLength": null,
+              "angle": null,
+              "crossRotation": null,
+              "crossLength": null,
+              "waveAmplitude": null,
+              "waveLength": null,
+              "offset": null,
+              "border": "",
+              "borderWidth": null,
+              "glow": "",
+              "glowWidth": null,
+              "glowOpacity": null,
+              "pulse": "",
+              "color": null
+            }
+          }
+        ],
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "spec",
+          "concentration": true,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "bhUcdmj86X7rwAID",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "uuid": null,
+            "onSave": false
+          }
+        ],
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "targetCreatureTypes"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "effectImmunity"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "targetCreatureTypes": {
+                  "creatureTypes": [
+                    "humanoid",
+                    "giant"
+                  ]
+                },
+                "effectImmunity": {
+                  "effect": "m08Xsbz5NJPmfnLw"
+                }
+              }
+            }
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "radius",
+            "size": "300",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "onSave": "none",
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "11"
+          },
+          "visible": true
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "luring-song",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "identifier": "luring-song"
+      }
+    },
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "luring-song",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Luring Song",
+      "statuses": [
+        "charmed",
+        "incapacitated"
+      ],
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.OverTime",
+            "type": "custom",
+            "value": "turn=end,saveAbility=wis,saveDC=11,saveRemove=true,allowIncapacitated=true,label=Luring Song,rollMode=publicroll,",
+            "phase": "initial",
+            "priority": 20
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": false,
+      "disabled": false,
+      "showIcon": 2,
+      "flags": {
+        "dae": {
+          "transfer": false,
+          "stackable": "noneName",
+          "specialDuration": []
+        },
+        "cat": {
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "rerollSaveOnDamage"
+              }
+            ]
+          },
+          "genericConfig": {
+            "chris-premades": {
+              "rerollSaveOnDamage": {
+                "excludeSource": true
+              }
+            }
+          }
+        }
+      },
+      "description": "",
+      "_id": "bhUcdmj86X7rwAID",
+      "img": "icons/tools/instruments/harp-lap-brown.webp",
+      "type": "base",
+      "origin": null,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!1UTpDQ1HHJL13B9M.bhUcdmj86X7rwAID"
+    },
+    {
+      "name": "Luring Song: Immune",
+      "img": "icons/tools/instruments/harp-lap-brown.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "m08Xsbz5NJPmfnLw",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": 86400,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!1UTpDQ1HHJL13B9M.m08Xsbz5NJPmfnLw"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12",
+        "monsterIdentifier": "harpy"
+      }
+    }
+  },
+  "img": "icons/tools/instruments/harp-lap-brown.webp",
+  "folder": "9vjJGF0tYXBFmbLu",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!1UTpDQ1HHJL13B9M"
+}

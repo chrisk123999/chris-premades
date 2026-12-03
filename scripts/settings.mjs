@@ -39,6 +39,7 @@ const settings = {
     },
     thirdPartyMasteries: {menu: 'mechanics', type: Boolean, default: false, requiresReload: true},
     healingSurge: {menu: 'mechanics', type: Boolean, default: false},
+    healingImmuneRest: {menu: 'mechanics', type: Boolean, default: false},
     bg3WeaponActions: {type: Boolean, default: false},
     criticalFumbleMode: {
         type: String,

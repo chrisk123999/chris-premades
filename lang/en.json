@@ -45,6 +45,7 @@
                 }
             },
             "AirSummon": "Air Summon",
+            "Berserk": "Berserk",
             "BoomingBlade": "Booming Blade",
             "CastBeam": "Beam Spell",
             "CastBuff": "Buff Spell",
@@ -1284,6 +1285,28 @@
                         "Hint": "Only delete the item when this activity is used. Leave blank to delete it on any activity."
                     }
                 },
+                "ActivityOnEffectExpiry": {
+                    "EndEarly": {
+                        "Hint": "Nothing rolls when the effect is removed before its duration or special duration ends it.",
+                        "Label": "Skip When Ended Early"
+                    },
+                    "Name": "Activity on Effect Expiry"
+                },
+                "ActivityOnRest": {
+                    "Events": {
+                        "Hint": "Roll the activities after these rests. Short Rest also fires after a long rest.",
+                        "Label": "Rests"
+                    },
+                    "ExpireOnSave": {
+                        "Hint": "The effect ends when its owner succeeds on a save from a triggered activity.",
+                        "Label": "Expire on Save"
+                    },
+                    "Name": "Activity on Rest",
+                    "TriggerOnce": {
+                        "Hint": "The effect ends after the activities roll once.",
+                        "Label": "Trigger Once"
+                    }
+                },
                 "AttackDisadvantage": {
                     "Against": {
                         "Label": "Disadvantage Against",
@@ -1292,6 +1315,25 @@
                     "Others": "Anyone but the source",
                     "Source": "The source",
                     "Name": "Attack Disadvantage"
+                },
+                "Berserk": {
+                    "Bloodied": {
+                        "Hint": "Roll while the owner is Bloodied instead of using the hit point threshold. The effect ends once it is no longer Bloodied instead of at full hit points.",
+                        "Label": "Bloodied"
+                    },
+                    "CalmActivity": {
+                        "Hint": "Check activity another creature passes to calm the owner. A success ends the effect.",
+                        "Label": "Calm Activity"
+                    },
+                    "DiceThreshold": {
+                        "Hint": "A roll total at or above this applies the effect.",
+                        "Label": "Dice Threshold"
+                    },
+                    "HpThreshold": {
+                        "Hint": "The activity is rolled at the start of each turn while the owner has this many hit points or fewer.",
+                        "Label": "Hit Point Threshold"
+                    },
+                    "Name": "Berserk"
                 },
                 "Breathing": {
                     "Mode": {
@@ -1304,6 +1346,65 @@
                 },
                 "ContextualBonus": {
                     "DuergarResilience": "Against poison or an illusion"
+                },
+                "DamageTurnStart": {
+                    "ExcludedTypes": {
+                        "Hint": "Creatures of these types are not wounded.",
+                        "Label": "Excluded Creature Types"
+                    },
+                    "Name": "Damage on Turn Start (Stacking)",
+                    "Stack": {
+                        "Hint": "Each hit on an already wounded target adds another roll of the wound's hit point loss.",
+                        "Label": "Stack"
+                    }
+                },
+                "DamageTurnStartEffect": {
+                    "Formula": {
+                        "Hint": "Hit points the effect's owner loses at the start of each of its turns."
+                    },
+                    "Name": "Damage on Turn Start"
+                },
+                "DieAtZeroHP": {
+                    "Name": "Die at 0 Hit Points"
+                },
+                "EffectImmunity": {
+                    "Effect": {
+                        "Hint": "Immunity effect on this item, given to targets that succeed on the save."
+                    },
+                    "Name": "Effect Immunity"
+                },
+                "Engulf": {
+                    "CenterToken": {
+                        "Hint": "Move engulfed tokens to the engulfer's center.",
+                        "Label": "Center Token"
+                    },
+                    "CheckSaves": {
+                        "Hint": "Only targets that failed the save are engulfed."
+                    },
+                    "Effect": {
+                        "Hint": "Effect on this item copied onto each engulfed target."
+                    },
+                    "Max": {
+                        "Hint": "Number of creatures the engulfer can hold. A creature of Max Size fills it alone. 0 has no limit."
+                    },
+                    "MaxSize": {
+                        "Hint": "Targets larger than this size are not engulfed."
+                    },
+                    "MoveOut": {
+                        "Hint": "A creature that saves or escapes picks a space within 5 feet of the engulfer.",
+                        "Label": "Move Out"
+                    },
+                    "Name": "Engulf",
+                    "TurnStartActivity": {
+                        "Hint": "Activity rolled against every engulfed creature at the start of the engulfer's turn.",
+                        "Label": "Turn Start Activity"
+                    }
+                },
+                "EngulfEscape": {
+                    "Effect": {
+                        "Hint": "Engulf effect on this item removed from targets that succeed on the check."
+                    },
+                    "Name": "Engulf Escape"
                 },
                 "Environment": {
                     "Always": "Always",
@@ -1360,6 +1461,33 @@
                     "Underwater": "Underwater",
                     "Name": "Environment"
                 },
+                "FailedByAmount": {
+                    "Amount": {
+                        "Hint": "Targets whose save total is at least this much below the DC trigger the activities.",
+                        "Label": "Amount"
+                    },
+                    "Name": "Failed By Amount",
+                    "TriggerActivities": {
+                        "Hint": "Activities on this item rolled against those targets.",
+                        "Label": "Trigger Activities"
+                    }
+                },
+                "Gaze": {
+                    "AllowAvert": {
+                        "Hint": "Ask a creature that isn't surprised whether it averts its eyes instead of making the save.",
+                        "Label": "Allow Averting"
+                    },
+                    "Avert": "Avert your eyes from {name}?",
+                    "Averted": "Averting Eyes",
+                    "AvertGrantsAdvantage": {
+                        "Hint": "The owner has advantage on attacks against a creature averting its eyes.",
+                        "Label": "Averting Grants Advantage"
+                    },
+                    "Distance": {
+                        "Hint": "An enemy that starts its turn within this many feet is affected."
+                    },
+                    "Name": "Gaze"
+                },
                 "GrappleOnHit": {
                     "Name": "Grapple on Hit"
                 },
@@ -1402,6 +1530,31 @@
                         "Prompt": "Use {item} against {target}?"
                     }
                 },
+                "Regeneration": {
+                    "Blocked": "Regeneration Blocked",
+                    "Critical": {
+                        "Hint": "A critical hit blocks the next regeneration.",
+                        "Label": "Critical Hits Block"
+                    },
+                    "DamageTypes": {
+                        "Hint": "Damage of these types blocks regeneration at the start of the owner's next turn."
+                    },
+                    "FalseDead": "Regenerating",
+                    "Name": "Regeneration",
+                    "Reduced": "Regeneration Halved",
+                    "ShowIcons": {
+                        "Hint": "Show the blocked and halved effects on the token.",
+                        "Label": "Show Icons"
+                    },
+                    "Threshold": {
+                        "Hint": "When above 0, damage of the chosen types only halves the next regeneration. It blocks it when the owner is at 0 hit points and takes at least this much of one type.",
+                        "Label": "Damage Threshold"
+                    },
+                    "ZeroHP": {
+                        "Hint": "No regeneration while the owner has 0 hit points, and the owner dies normally at 0 hit points.",
+                        "Label": "Requires 1 Hit Point"
+                    }
+                },
                 "RequireTools": {
                     "Equipped": {
                         "Label": "Must Be Equipped",
@@ -1413,6 +1566,26 @@
                         "Hint": "Tools that satisfy the requirement. Any one of them is enough."
                     }
                 },
+                "RerollSaveOnDamage": {
+                    "ExcludeSource": {
+                        "Hint": "Damage from the creature that applied the effect doesn't allow a new save.",
+                        "Label": "Exclude Source"
+                    },
+                    "Name": "Reroll Save on Damage",
+                    "SaveDC": {
+                        "Hint": "Save DC of the repeat save. Empty uses the DC of the activity that applied the effect."
+                    }
+                },
+                "RollForActivity": {
+                    "Activities": {
+                        "Hint": "Outcome activities matched against the roll total by name. Empty uses every other activity on the item."
+                    },
+                    "Name": "Roll for Activity",
+                    "Reroll": {
+                        "Hint": "Roll again when the matched activity has no uses left.",
+                        "Label": "Reroll"
+                    }
+                },
                 "SpellSlotRecovery": {
                     "Name": "Spell Slot Recovery",
                     "Formula": {
@@ -1420,6 +1593,20 @@
                     },
                     "MaxSlotLevel": {
                         "Hint": "Highest spell slot level that can be recovered."
+                    }
+                },
+                "SpellTurning": {
+                    "Advantage": {
+                        "Hint": "Advantage on saves against a spell that targets only the owner and creates no area.",
+                        "Label": "Save Advantage"
+                    },
+                    "Name": "Spell Turning",
+                    "SpellLevel": {
+                        "Hint": "Spells above this level are not turned."
+                    },
+                    "TargetCaster": {
+                        "Hint": "When the owner succeeds on that save, the spell targets its caster instead, who makes its own save against the spell's DC.",
+                        "Label": "Turn on Caster"
                     }
                 },
                 "StoredItem": {
@@ -1741,6 +1928,10 @@
                     "RequiredSummons": {
                         "Label": "Required Summons",
                         "Hint": "Only trigger while the owner has a summon created by an item with one of these identifiers."
+                    },
+                    "TriggerActivities": {
+                        "Hint": "Activities on the effect's origin item rolled against the effect's owner.",
+                        "Label": "Trigger Activities"
                     }
                 },
                 "ContestedCheck": {
@@ -2231,6 +2422,10 @@
                         "Label": "Remove On Save",
                         "Hint": "With Check Saves on, a successful save removes the existing reduction from this activity."
                     },
+                    "ParentEffect": {
+                        "Label": "Parent Effect",
+                        "Hint": "The reduction ends when the target loses the effect this item applied from the chosen effect."
+                    },
                     "Name": "Reduce Max HP",
                     "DamageTypes": {
                         "Hint": "Only damage of these types counts. Ignored when Reduce By Roll is set."
@@ -2416,6 +2611,12 @@
                         "Hint": "Spend a spell slot when the used item is a leveled spell."
                     }
                 },
+                "Suffocate": {
+                    "Effect": {
+                        "Hint": "Effect on this item that makes the target suffocate. Suffocation ends with it."
+                    },
+                    "Name": "Suffocate"
+                },
                 "SummonModifier": {
                     "Items": {
                         "Label": "Items",
@@ -2488,6 +2689,17 @@
                     },
                     "Tool": {
                         "Hint": "Tool checks that get disadvantage."
+                    }
+                },
+                "TimeTrigger": {
+                    "Interval": {
+                        "Hint": "World time between rolls, counted from when the effect started.",
+                        "Label": "Interval"
+                    },
+                    "Name": "Time Trigger",
+                    "Units": {
+                        "Hint": "Unit of the interval.",
+                        "Label": "Interval Units"
                     }
                 },
                 "TouchDelivery": {
@@ -2613,6 +2825,28 @@
                     "CompanionPlacement": {
                         "Label": "Companion Placement Range",
                         "Hint": "Each companion gets its own destination within this distance of the user's new space. 0 keeps their positions relative to the user."
+                    }
+                },
+                "Transform": {
+                    "AvatarImg": {
+                        "Hint": "Portrait image the effect gives the target. Empty keeps the current image."
+                    },
+                    "CheckSaves": {
+                        "Hint": "Only targets that failed the save are affected."
+                    },
+                    "Effect": {
+                        "Hint": "Effect on this item copied onto the affected targets."
+                    },
+                    "ImgPriority": {
+                        "Hint": "Priority of the image changes against other effects that change images."
+                    },
+                    "Items": {
+                        "Hint": "Items given to each affected target for as long as the effect lasts.",
+                        "Label": "Granted Items"
+                    },
+                    "Name": "Transform",
+                    "TokenImg": {
+                        "Hint": "Token image the effect gives the target. Empty keeps the current image."
                     }
                 },
                 "UseOnDeath": {
@@ -4518,6 +4752,10 @@
             "HealingSurge": {
                 "Name": "Healing Surge",
                 "Hint": "Include Healing Surge with the added actions."
+            },
+            "HealingImmuneRest": {
+                "Name": "Healing Immunity Blocks Rest Recovery",
+                "Hint": "Actors immune to healing regain no hit points on a long rest."
             },
             "Firearms": {
                 "Name": "Firearms",
