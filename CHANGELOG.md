@@ -23,11 +23,14 @@
 - `useOnEvent`: turn events can target every creature within range.
 - `teleport`: Re-aim Out of Antimagic option.
 ## Automation Improvements:
+- Animations have a Manual option to choose the animation files directly.
+- Animations fall back to free JB2A files without JB2A Patreon. True Strike, Burning Hands and Scorching Ray styles no longer need Patreon.
 - Antimagic Field: magical features, magic items and spell riders can't be used inside the field or against creatures inside it, and their costs are only spent on success.
 - Sangromancy Specialist regains a spent die when Fanged Bite restores hit points.
 - Duergar Resilience: advantage against spells and being charmed, paralyzed or poisoned is automatic.
 - Beast of the Land's Beast's Strike adds its charge damage and knocks a Large or smaller target prone. Beast of the Sea's Beast's Strike grapples with your spell save DC. Beast's Strike damage adds your Wisdom modifier instead of your proficiency bonus.
 ## Bug Fixes:
+- Wall of Force and other walls animate without JB2A Patreon.
 - Dancing Sword refunds the dancing attack when the sword can't fly to its target.
 - Spiritual Weapon refunds the bonus action when no weapon is in reach of the target.
 - Projected Ward no longer offers to protect the wizard.

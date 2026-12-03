@@ -1,12 +1,11 @@
 import {animationUtils} from '../../../proxy.mjs';
-import {pickFile} from '../generic/spellParts.mjs';
 import {prePlace, preRemove} from '../generic/summons.mjs';
 // The arcane hand forms in a burst of force, then the token takes its place.
 async function postPlace(summon, location, token) {
     /* eslint-disable indent */
     await new Sequence()
         .effect()
-            .file(pickFile('jb2a.magic_signs.circle.02.evocation.complete.blue', 'jb2a.magic_signs.circle.02.evocation.complete.dark_blue'))
+            .file(animationUtils.pickFile('jb2a.magic_signs.circle.02.evocation.complete.blue', 'jb2a.magic_signs.circle.02.evocation.complete.dark_blue', 'jb2a.magic_signs.circle.02.evocation.complete.red'))
             .atLocation(token)
             .scaleToObject(1.5)
             .belowTokens()

@@ -1,5 +1,5 @@
 import {animationUtils} from '../../../proxy.mjs';
-import {addCast, auraSize, casts, endPersist, getPalette, partOption, persistName, pickFile} from '../generic/spellParts.mjs';
+import {addCast, auraSize, casts, endPersist, getPalette, partOption, persistName} from '../generic/spellParts.mjs';
 // Raises the shimmering barrier around the caster for the duration.
 async function create(effect, token, {circle = true} = {}) {
     const sequence = new Sequence();
@@ -8,7 +8,7 @@ async function create(effect, token, {circle = true} = {}) {
     await sequence
         .effect()
             .name(persistName('antilifeShell', effect))
-            .file(pickFile(circle ? 'jb2a.antilife_shell.blue_with_circle' : 'jb2a.antilife_shell.blue_no_circle', 'jb2a.template_circle.aura.01.loop.large.bluepurple'))
+            .file(animationUtils.pickFile(circle ? 'jb2a.antilife_shell.blue_with_circle' : 'jb2a.antilife_shell.blue_no_circle', 'jb2a.template_circle.aura.01.loop.large.bluepurple'))
             .attachTo(token)
             .size(auraSize(token, 10), {gridUnits: true})
             .scaleIn(0, 750, {ease: 'easeOutBack'})

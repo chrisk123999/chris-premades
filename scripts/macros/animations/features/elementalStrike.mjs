@@ -1,6 +1,6 @@
-import {pickFile} from '../generic/spellParts.mjs';
+import {animationUtils} from '../../../proxy.mjs';
 function daosCrush(sequence, targets) {
-    const boulder = pickFile('jb2a.impact.boulder.01');
+    const boulder = animationUtils.pickFile('jb2a.impact.boulder.01');
     targets.forEach(target => {
         /* eslint-disable indent */
         sequence
@@ -22,7 +22,7 @@ function djinnisEscape(sequence, sourceToken) {
     /* eslint-disable indent */
     sequence
         .effect()
-            .file(pickFile('jb2a.whirlwind.bluewhite', 'jb2a.whirlwind.bluegrey'))
+            .file(animationUtils.pickFile('jb2a.whirlwind.bluewhite', 'jb2a.whirlwind.bluegrey'))
             .atLocation(sourceToken)
             .scaleToObject(1.75)
             .duration(1500)

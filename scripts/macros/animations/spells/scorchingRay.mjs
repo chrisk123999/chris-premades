@@ -14,7 +14,7 @@ async function start(sourceToken, {type = 'complex'} = {}) {
         new Sequence()
             .effect()
                 .atLocation(sourceToken.object)
-                .file('jb2a.magic_signs.circle.02.evocation.loop.yellow')
+                .file(animationUtils.pickFile('jb2a.magic_signs.circle.02.evocation.loop.yellow', 'jb2a.magic_signs.circle.02.evocation.loop.red'))
                 .scaleToObject(1.25)
                 .rotateIn(180, 600, {ease: 'easeOutCubic'})
                 .scaleIn(0, 600, {ease: 'easeOutCubic'})
@@ -27,7 +27,7 @@ async function start(sourceToken, {type = 'complex'} = {}) {
                 .name('Scorching Ray')
             .effect()
                 .atLocation(sourceToken.object)
-                .file('jb2a.magic_signs.circle.02.evocation.loop.yellow')
+                .file(animationUtils.pickFile('jb2a.magic_signs.circle.02.evocation.loop.yellow', 'jb2a.magic_signs.circle.02.evocation.loop.red'))
                 .scaleToObject(1.25)
                 .rotateIn(180, 600, {ease: 'easeOutCubic'})
                 .scaleIn(0, 600, {ease: 'easeOutCubic'})
@@ -43,7 +43,7 @@ async function start(sourceToken, {type = 'complex'} = {}) {
                 .attachTo(sourceToken.object)
                 .name('Scorching Ray')
             .effect()
-                .file('jb2a.particles.outward.white.01.02')
+                .file(animationUtils.pickFile('jb2a.particles.outward.white.01.02', 'jb2a.particles.outward.greenyellow.01'))
                 .scaleIn(0, 500, {ease: 'easeOutQuint'})
                 .delay(500)
                 .fadeOut(1000)
@@ -86,7 +86,8 @@ async function attack(sourceToken, targetToken, {missed, sound, color = 'orange'
         y: tokenCenter.y + normalizedDirectionVector.y * magicCircleDistance
     };
     const path = 'jb2a.scorching_ray.{{num}}.' + color;
-    const particle = 'jb2a.particles.outward.orange.01.03';
+    const particle = animationUtils.pickFile('jb2a.particles.outward.orange.01.03', 'jb2a.particles.outward.greenyellow.01');
+    const nums = ['01', '02', '02'].filter(num => Sequencer.Database.entryExists('jb2a.scorching_ray.' + num + '.' + color));
     /* eslint-disable indent */
         new Sequence()
             .wait(150)
@@ -97,7 +98,6 @@ async function attack(sourceToken, targetToken, {missed, sound, color = 'orange'
                 .stretchTo(targetToken.object, {randomOffset: 0.75})
                 .setMustache({
                     num: function() {
-                        const nums = ['01', '02', '02'];
                         return nums[Math.floor(Math.random() * nums.length)];
                     }
                 })
@@ -145,6 +145,7 @@ export const scorchingRay = {
     inputs: ['sourceToken', 'targetToken', 'options'],
     requirements: ['JB2A_DnD5e'],
     category: 'rangedAttack',
+    manual: ['cast', 'beam', 'hit'],
     get config() {
         return {
             type: {
@@ -157,8 +158,7 @@ export const scorchingRay = {
                         label: 'CHRISPREMADES.Config.Animations.Simple'
                     },
                     complex: {
-                        label: 'CHRISPREMADES.Config.Animations.Complex',
-                        requirements: ['jb2a_patreon']
+                        label: 'CHRISPREMADES.Config.Animations.Complex'
                     }
                 }
             },

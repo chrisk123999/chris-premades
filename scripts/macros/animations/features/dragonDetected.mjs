@@ -5,7 +5,7 @@ async function create(effect, targetToken) {
     await new Sequence()
         .effect()
             .name(persistName('dragonDetected', effect))
-            .file('jb2a.token_border.circle.static.orange.001')
+            .file(animationUtils.pickFile('jb2a.token_border.circle.static.orange.001', 'jb2a.token_border.circle.static.blue'))
             .attachTo(targetToken, {bindAlpha: false})
             .scaleToObject(1.6)
             .fadeIn(500)
