@@ -1,0 +1,82 @@
+{
+  "name": "Celestial Revelation",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ],
+      "max": "1"
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "celestial-revelation",
+    "source": {
+      "book": "MotM",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "chooseAutomationVariant": {
+            "identifiers": [
+              "celestial-revelation-necrotic-shroud",
+              "celestial-revelation-radiant-consumption",
+              "celestial-revelation-radiant-soul"
+            ]
+          }
+        }
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "chris-premades",
+            "identifier": "chooseAutomationVariant",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/magic/control/buff-flight-wings-runes-purple-orange.webp",
+  "folder": "fvZcid6wTVfRKu0q",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_id": "MBxMROsXJT3QFKsB",
+  "_key": "!items!MBxMROsXJT3QFKsB"
+}

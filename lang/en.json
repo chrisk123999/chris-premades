@@ -1682,6 +1682,12 @@
                     "NoTargetConditions": "The target has no removable conditions.",
                     "NoConditions": "You have no removable conditions."
                 },
+                "ChooseAutomationVariant": {
+                    "Failed": "Choose Automation Variant failed to fetch a compendium item for {name}! (pack) {pack} (identifier) {identifier}",
+                    "Identifiers": "Identifiers for each item variant.",
+                    "Name": "Choose Automation Variant",
+                    "Prompt": "Choose a variant of {feature}."
+                },
                 "Common": {
                     "Costs": "Use Activity Costs",
                     "Phase": {

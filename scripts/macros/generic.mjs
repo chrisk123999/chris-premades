@@ -120,6 +120,7 @@ export {useOnEvent} from './generic/useOnEvent.mjs';
 /*          UTILITY           */
 /*============================*/
 export {actionDismissal} from './generic/actionDismissal.mjs';
+export {chooseAutomationVariant} from './generic/chooseAutomationVariant.mjs';
 export {removeRegion} from './generic/removeRegion.mjs';
 export {skillAbility} from './generic/skillAbility.mjs';
 export {uniqueEffect} from './generic/uniqueEffect.mjs';
