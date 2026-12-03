@@ -122,8 +122,8 @@ export const starryForm = {
     },
     scales: [
         {
+            itemKey: 'class:druid',
             identifier: 'starry-form',
-            classIdentifier: 'druid',
             data: {
                 type: 'ScaleValue',
                 configuration: {

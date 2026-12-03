@@ -61,8 +61,8 @@ export const infernalConduit = {
     },
     scales: [
         {
+            itemKey: 'class:illrigger',
             identifier: 'infernal-conduit',
-            classIdentifier: 'illrigger',
             data: {
                 type: 'ScaleValue',
                 configuration: {

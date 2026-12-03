@@ -2,18 +2,10 @@ export const primalStrike = {
     name: 'Elemental Fury: Primal Strike',
     version: '2.0.3',
     rules: '2024',
-    config: {
-        classIdentifier: {
-            default: 'druid',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'homebrew'
-        }
-    },
     scales: [
         {
+            itemKey: 'class:druid',
             identifier: 'elemental-fury',
-            classIdentifier: 'druid',
             data: {
                 type: 'ScaleValue',
                 configuration: {

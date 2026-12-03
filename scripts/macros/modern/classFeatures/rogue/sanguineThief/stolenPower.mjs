@@ -4,18 +4,11 @@ export const stolenPower = {
     rules: '2024',
     scales: [
         {
-            identifier: 'sneak-attack',
-            classIdentifier: 'rogue'
+            itemKey: 'class:rogue',
+            identifier: 'sneak-attack'
         }
     ],
     config: {
-        classIdentifier: {
-            default: 'rogue',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'behavior',
-            hint: ''
-        },
         diceSize: {
             default: 'd8',
             type: 'text',

@@ -82,8 +82,8 @@ export const replicateMagicItem = {
     ],
     scales: [
         {
+            itemKey: 'class:artificer',
             identifier: 'replicate-magic-item',
-            classIdentifier: 'artificer',
             data: {
                 type: 'ScaleValue',
                 configuration: {
@@ -105,8 +105,8 @@ export const replicateMagicItem = {
             }
         },
         {
+            itemKey: 'class:artificer',
             identifier: 'magic-item-plans',
-            classIdentifier: 'artificer',
             data: {
                 type: 'ScaleValue',
                 configuration: {

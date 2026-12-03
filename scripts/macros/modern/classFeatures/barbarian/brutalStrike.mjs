@@ -73,12 +73,6 @@ export const brutalStrike = {
         }
     ],
     config: {
-        classIdentifier: {
-            default: 'barbarian',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'behavior'
-        },
         count: {
             default: '@scale.barbarian.brutal-strike-count',
             type: 'formula',
@@ -100,8 +94,8 @@ export const brutalStrike = {
     },
     scales: [
         {
+            itemKey: 'class:barbarian',
             identifier: 'brutal-strike',
-            classIdentifier: 'barbarian',
             data: {
                 type: 'ScaleValue',
                 configuration: {
@@ -120,8 +114,8 @@ export const brutalStrike = {
             }
         },
         {
+            itemKey: 'class:barbarian',
             identifier: 'brutal-strike-count',
-            classIdentifier: 'barbarian',
             data: {
                 type: 'ScaleValue',
                 configuration: {

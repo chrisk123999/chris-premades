@@ -28,18 +28,10 @@ export const psionicPower = {
             priority: 50
         }
     ],
-    config: {
-        subclassIdentifier: {
-            default: 'soulknife',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.SubclassIdentifier',
-            category: 'homebrew'
-        }
-    },
     scales: [
         {
             identifier: 'energy-die',
-            classIdentifier: 'soulknife',
+            itemKey: 'subclass:soulknife',
             data: {
                 type: 'ScaleValue',
                 configuration: {

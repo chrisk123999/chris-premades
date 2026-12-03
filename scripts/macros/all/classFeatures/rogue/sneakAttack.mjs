@@ -144,8 +144,8 @@ export const sneakAttack = {
     notes: 'Use the "actorSneakAttackAdditionalIdentifiers" called event (async) to let another attacking item qualify. Return its item identifier.\n\tData available: workflow.\nUse "actorSneakAttackDoSneak" (async) to qualify an attack that has no advantage and no ally beside the target. Return true to qualify. The attack may have disadvantage.\n\tData available: workflow.\nUse "actorSneakAttackFormula" (async) to add to the Sneak Attack formula. Return a formula string, which is appended.\n\tData available: workflow.\nattackRider activities tagged "sneakAttack" are offered as Sneak Attack sub-inputs.\nUse "actorSneakAttackUsed" (async) to respond after Sneak Attack is used. A truthy return skips later subscribers.\n\tData available: targetToken, workflow.\nWhen an attack qualifies, the "canSneak" workflow property is set for damage bonuses above priority 250.',
     scales: [
         {
+            itemKey: 'class:rogue',
             identifier: 'sneak-attack',
-            classIdentifier: 'rogue',
             data:{
                 type: 'ScaleValue',
                 configuration: {

@@ -2,18 +2,10 @@ export const divineStrike = {
     name: 'Blessed Strikes: Divine Strike',
     version: '2.0.3',
     rules: '2024',
-    config: {
-        classIdentifier: {
-            default: 'cleric',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'homebrew'
-        }
-    },
     scales: [
         {
+            itemKey: 'class:cleric',
             identifier: 'divine-strike',
-            classIdentifier: 'cleric',
             data: {
                 type: 'ScaleValue',
                 configuration: {

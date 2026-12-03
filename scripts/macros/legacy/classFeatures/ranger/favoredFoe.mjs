@@ -58,12 +58,6 @@ export const favoredFoe = {
         }
     ],
     config: {
-        classIdentifier: {
-            default: 'ranger',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'homebrew'
-        },
         formula: {
             default: '@scale.ranger.favored-foe',
             type: 'formula',
@@ -73,8 +67,8 @@ export const favoredFoe = {
     },
     scales: [
         {
+            itemKey: 'class:ranger',
             identifier: 'favored-foe',
-            classIdentifier: 'ranger',
             data: {
                 type: 'ScaleValue',
                 configuration: {

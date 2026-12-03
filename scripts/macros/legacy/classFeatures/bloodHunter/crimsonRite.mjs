@@ -62,12 +62,6 @@ export const bloodMaledict = {
         }
     ],
     config: {
-        classIdentifier: {
-            default: 'blood-hunter',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'homebrew'
-        },
         ability: {
             default: 'int',
             type: 'select',
@@ -80,7 +74,7 @@ export const bloodMaledict = {
     scales: [
         {
             identifier: 'crimson-rite',
-            classIdentifier: 'blood-hunter',
+            itemKey: 'class:blood-hunter',
             data: {
                 type: 'ScaleValue',
                 configuration: {

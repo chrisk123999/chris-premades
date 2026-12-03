@@ -61,7 +61,7 @@ Hooks.once('setup', () => {
                     source: 'chris-premades',
                     rules: value.rules ?? 'all',
                     identifier: i.identifier,
-                    classIdentifier: i.classIdentifier,
+                    itemKey: i.itemKey,
                     data: i.data
                 });
             });

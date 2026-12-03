@@ -112,18 +112,12 @@ export const rage = {
             type: 'formula',
             label: 'CHRISPREMADES.Config.DamageBonus',
             category: 'behavior'
-        },
-        classIdentifier: {
-            default: 'barbarian',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'behavior'
         }
     },
     scales: [
         {
             identifier: 'rage-damage',
-            classIdentifier: 'barbarian',
+            itemKey: 'class:barbarian',
             data: {
                 type: 'ScaleValue',
                 configuration: {

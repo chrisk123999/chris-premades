@@ -33,19 +33,11 @@ export const wailsFromTheGrave = {
             priority: 50
         }
     ],
-    config: {
-        subclassIdentifier: {
-            default: 'phantom',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.SubclassIdentifier',
-            category: 'behavior'
-        }
-    },
     notes: 'Fires the "wailsFromTheGraveTargets" called event (multiResult, canOverlap) after the selected target is chosen.\n\tData available: workflow, targetToken.\n\tReturn an additional target TokenDocument to add it to the wail.',
     scales: [
         {
+            itemKey: 'subclass:phantom',
             identifier: 'wails-from-the-grave',
-            classIdentifier: 'phantom',
             data: {
                 type: 'ScaleValue',
                 configuration: {

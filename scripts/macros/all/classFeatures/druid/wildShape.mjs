@@ -317,8 +317,8 @@ export const wildShape = {
     },
     scales: [
         {
+            itemKey: 'class:druid',
             identifier: 'challenge-rating',
-            classIdentifier: 'druid',
             data: {
                 type: 'ScaleValue',
                 configuration: {

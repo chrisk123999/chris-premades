@@ -48,7 +48,7 @@ export const infuseItem = {
     scales: [
         {
             identifier: 'infuse-item',
-            classIdentifier: 'artificer',
+            itemKey: 'class:artificer',
             data: {
                 type: 'ScaleValue',
                 configuration: {
@@ -70,8 +70,8 @@ export const infuseItem = {
             }
         },
         {
+            itemKey: 'class:artificer',
             identifier: 'infusions-known',
-            classIdentifier: 'artificer',
             data: {
                 type: 'ScaleValue',
                 configuration: {

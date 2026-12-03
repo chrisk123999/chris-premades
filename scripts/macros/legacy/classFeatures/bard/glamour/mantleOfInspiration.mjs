@@ -3,17 +3,9 @@ export const mantleOfInspiration = {
     name: 'MantleOfInspiration',
     version: '2.1.11',
     rules: '2014',
-    config: {
-        ...mantleAll.config,
-        subclassIdentifier: {
-            default: 'college-glamour',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.SubclassIdentifier',
-            category: 'behavior'
-        }
-    },
     scales: [
         {
+            itemKey: 'subclass:college-glamour',
             identifier: 'mantle-of-inspiration',
             data:{
                 type: 'ScaleValue',

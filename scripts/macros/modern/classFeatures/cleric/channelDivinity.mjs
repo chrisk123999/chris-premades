@@ -67,18 +67,12 @@ export const channelDivinity = {
             category: 'behavior',
             label: 'CHRISPREMADES.Config.DamageTypes',
             get options() { return constants.damageTypeOptions; }
-        },
-        classIdentifier: {
-            default: 'cleric',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'homebrew'
         }
     },
     scales: [
         {
+            itemKey: 'class:cleric',
             identifier: 'channel-divinity',
-            classIdentifier: 'cleric',
             data: {
                 type: 'ScaleValue',
                 configuration: {
@@ -98,8 +92,8 @@ export const channelDivinity = {
             }
         },
         {
+            itemKey: 'class:cleric',
             identifier: 'divine-spark',
-            classIdentifier: 'cleric',
             data: {
                 type: 'ScaleValue',
                 configuration: {

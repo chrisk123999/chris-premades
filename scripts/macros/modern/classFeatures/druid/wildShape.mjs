@@ -6,8 +6,8 @@ export const wildShape = {
     scales: [
         ...wildShapeAll.scales,
         {
+            itemKey: 'class:druid',
             identifier: 'wild-shape-uses',
-            classIdentifier: 'druid',
             data: {
                 type: 'ScaleValue',
                 configuration: {
@@ -27,8 +27,8 @@ export const wildShape = {
             }
         },
         {
+            itemKey: 'class:druid',
             identifier: 'known-forms',
-            classIdentifier: 'druid',
             data: {
                 type: 'ScaleValue',
                 configuration: {

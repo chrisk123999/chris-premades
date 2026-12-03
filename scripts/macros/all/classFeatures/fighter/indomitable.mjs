@@ -2,18 +2,10 @@ export const indomitable = {
     name: 'Indomitable',
     version: '2.0.4',
     rules: 'all',
-    config: {
-        classIdentifier: {
-            default: 'fighter',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'behavior'
-        }
-    },
     scales: [
         {
+            itemKey: 'class:fighter',
             identifier: 'indomitable',
-            classIdentifier: 'fighter',
             data: {
                 type: 'ScaleValue',
                 configuration: {

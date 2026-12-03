@@ -2,16 +2,9 @@ export const warriorOfTheGods = {
     name: 'WarriorOfTheGods',
     version: '2.1.11',
     rules: '2024',
-    config: {
-        subclassIdentifier: {
-            default: 'path-zealot',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.SubclassIdentifier',
-            category: 'behavior'
-        }
-    },
     scales: [
         {
+            itemKey: 'subclass:path-zealot',
             identifier: 'warrior-of-the-gods',
             data:{
                 type: 'ScaleValue',

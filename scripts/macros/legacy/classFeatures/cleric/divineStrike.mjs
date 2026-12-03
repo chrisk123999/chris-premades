@@ -79,8 +79,8 @@ export const divineStrike = {
     },
     scales: [
         {
+            itemKey: 'class:cleric',
             identifier: 'divine-strike',
-            classIdentifier: 'cleric',
             data: {
                 type: 'ScaleValue',
                 configuration: {

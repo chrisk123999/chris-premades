@@ -2,18 +2,10 @@ export const superiorityDice = {
     name: 'Superiority Dice',
     version: '2.1.12',
     rules: 'all',
-    config: {
-        subclassIdentifier: {
-            default: 'battle-master',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.SubclassIdentifier',
-            category: 'homebrew'
-        }
-    },
     scales: [
         {
+            itemKey: 'subclass:battle-master',
             identifier: 'combat-superiority-die',
-            classIdentifier: 'battle-master',
             data: {
                 type: 'ScaleValue',
                 configuration: {

@@ -2,18 +2,10 @@ export const psionicEnergy = {
     name: 'Psionic Power: Psionic Energy',
     version: '2.0.0',
     rules: '2014',
-    config: {
-        subclassIdentifier: {
-            default: 'soulknife',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.SubclassIdentifier',
-            category: 'behavior'
-        }
-    },
     scales: [
         {
             identifier: 'energy-die',
-            classIdentifier: 'soulknife',
+            itemKey: 'subclass:soulknife',
             data: {
                 type: 'ScaleValue',
                 configuration: {

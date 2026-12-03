@@ -153,8 +153,8 @@ export const balefulInterdict = {
     },
     scales: [
         {
+            itemKey: 'class:illrigger',
             identifier: 'baleful-interdict',
-            classIdentifier: 'illrigger',
             data: {
                 type: 'ScaleValue',
                 configuration: {
@@ -168,8 +168,8 @@ export const balefulInterdict = {
             }
         },
         {
+            itemKey: 'class:illrigger',
             identifier: 'baleful-interdict-damage',
-            classIdentifier: 'illrigger',
             data: {
                 type: 'ScaleValue',
                 configuration: {
