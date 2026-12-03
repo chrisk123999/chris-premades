@@ -2,6 +2,7 @@
 ## Update Notes:
 - New Critical And Fumble Mode setting in Homebrew Options. Critical hits and fumbles roll an item from a chosen compendium.
 - New Spotlight Omnisearch: Summons setting in Game Mechanic Options.
+- New Healing Immunity Blocks Rest Recovery setting in Game Mechanic Options.
 - New Extinguish generic action (2024): drop prone to put out Burning.
 - Summons now have default token art from the system tokens, with variant art per summon form. Hands, Force Sculpture, Manifest Mind and Spectral Tentacle use JB2A art when it is installed.
 ## Automated Class Features:
@@ -11,11 +12,14 @@
 - 2024 Vampire Transformation: Fanged Bite, Strigoi Bloodline, The Sanguine Curse, Inhuman Reflexes, Undead Resilience and Greater Sanguine Curse.
 - Dagger of Dragon Detection embedded macro sample item.
 ## Automated Monster Features:
-- 2014: Azer, Balor, Boar, Bronze Dragon Wyrmling, Bugbear, Duergar, Duergar Mind Master, Hobgoblin, Hobgoblin Captain, Hobgoblin Warlord, Knight, Kobold, Mimic, Sahuagin, Shadow, Swarm of Rats, Vampire, Vampire Spawn, Wolf and Zombie.
-- 2024: Balor, Berserker, Boar, Bronze Dragon Wyrmling, Bugbear Warrior, Fire Elemental, Goblin Boss, Goblin Warrior, Hobgoblin Warlord, Knight, Kobold Warrior, Mimic, Sahuagin Warrior, Shadow, Swarm of Rats, Vampire, Vampire Spawn, Wolf and Zombie.
+- 2014: Adult Red Dragon, Azer, Balor, Basilisk, Bearded Devil, Blue Slaad, Boar, Bronze Dragon Wyrmling, Bugbear, Cockatrice, Crag Cat, Darkmantle, Death Slaad, Duergar, Duergar Mind Master, Flesh Golem, Gelatinous Cube, Gray Slaad, Green Slaad, Harpy, Hobgoblin, Hobgoblin Captain, Hobgoblin Warlord, Horned Devil, Knight, Kobold, Medusa, Mimic, Mummy, Otyugh, Red Slaad, Sahuagin, Shadow, Swarm of Rats, Troll, Vampire, Vampire Spawn, Werewolf, Wolf and Zombie.
+- 2024: Balor, Bearded Devil, Berserker, Blue Slaad, Boar, Bronze Dragon Wyrmling, Bugbear Warrior, Cockatrice, Darkmantle, Death Slaad, Fire Elemental, Flesh Golem, Gelatinous Cube, Goblin Boss, Goblin Warrior, Gray Slaad, Green Slaad, Harpy, Hobgoblin Warlord, Horned Devil, Knight, Kobold Warrior, Mimic, Mummy, Otyugh, Red Slaad, Sahuagin Warrior, Shadow, Swarm of Rats, Troll, Vampire, Vampire Spawn, Werewolf, Wolf and Zombie.
 ## Generic Macros:
 - New `sunlightSensitivity`, `grappleOnHit`, `lifesteal`, `abilityDrain` and `movementBonusActivity` generics.
+- New `activityOnRest`, `activityOnEffectExpiry`, `timeTrigger`, `rerollSaveOnDamage`, `damageTurnStart` and `dieAtZeroHP` effect triggers.
+- New `failedByAmount`, `rollForActivity`, `effectImmunity`, `transform`, `suffocate`, `engulf`, `berserk`, `regeneration`, `gaze` and `spellTurning` generics.
 - `grapple`: maximum size and disadvantage on escape checks.
+- `reduceMaxHP`: parent effect option.
 - `grappleAttackAdvantage`: item identifier limit.
 - `damageBonusToOneRoll`: advantage, combat round, target status, grappled target and nearby ally requirements, plus always-ask and ask-without-status options.
 - `proneOnFail`: maximum size.

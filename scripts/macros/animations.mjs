@@ -10,6 +10,7 @@
 /*============================*/
 /*          FEATURES          */
 /*============================*/
+export {berserk} from './animations/features/berserk.mjs';
 export {bewitchedEffigySummon} from './animations/features/bewitchedEffigy.mjs';
 export {cunningActionDash} from './animations/features/cunningActionDash.mjs';
 export {cunningActionDisengage} from './animations/features/cunningActionDisengage.mjs';

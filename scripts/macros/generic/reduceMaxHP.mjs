@@ -18,7 +18,7 @@ async function use({document, workflow}) {
     const damageTypes = automationUtils.getGenericConfigValue(document, 'chris-premades', 'reduceMaxHP', 'damageTypes');
     await Promise.all(workflow.hitTargets.documents.map(async token => {
         let targetDamage = rollDamage;
-        const effect = documentUtils.getEffectByIdentifier(token.actor, 'reduceMaxHP', {multiple: true}).find(effect => effect.origin === document.uuid);
+        const effect = documentUtils.getEffectByIdentifier(token.actor, 'reduceMaxHP', {multiple: true}).find(effect => effect.origin?.endsWith('.Item.' + document.item.id + '.Activity.' + document.id));
         if (checkSaves && !workflow.failedSaves.has(token)) {
             if (effect && removeOnSave) await documentUtils.deleteDocument(effect);
             return;
@@ -78,7 +78,10 @@ async function use({document, workflow}) {
             } else if (longRestCures) {
                 genericUtils.setProperty(effectData, 'flags.dae.specialDuration', ['longRest']);
             }
-            await effectUtils.createEffects(token.actor, [effectData]);
+            const [created] = await effectUtils.createEffects(token.actor, [effectData]) ?? [];
+            const parentSource = document.item.effects.get(automationUtils.getGenericConfigValue(document, 'chris-premades', 'reduceMaxHP', 'parentEffect'));
+            const parent = parentSource && actorUtils.getEffects(token.actor).find(other => other.name === parentSource.name && other.origin?.includes('.Item.' + document.item.id + '.'));
+            if (created && parent) await documentUtils.makeDependent(parent, [created]);
         }
         if (Math.abs(token.actor.system.attributes.hp.tempmax) >= totalMax) await actorUtils.applyConditions(token.actor, ['dead'], {overlay: true});
     }));
@@ -86,11 +89,12 @@ async function use({document, workflow}) {
 /**
  * Reduces the hit point maximum of the activity's targets by the damage dealt or by a rolled formula, once at least one
  * target is hit. Repeat uses add to the existing reduction from the same activity. A target whose reduction reaches
- * its hit point maximum is marked dead.
+ * its hit point maximum is marked dead. With a Parent Effect chosen, the reduction ends when the target loses the effect
+ * this item applied from it.
  */
 export const reduceMaxHP = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.12',
     category: 'mechanics',
     generic: true,
     documents: ['activity'],
@@ -143,6 +147,13 @@ export const reduceMaxHP = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.ReduceMaxHP.LongRestCures.Label',
             hint: 'CHRISPREMADES.Macros.Generic.ReduceMaxHP.LongRestCures.Hint'
+        },
+        parentEffect: {
+            default: '',
+            type: 'selectEffect',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.ReduceMaxHP.ParentEffect.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.ReduceMaxHP.ParentEffect.Hint'
         },
         damageTypes: {
             default: [],
