@@ -42,9 +42,6 @@ export const landsAid = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'lands-aid',
                     type: 'dice',
                     scale: {
@@ -53,8 +50,7 @@ export const landsAid = {
                         14: {number: 4, faces: 6}
                     }
                 },
-                value: {},
-                title: 'Land\'s Aid'
+                name: 'Land\'s Aid'
             }
         }
     ]

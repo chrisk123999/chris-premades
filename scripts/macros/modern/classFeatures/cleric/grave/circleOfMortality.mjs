@@ -19,7 +19,7 @@ export const circleOfMortality = {
                         11: {number: 1, faces: 6}
                     }
                 },
-                title: 'Pull of Death'
+                name: 'Pull of Death'
             }
         }
     ]

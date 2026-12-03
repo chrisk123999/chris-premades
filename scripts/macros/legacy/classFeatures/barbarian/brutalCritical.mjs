@@ -23,9 +23,6 @@ export const brutalCritical = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'brutal-critical',
                     type: 'number',
                     scale: {
@@ -34,8 +31,7 @@ export const brutalCritical = {
                         17: {value: 3}
                     }
                 },
-                value: {},
-                title: 'Brutal Critical Dice'
+                name: 'Brutal Critical Dice'
             }
         }
     ]

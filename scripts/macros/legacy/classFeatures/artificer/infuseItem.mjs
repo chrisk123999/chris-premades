@@ -52,9 +52,6 @@ export const infuseItem = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'infuse-item',
                     type: 'number',
                     scale: {
@@ -65,8 +62,7 @@ export const infuseItem = {
                         18: {value: 6}
                     }
                 },
-                value: {},
-                title: 'Infused Items Limit'
+                name: 'Infused Items Limit'
             }
         },
         {
@@ -75,9 +71,6 @@ export const infuseItem = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'infusions-known',
                     type: 'number',
                     scale: {
@@ -88,8 +81,7 @@ export const infuseItem = {
                         18: {value: 12}
                     }
                 },
-                value: {},
-                title: 'Infusions Known'
+                name: 'Infusions Known'
             }
         }
     ]

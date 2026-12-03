@@ -9,9 +9,6 @@ export const favoredEnemy = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'favored-enemy',
                     type: 'number',
                     scale: {
@@ -32,9 +29,7 @@ export const favoredEnemy = {
                         }
                     }
                 },
-                value: {},
-                title: 'Favored Enemy',
-                icon: null
+                name: 'Favored Enemy'
             }
         }
     ]

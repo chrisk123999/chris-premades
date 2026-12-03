@@ -76,9 +76,6 @@ export const channelDivinity = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'channel-divinity',
                     type: 'number',
                     scale: {
@@ -87,8 +84,7 @@ export const channelDivinity = {
                         18: {value: 4}
                     }
                 },
-                value: {},
-                title: 'Channel Divinity'
+                name: 'Channel Divinity'
             }
         },
         {
@@ -97,9 +93,6 @@ export const channelDivinity = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'divine-spark',
                     type: 'dice',
                     scale: {
@@ -109,8 +102,7 @@ export const channelDivinity = {
                         18: {number: 4, faces: 8}
                     }
                 },
-                value: {},
-                title: 'Divine Spark'
+                name: 'Divine Spark'
             }
         }
     ]

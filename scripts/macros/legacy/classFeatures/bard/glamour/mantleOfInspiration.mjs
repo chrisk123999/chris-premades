@@ -1,7 +1,6 @@
-import {'mantle-of-inspiration' as mantleAll} from '../../../../all.mjs';
 export const mantleOfInspiration = {
     name: 'MantleOfInspiration',
-    version: '2.1.11',
+    version: '2.1.12',
     rules: '2014',
     scales: [
         {
@@ -10,9 +9,6 @@ export const mantleOfInspiration = {
             data:{
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'mantle-of-inspiration',
                     type: 'number',
                     scale: {
@@ -22,9 +18,7 @@ export const mantleOfInspiration = {
                         15: {value: 14}
                     }
                 },
-                value: {},
-                title: 'Mantle of Inpiration',
-                icon: null
+                name: 'Mantle of Inpiration'
             }
         }
     ]

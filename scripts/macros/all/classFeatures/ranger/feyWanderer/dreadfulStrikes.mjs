@@ -9,9 +9,6 @@ export const dreadfulStrikes = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'dreadful-strikes',
                     type: 'dice',
                     scale: {
@@ -27,9 +24,7 @@ export const dreadfulStrikes = {
                         }
                     }
                 },
-                value: {},
-                title: 'Dreadful Strikes',
-                icon: null
+                name: 'Dreadful Strikes'
             }
         }
     ]

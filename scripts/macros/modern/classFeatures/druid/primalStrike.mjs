@@ -9,9 +9,6 @@ export const primalStrike = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'elemental-fury',
                     type: 'dice',
                     scale: {
@@ -19,8 +16,7 @@ export const primalStrike = {
                         15: {number: 2, faces: 8}
                     }
                 },
-                value: {},
-                title: 'Primal Strike'
+                name: 'Primal Strike'
             }
         }
     ]

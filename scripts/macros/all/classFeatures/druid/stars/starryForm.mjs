@@ -127,9 +127,6 @@ export const starryForm = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'starry-form',
                     type: 'dice',
                     scale: {
@@ -137,8 +134,7 @@ export const starryForm = {
                         10: {number: 2, faces: 8}
                     }
                 },
-                value: {},
-                title: 'Starry Form'
+                name: 'Starry Form'
             }
         }
     ]

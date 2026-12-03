@@ -65,7 +65,7 @@ export const arcaneAbjuration = {
                         17: {value: 4}
                     }
                 },
-                title: 'Arcane Abjuration'
+                name: 'Arcane Abjuration'
             }
         }
     ]

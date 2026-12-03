@@ -149,9 +149,6 @@ export const sneakAttack = {
             data:{
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'sneak-attack',
                     type: 'dice',
                     scale: {
@@ -207,9 +204,7 @@ export const sneakAttack = {
                         }
                     }
                 },
-                value: {},
-                title: 'Sneak Attack',
-                icon: null
+                name: 'Sneak Attack'
             }
         }
     ]

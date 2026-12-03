@@ -37,9 +37,6 @@ export const psionicPower = {
                 configuration: {
                     identifier: 'energy-die',
                     type: 'dice',
-                    distance: {
-                        units: ''
-                    },
                     scale: {
                         3: {
                             number: 4,
@@ -73,8 +70,7 @@ export const psionicPower = {
                         }
                     }
                 },
-                value: {},
-                title: 'Energy Die'
+                name: 'Energy Die'
             }
         }
     ]

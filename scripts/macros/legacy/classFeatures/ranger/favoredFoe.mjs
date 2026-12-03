@@ -72,9 +72,6 @@ export const favoredFoe = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'favored-foe',
                     type: 'dice',
                     scale: {
@@ -95,9 +92,7 @@ export const favoredFoe = {
                         }
                     }
                 },
-                value: {},
-                title: 'Favored Foe',
-                icon: null
+                name: 'Favored Foe'
             }
         }
     ]

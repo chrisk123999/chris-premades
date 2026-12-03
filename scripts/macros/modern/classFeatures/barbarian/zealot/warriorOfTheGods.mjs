@@ -9,9 +9,6 @@ export const warriorOfTheGods = {
             data:{
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'warrior-of-the-gods',
                     type: 'dice',
                     scale: {
@@ -37,9 +34,7 @@ export const warriorOfTheGods = {
                         }
                     }
                 },
-                value: {},
-                title: 'Warrior of the Gods',
-                icon: null
+                name: 'Warrior of the Gods'
             }
         }
     ]

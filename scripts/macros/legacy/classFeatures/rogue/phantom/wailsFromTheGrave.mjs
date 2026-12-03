@@ -41,9 +41,6 @@ export const wailsFromTheGrave = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'wails-from-the-grave',
                     type: 'dice',
                     scale: {
@@ -99,9 +96,7 @@ export const wailsFromTheGrave = {
                         }
                     }
                 },
-                value: {},
-                title: 'Wails from the Grave',
-                icon: null
+                name: 'Wails from the Grave'
             }
         }
     ]

@@ -9,9 +9,6 @@ export const divineStrike = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'divine-strike',
                     type: 'dice',
                     scale: {
@@ -19,8 +16,7 @@ export const divineStrike = {
                         14: {number: 2, faces: 8}
                     }
                 },
-                value: {},
-                title: 'Divine Strike'
+                name: 'Divine Strike'
             }
         }
     ]

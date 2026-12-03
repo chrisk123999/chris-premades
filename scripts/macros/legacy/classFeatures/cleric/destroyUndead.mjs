@@ -50,9 +50,6 @@ export const destroyUndead = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'destroy-undead',
                     type: 'number',
                     scale: {
@@ -63,8 +60,7 @@ export const destroyUndead = {
                         17: {value: 4}
                     }
                 },
-                value: {},
-                title: 'Destroy Undead'
+                name: 'Destroy Undead'
             }
         }
     ]

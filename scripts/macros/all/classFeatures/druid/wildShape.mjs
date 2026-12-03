@@ -322,9 +322,6 @@ export const wildShape = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'challenge-rating',
                     type: 'cr',
                     scale: {
@@ -333,8 +330,7 @@ export const wildShape = {
                         8: {value: 1}
                     }
                 },
-                value: {},
-                title: 'Wild Shape CR'
+                name: 'Wild Shape CR'
             }
         }
     ]

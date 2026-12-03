@@ -11,9 +11,6 @@ export const wildShape = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'wild-shape-uses',
                     type: 'number',
                     scale: {
@@ -22,8 +19,7 @@ export const wildShape = {
                         17: {value: 4}
                     }
                 },
-                value: {},
-                title: 'Wild Shape'
+                name: 'Wild Shape'
             }
         },
         {
@@ -32,9 +28,6 @@ export const wildShape = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'known-forms',
                     type: 'number',
                     scale: {
@@ -43,8 +36,7 @@ export const wildShape = {
                         8: {value: 8}
                     }
                 },
-                value: {},
-                title: 'Known Forms'
+                name: 'Known Forms'
             }
         }
     ]

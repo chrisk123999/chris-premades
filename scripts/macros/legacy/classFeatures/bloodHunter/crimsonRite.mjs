@@ -78,13 +78,11 @@ export const bloodMaledict = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {units: ''},
                     identifier: 'crimson-rite',
                     type: 'dice',
                     scale: {1: {number: 1, faces: 4, modifiers: []}, 5: {number: 1, faces: 6, modifiers: []}, 11: {number: 1, faces: 8, modifiers: []}, 17: {number: 1, faces: 10, modifiers: []}}
                 },
-                value: {},
-                title: 'Hemocraft Die'
+                name: 'Hemocraft Die'
             }
         }
     ]

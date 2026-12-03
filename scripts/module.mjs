@@ -107,9 +107,9 @@ function getMacroCollection(rules) {
 function getScale(macro, rules) {
     if (!macro?.scales?.length) return;
     return macro.scales.map(i => ({
-        classIdentifier: i.classIdentifier,
         identifier: i.identifier,
         source: 'chris-premades',
+        itemKey: i.itemKey,
         rules
     }));
 }

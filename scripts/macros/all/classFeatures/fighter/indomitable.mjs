@@ -9,9 +9,6 @@ export const indomitable = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'indomitable',
                     type: 'number',
                     scale: {
@@ -20,8 +17,7 @@ export const indomitable = {
                         17: {value: 3}
                     }
                 },
-                value: {},
-                title: 'Indomitable'
+                name: 'Indomitable'
             }
         }
     ]

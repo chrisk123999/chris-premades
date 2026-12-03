@@ -99,9 +99,6 @@ export const brutalStrike = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'brutal-strike',
                     type: 'dice',
                     scale: {
@@ -109,8 +106,7 @@ export const brutalStrike = {
                         17: {number: 2, faces: 10}
                     }
                 },
-                value: {},
-                title: 'Brutal Strike'
+                name: 'Brutal Strike'
             }
         },
         {
@@ -119,9 +115,6 @@ export const brutalStrike = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'brutal-strike-count',
                     type: 'number',
                     scale: {
@@ -129,8 +122,7 @@ export const brutalStrike = {
                         17: {value: 2}
                     }
                 },
-                value: {},
-                title: 'Brutal Strike Choice Count'
+                name: 'Brutal Strike Choice Count'
             }
         }
     ]

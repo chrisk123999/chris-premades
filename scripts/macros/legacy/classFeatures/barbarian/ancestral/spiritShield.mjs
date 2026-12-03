@@ -53,9 +53,6 @@ export const spiritShield = {
             data:{
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'spirit-shield',
                     type: 'dice',
                     scale: {
@@ -76,9 +73,7 @@ export const spiritShield = {
                         }
                     }
                 },
-                value: {},
-                title: 'Spirit Shield',
-                icon: null
+                name: 'Spirit Shield'
             }
         }
     ]

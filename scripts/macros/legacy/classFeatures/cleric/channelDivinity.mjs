@@ -71,9 +71,6 @@ export const channelDivinity = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'channel-divinity',
                     type: 'number',
                     scale: {
@@ -82,8 +79,7 @@ export const channelDivinity = {
                         18: {value: 3}
                     }
                 },
-                value: {},
-                title: 'Channel Divinity'
+                name: 'Channel Divinity'
             }
         }
     ]

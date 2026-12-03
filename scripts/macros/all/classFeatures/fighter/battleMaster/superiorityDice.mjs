@@ -9,9 +9,6 @@ export const superiorityDice = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'combat-superiority-die',
                     type: 'dice',
                     scale: {
@@ -32,9 +29,7 @@ export const superiorityDice = {
                         }
                     }
                 },
-                value: {},
-                title: 'Combat Superiority Die',
-                icon: null
+                name: 'Combat Superiority Die',
             }
         }
     ]

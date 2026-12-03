@@ -81,7 +81,7 @@ export const magnificentFeast = {
                         17: {value: '2 * max(1, @abilities.wis.mod)'}
                     }
                 },
-                title: 'Magnificent Feast'
+                name: 'Magnificent Feast'
             }
         }
     ]

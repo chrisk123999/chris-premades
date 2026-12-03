@@ -66,9 +66,6 @@ export const bardicInspiration = {
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'inspiration',
                     type: 'dice',
                     scale: {
@@ -78,8 +75,7 @@ export const bardicInspiration = {
                         15: {number: 1, faces: 12}
                     }
                 },
-                value: {},
-                title: 'Bardic Inspiration'
+                name: 'Bardic Inspiration'
             }
         }
     ]
