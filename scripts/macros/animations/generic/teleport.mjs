@@ -55,7 +55,7 @@ export const mistyStep = {
         preAnimation: mistyStepPre,
         postAnimation: mistyStepPost
     },
-    inputs: ['token', 'options'],
+    inputs: ['token', 'options', 'teleport'],
     requirements: ['JB2A_DnD5e'],
     category: 'generic',
     get config() {

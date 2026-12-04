@@ -45,7 +45,7 @@ export const summonFeyFeyStep = {
         animation: {
             default: {source: 'chris-premades', identifier: 'mistyStep'},
             type: 'selectAnimation',
-            inputs: ['token', 'options'],
+            inputs: ['token', 'options', 'teleport'],
             label: 'CHRISPREMADES.Config.Animation',
             category: 'animations'
         }

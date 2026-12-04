@@ -1,10 +1,10 @@
 import {actorUtils, dialogUtils, documentUtils, itemUtils, rollUtils} from '../../proxy.mjs';
-function attackBonus(actor) {
+export function attackBonus(actor) {
     const bonuses = actorUtils.getEquippedWeapons(actor).flatMap(weapon => weapon.system.activities.getByType('attack')).map(activity => Number(activity.labels.toHit)).filter(Number.isFinite);
     if (bonuses.length) return Math.max(...bonuses);
     return actor.system.attributes.prof + Math.max(actor.system.abilities.str.mod, actor.system.abilities.dex.mod);
 }
-async function opposedRoll(actor, bonus, label) {
+export async function opposedRoll(actor, bonus, label) {
     const {roll} = await rollUtils.rollDice('1d20 + ' + bonus, {document: actor, message: true, flavor: label, speaker: ChatMessage.implementation.getSpeaker({actor}), manual: true});
     return roll;
 }
