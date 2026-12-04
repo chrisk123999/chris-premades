@@ -63,7 +63,7 @@ export {bardicInspiration as 'bardic-inspiration', bardicInspirationEffect} from
 
 /*            Glamour            */
 export {mantleOfInspiration as 'mantle-of-inspiration'} from './all/classFeatures/bard/glamour/mantleOfInspiration.mjs';
-export {mantleOfMajesty as 'mantle-of-majesty', mantleOfMajestyCommand, mantleOfMajestyRecover} from './all/classFeatures/bard/glamour/mantleOfMajesty.mjs';
+export {mantleOfMajesty as 'mantle-of-majesty', mantleOfMajestyCommand} from './all/classFeatures/bard/glamour/mantleOfMajesty.mjs';
 
 /*             Lore              */
 export {cuttingWords as 'cutting-words'} from './all/classFeatures/bard/lore/cuttingWords.mjs';
@@ -125,6 +125,7 @@ export {commandersStrike as 'maneuvers-commanders-strike'} from './all/classFeat
 export {maneuveringAttack as 'maneuvers-maneuvering-attack'} from './all/classFeatures/fighter/battleMaster/maneuveringAttack.mjs';
 export {brace as 'maneuvers-brace', riposte as 'maneuvers-riposte'} from './all/classFeatures/fighter/battleMaster/riposte.mjs';
 export {superiorityDice as 'superiority-dice'} from './all/classFeatures/fighter/battleMaster/superiorityDice.mjs';
+export {superiorityDice as 'combat-superiority'} from './all/classFeatures/fighter/battleMaster/superiorityDice.mjs';
 export {sweepingAttack as 'maneuvers-sweeping-attack'} from './all/classFeatures/fighter/battleMaster/sweepingAttack.mjs';
 
 /*********************************/
@@ -290,3 +291,8 @@ export {wallOfThorns as 'wall-of-thorns'} from './all/spells/wallOfThorns.mjs';
 export {wallOfWater as 'wall-of-water'} from './all/spells/wallOfWater.mjs';
 export {wardingBond as 'warding-bond', wardingBondSource as 'warding-bond-source', wardingBondTarget as 'warding-bond-target'} from './all/spells/wardingBond.mjs';
 export {windWall as 'wind-wall'} from './all/spells/windWall.mjs';
+
+/*===============================*/
+/*         INTEGRATIONS          */
+/*===============================*/
+export {spotlightOmnisearchSummon as 'spotlight-omnisearch-summon'} from '../integrations/spotlightOmnisearch.mjs';

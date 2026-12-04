@@ -10,8 +10,12 @@ async function chooseCurse(item, userId) {
 async function fallenPuppet({document: item, workflow}) {
     const owner = item.actor;
     const ownerToken = actorUtils.getFirstToken(owner);
-    if (!ownerToken || actorUtils.hasUsedReaction(owner) || !activityUtils.checkCosts(itemUtils.getActivityByIdentifier(item, 'curse'))) return;
-    const dropped = (workflow.damageList ?? []).filter(entry => entry.oldHP > 0 && entry.newHP === 0).map(entry => fromUuidSync(entry.tokenUuid ?? entry.targetUuid)).filter(token => token?.actor && token.actor !== owner && tokenUtils.isWithinDistance(ownerToken, token, 30) && tokenUtils.canSee(ownerToken, token));
+    if (!ownerToken || actorUtils.hasUsedReaction(owner) || actorUtils.hasAntimagic(owner) || !activityUtils.checkCosts(itemUtils.getActivityByIdentifier(item, 'curse'))) return;
+    const dropped = (workflow.damageList ?? [])
+        .filter(entry => entry.oldHP > 0 && entry.newHP === 0)
+        .map(entry => fromUuidSync(entry.tokenUuid ?? entry.targetUuid))
+        .filter(token => token?.actor && token.actor !== owner && !actorUtils.hasAntimagic(token.actor))
+        .filter(token => tokenUtils.isWithinDistance(ownerToken, token, 30) && tokenUtils.canSee(ownerToken, token));
     if (!dropped.length) return;
     const userId = queryUtils.firstOwner(owner, true);
     const choice = await dialogUtils.selectTargetDialog(item.name, 'CHRISPREMADES.Macros.Legacy.BloodCurses.FallenPuppet', dropped, {skipDeadAndUnconscious: false, userId});
@@ -19,7 +23,7 @@ async function fallenPuppet({document: item, workflow}) {
     if (!puppet) return;
     const activity = await chooseCurse(item, userId);
     if (!activity) return;
-    await workflowUtils.completeActivityUse(activity, [puppet]);
+    if (!await workflowUtils.completeActivityUse(activity, [puppet])) return;
     await actorUtils.setReactionUsed(owner);
     const amplified = activity.identifier === 'amplify';
     if (amplified) {
@@ -36,7 +40,12 @@ async function fallenPuppet({document: item, workflow}) {
     const target = (await dialogUtils.selectTargetDialog(item.name, 'CHRISPREMADES.Macros.Legacy.BloodCurses.SelectTarget', targets, {userId}))?.result;
     if (!target) return;
     let bonusEffect;
-    if (amplified) [bonusEffect] = await effectUtils.createEffects(puppet.actor, [{name: item.name, img: item.img, system: {changes: ['mwak', 'rwak', 'msak', 'rsak'].map(key => ({key: 'system.bonuses.' + key + '.attack', type: 'add', value: String(hemocraftModifier(owner)), priority: 20}))}, flags: {dae: {specialDuration: ['1Attack']}}}]);
+    if (amplified) {
+        const bonus = String(hemocraftModifier(owner));
+        const changes = ['mwak', 'rwak', 'msak', 'rsak'].map(key => ({key: 'system.bonuses.' + key + '.attack', type: 'add', value: bonus, priority: 20}));
+        const effectData = {name: item.name, img: item.img, system: {changes}, flags: {dae: {specialDuration: ['1Attack']}}};
+        [bonusEffect] = await effectUtils.createEffects(puppet.actor, [effectData]);
+    }
     await workflowUtils.completeActivityUse(weapon.system.activities.find(entry => entry.type === 'attack'), [target], {userId: queryUtils.gmID()});
     if (bonusEffect) await documentUtils.deleteDocument(bonusEffect);
 }
@@ -66,18 +75,22 @@ async function exposure({document: item, ditem, targetToken, workflow}) {
     if (!targetToken?.actor || !ditem?.isHit) return;
     const owner = item.actor;
     const existing = documentUtils.getEffectByIdentifier(targetToken.actor, 'bloodCurseOfExposure', {sourceActor: owner});
-    if (existing) return exposeDamage(ditem, existing.flags['chris-premades']?.exposure?.types ?? [], existing.flags['chris-premades']?.exposure?.amplified);
+    if (existing) {
+        const exposure = existing.flags['chris-premades']?.exposure;
+        if (existing.active) exposeDamage(ditem, exposure?.types ?? [], exposure?.amplified);
+        return;
+    }
     if (!workflowUtils.isAttackType(workflow, 'attack') && workflow.item?.type !== 'spell') return;
-    if (targetToken.actor === owner || actorUtils.hasUsedReaction(owner)) return;
+    if (targetToken.actor === owner || actorUtils.hasUsedReaction(owner) || actorUtils.hasAntimagic(owner) || actorUtils.hasAntimagic(targetToken.actor)) return;
     const ownerToken = actorUtils.getFirstToken(owner);
     if (!ownerToken || !tokenUtils.isWithinDistance(ownerToken, targetToken, 30) || !tokenUtils.canSee(ownerToken, targetToken)) return;
     const types = exposureTypes(ditem);
     if (!types.length || !activityUtils.checkCosts(itemUtils.getActivityByIdentifier(item, 'curse'))) return;
     const activity = await chooseCurse(item, queryUtils.firstOwner(owner, true));
     if (!activity) return;
+    if (!await workflowUtils.completeActivityUse(activity, [targetToken])) return;
     const amplified = activity.identifier === 'amplify';
     exposeDamage(ditem, types, amplified);
-    await workflowUtils.completeActivityUse(activity, [targetToken]);
     await actorUtils.setReactionUsed(owner);
     const effect = documentUtils.getEffectByIdentifier(targetToken.actor, 'bloodCurseOfExposure', {sourceActor: owner});
     if (effect) await documentUtils.setFlag(effect, 'chris-premades', 'exposure', {types, amplified});
@@ -135,7 +148,7 @@ async function howl({document: item, workflow}) {
 }
 export const bloodCurseOfTheFallenPuppet = {
     name: 'Blood Curse of the Fallen Puppet',
-    version: '2.1.11',
+    version: '2.1.12',
     rules: '2014',
     roll: [
         {

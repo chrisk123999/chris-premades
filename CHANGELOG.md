@@ -1,3 +1,55 @@
+# 2.1.12 Pre-Release:
+## Update Notes:
+- New Critical And Fumble Mode setting in Homebrew Options. Critical hits and fumbles roll an item from a chosen compendium.
+- New Spotlight Omnisearch: Summons setting in Game Mechanic Options.
+- New Healing Immunity Blocks Rest Recovery setting in Game Mechanic Options.
+- New Extinguish generic action (2024): drop prone to put out Burning.
+- Summons now have default token art from the system tokens, with variant art per summon form. Hands, Force Sculpture, Manifest Mind and Spectral Tentacle use JB2A art when it is installed.
+## Automated Class Features:
+- 2014 Cleric: Tempest Domain and Twilight Domain.
+## Automated Misc Features:
+- 2014 Piety: Heliod's Devotee, Iroas's Devotee, Karametra's Devotee, Nylea's Devotee, Nylea's Votary and Phenax's Devotee.
+- 2024 Vampire Transformation: Fanged Bite, Strigoi Bloodline, The Sanguine Curse, Inhuman Reflexes, Undead Resilience and Greater Sanguine Curse.
+- Dagger of Dragon Detection embedded macro sample item.
+## Automated Monster Features:
+- 2014: Adult Red Dragon, Azer, Balor, Basilisk, Bearded Devil, Blue Slaad, Boar, Bronze Dragon Wyrmling, Bugbear, Cockatrice, Crag Cat, Darkmantle, Death Slaad, Duergar, Duergar Mind Master, Flesh Golem, Gelatinous Cube, Gray Slaad, Green Slaad, Harpy, Hobgoblin, Hobgoblin Captain, Hobgoblin Warlord, Horned Devil, Knight, Kobold, Medusa, Mimic, Mummy, Otyugh, Red Slaad, Sahuagin, Shadow, Swarm of Rats, Troll, Vampire, Vampire Spawn, Werewolf, Wolf and Zombie.
+- 2024: Balor, Bearded Devil, Berserker, Blue Slaad, Boar, Bronze Dragon Wyrmling, Bugbear Warrior, Cockatrice, Darkmantle, Death Slaad, Fire Elemental, Flesh Golem, Gelatinous Cube, Goblin Boss, Goblin Warrior, Gray Slaad, Green Slaad, Harpy, Hobgoblin Warlord, Horned Devil, Knight, Kobold Warrior, Mimic, Mummy, Otyugh, Red Slaad, Sahuagin Warrior, Shadow, Swarm of Rats, Troll, Vampire, Vampire Spawn, Werewolf, Wolf and Zombie.
+## Generic Macros:
+- New `sunlightSensitivity`, `grappleOnHit`, `lifesteal`, `abilityDrain` and `movementBonusActivity` generics.
+- New `activityOnRest`, `activityOnEffectExpiry`, `timeTrigger`, `rerollSaveOnDamage`, `damageTurnStart` and `dieAtZeroHP` effect triggers.
+- New `failedByAmount`, `rollForActivity`, `effectImmunity`, `transform`, `suffocate`, `engulf`, `berserk`, `regeneration`, `gaze` and `spellTurning` generics.
+- `grapple`: maximum size and disadvantage on escape checks.
+- `reduceMaxHP`: parent effect option.
+- `grappleAttackAdvantage`: item identifier limit.
+- `damageBonusToOneRoll`: advantage, combat round, target status, grappled target and nearby ally requirements, plus always-ask and ask-without-status options.
+- `proneOnFail`: maximum size.
+- `preventDeath`: confirm toggle.
+- `useOnEvent`: turn events can target every creature within range.
+- `teleport`: Re-aim Out of Antimagic option.
+## Automation Improvements:
+- Animations have a Manual option to choose the animation files directly.
+- Animations fall back to free JB2A files without JB2A Patreon. True Strike, Burning Hands and Scorching Ray styles no longer need Patreon.
+- Antimagic Field: magical features, magic items and spell riders can't be used inside the field or against creatures inside it, and their costs are only spent on success.
+- Sangromancy Specialist regains a spent die when Fanged Bite restores hit points.
+- Duergar Resilience: advantage against spells and being charmed, paralyzed or poisoned is automatic.
+- Beast of the Land's Beast's Strike adds its charge damage and knocks a Large or smaller target prone. Beast of the Sea's Beast's Strike grapples with your spell save DC. Beast's Strike damage adds your Wisdom modifier instead of your proficiency bonus.
+## Bug Fixes:
+- Wall of Force and other walls animate without JB2A Patreon.
+- Dancing Sword refunds the dancing attack when the sword can't fly to its target.
+- Spiritual Weapon refunds the bonus action when no weapon is in reach of the target.
+- Projected Ward no longer offers to protect the wizard.
+- Eldritch Cannon checks command range before its template is placed.
+- `proneOnFail`, `pushOnFail` and `pullOnFail` on an attack activity only affect targets that were hit.
+- `preventDeath` damage type exclusions also read bonus and other-activity damage.
+- `useOnEvent` area targets are blocked by walls.
+- Strigoi Bloodline keeps other damage bonuses on Fanged Bite.
+- Critical And Fumble Mode uses a critical item only on the targets that were hit.
+- Eldritch Blast, Scorching Ray, Spellfire Flare, Darkbolt, Chromatic Orb's leap, extra unarmed strikes, Sudden Strike and the Pact of the Chain familiar attack show the attack roll dialog again, following each user's fast-forward settings.
+- Eldritch Smite (2014) spends a Pact Magic slot.
+- Smites: counterspelled or cancelled riders add no damage, 2014 smites discharge against targets in an Antimagic Field, and follow-up rolls no longer ask for a bonus action.
+- `grapple` adds its Bonus formula to the Athletics total.
+- Superiority Dice (2024) uses the Player's Handbook identifier `combat-superiority`, so Battle Master features from the Player's Handbook pick up their automations.
+
 # 2.1.11 Pre-Release:
 ## Update Notes:
 - New Firearms setting in Game Mechanic Options. First Party: firearm weapon type, proficiency, Burst Fire and DMG/Exandria firearms. Third Party: Grim Hollow firearms and properties.

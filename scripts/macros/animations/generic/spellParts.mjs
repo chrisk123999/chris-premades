@@ -1,12 +1,4 @@
 import {animationUtils, constants, distanceUtils} from '../../../proxy.mjs';
-/**
- * The first Sequencer database entry that exists, so Patreon-only assets fall back to free ones.
- * @param {...string} files Database paths, best first.
- * @returns {string|undefined}
- */
-export function pickFile(...files) {
-    return files.find(file => Sequencer.Database.entryExists(file));
-}
 const fallbackColors = {
     dark_purple: 'purple',
     dark_red: 'red',
@@ -204,6 +196,7 @@ export function makePreset(generic, name, defaults, {sound} = {}) {
         sound,
         macros: generic.macros,
         inputs: generic.inputs,
+        manual: generic.manual,
         requirements: generic.requirements,
         category: 'spell',
         get config() {

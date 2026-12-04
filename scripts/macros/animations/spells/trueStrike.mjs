@@ -1,24 +1,24 @@
 import {animationUtils} from '../../../proxy.mjs';
-async function playDetailed(sourceToken, targetToken, missed, strike) {
+async function attack(sourceToken, targetToken, {missed, strike} = {}) {
     const strikeDuration = missed ? 3000 : 6000;
     /* eslint-disable indent */
     await new Sequence()
         .effect()
-            .file('jb2a.ward.star.yellow.02')
+            .file(animationUtils.pickFile('jb2a.ward.star.yellow.02', 'jb2a.ward.star.yellow'))
             .atLocation(sourceToken)
             .scale(0.25)
             .duration(3000)
             .fadeIn(1000)
             .fadeOut(500)
         .effect()
-            .file('jb2a.ward.star.yellow.02')
+            .file(animationUtils.pickFile('jb2a.ward.star.yellow.02', 'jb2a.ward.star.yellow'))
             .atLocation(sourceToken)
             .scale(0.25)
             .fadeIn(500)
             .fadeOut(500)
             .duration(1000)
         .effect()
-            .file('jb2a.particles.outward.orange.01.03')
+            .file(animationUtils.pickFile('jb2a.particles.outward.orange.01.03', 'jb2a.particles.outward.greenyellow.01'))
             .scaleIn(0.25, 500, {ease: 'easeOutQuint'})
             .size(2, {gridUnits: true})
             .fadeIn(500)
@@ -26,11 +26,11 @@ async function playDetailed(sourceToken, targetToken, missed, strike) {
             .duration(3500)
             .fadeOut(2500)
         .effect()
-            .file('jb2a.extras.tmfx.border.circle.outpulse.01.fast')
+            .file(animationUtils.pickFile('jb2a.extras.tmfx.border.circle.outpulse.01.fast', 'jb2a.extras.tmfx.border.circle.outpulse.01.normal'))
             .atLocation(sourceToken)
             .size(1.5, {gridUnits: true})
         .effect()
-            .file('jb2a.glint.blue.few.0')
+            .file(animationUtils.pickFile('jb2a.glint.blue.few.0', 'jb2a.glint.yellow.few'))
             .attachTo(sourceToken)
             .scaleToObject(1.75)
             .duration(strikeDuration)
@@ -44,7 +44,7 @@ async function playDetailed(sourceToken, targetToken, missed, strike) {
             .zIndex(1)
             .scaleToObject(2)
         .effect()
-            .file('jb2a.token_border.circle.spinning.orange.001')
+            .file(animationUtils.pickFile('jb2a.token_border.circle.spinning.orange.001', 'jb2a.token_border.circle.spinning.blue'))
             .attachTo(sourceToken)
             .fadeIn(700)
             .scaleToObject(2)
@@ -54,7 +54,7 @@ async function playDetailed(sourceToken, targetToken, missed, strike) {
             .duration(strikeDuration)
         .wait(1000)
         .effect()
-            .file('jb2a.impact.002.yellow')
+            .file(animationUtils.pickFile('jb2a.impact.002.yellow', 'jb2a.impact.002.blue'))
             .atLocation(sourceToken)
             .scaleToObject(2)
             .delay(1250)
@@ -74,7 +74,7 @@ async function playDetailed(sourceToken, targetToken, missed, strike) {
             .zIndex(1)
             .playIf(!missed)
         .effect()
-            .file('jb2a.extras.tmfx.border.circle.outpulse.01.fast')
+            .file(animationUtils.pickFile('jb2a.extras.tmfx.border.circle.outpulse.01.fast', 'jb2a.extras.tmfx.border.circle.outpulse.01.normal'))
             .atLocation(sourceToken)
             .anchor({x: 0.25})
             .rotateTowards(targetToken)
@@ -83,7 +83,7 @@ async function playDetailed(sourceToken, targetToken, missed, strike) {
             .scaleToObject()
             .playIf(!missed)
         .effect()
-            .file('jb2a.extras.tmfx.border.circle.outpulse.01.fast')
+            .file(animationUtils.pickFile('jb2a.extras.tmfx.border.circle.outpulse.01.fast', 'jb2a.extras.tmfx.border.circle.outpulse.01.normal'))
             .atLocation(sourceToken)
             .rotateTowards(targetToken)
             .anchor({x: -0.25})
@@ -93,7 +93,7 @@ async function playDetailed(sourceToken, targetToken, missed, strike) {
             .delay(25)
             .playIf(!missed)
         .effect()
-            .file('jb2a.extras.tmfx.border.circle.outpulse.01.fast')
+            .file(animationUtils.pickFile('jb2a.extras.tmfx.border.circle.outpulse.01.fast', 'jb2a.extras.tmfx.border.circle.outpulse.01.normal'))
             .atLocation(sourceToken)
             .anchor({x: -1.25})
             .rotateTowards(targetToken)
@@ -122,7 +122,7 @@ async function playDetailed(sourceToken, targetToken, missed, strike) {
             .zIndex(1)
             .playIf(!missed)
         .effect()
-            .file('jb2a.impact.yellow.2')
+            .file(animationUtils.pickFile('jb2a.impact.yellow.2', 'jb2a.impact.yellow'))
             .atLocation(targetToken)
             .scaleToObject(3)
             .zIndex(2)
@@ -138,7 +138,7 @@ async function playDetailed(sourceToken, targetToken, missed, strike) {
             .zIndex(0)
             .playIf(!missed)
         .effect()
-            .file('jb2a.particles.outward.orange.01.03')
+            .file(animationUtils.pickFile('jb2a.particles.outward.orange.01.03', 'jb2a.particles.outward.greenyellow.01'))
             .scaleIn(0.25, 500, {ease: 'easeOutQuint'})
             .fadeIn(250)
             .rotateTowards(sourceToken)
@@ -149,26 +149,13 @@ async function playDetailed(sourceToken, targetToken, missed, strike) {
             .duration(2000)
             .playIf(!missed)
         .effect()
-            .file('jb2a.glint.blue.many.0')
+            .file(animationUtils.pickFile('jb2a.glint.blue.many.0', 'jb2a.glint.yellow.many'))
             .attachTo(targetToken)
             .randomRotation()
             .scaleToObject(0.75)
             .fadeIn(1000)
             .fadeOut(1000)
             .playIf(!missed)
-        .play();
-    /* eslint-enable indent */
-}
-async function attack(sourceToken, targetToken, {missed, strike} = {}) {
-    if (animationUtils.jb2aCheck() === 'patreon') return playDetailed(sourceToken, targetToken, missed, strike);
-    await strike?.();
-    if (missed) return;
-    /* eslint-disable indent */
-    new Sequence()
-        .effect()
-            .file('jb2a.divine_smite.target.blueyellow')
-            .atLocation(targetToken)
-            .scaleToObject(2)
         .play();
     /* eslint-enable indent */
 }

@@ -1,5 +1,4 @@
 import {animationUtils, documentUtils} from '../../../proxy.mjs';
-import {pickFile} from '../generic/spellParts.mjs';
 const centers = [
     {x: 0.1, y: -0.4, start: 1500},
     {x: -0.4, y: 0.3, start: 500},
@@ -59,7 +58,7 @@ async function play(sourceToken, targetToken, {killed} = {}) {
     const tier = animationUtils.jb2aCheck();
     if (!sourceToken || !targetToken || !tier) return;
     const isPatreon = tier === 'patreon';
-    const circle = pickFile('jb2a.magic_signs.circle.02.transmutation.loop.dark_green', 'jb2a.magic_signs.circle.02.transmutation.loop.dark_yellow');
+    const circle = animationUtils.pickFile('jb2a.magic_signs.circle.02.transmutation.loop.dark_green', 'jb2a.magic_signs.circle.02.transmutation.loop.dark_yellow');
     /* eslint-disable indent */
     const sequence = new Sequence()
         .effect()

@@ -124,7 +124,7 @@ async function ownerBonus(activity, actor, workflow, config) {
     if (!DamageBonus.CheckCost(bonus)) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(activity.item), 'Not enough uses or resources.');
     return bonus;
 }
-async function damage({document: activity, actor, workflow}) {
+async function damage({document: activity, actor, token, workflow}) {
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'attackRider', configKeys);
     if (config.tag || !applies(activity, actor, workflow, config)) return;
     if (config.ownsTag) return await ownerBonus(activity, actor, workflow, config);
@@ -134,10 +134,16 @@ async function damage({document: activity, actor, workflow}) {
     const type = config.matchDamageType ? undefined : config.bonusDamageType || (CONFIG.DND5E.damageTypes[flagType] ? flagType : getCastDamageType(activity.item));
     const bonus = new DamageBonus(activity, {formula, type, optional: !config.automatic})
         .withOnUse(async ({workflow, bonus}) => {
-            addRiders(workflow, [bonus.document.uuid]);
-            if (config.oncePerTurn && !config.riderPick) await stamp(activity);
             const scaling = Object.fromEntries(workflowUtils.getWorkflowProperty(workflow, 'attackRiderScaling') ?? []);
             workflowUtils.setWorkflowProperty(workflow, 'attackRiderScaling', Object.entries({...scaling, [bonus.document.uuid]: bonus.scalingIncrease}));
+            if (activity.item.type === 'spell') {
+                const cast = await castRider(activity, token, workflow);
+                if (riderFailed(cast?.riderWorkflow)) return false;
+                if (!castRiders.has(workflow)) castRiders.set(workflow, new Map());
+                castRiders.get(workflow).set(activity.uuid, cast);
+            }
+            addRiders(workflow, [bonus.document.uuid]);
+            if (config.oncePerTurn && !config.riderPick) await stamp(activity);
         });
     if (config.useActivityCosts) {
         bonus.withDefaultCosts();
@@ -148,13 +154,23 @@ async function damage({document: activity, actor, workflow}) {
     }
     return bonus;
 }
+const castRiders = new WeakMap();
+function riderFailed(riderWorkflow) {
+    return !riderWorkflow || riderWorkflow.aborted || ['aborted', 'cancelled'].includes(riderWorkflow.outcome);
+}
 async function rider({document: activity, actor, token, workflow}) {
     if (!workflowUtils.getWorkflowProperty(workflow, 'attackRiders')?.includes(activity.uuid)) return;
+    const cast = castRiders.get(workflow)?.get(activity.uuid) ?? await castRider(activity, token, workflow);
+    if (riderFailed(cast?.riderWorkflow)) return;
+    await automationUtils.calledEvent('attackRiderUsed', actor, {canOverlap: true, data: {activity, riderWorkflow: cast.riderWorkflow, targets: cast.targets, workflow}});
+}
+async function castRider(activity, token, workflow) {
     const selfOnly = activity.range.units === 'self' && !automationUtils.getGenericConfigValue(activity, 'chris-premades', 'attackRider', 'selfAsTouch');
     const hitTargets = workflow.hitTargets.documents;
     let targets = selfOnly ? (token ? [token] : []) : withNearby(hitTargets, automationUtils.getGenericConfigValue(activity, 'chris-premades', 'attackRider', 'riderNearbyRange'));
     const viewer = actorUtils.getFirstToken(activity.actor);
     if (activity.midiProperties?.targetMustBeSeen && viewer) targets = targets.filter(target => tokenUtils.canSee(viewer, target));
+    if (documentUtils.isMagical(activity)) targets = targets.filter(target => !actorUtils.hasAntimagic(target.actor));
     if (!selfOnly && automationUtils.getGenericConfigValue(activity, 'chris-premades', 'attackRider', 'riderPick')) {
         const selection = await dialogUtils.selectTargetDialog(activity.name, 'CHRISPREMADES.Macros.Generic.AttackRider.RiderPickPrompt', targets, {skipDeadAndUnconscious: false, userId: queryUtils.firstOwner(activity.actor, true)});
         if (!selection?.result) return;
@@ -165,7 +181,7 @@ async function rider({document: activity, actor, token, workflow}) {
     const options = {config: {scaling}};
     if (workflowUtils.getWorkflowProperty(workflow, 'maximizeDamage')) options.options = {workflowOptions: {cat: {maximizeDamage: true}}};
     if (activity.item.system.linkedActivity) options.config.cause = {activity: activity.item.getFlag('dnd5e', 'cachedFor'), resources: true};
-    else if (scaling && activity.isSpell) options.atLevel = activity.item.system.level + scaling;
+    else if (activity.isSpell) options.atLevel = activity.item.system.level + scaling;
     playRiderAnimation(activity, 'attackRider', hitTargets, workflow.token?.document);
     const matchType = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'attackRider', 'matchDamageType') ? workflowUtils.getDamageTypes(workflow.damageRolls ?? []).first() : undefined;
     let riderWorkflow;
@@ -174,12 +190,12 @@ async function rider({document: activity, actor, token, workflow}) {
         activityData.damage.parts.forEach(part => part.types = [matchType]);
         riderWorkflow = await workflowUtils.syntheticActivityDataRoll(activityData, activity.item, targets, options);
     } else riderWorkflow = await workflowUtils.completeActivityUse(activity, targets, options);
-    if (!riderWorkflow) return;
+    if (riderFailed(riderWorkflow)) return {riderWorkflow, targets};
     if (scaling) {
         const created = targets.flatMap(target => target.actor ? actorUtils.getEffects(target.actor).filter(effect => !effect.flags.dnd5e?.scaling && effectUtils.getOriginActivitySync(effect)?.uuid === activity.uuid) : []);
         await Promise.all(created.map(effect => documentUtils.setFlag(effect, 'dnd5e', 'scaling', scaling)));
     }
-    await automationUtils.calledEvent('attackRiderUsed', actor, {canOverlap: true, data: {activity, riderWorkflow, targets, workflow}});
+    return {riderWorkflow, targets};
 }
 async function maximized({workflow}) {
     if (!workflow.damageRolls?.length || !workflowUtils.getWorkflowProperty(workflow, 'maximizeDamage')) return;
@@ -188,7 +204,7 @@ async function maximized({workflow}) {
 async function summonDamage({document: activity, workflow}) {
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'attackRider', configKeys);
     if (!isOwnedSummon(activity, workflow, config)) return;
-    return (await damage({document: activity, actor: activity.actor, workflow}))?.withDefaultRequest();
+    return (await damage({document: activity, actor: activity.actor, token: actorUtils.getFirstToken(activity.actor), workflow}))?.withDefaultRequest();
 }
 async function summonRider({document: activity, workflow}) {
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'attackRider', configKeys);
@@ -202,7 +218,7 @@ async function summonRider({document: activity, workflow}) {
  */
 export const attackRider = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.12',
     category: 'damage',
     generic: true,
     documents: ['activity'],

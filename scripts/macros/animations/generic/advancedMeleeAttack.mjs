@@ -1,5 +1,4 @@
 import {animationUtils, constants, distanceUtils, itemUtils} from '../../../proxy.mjs';
-import {pickFile} from './spellParts.mjs';
 const groupedWeapons = {
     'melee_attack.01': ['butterflysword', 'chakram', 'magic_sword', 'shortsword', 'sickle'],
     'melee_attack.02': ['battleaxe', 'bone', 'hammer', 'handaxe', 'mace', 'warhammer', 'wrench', 'pan'],
@@ -93,10 +92,8 @@ async function attack(sourceToken, targetTokens, {soundMelee, soundRanged, enabl
     } else {
         dbPath = dbPath + '.01';
     }
-    if (!Sequencer.Database.entryExists(dbPath)) {
-        const basePath = 'jb2a.' + weaponGroup + '.' + baseWeapon;
-        dbPath = pickFile(basePath + '.01', basePath + '.yellow.01', basePath + '.01.orange', 'jb2a.melee_attack.01.shortsword.01');
-    }
+    const basePath = 'jb2a.' + weaponGroup + '.' + baseWeapon;
+    dbPath = animationUtils.pickFile(dbPath, basePath + '.01', basePath + '.yellow.01', basePath + '.01.orange', 'jb2a.melee_attack.01.shortsword.01');
     const entries = Sequencer.Database.getEntry(dbPath);
     const entriesLength = entries.length;
     let enableTrail = trailColor !== 'none';
@@ -177,8 +174,8 @@ async function attack(sourceToken, targetTokens, {soundMelee, soundRanged, enabl
     } else {
         calculatedThrowFile = 'jb2a.dagger.throw.01.white';
     }
-    calculatedThrowFile = pickFile(calculatedThrowFile, 'jb2a.dagger.throw.01.white');
-    const bloodFile = pickFile('jb2a.liquid.splash_side.red', 'jb2a.liquid.splash_side02.red');
+    calculatedThrowFile = animationUtils.pickFile(calculatedThrowFile, 'jb2a.dagger.throw.01.white');
+    const bloodFile = animationUtils.pickFile('jb2a.liquid.splash_side.red', 'jb2a.liquid.splash_side02.red');
     const gridSize = sourceToken.parent.grid.size;
     async function meleeAttack(targetToken, randMelee, randTrail, impact, isMirrored, targetScale) {
         const amplitude = Sequencer.Helpers.random_float_between(0.0, 0.2);
@@ -359,6 +356,7 @@ export const advancedMeleeAttack = {
         attack
     },
     inputs: ['sourceToken', 'targetTokens', 'options'],
+    manual: ['beam', 'hit'],
     requirements: ['JB2A_DnD5e'],
     category: 'generic',
     get config() {

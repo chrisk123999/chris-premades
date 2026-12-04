@@ -22,7 +22,7 @@ export {attackBonus, checkBonus, saveBonus, skillBonus, toolBonus} from './gener
 /*         CONDITIONS         */
 /*============================*/
 export {choiceRemoveCondition, conditionGainedChoiceRemoveCondition, turnEndChoiceRemoveCondition, turnStartChoiceRemoveCondition} from './generic/choiceRemoveCondition.mjs';
-export {grapple} from './generic/grapple.mjs';
+export {grapple, grappleOnHit} from './generic/grapple.mjs';
 export {proneOnFail} from './generic/proneOnFail.mjs';
 export {proneOnHit} from './generic/proneOnHit.mjs';
 
@@ -43,13 +43,20 @@ export {selfDamage} from './generic/selfDamage.mjs';
 /*============================*/
 /*         MECHANICS          */
 /*============================*/
+export {abilityDrain} from './generic/abilityDrain.mjs';
 export {banish} from './generic/banish.mjs';
+export {berserk} from './generic/berserk.mjs';
 export {breathing} from './generic/breathing.mjs';
 export {conditionAutoSave} from './generic/conditionAutoSave.mjs';
+export {effectImmunity, effectImmunityEffect} from './generic/effectImmunity.mjs';
+export {activityOnEffectExpiry, activityOnRest, damageTurnStart, damageTurnStartEffect, dieAtZeroHP, rerollSaveOnDamage, timeTrigger} from './generic/effectTriggers.mjs';
 export {endIfUnaffected} from './generic/endIfUnaffected.mjs';
+export {engulf, engulfEscape} from './generic/engulf.mjs';
 export {environment, environmentEffect} from './generic/environment.mjs';
+export {failedByAmount} from './generic/failedByAmount.mjs';
 export {featAbility} from './generic/featAbility.mjs';
 export {firearm} from './generic/firearm.mjs';
+export {gaze, gazeEffect} from './generic/gaze.mjs';
 export {grappleAttackAdvantage} from './generic/grappleAttackAdvantage.mjs';
 export {grappleSizeBonus} from './generic/grappleSizeBonus.mjs';
 export {hide} from './generic/hide.mjs';
@@ -57,14 +64,21 @@ export {ignoreCover} from './generic/ignoreCover.mjs';
 export {immuneAutoSucceed} from './generic/immuneAutoSucceed.mjs';
 export {inheritCastLevel} from './generic/inheritCastLevel.mjs';
 export {languageChoice} from './generic/languageChoice.mjs';
+export {lifesteal} from './generic/lifesteal.mjs';
+export {movementBonusActivity} from './generic/movementBonusActivity.mjs';
 export {moveTargets} from './generic/moveTargets.mjs';
 export {packTactics} from './generic/packTactics.mjs';
 export {preventDeath} from './generic/preventDeath.mjs';
 export {proficiencyChoice} from './generic/proficiencyChoice.mjs';
 export {reduceMaxHP} from './generic/reduceMaxHP.mjs';
+export {regeneration} from './generic/regeneration.mjs';
 export {requireTools} from './generic/requireTools.mjs';
 export {rolledDuration} from './generic/rolledDuration.mjs';
+export {rollForActivity} from './generic/rollForActivity.mjs';
 export {saveToEndWhenFar} from './generic/saveToEndWhenFar.mjs';
+export {spellTurning} from './generic/spellTurning.mjs';
+export {suffocate} from './generic/suffocate.mjs';
+export {transform} from './generic/transform.mjs';
 export {unhideActivities} from './generic/unhideActivities.mjs';
 export {willingFail} from './generic/willingFail.mjs';
 
@@ -84,6 +98,7 @@ export {contestedCheck} from './generic/contestedCheck.mjs';
 export {contextAdvantage} from './generic/contextAdvantage.mjs';
 export {heroicInspiration} from './generic/heroicInspiration.mjs';
 export {checkModifier, saveModifier, skillModifier, toolModifier} from './generic/rollModifier.mjs';
+export {sunlightSensitivity} from './generic/sunlightSensitivity.mjs';
 
 /*============================*/
 /*          SUMMONS           */

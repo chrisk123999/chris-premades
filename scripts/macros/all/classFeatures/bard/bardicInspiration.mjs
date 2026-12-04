@@ -57,24 +57,15 @@ export const bardicInspiration = {
             type: 'formula',
             label: 'CHRISPREMADES.Config.Formula',
             category: 'behavior'
-        },
-        classIdentifier: {
-            default: 'bard',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'behavior'
         }
     },
     scales: [
         {
+            itemKey: 'class:bard',
             identifier: 'inspiration',
-            classIdentifier: 'bard',
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'inspiration',
                     type: 'dice',
                     scale: {
@@ -84,8 +75,7 @@ export const bardicInspiration = {
                         15: {number: 1, faces: 12}
                     }
                 },
-                value: {},
-                title: 'Bardic Inspiration'
+                name: 'Bardic Inspiration'
             }
         }
     ]

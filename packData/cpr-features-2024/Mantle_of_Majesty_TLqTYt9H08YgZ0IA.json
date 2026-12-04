@@ -288,7 +288,7 @@
         "consumption": {
           "scaling": {
             "allowed": true,
-            "max": "7"
+            "max": "9"
           },
           "targets": [
             {
@@ -326,15 +326,7 @@
         "effects": [],
         "flags": {
           "cat": {
-            "macros": {
-              "roll": [
-                {
-                  "source": "chris-premades",
-                  "rules": "2024",
-                  "identifier": "mantleOfMajestyRecover"
-                }
-              ]
-            }
+            "hidden": true
           }
         },
         "range": {
@@ -509,10 +501,27 @@
   },
   "flags": {
     "cat": {
-      "genericConfig": {},
+      "genericConfig": {
+        "chris-premades": {
+          "restoreUses": {
+            "restoreActivity": "addSpSpSlToReUs2",
+            "requireEmpty": true,
+            "offerRestore": true
+          }
+        }
+      },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.1.12"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "identifier": "restoreUses",
+            "rules": "all"
+          }
+        ]
       }
     }
   },
@@ -521,7 +530,7 @@
   "_stats": {
     "coreVersion": "14.369",
     "systemId": "dnd5e",
-    "systemVersion": "6.0.6"
+    "systemVersion": "6.1.1"
   },
   "_id": "TLqTYt9H08YgZ0IA",
   "_key": "!items!TLqTYt9H08YgZ0IA"

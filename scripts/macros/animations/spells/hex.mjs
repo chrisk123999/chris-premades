@@ -1,12 +1,11 @@
 import {animationUtils} from '../../../proxy.mjs';
-import {pickFile} from '../generic/spellParts.mjs';
 // Rising particles and a watching eye over the target, shared by the curse and its damage.
 function addCurse(sequence, targetToken) {
     const hasAse = animationUtils.aseCheck();
     /* eslint-disable indent */
     sequence
         .effect()
-            .file(pickFile('jb2a.particles.outward.purple.01.03', 'jb2a.particles.outward.blue.01.03'))
+            .file(animationUtils.pickFile('jb2a.particles.outward.purple.01.03', 'jb2a.particles.outward.blue.01.03', 'jb2a.particles.outward.greenyellow.01'))
             .attachTo(targetToken)
             .scale(0.15)
             .duration(1000)
@@ -40,7 +39,7 @@ async function play(sourceToken, targetToken) {
     /* eslint-disable indent */
     await sequence
         .effect()
-            .file(pickFile('jb2a.ward.rune.dark_purple.01', 'jb2a.ward.rune.purple.01'))
+            .file(animationUtils.pickFile('jb2a.ward.rune.dark_purple.01', 'jb2a.ward.rune.purple.01', 'jb2a.ward.rune.yellow'))
             .attachTo(targetToken)
             .scaleToObject(1.85)
             .fadeOut(3000)

@@ -208,9 +208,9 @@
         "name": "Brand",
         "sort": 1,
         "activation": {
-          "type": "bonus",
+          "type": "special",
           "value": null,
-          "override": false,
+          "override": true,
           "condition": ""
         },
         "consumption": {
@@ -364,7 +364,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11",
+        "version": "2.1.12",
         "aliases": [
           "shining-smite"
         ]

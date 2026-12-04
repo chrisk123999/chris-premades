@@ -100,7 +100,10 @@
           "autoTargetType": "any",
           "autoTargetAction": "default"
         },
-        "flags": {}
+        "flags": {},
+        "visibility": {
+          "requireMagic": true
+        }
       },
       "G71dBg8S5V92uylg": {
         "_id": "G71dBg8S5V92uylg",
@@ -223,6 +226,9 @@
             "bonus": ""
           },
           "includeBase": true
+        },
+        "visibility": {
+          "requireMagic": true
         }
       },
       "vkZnnSk8QV3xi8zU": {
@@ -310,6 +316,9 @@
             "bonus": ""
           },
           "includeBase": true
+        },
+        "visibility": {
+          "requireMagic": true
         }
       }
     },
@@ -318,7 +327,9 @@
       "subtype": ""
     },
     "requirements": "",
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "prerequisites": {
       "level": null,
       "repeatable": false
@@ -425,7 +436,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.1.12"
       }
     }
   },

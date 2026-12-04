@@ -142,6 +142,7 @@ export const castBurst = {
         create: playOnEffect(play)
     },
     inputs: ['sourceToken', 'targetToken', 'options'],
+    manual: ['cast', 'hit'],
     requirements: ['JB2A_DnD5e'],
     category: 'generic',
     get config() {

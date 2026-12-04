@@ -162,9 +162,9 @@
         "_id": "Hs4NdRy8CaUfJ1oP",
         "sort": 1,
         "activation": {
-          "type": "bonus",
-          "value": 1,
-          "override": false
+          "type": "special",
+          "value": null,
+          "override": true
         },
         "consumption": {
           "scaling": {
@@ -424,7 +424,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       }
     }
   },

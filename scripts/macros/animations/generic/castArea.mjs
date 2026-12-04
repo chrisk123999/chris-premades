@@ -162,6 +162,7 @@ export const castArea = {
         delete: endPersist('castArea')
     },
     inputs: ['sourceToken', 'region', 'options'],
+    manual: ['cast', 'area', 'hit', 'fill'],
     requirements: ['JB2A_DnD5e'],
     category: 'generic',
     get config() {

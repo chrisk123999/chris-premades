@@ -1,6 +1,6 @@
-import {automationUtils, documentUtils, effectUtils, genericUtils, itemUtils, rollUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, automationUtils, documentUtils, effectUtils, genericUtils, itemUtils, rollUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
 function applies(workflow) {
-    return workflow.targets.count === 1 && workflow.item.type === 'weapon' && workflowUtils.isAttackType(workflow, 'rangedAttack');
+    return workflow.targets.count === 1 && !actorUtils.hasAntimagic(workflow.targets.documents[0].actor) && workflow.item.type === 'weapon' && workflowUtils.isAttackType(workflow, 'rangedAttack');
 }
 function prime({workflow}) {
     if (applies(workflow)) genericUtils.setProperty(workflow, 'workflowOptions.autoRollDamage', 'always');
@@ -27,7 +27,7 @@ async function burst({document: effect, workflow}) {
 }
 export const lightningArrow = {
     name: 'Lightning Arrow',
-    version: '2.1.9',
+    version: '2.1.12',
     rules: 'all',
     roll: [
         {pass: 'actorPreItemRoll', macro: prime, priority: 50},

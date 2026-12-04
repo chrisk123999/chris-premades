@@ -85,7 +85,7 @@
           "level": {},
           "requireAttunement": false,
           "requireIdentification": false,
-          "requireMagic": false
+          "requireMagic": true
         },
         "roll": {
           "prompt": false,
@@ -199,7 +199,9 @@
       "level": 10,
       "repeatable": false
     },
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "requirements": "",
     "type": {
       "value": "class",
@@ -210,7 +212,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.3"
+        "version": "2.1.12"
       }
     }
   },

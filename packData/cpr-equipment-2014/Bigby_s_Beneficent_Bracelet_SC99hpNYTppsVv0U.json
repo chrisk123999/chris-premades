@@ -634,7 +634,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.1.12"
       },
       "macros": {
         "move": [
@@ -673,7 +673,8 @@
                     "mode": "literal"
                   }
                 ],
-                "label": "DND5E.SizeLarge"
+                "label": "DND5E.SizeLarge",
+                "tokenImg": "jb2a.wall_of_force.horizontal.blue"
               },
               {
                 "profile": "forceSculptureMx",
@@ -691,7 +692,8 @@
                     "mode": "literal"
                   }
                 ],
-                "label": "DND5E.SizeMedium"
+                "label": "DND5E.SizeMedium",
+                "tokenImg": "jb2a.wall_of_force.horizontal.blue"
               },
               {
                 "profile": "forceSculptureSx",
@@ -709,7 +711,8 @@
                     "mode": "literal"
                   }
                 ],
-                "label": "DND5E.SizeSmall"
+                "label": "DND5E.SizeSmall",
+                "tokenImg": "jb2a.wall_of_force.horizontal.blue"
               },
               {
                 "profile": "forceSculptureTx",
@@ -727,7 +730,8 @@
                     "mode": "literal"
                   }
                 ],
-                "label": "DND5E.SizeTiny"
+                "label": "DND5E.SizeTiny",
+                "tokenImg": "jb2a.wall_of_force.horizontal.blue"
               }
             ],
             "pick": "one"

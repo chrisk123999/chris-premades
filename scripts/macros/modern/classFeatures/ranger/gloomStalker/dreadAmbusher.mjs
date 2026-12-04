@@ -46,7 +46,7 @@ async function suddenStrike(workflow, stalkersFlurry) {
     if (!candidates.length) return Logging.addMacroWarning('chris-premades', 'dread-ambusher', 'CHRISPREMADES.Macros.Modern.StalkersFlurry.NoTargets', {notify: 'info'});
     const selection = await dialogUtils.selectTargetDialog(_loc('CHRISPREMADES.Macros.Modern.StalkersFlurry.SuddenStrike'), _loc('DND5E.Target'), candidates, {buttons: 'yesNo'});
     if (!selection?.result) return;
-    await workflowUtils.completeItemUse(workflow.item, [selection.result], {fast: true});
+    await workflowUtils.completeItemUse(workflow.item, [selection.result]);
 }
 async function massFear(workflow, stalkersFlurry) {
     const activity = itemUtils.getActivityByIdentifier(stalkersFlurry, 'stalkers-flurry-mass-fear');
@@ -62,7 +62,7 @@ async function massFear(workflow, stalkersFlurry) {
 }
 export const dreadAmbusher = {
     name: 'Dread Ambusher',
-    version: '2.1.8',
+    version: '2.1.12',
     rules: '2024',
     roll: [
         {

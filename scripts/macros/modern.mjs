@@ -309,7 +309,8 @@ export {shieldGuardianBound as 'bound|shield-guardian', shieldGuardianProtection
 /*===============================*/
 /*        OTHER FEATURES         */
 /*===============================*/
-export {sangromancySpecialist as 'stage-3-boon-sangromancy-specialist'} from './modern/otherFeatures/sangromancySpecialist.mjs';
+export {sangromancySpecialist as 'stage-3-boon-sangromancy-specialist'} from './modern/otherFeatures/transformations/sangromancySpecialist.mjs';
+export {fangedBite as 'stage-1-boon-fanged-bite', strigoiBloodline as 'stage-1-boon-strigoi-bloodline', sanguineCurse as 'stage-1-flaw-the-sanguine-curse'} from './modern/otherFeatures/transformations/vampire.mjs';
 
 /*         Dark Bargain          */
 export {handOfDeath as 'hand-of-death', handOfDeathClingToLife, handOfDeathDeathKnell} from './modern/otherFeatures/darkBargain/handOfDeath.mjs';

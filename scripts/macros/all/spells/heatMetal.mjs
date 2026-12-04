@@ -1,4 +1,4 @@
-import {automationUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, queryUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, queryUtils, workflowUtils} from '../../../proxy.mjs';
 function getActivities(document) {
     return {
         damage: itemUtils.getActivityByIdentifier(document, 'heat-metal-damage'),
@@ -12,6 +12,7 @@ function playAnimation(document, workflow, targetToken, cast) {
     animation.macros.play(workflow.token.document, targetToken, {...options, cast: cast && options.cast});
 }
 async function heldCheck(document, targetToken, casterEffect, held) {
+    if (actorUtils.hasAntimagic(targetToken.actor)) return;
     let choice = 'unable';
     if (!casterEffect.flags['chris-premades'].heatMetal.unable) {
         choice = await dialogUtils.buttonDialog(document.name, _loc('CHRISPREMADES.Macros.All.HeatMetal.Drop'), [
@@ -80,7 +81,7 @@ async function pulse({document, workflow}) {
 }
 export const heatMetal = {
     name: 'Heat Metal',
-    version: '2.1.10',
+    version: '2.1.12',
     rules: 'all',
     roll: [
         {

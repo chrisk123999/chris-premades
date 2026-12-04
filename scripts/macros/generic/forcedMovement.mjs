@@ -34,7 +34,7 @@ async function finished({document: activity, macroClass: {identifier}, workflow}
     const {direction, targets} = variants[identifier];
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', identifier, configKeys);
     const size = CONFIG.DND5E.actorSizes[config.maxSize]?.numerical;
-    const tokens = workflow[targets].tokens.filter(t => t.actor && (size === undefined || actorUtils.getSize(t.actor) <= size));
+    const tokens = workflow[targets].tokens.filter(t => t.actor && (size === undefined || actorUtils.getSize(t.actor) <= size) && (targets !== 'failedSaves' || !workflow.activity?.attack || workflow.hitTargets.has(t.document)));
     if (!tokens.length) return;
     const maximum = (await rollUtils.rollDice(config.distance, {workflow}))?.total ?? 5;
     const animation = automationUtils.getResolvedAnimation(activity, 'animation', {source: 'chris-premades', identifier});
@@ -89,7 +89,7 @@ function buildConfig(animationIdentifier) {
 }
 const base = {
     rules: 'all',
-    version: '2.1.9',
+    version: '2.1.12',
     category: 'movement',
     generic: true,
     documents: ['activity'],
@@ -104,7 +104,8 @@ const base = {
 /**
  * Pushes targets away from the user or pulls them toward it once the roll finishes. There is one variant each for
  * pushing or pulling targets that failed the save, and for pushing or pulling targets that were hit. Each target slides
- * in a straight line as forced movement. Nothing happens when the activity is used without a token.
+ * in a straight line as forced movement. On an attack activity, the failed-save variants only move targets it hit.
+ * Nothing happens when the activity is used without a token.
  */
 export const pushOnFail = {...base, genericConfig: buildConfig()};
 export const pullOnFail = {...base, genericConfig: buildConfig('castBeam')};

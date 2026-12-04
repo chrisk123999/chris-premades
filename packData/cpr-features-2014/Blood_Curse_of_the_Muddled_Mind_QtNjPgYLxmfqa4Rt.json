@@ -101,7 +101,10 @@
           "autoTargetAction": "default",
           "targetMustBeSeen": true
         },
-        "flags": {}
+        "flags": {},
+        "visibility": {
+          "requireMagic": true
+        }
       },
       "HB8wwrTUriPFdjhY": {
         "_id": "HB8wwrTUriPFdjhY",
@@ -199,6 +202,9 @@
               }
             }
           }
+        },
+        "visibility": {
+          "requireMagic": true
         }
       }
     },
@@ -207,7 +213,9 @@
       "subtype": ""
     },
     "requirements": "",
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "prerequisites": {
       "level": null,
       "repeatable": false
@@ -312,7 +320,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.1.12"
       },
       "macros": {
         "roll": [

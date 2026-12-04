@@ -1,4 +1,4 @@
-import {automationUtils, distanceUtils, documentUtils, itemUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, automationUtils, distanceUtils, documentUtils, itemUtils, workflowUtils} from '../../../proxy.mjs';
 function lineTokens(sourceToken, targetToken) {
     const scene = sourceToken.parent;
     const halfWidth = distanceUtils.toPixels(scene, 2.5);
@@ -16,7 +16,7 @@ function lineTokens(sourceToken, targetToken) {
     });
 }
 async function bolt({document: item, workflow}) {
-    if (workflow.activity.identifier !== 'javelin-of-lightning-bolt' || !workflow.token || workflow.targets.count !== 1) return;
+    if (workflow.activity.identifier !== 'javelin-of-lightning-bolt' || !workflow.token || workflow.targets.count !== 1 || !itemUtils.getEquipmentState(item)) return;
     const target = workflow.targets.tokens[0]?.document;
     if (!target) return;
     const save = itemUtils.getActivityByIdentifier(item, 'javelin-of-lightning-save');
@@ -28,12 +28,12 @@ async function bolt({document: item, workflow}) {
     if (save && tokens.length) await workflowUtils.syntheticActivityRoll(save, tokens, {consumeResources: false});
 }
 async function damage({workflow}) {
-    if (!workflowUtils.getWorkflowProperty(workflow, 'javelinOfLightning') || !workflow.hitTargets.count) return;
+    if (!workflowUtils.getWorkflowProperty(workflow, 'javelinOfLightning') || !workflow.hitTargets.count || workflow.hitTargets.documents.some(token => actorUtils.hasAntimagic(token.actor))) return;
     await workflowUtils.bonusDamage(workflow, '4d6', {damageType: 'lightning'});
 }
 export const javelinOfLightning = {
     name: 'Javelin of Lightning',
-    version: '2.1.9',
+    version: '2.1.12',
     rules: 'all',
     roll: [
         {

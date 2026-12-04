@@ -1,6 +1,6 @@
 import {cpr} from '../../../module.mjs';
-import {constants, itemUtils} from '../../../proxy.mjs';
-import {addImpact, addShake, elementColors, partOption, pickFile} from './spellParts.mjs';
+import {animationUtils, constants, itemUtils} from '../../../proxy.mjs';
+import {addImpact, addShake, elementColors, partOption} from './spellParts.mjs';
 const meleeFiles = {
     battleaxe: ['jb2a.handaxe.melee.standard.white'],
     club: ['jb2a.club.melee.01.white'],
@@ -128,17 +128,28 @@ async function play(sourceToken, targetToken, {style = 'auto', weapon = 'auto', 
     const sequence = new Sequence();
     if (sound) sequence.sound().name(constants.soundName).file(sound);
     if (resolvedStyle === 'firearm' && misfire) {
-        sequence.effect().file(pickFile('jb2a.smoke.puff.side.grey', 'jb2a.smoke.puff.centered.grey')).atLocation(sourceToken).rotateTowards(targetToken).scaleToObject(1.5).zIndex(3);
+        sequence.effect().file(animationUtils.pickFile('jb2a.smoke.puff.side.grey', 'jb2a.smoke.puff.centered.grey')).atLocation(sourceToken).rotateTowards(targetToken).scaleToObject(1.5).zIndex(3);
         await sequence.play();
         return;
     }
-    if (resolvedStyle === 'firearm') sequence.effect().file(pickFile('jb2a.muzzle_flash.single.01.yellow')).atLocation(sourceToken).rotateTowards(targetToken).scaleToObject(1).spriteOffset({x: 0.5}, {gridUnits: true}).zIndex(3);
-    const file = resolvedStyle === 'melee' ? pickFile(...getMeleeFiles(weapon, item, damageType), ...meleeFiles.generic) : pickFile(...getProjectileFiles(projectile, item, resolvedStyle === 'thrown' ? undefined : ammunition, resolvedStyle), ...projectileFiles.dagger);
+    if (resolvedStyle === 'firearm') {
+        sequence.effect()
+            .file('jb2a.muzzle_flash.single.01.yellow')
+            .atLocation(sourceToken)
+            .rotateTowards(targetToken)
+            .scaleToObject(1)
+            .spriteOffset({x: 0.5}, {gridUnits: true})
+            .zIndex(3);
+    }
+    const files = resolvedStyle === 'melee'
+        ? [...getMeleeFiles(weapon, item, damageType), ...meleeFiles.generic]
+        : [...getProjectileFiles(projectile, item, resolvedStyle === 'thrown' ? undefined : ammunition, resolvedStyle), ...projectileFiles.dagger];
+    const file = animationUtils.pickFile(...files);
     const section = sequence.effect().file(file).atLocation(sourceToken).stretchTo(targetToken).missed(!landed).zIndex(2);
     if (tintColor) section.tint(tintColor);
     section.waitUntilFinished(resolvedStyle === 'melee' ? -800 : -400);
     if (impact && color && !['bludgeoning', 'piercing', 'slashing'].includes(damageType)) addImpact(sequence, targetToken, color, {scale: 0.8, playIf: landed});
-    if (resolvedStyle === 'firearm' && item?.system.properties?.has('explosive')) sequence.effect().file(pickFile('jb2a.explosion.01.orange')).atLocation(targetToken).scaleToObject(2.5).zIndex(3).playIf(landed);
+    if (resolvedStyle === 'firearm' && item?.system.properties?.has('explosive')) sequence.effect().file('jb2a.explosion.01.orange').atLocation(targetToken).scaleToObject(2.5).zIndex(3).playIf(landed);
     addShake(sequence, targetToken, {duration: 500, playIf: shake && landed});
     await sequence.play();
 }
@@ -148,6 +159,7 @@ export const weaponAttack = {
         play
     },
     inputs: ['sourceToken', 'targetToken', 'options'],
+    manual: ['beam', 'hit'],
     requirements: ['JB2A_DnD5e'],
     category: 'generic',
     get config() {

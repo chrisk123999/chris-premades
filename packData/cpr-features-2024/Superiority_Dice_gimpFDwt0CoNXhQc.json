@@ -232,7 +232,7 @@
         "otherActivityAsParentType": true
       }
     },
-    "identifier": "superiority-dice",
+    "identifier": "combat-superiority",
     "enchant": {},
     "advancement": {},
     "crewed": false
@@ -247,7 +247,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.1.12",
+        "aliases": [
+          "superiority-dice"
+        ]
       }
     }
   },

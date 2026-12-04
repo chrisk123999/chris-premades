@@ -2,24 +2,13 @@ export const favoredEnemy = {
     name: 'Favored Enemy',
     version: '2.0.0',
     rules: '2024',
-    config: {
-        classIdentifier: {
-            default: 'ranger',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'homebrew'
-        }
-    },
     scales: [
         {
+            itemKey: 'class:ranger',
             identifier: 'favored-enemy',
-            classIdentifier: 'ranger',
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'favored-enemy',
                     type: 'number',
                     scale: {
@@ -40,9 +29,7 @@ export const favoredEnemy = {
                         }
                     }
                 },
-                value: {},
-                title: 'Favored Enemy',
-                icon: null
+                name: 'Favored Enemy'
             }
         }
     ]

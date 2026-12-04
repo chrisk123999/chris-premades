@@ -1,5 +1,5 @@
 import {animationUtils, regionUtils} from '../../../proxy.mjs';
-import {addCast, casts, getPalette, partOption, persistName, pickFile} from './spellParts.mjs';
+import {addCast, casts, getPalette, partOption, persistName} from './spellParts.mjs';
 /**
  * Stretch a looping wall asset along every segment of a wall, persisting until the region is deleted.
  * @param {Sequence} sequence Sequence to add to.
@@ -11,8 +11,9 @@ import {addCast, casts, getPalette, partOption, persistName, pickFile} from './s
  * @param {number} [options.scale] Height of the strip as a multiple of its natural height.
  * @param {boolean} [options.belowTokens] Draw under tokens.
  * @param {number} [options.opacity] Effect opacity.
+ * @param {string} [options.tint] Hex color to tint the strip.
  */
-export function addStrips(sequence, region, path, file, {prefix, scale = 1, belowTokens = false, opacity = 1}) {
+export function addStrips(sequence, region, path, file, {prefix, scale = 1, belowTokens = false, opacity = 1, tint}) {
     const grid = region.parent.grid.size;
     regionUtils.pathSegments(path).forEach(([start, end]) => {
         const length = Math.hypot(end.x - start.x, end.y - start.y);
@@ -21,7 +22,7 @@ export function addStrips(sequence, region, path, file, {prefix, scale = 1, belo
         const ux = (end.x - start.x) / length;
         const uy = (end.y - start.y) / length;
         /* eslint-disable indent */
-        sequence
+        const effect = sequence
             .effect()
                 .name(persistName(prefix, region))
                 .file(file)
@@ -35,6 +36,7 @@ export function addStrips(sequence, region, path, file, {prefix, scale = 1, belo
                 .persist()
                 .tieToDocuments(region);
         /* eslint-enable indent */
+        if (tint) effect.tint(tint);
     });
 }
 /**
@@ -48,11 +50,12 @@ export function addStrips(sequence, region, path, file, {prefix, scale = 1, belo
  * @param {boolean} [options.belowTokens] Draw under tokens.
  * @param {number} [options.fadeIn] Fade-in time in milliseconds.
  * @param {number} [options.zIndex] Draw order among effects.
+ * @param {string} [options.tint] Hex color to tint the fill.
  */
-export function addFill(sequence, region, file, {prefix, opacity = 1, belowTokens = true, fadeIn = 1000, zIndex = 0}) {
+export function addFill(sequence, region, file, {prefix, opacity = 1, belowTokens = true, fadeIn = 1000, zIndex = 0, tint}) {
     const {x, y, width, height} = region.bounds;
     /* eslint-disable indent */
-    sequence
+    const effect = sequence
         .effect()
             .name(persistName(prefix, region))
             .file(file)
@@ -67,6 +70,7 @@ export function addFill(sequence, region, file, {prefix, opacity = 1, belowToken
             .persist()
             .tieToDocuments(region);
     /* eslint-enable indent */
+    if (tint) effect.tint(tint);
 }
 /**
  * Move a region's persisted fill to the region's current bounds.
@@ -192,12 +196,15 @@ const wallStyles = {
     wallOfSand: {
         castColor: 'orange',
         fills: ['jb2a.sleet_storm.01.yellow', 'jb2a.sleet_storm.yellow'],
-        fillOptions: {opacity: 0.9, belowTokens: false}
+        freeStrips: ['jb2a.wind_wall.300x100', 'jb2a.wind_wall.200x100', 'jb2a.wind_wall.100x100'],
+        freeTint: '#d6b47a',
+        fillOptions: {opacity: 0.9, belowTokens: false},
+        stripOptions: {scale: 12, opacity: 0.9}
     },
     wallOfWater: {
         castColor: 'blue',
-        strips: ['jb2a.energy_wall.01.25x05ft.01.loop.blue', 'jb2a.wall_of_force.horizontal.blue'],
-        domes: ['jb2a.energy_wall.01.circle.500x500.01.loop.blue'],
+        strips: ['jb2a.energy_wall.01.25x05ft.01.loop.blue', 'jb2a.wall_of_force.horizontal.blue', 'jb2a.wall_of_force.horizontal.grey'],
+        domes: ['jb2a.energy_wall.01.circle.500x500.01.loop.blue', 'jb2a.wall_of_force.sphere.grey'],
         stripOptions: {scale: 0.8}
     },
     wallOfSnow: {
@@ -208,14 +215,14 @@ const wallStyles = {
     },
     wallOfDeath: {
         castColor: 'dark_purple',
-        strips: ['jb2a.energy_wall.01.25x05ft.01.loop.purple', 'jb2a.wall_of_force.horizontal.purple'],
-        domes: ['jb2a.energy_wall.01.circle.500x500.01.loop.purple'],
+        strips: ['jb2a.energy_wall.01.25x05ft.01.loop.purple', 'jb2a.wall_of_force.horizontal.purple', 'jb2a.wall_of_force.horizontal.grey'],
+        domes: ['jb2a.energy_wall.01.circle.500x500.01.loop.purple', 'jb2a.wall_of_force.sphere.grey'],
         stripOptions: {scale: 0.8}
     },
     wallOfForce: {
         castColor: 'blue',
-        strips: ['jb2a.wall_of_force.horizontal.blue'],
-        domes: ['jb2a.wall_of_force.sphere.blue'],
+        strips: ['jb2a.wall_of_force.horizontal.blue', 'jb2a.wall_of_force.horizontal.grey'],
+        domes: ['jb2a.wall_of_force.sphere.blue', 'jb2a.wall_of_force.sphere.grey'],
         stripOptions: {scale: 0.5, opacity: 0.6}
     },
     wallOfLight: {
@@ -231,8 +238,8 @@ const wallStyles = {
     },
     wallOfIce: {
         castColor: 'blue',
-        strips: ['jb2a.ice_spikes.wall.loop.blue'],
-        domes: ['jb2a.ice_spikes.radial.loop.blue'],
+        strips: ['jb2a.ice_spikes.wall.loop.blue', 'jb2a.ice_spikes.wall.loop.white'],
+        domes: ['jb2a.ice_spikes.radial.loop.blue', 'jb2a.ice_spikes.radial.loop.white'],
         stripOptions: {scale: 0.35}
     },
     wallOfThorns: {
@@ -243,6 +250,8 @@ const wallStyles = {
         castColor: 'dark_purple',
         strips: ['jb2a.wall_of_force.horizontal.grey'],
         fills: ['jb2a.sleet_storm.01.grey', 'jb2a.sleet_storm.grey'],
+        freeFills: ['jb2a.fog_cloud.01.white'],
+        freeTint: '#3a3a4a',
         stripOptions: {scale: 1.2},
         fillOptions: {opacity: 0.7, belowTokens: false}
     },
@@ -252,18 +261,22 @@ const wallStyles = {
         stripOptions: {scale: 0.6, opacity: 0.85}
     }
 };
-function addWall(sequence, region, path, flats, {strips = [], domes = [], fills = [], tiles = [], stripOptions = {}, fillOptions = {}}) {
+function addWall(sequence, region, path, flats, {strips = [], freeStrips = [], domes = [], fills = [], freeFills = [], freeTint, tiles = [], stripOptions = {}, fillOptions = {}}) {
     const prefix = 'wall';
-    const dome = path.ring && pickFile(...domes);
-    const strip = pickFile(...strips);
-    const fill = pickFile(...fills);
-    const tile = pickFile(...tiles);
+    const dome = path.ring && animationUtils.pickFile(...domes);
+    const patreonFill = animationUtils.pickFile(...fills);
+    const fill = patreonFill ?? animationUtils.pickFile(...freeFills);
+    const patreonStrip = animationUtils.pickFile(...strips);
+    const strip = patreonStrip ?? (patreonFill ? undefined : animationUtils.pickFile(...freeStrips));
+    const tile = animationUtils.pickFile(...tiles);
+    const fillTint = patreonFill ? undefined : freeTint;
+    const stripTint = patreonStrip ? undefined : freeTint;
     if (dome) addDome(sequence, region, path.ring, dome, {prefix});
-    else if (strip) addStrips(sequence, region, path, strip, {prefix, ...stripOptions});
+    else if (strip) addStrips(sequence, region, path, strip, {prefix, ...stripOptions, tint: stripTint});
     if (tile) addTiles(sequence, region, path, tile, prefix);
-    if (fill) addFill(sequence, region, fill, {prefix, ...fillOptions});
+    if (fill) addFill(sequence, region, fill, {prefix, ...fillOptions, tint: fillTint});
     const flatFile = fill ?? strip ?? tile;
-    if (flatFile) flats.forEach(flat => addFill(sequence, flat, flatFile, {prefix, opacity: 0.6, belowTokens: false}));
+    if (flatFile) flats.forEach(flat => addFill(sequence, flat, flatFile, {prefix, opacity: 0.6, belowTokens: false, tint: fill ? fillTint : stripTint}));
 }
 async function play(sourceToken, region, {style = 'wallOfForce', cast = true, path, flats = []} = {}) {
     if (!region || !path) return;
@@ -271,7 +284,7 @@ async function play(sourceToken, region, {style = 'wallOfForce', cast = true, pa
     const sequence = new Sequence();
     const point = castPoint(path);
     if (cast && sourceToken && point) addCast(sequence, sourceToken, point, {file: getPalette(casts, parts.castColor), wait: -750});
-    const burst = pickFile(...(parts.bursts ?? []));
+    const burst = animationUtils.pickFile(...(parts.bursts ?? []));
     if (burst) addBurst(sequence, region, path, burst);
     addWall(sequence, region, path, flats, parts);
     await sequence.play();
@@ -287,6 +300,7 @@ export const wall = {
     name: 'CHRISPREMADES.Animations.Wall',
     macros: {play, reshape},
     inputs: ['sourceToken', 'region', 'options'],
+    manual: ['cast', 'wallStrip', 'fill'],
     requirements: ['JB2A_DnD5e'],
     category: 'generic',
     config: {

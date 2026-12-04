@@ -318,7 +318,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       },
       "macros": {
         "move": [
@@ -446,7 +446,9 @@
                       ]
                     }
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/elemental/EarthElemental.webp",
+                "avatarImg": "systems/dnd5e/tokens/elemental/EarthElemental.webp"
               },
               {
                 "profile": "elementalFire000",
@@ -494,7 +496,9 @@
                     "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.U90nRRPdhc7SuvCS",
                     "name": "CHRISPREMADES.Macros.All.SummonElemental.AmorphousForm"
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/elemental/FireElemental.webp",
+                "avatarImg": "systems/dnd5e/tokens/elemental/FireElemental.webp"
               },
               {
                 "profile": "elementalWater00",
@@ -546,7 +550,9 @@
                     "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.U90nRRPdhc7SuvCS",
                     "name": "CHRISPREMADES.Macros.All.SummonElemental.AmorphousForm"
                   }
-                ]
+                ],
+                "tokenImg": "systems/dnd5e/tokens/elemental/WaterElemental.webp",
+                "avatarImg": "systems/dnd5e/tokens/elemental/WaterElemental.webp"
               }
             ]
           }

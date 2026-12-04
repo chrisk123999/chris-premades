@@ -11,7 +11,7 @@ function addPortal(sequence, targetToken, {delay = 0} = {}) {
             .delay(delay)
             .zIndex(1)
         .effect()
-            .file('jb2a.portals.vertical.vortex.yellow')
+            .file(animationUtils.pickFile('jb2a.portals.vertical.vortex.yellow', 'jb2a.portals.vertical.ring.bright_yellow'))
             .atLocation(targetToken, {offset: {y: -0.75}, gridUnits: true})
             .scaleToObject(2)
             .delay(delay)

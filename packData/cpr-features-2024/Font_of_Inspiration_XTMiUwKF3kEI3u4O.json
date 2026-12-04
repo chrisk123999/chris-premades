@@ -123,7 +123,8 @@
         },
         "consumption": {
           "scaling": {
-            "allowed": false
+            "allowed": true,
+            "max": "9"
           },
           "spellSlot": true,
           "targets": [
@@ -131,7 +132,17 @@
               "type": "itemUses",
               "value": "-1",
               "target": "feat:bardic-inspiration",
-              "scaling": {}
+              "scaling": {
+                "mode": ""
+              }
+            },
+            {
+              "type": "spellSlots",
+              "value": "1",
+              "target": "1",
+              "scaling": {
+                "mode": "level"
+              }
             }
           ]
         },
@@ -310,7 +321,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "2.0.2",
+        "version": "2.1.12",
         "source": "chris-premades"
       }
     }
@@ -321,7 +332,7 @@
   "_stats": {
     "coreVersion": "14.369",
     "systemId": "dnd5e",
-    "systemVersion": "6.0.6"
+    "systemVersion": "6.1.1"
   },
   "_key": "!items!XTMiUwKF3kEI3u4O"
 }

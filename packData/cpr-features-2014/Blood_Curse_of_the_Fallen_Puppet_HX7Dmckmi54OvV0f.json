@@ -97,7 +97,10 @@
           "autoTargetAction": "default"
         },
         "flags": {},
-        "useConditionText": "false"
+        "useConditionText": "false",
+        "visibility": {
+          "requireMagic": true
+        }
       },
       "fZ5TFBxCGCj1LSpR": {
         "_id": "fZ5TFBxCGCj1LSpR",
@@ -191,7 +194,10 @@
             }
           }
         },
-        "useConditionText": "false"
+        "useConditionText": "false",
+        "visibility": {
+          "requireMagic": true
+        }
       }
     },
     "type": {
@@ -199,7 +205,9 @@
       "subtype": ""
     },
     "requirements": "",
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "prerequisites": {
       "level": null,
       "repeatable": false
@@ -213,7 +221,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.1.12"
       },
       "macros": {
         "roll": [

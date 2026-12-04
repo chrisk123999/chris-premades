@@ -1,8 +1,8 @@
-import {combatUtils, documentUtils, effectUtils, rollUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, combatUtils, documentUtils, effectUtils, itemUtils, rollUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
 async function jinx({document: item, workflow}) {
     if (workflow.activity.type !== 'attack' || item.system.magicalBonus < 2 || !workflow.token) return;
     const target = workflow.hitTargets.documents[0];
-    if (!target?.actor || !workflowUtils.getDamageDealt(workflow, target)) return;
+    if (!target?.actor || !itemUtils.getEquipmentState(item) || actorUtils.hasAntimagic(target.actor) || !workflowUtils.getDamageDealt(workflow, target)) return;
     const token = workflow.token.document;
     const combatData = tokenUtils.getCombatData(token);
     const stamps = workflow.actor.flags['chris-premades']?.grinningSinner ?? [];
@@ -27,7 +27,7 @@ async function jinx({document: item, workflow}) {
 }
 export const grinningSinner = {
     name: 'Blunderbuss of the Grinning Sinner',
-    version: '2.1.7',
+    version: '2.1.12',
     rules: 'all',
     roll: [
         {

@@ -40,7 +40,7 @@ async function infuse(item, marker) {
 }
 async function surge({document: item, data: {effect: rage, token} = {}}) {
     const activity = itemUtils.getActivityByIdentifier(item, 'wild-surge');
-    if (!activity || !rage) return;
+    if (!activity || !rage || actorUtils.hasAntimagic(item.actor)) return;
     const previous = actorUtils.getEffectByIdentifier(item.actor, 'wildSurge');
     if (previous) await documentUtils.deleteDocument(previous);
     const result = await pickResult(item, token);
@@ -123,7 +123,7 @@ async function flowers({document: region, workflow}) {
 }
 export const wildSurge = {
     name: 'Wild Surge',
-    version: '2.1.9',
+    version: '2.1.12',
     rules: '2014',
     called: [{pass: 'actorRageBegin', macro: surge, priority: 50}],
     combat: [{pass: 'actorEveryTurn', macro: explode, priority: 50}]

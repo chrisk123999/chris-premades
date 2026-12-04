@@ -10,13 +10,13 @@ async function damage({document, ditem, targetToken, workflow}) {
     if (!config.killedOutright && resultingHP <= -maxHP) return;
     if (config.deathOnly && resultingHP > -maxHP) return;
     if (config.excludeCritical && workflow.isCritical) return;
-    if (config.excludeDamageTypes.length && workflowUtils.getDamageTypes(workflow.damageRolls).intersects(new Set(config.excludeDamageTypes))) return;
+    const damageRolls = [...(workflow.damageRolls ?? []), ...(workflow.bonusDamageRolls ?? []), ...(workflow.otherDamageRolls ?? [])];
+    if (config.excludeDamageTypes.length && workflowUtils.getDamageTypes(damageRolls).intersects(new Set(config.excludeDamageTypes))) return;
     if (config.healingTraits && actorUtils.checkTrait(actor, 'di', 'healing')) return;
     if (config.requiredEffects.length && !config.requiredEffects.some(identifier => documentUtils.getEffectByIdentifier(actor, identifier, {includeItemEffects: true}))) return;
     if (!hasRequiredSummons(document.actor, config.requiredSummons)) return;
     if (document.system.uses.max && !document.system.uses.value) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(document), 'No uses remaining.');
-    const selection = await dialogUtils.confirmUseItem(document, {userId: queryUtils.firstOwner(document.actor, true)});
-    if (!selection) return;
+    if (config.confirm && !await dialogUtils.confirmUseItem(document, {userId: queryUtils.firstOwner(document.actor, true)})) return;
     const saveActivity = document.system.activities.get(config.saveActivity);
     if (saveActivity) {
         const activityData = config.dcFromDamage
@@ -64,13 +64,13 @@ async function nearbyDamage({document, ditem, targetToken, workflow}) {
 }
 /**
  * Offers to use this item when a hit would drop a creature from above 0 hit points to 0, and keeps it above 0
- * instead. The item needs a use remaining, and each trigger asks the owner to confirm. Once it keeps a creature up, it
- * runs the `preventDeath` called event with the item and the workflow. The use activity rolls once the triggering roll
- * finishes, after its damage is applied.
+ * instead. The item needs a use remaining. With confirm on, each trigger asks the owner first. Once it keeps a creature
+ * up, it runs the `preventDeath` called event with the item and the workflow. The use activity rolls once the
+ * triggering roll finishes, after its damage is applied.
  */
 export const preventDeath = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.12',
     category: 'mechanics',
     generic: true,
     documents: ['item'],
@@ -96,6 +96,13 @@ export const preventDeath = {
         }
     ],
     genericConfig: {
+        confirm: {
+            default: true,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.PreventDeath.Confirm.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.PreventDeath.Confirm.Hint'
+        },
         killedOutright: {
             default: false,
             type: 'checkbox',

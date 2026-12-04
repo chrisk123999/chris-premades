@@ -1,8 +1,8 @@
 import {animationUtils, regionUtils} from '../../../proxy.mjs';
-import {addCast, casts, getPalette, partOption, pickFile} from '../generic/spellParts.mjs';
+import {addCast, casts, getPalette, partOption} from '../generic/spellParts.mjs';
 import {addFill, moveFill} from '../generic/wallParts.mjs';
 function addCloud(sequence, region, {fadeIn}) {
-    addFill(sequence, region, pickFile('jb2a.ambient_fog.001.loop.large.greenyellow', 'jb2a.fog_cloud.02.green', 'jb2a.fog_cloud.01.white'), {prefix: 'cloudkill', opacity: 0.6, belowTokens: false, fadeIn, zIndex: 1});
+    addFill(sequence, region, animationUtils.pickFile('jb2a.ambient_fog.001.loop.large.greenyellow', 'jb2a.fog_cloud.02.green', 'jb2a.fog_cloud.01.white'), {prefix: 'cloudkill', opacity: 0.6, belowTokens: false, fadeIn, zIndex: 1});
 }
 async function play(sourceToken, region, {cast = true} = {}) {
     if (!region) return;

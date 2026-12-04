@@ -103,6 +103,7 @@ export const castBuff = {
         delete: remove
     },
     inputs: ['sourceToken', 'targetToken', 'options'],
+    manual: ['cast', 'token', 'aura'],
     requirements: ['JB2A_DnD5e'],
     category: 'generic',
     get config() {

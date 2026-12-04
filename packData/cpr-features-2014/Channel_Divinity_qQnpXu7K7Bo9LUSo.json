@@ -35,7 +35,9 @@
       "level": 3,
       "repeatable": false
     },
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "requirements": "",
     "type": {
       "value": "class",
@@ -46,7 +48,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.4",
+        "version": "2.1.12",
         "sourceType": "class:paladin"
       }
     }

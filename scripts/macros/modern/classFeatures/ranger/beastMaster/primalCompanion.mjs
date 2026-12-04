@@ -1,14 +1,10 @@
 import {cpr} from '../../../../../module.mjs';
 import {actorUtils, automationUtils, compendiumUtils, DamageBonus, documentUtils, genericUtils, itemUtils, Logging, summonUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {creatureNames, summonConfig} from '../../../../legacy/classFeatures/ranger/beastMaster/primalCompanion.mjs';
 const creatureTypes = {
     'primal-companion-land': 'land',
     'primal-companion-sea': 'sea',
     'primal-companion-sky': 'sky'
-};
-const creatureNames = {
-    land: 'CHRISPREMADES.Summons.CreatureNames.BeastOfTheLand',
-    sea: 'CHRISPREMADES.Summons.CreatureNames.BeastOfTheSea',
-    sky: 'CHRISPREMADES.Summons.CreatureNames.BeastOfTheSky'
 };
 const beastFeatures = {
     land: ['primal-companion-beasts-strike-land'],
@@ -41,11 +37,15 @@ async function use({document, workflow}) {
     const items = [...features, ...actionItems];
     if (items.some(itemData => !itemData)) return Logging.addMacroWarning('chris-premades', 'primal-companion', 'CHRISPREMADES.Error.MissingPackItem', {notify: 'warn'});
     items.forEach(itemData => {
-        if (!Object.values(itemData.system.activities ?? {}).some(activityData => activityData.type === 'attack')) return;
+        const attacks = Object.values(itemData.system.activities ?? {}).filter(activityData => activityData.type === 'attack');
+        if (!attacks.length) return;
+        attacks.forEach(activityData => activityData.damage.parts.forEach(part => part.bonus = [part.bonus, wisdom].filter(Boolean).join(' + ')));
         const macros = genericUtils.getProperty(itemData, 'flags.cat.macros.roll') ?? [];
         macros.push({source: 'chris-premades', rules: 'all', identifier: 'selectDamageType'});
         genericUtils.setProperty(itemData, 'flags.cat.macros.roll', macros);
     });
+    const seaStrike = Object.values(features.find(itemData => itemData.system.identifier === 'primal-companion-beasts-strike-sea')?.system.activities ?? {}).find(activityData => activityData.type === 'attack');
+    if (seaStrike) genericUtils.setProperty(seaStrike, 'flags.cat.genericConfig.chris-premades.grappleOnHit.dc', String(workflow.actor.system.attributes.spell.dc));
     const hitPoints = creatureType === 'sky' ? 4 + (4 * levels) : 5 + (5 * levels);
     const updates = {
         system: {
@@ -92,15 +92,9 @@ async function fury({document: item, workflow}) {
     bonus.targets = [target];
     return bonus;
 }
-const summonConfig = (creatureType, animation) => ({
-    [creatureType + 'Name']: {default: '', type: 'text', label: 'CHRISPREMADES.Config.CustomName', i18nOption: creatureNames[creatureType], category: 'summons'},
-    [creatureType + 'Token']: {default: '', type: 'file', label: 'CHRISPREMADES.Config.CustomToken', i18nOption: creatureNames[creatureType], category: 'summons'},
-    [creatureType + 'Avatar']: {default: '', type: 'file', label: 'CHRISPREMADES.Config.CustomAvatar', i18nOption: creatureNames[creatureType], category: 'summons'},
-    [creatureType + 'Animation']: {default: {source: 'chris-premades', identifier: animation}, type: 'selectAnimation', inputs: ['summon', 'location', 'token'], label: 'CHRISPREMADES.Config.Animation', i18nOption: creatureNames[creatureType], category: 'animations'}
-});
 export const primalCompanion = {
     name: 'Primal Companion',
-    version: '2.0.0',
+    version: '2.1.12',
     rules: '2024',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}
@@ -122,8 +116,8 @@ export const primalCompanion = {
             category: 'summons'
         },
         ...summonConfig('land', 'earthSummon'),
-        ...summonConfig('sea', 'waterSummon'),
-        ...summonConfig('sky', 'airSummon')
+        ...summonConfig('sea', 'waterSummon', 'systems/dnd5e/tokens/beast/Octopus.webp'),
+        ...summonConfig('sky', 'airSummon', 'systems/dnd5e/tokens/beast/GiantEagle.webp')
     }
 };
 export const bestialFury = {

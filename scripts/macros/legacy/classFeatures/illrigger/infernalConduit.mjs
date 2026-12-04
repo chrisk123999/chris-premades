@@ -61,18 +61,16 @@ export const infernalConduit = {
     },
     scales: [
         {
+            itemKey: 'class:illrigger',
             identifier: 'infernal-conduit',
-            classIdentifier: 'illrigger',
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {units: ''},
                     identifier: 'infernal-conduit',
                     type: 'number',
                     scale: {6: {value: 3}, 7: {value: 4}, 9: {value: 5}, 11: {value: 6}, 13: {value: 7}, 15: {value: 8}, 17: {value: 9}, 19: {value: 10}}
                 },
-                value: {},
-                title: 'Infernal Conduit Dice'
+                name: 'Infernal Conduit Dice'
             }
         }
     ]

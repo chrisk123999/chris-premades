@@ -1,0 +1,99 @@
+{
+  "_id": "NhaMyRdl4hcsV8Eb",
+  "name": "Swarm",
+  "type": "feat",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "swarm",
+    "source": {
+      "revision": 1,
+      "rules": "2014"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Swarm",
+      "img": "icons/magic/air/wind-swirl-pink-purple.webp",
+      "origin": null,
+      "transfer": true,
+      "_id": "43S6NCb37qsSe4vz",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.di.value",
+            "value": "healing"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.di.value",
+            "value": "temphp"
+          }
+        ],
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 0,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!NhaMyRdl4hcsV8Eb.43S6NCb37qsSe4vz"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/magic/air/wind-swirl-pink-purple.webp",
+  "folder": "fWAERBhMr27ASUvp",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!NhaMyRdl4hcsV8Eb"
+}

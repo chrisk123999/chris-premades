@@ -153,6 +153,12 @@ export {destructiveWrath as 'channel-divinity-destructive-wrath'} from './legacy
 export {thunderboltStrike as 'thunderbolt-strike'} from './legacy/classFeatures/cleric/tempest/thunderboltStrike.mjs';
 export {wrathOfTheStorm as 'wrath-of-the-storm'} from './legacy/classFeatures/cleric/tempest/wrathOfTheStorm.mjs';
 
+/*            Twilight           */
+export {eyesOfNight as 'eyes-of-night'} from './legacy/classFeatures/cleric/twilight/eyesOfNight.mjs';
+export {twilightSanctuary as 'channel-divinity-twilight-sanctuary'} from './legacy/classFeatures/cleric/twilight/twilightSanctuary.mjs';
+export {twilightShroud as 'twilight-shroud', twilightShroudCover} from './legacy/classFeatures/cleric/twilight/twilightShroud.mjs';
+export {vigilantBlessing as 'vigilant-blessing'} from './legacy/classFeatures/cleric/twilight/vigilantBlessing.mjs';
+
 /*********************************/
 /*             Druid             */
 /*********************************/

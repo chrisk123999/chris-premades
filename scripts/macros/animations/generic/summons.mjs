@@ -808,7 +808,7 @@ async function future(summon, location, token) {
             .waitUntilFinished(-800)
         .effect()
             .delay(400)
-            .file('jb2a.particles.outward.white.01.03')
+            .file(animationUtils.pickFile('jb2a.particles.outward.white.01.03', 'jb2a.particles.outward.greenyellow.01'))
             .attachTo(token, {offset: {y: 0.2}, gridUnits: true, bindRotation: false})
             .scaleToObject()
             .duration(1000)

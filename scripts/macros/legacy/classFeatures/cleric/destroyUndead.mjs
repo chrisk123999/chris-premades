@@ -1,18 +1,15 @@
 import {actorUtils, animationUtils, automationUtils, rollUtils, workflowUtils} from '../../../../proxy.mjs';
-// TODO selectAnimation config input shows up in the catkit, but choices are saved as if on a generic feature
-//      this prevents fetching animation settings with helpers
 async function checkCR({workflow}) {
     if (!workflow.targets.count) return;
     const config = automationUtils.getConfigValues(workflow.item, ['animation', 'scaleFormula']);
-    // const animation = automationUtils.getResolvedAnimation(workflow.item, 'animation', config.animation);
-    // const playAnimation = animation && animationUtils.sequencerCheck() && animationUtils.jb2aCheck();
+    const {animation, options} = automationUtils.getResolvedAnimation(workflow.item, 'animation', config.animation);
     const cr = (await rollUtils.rollDice(config.scaleFormula || '0', {document: workflow.activity}))?.total ?? 0;
     const targets = [];
     for (const t of workflow.targets.documents) {
         if (!t.actor) continue;
         if (actorUtils.getCR(t.actor) > cr) continue;
         targets.push(t);
-        // if (playAnimation) animation.macros.play(t.document/*, {color}*/);
+        if (animation?.macros.play) animation.macros.play(t.document, options);
     }
     if (!targets.length) return true;
     await workflowUtils.updateTargets(workflow, targets);
@@ -44,24 +41,15 @@ export const destroyUndead = {
             type: 'formula',
             label: 'CHRISPREMADES.Macros.Legacy.DestroyUndead',
             category: 'behavior'
-        },
-        classIdentifier: {
-            default: 'cleric',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'homebrew'
         }
     },
     scales: [
         {
+            itemKey: 'class:cleric',
             identifier: 'destroy-undead',
-            classIdentifier: 'cleric',
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'destroy-undead',
                     type: 'number',
                     scale: {
@@ -72,8 +60,7 @@ export const destroyUndead = {
                         17: {value: 4}
                     }
                 },
-                value: {},
-                title: 'Destroy Undead'
+                name: 'Destroy Undead'
             }
         }
     ]

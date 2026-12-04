@@ -209,7 +209,7 @@
           },
           "requireAttunement": false,
           "requireIdentification": false,
-          "requireMagic": false,
+          "requireMagic": true,
           "identifier": ""
         },
         "name": "",
@@ -247,7 +247,9 @@
       "level": null,
       "repeatable": false
     },
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "requirements": "",
     "type": {
       "value": "class",
@@ -266,7 +268,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.1.12"
       },
       "macros": {
         "roll": [

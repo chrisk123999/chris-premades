@@ -16,24 +16,13 @@ export const brutalCritical = {
             priority: 200
         }
     ],
-    config: {
-        classIdentifier: {
-            default: 'barbarian',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'behavior'
-        }
-    },
     scales: [
         {
+            itemKey: 'class:barbarian',
             identifier: 'brutal-critical',
-            classIdentifier: 'barbarian',
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'brutal-critical',
                     type: 'number',
                     scale: {
@@ -42,8 +31,7 @@ export const brutalCritical = {
                         17: {value: 3}
                     }
                 },
-                value: {},
-                title: 'Brutal Critical Dice'
+                name: 'Brutal Critical Dice'
             }
         }
     ]

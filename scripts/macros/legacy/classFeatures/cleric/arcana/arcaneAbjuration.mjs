@@ -46,17 +46,12 @@ export const arcaneAbjuration = {
             type: 'formula',
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Legacy.ArcaneAbjuration.BanishCR'
-        },
-        subclassIdentifier: {
-            default: 'arcana-domain',
-            type: 'text',
-            category: 'behavior',
-            label: 'CHRISPREMADES.Config.SubclassIdentifier'
         }
     },
     scales: [
         {
             identifier: 'arcane-abjuration',
+            itemKey: 'subclass:arcana-domain',
             data: {
                 type: 'ScaleValue',
                 configuration: {
@@ -70,7 +65,7 @@ export const arcaneAbjuration = {
                         17: {value: 4}
                     }
                 },
-                title: 'Arcane Abjuration'
+                name: 'Arcane Abjuration'
             }
         }
     ]

@@ -4,14 +4,14 @@ function playClassic(sourceToken, geometry) {
     /* eslint-disable indent */
     return new Sequence()
         .effect()
-            .file('jb2a.energy_strands.in.yellow.01.0')
+            .file(animationUtils.pickFile('jb2a.energy_strands.in.yellow.01.0', 'jb2a.energy_strands.in.green'))
             .atLocation(sourceToken)
             .anchor({x: 0.15})
             .scaleToObject(1.1)
             .rotateTowards(geometry.end)
             .zIndex(1)
         .effect()
-            .file('jb2a.magic_signs.circle.02.evocation.loop.yellow')
+            .file(animationUtils.pickFile('jb2a.magic_signs.circle.02.evocation.loop.yellow', 'jb2a.magic_signs.circle.02.evocation.loop.red'))
             .atLocation(sourceToken)
             .fadeIn(500)
             .fadeOut(500)
@@ -23,7 +23,7 @@ function playClassic(sourceToken, geometry) {
             .scaleOut(0.1, 2000, {ease: 'easeOutQuint', delay: -3000})
             .zIndex(2)
         .effect()
-            .file('jb2a.particles.outward.orange.01.04')
+            .file(animationUtils.pickFile('jb2a.particles.outward.orange.01.04', 'jb2a.particles.outward.greenyellow.01'))
             .atLocation(sourceToken)
             .fadeIn(500)
             .fadeOut(500)
@@ -43,7 +43,7 @@ function playClassic(sourceToken, geometry) {
             .rotateTowards(geometry.end)
             .zIndex(3)
         .effect()
-            .file('jb2a.burning_hands.02.orange')
+            .file(animationUtils.pickFile('jb2a.burning_hands.02.orange', 'jb2a.burning_hands.01.orange'))
             .atLocation(geometry.origin)
             .stretchTo(geometry.end)
             .zIndex(3)
@@ -51,23 +51,18 @@ function playClassic(sourceToken, geometry) {
     /* eslint-enable indent */
 }
 function playDetailed(sourceToken, geometry) {
-    const patreon = animationUtils.jb2aCheck() === 'patreon';
     const offset = (sourceToken.width - 1) / 2;
-    const sequence = new Sequence();
     /* eslint-disable indent */
-    if (patreon) {
-        sequence
-            .effect()
-                .file('jb2a.energy_strands.in.yellow.01')
-                .attachTo(sourceToken)
-                .rotateTowards(geometry.end)
-                .size(1, {gridUnits: true})
-                .spriteScale({x: 0.75, y: 1.25})
-                .spriteOffset({x: 0.1 + offset}, {gridUnits: true})
-                .playbackRate(1.5)
-                .waitUntilFinished(-350);
-    }
-    sequence
+    return new Sequence()
+        .effect()
+            .file(animationUtils.pickFile('jb2a.energy_strands.in.yellow.01', 'jb2a.energy_strands.in.green'))
+            .attachTo(sourceToken)
+            .rotateTowards(geometry.end)
+            .size(1, {gridUnits: true})
+            .spriteScale({x: 0.75, y: 1.25})
+            .spriteOffset({x: 0.1 + offset}, {gridUnits: true})
+            .playbackRate(1.5)
+            .waitUntilFinished(-350)
         .effect()
             .file('jb2a.template_line_piercing.generic.01.orange.15ft')
             .attachTo(sourceToken)
@@ -85,30 +80,26 @@ function playDetailed(sourceToken, geometry) {
             .size(1, {gridUnits: true})
             .spriteScale({x: 0.75, y: 1.25})
             .spriteOffset({x: 0.1 + offset}, {gridUnits: true})
-            .playbackRate(1.5);
-    if (patreon) {
-        sequence
-            .effect()
-                .file('jb2a.particle_burst.01.star.orangepink')
-                .attachTo(sourceToken)
-                .rotateTowards(geometry.end)
-                .size(1.5, {gridUnits: true})
-                .spriteOffset({x: 0.35 + offset}, {gridUnits: true})
-                .playbackRate(1.5)
-                .zIndex(2)
-            .effect()
-                .file('jb2a.particles.outward.orange.01.04')
-                .attachTo(sourceToken)
-                .rotateTowards(geometry.end)
-                .spriteOffset({x: 0.5 + offset}, {gridUnits: true})
-                .size(1.5, {gridUnits: true})
-                .fadeIn(250)
-                .fadeOut(500)
-                .zIndex(1);
-    }
-    return sequence
+            .playbackRate(1.5)
         .effect()
-            .file(patreon ? 'jb2a.smoke.puff.side.dark_black' : 'jb2a.smoke.puff.side.grey')
+            .file(animationUtils.pickFile('jb2a.particle_burst.01.star.orangepink', 'jb2a.particle_burst.01.star.bluepurple'))
+            .attachTo(sourceToken)
+            .rotateTowards(geometry.end)
+            .size(1.5, {gridUnits: true})
+            .spriteOffset({x: 0.35 + offset}, {gridUnits: true})
+            .playbackRate(1.5)
+            .zIndex(2)
+        .effect()
+            .file(animationUtils.pickFile('jb2a.particles.outward.orange.01.04', 'jb2a.particles.outward.greenyellow.01'))
+            .attachTo(sourceToken)
+            .rotateTowards(geometry.end)
+            .spriteOffset({x: 0.5 + offset}, {gridUnits: true})
+            .size(1.5, {gridUnits: true})
+            .fadeIn(250)
+            .fadeOut(500)
+            .zIndex(1)
+        .effect()
+            .file(animationUtils.pickFile('jb2a.smoke.puff.side.dark_black', 'jb2a.smoke.puff.side.grey'))
             .attachTo(sourceToken)
             .rotateTowards(geometry.end)
             .spriteOffset({x: 0.35 + offset}, {gridUnits: true})
@@ -116,7 +107,7 @@ function playDetailed(sourceToken, geometry) {
             .opacity(0.8)
             .fadeOut(500)
         .effect()
-            .file(patreon ? 'jb2a.burning_hands.02.orange' : 'jb2a.burning_hands.01.orange')
+            .file(animationUtils.pickFile('jb2a.burning_hands.02.orange', 'jb2a.burning_hands.01.orange'))
             .atLocation(geometry.origin)
             .stretchTo(geometry.end)
             .zIndex(1)
@@ -126,7 +117,7 @@ function playDetailed(sourceToken, geometry) {
 async function play(sourceToken, region, {radius, style = 'detailed'} = {}) {
     const geometry = getAreaGeometry(sourceToken, region, {radius});
     if (!sourceToken || !geometry.end) return;
-    if (style === 'classic' && animationUtils.jb2aCheck() === 'patreon') return await playClassic(sourceToken, geometry);
+    if (style === 'classic') return await playClassic(sourceToken, geometry);
     await playDetailed(sourceToken, geometry);
 }
 export const burningHands = {
@@ -150,8 +141,7 @@ export const burningHands = {
                         label: 'CHRISPREMADES.Animations.SpellParts.Styles.Detailed'
                     },
                     classic: {
-                        label: 'CHRISPREMADES.Animations.SpellParts.Styles.Classic',
-                        requirements: ['jb2a_patreon']
+                        label: 'CHRISPREMADES.Animations.SpellParts.Styles.Classic'
                     }
                 }
             }

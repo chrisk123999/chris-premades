@@ -1,5 +1,4 @@
 import {animationUtils} from '../../../proxy.mjs';
-import {pickFile} from '../generic/spellParts.mjs';
 // Radiance gathers on the attacker, then crashes down on the target.
 async function play(targetToken, options, {sourceToken} = {}) {
     const sequence = new Sequence();
@@ -9,7 +8,7 @@ async function play(targetToken, options, {sourceToken} = {}) {
         sequence
             .effect()
                 .delay(500)
-                .file(pickFile('jb2a.particles.outward.white.02.03', 'jb2a.particles.outward.blue.01.03'))
+                .file(animationUtils.pickFile('jb2a.particles.outward.white.02.03', 'jb2a.particles.outward.blue.01.03', 'jb2a.particles.outward.greenyellow.02'))
                 .attachTo(sourceToken, {offset: {y: -0.25}, gridUnits: true, followRotation: false})
                 .scaleToObject(1.2)
                 .playbackRate(2)
@@ -21,13 +20,13 @@ async function play(targetToken, options, {sourceToken} = {}) {
                 .zIndex(0.2)
             .effect()
                 .delay(1050)
-                .file(pickFile('jb2a.divine_smite.caster.reversed.yellowwhite', 'jb2a.divine_smite.caster.reversed.blueyellow'))
+                .file(animationUtils.pickFile('jb2a.divine_smite.caster.reversed.yellowwhite', 'jb2a.divine_smite.caster.reversed.blueyellow'))
                 .atLocation(sourceToken)
                 .scaleToObject(2.2)
                 .startTime(900)
                 .fadeIn(200)
             .effect()
-                .file(pickFile('jb2a.divine_smite.caster.yellowwhite', 'jb2a.divine_smite.caster.blueyellow'))
+                .file(animationUtils.pickFile('jb2a.divine_smite.caster.yellowwhite', 'jb2a.divine_smite.caster.blueyellow'))
                 .atLocation(sourceToken)
                 .scaleToObject(1.85)
                 .belowTokens()
@@ -41,7 +40,7 @@ async function play(targetToken, options, {sourceToken} = {}) {
             .shake({duration: 1000, strength: 1, rotation: false, fadeOutDuration: 1000})
         .effect()
             .delay(300)
-            .file(pickFile('jb2a.impact.ground_crack.orange.01', 'jb2a.impact.ground_crack.blue.01'))
+            .file(animationUtils.pickFile('jb2a.impact.ground_crack.orange.01', 'jb2a.impact.ground_crack.blue.01'))
             .atLocation(targetToken)
             .size(2.3 * width, {gridUnits: true})
             .belowTokens()
@@ -49,7 +48,7 @@ async function play(targetToken, options, {sourceToken} = {}) {
             .randomRotation();
     const strike = sequence
         .effect()
-            .file(pickFile('jb2a.divine_smite.target.yellowwhite', 'jb2a.divine_smite.target.blueyellow'))
+            .file(animationUtils.pickFile('jb2a.divine_smite.target.yellowwhite', 'jb2a.divine_smite.target.blueyellow'))
             .atLocation(targetToken)
             .scaleToObject(3)
             .zIndex(2);

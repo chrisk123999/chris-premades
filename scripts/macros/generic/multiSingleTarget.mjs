@@ -99,7 +99,7 @@ async function use({document, workflow}) {
                 options.options.workflowOptions['chris-premades'].multiSingleTarget.remainingAttacks = remainingAttacks;
                 const attackWorkflow = utilityRollAsDamage
                     ? await workflowUtils.syntheticActivityRoll(attackActivity, [targetDoc], options)
-                    : await workflowUtils.completeActivityUse(attackActivity, [targetDoc], {autoDamage: true, fast: true, ...options});
+                    : await workflowUtils.completeActivityUse(attackActivity, [targetDoc], {autoDamage: true, ...options});
                 if (animation?.macros?.attack && targetDoc.object) await animation.macros.attack(workflow.token.document, targetDoc, {missed: reacted || !attackWorkflow?.hitTargets.count, ...animationOptions});
                 remainingAttacks--;
                 if (currentSkip && targetDoc.actor.system.attributes.hp.value <= 0) {
@@ -118,7 +118,7 @@ async function use({document, workflow}) {
  */
 export const multiSingleTarget = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.12',
     category: 'targeting',
     generic: true,
     documents: ['item'],

@@ -46,7 +46,7 @@ async function deliver({document: effect, workflow, token}) {
         warn('TooFar');
         return true;
     }
-    const available = inRange.filter(summonToken => !actorUtils.hasUsedReaction(summonToken.actor));
+    const available = inRange.filter(summonToken => !actorUtils.hasUsedReaction(summonToken.actor) && !actorUtils.hasAntimagic(summonToken.actor));
     if (!available.length) {
         warn('ReactionUsed');
         return true;
@@ -62,7 +62,7 @@ async function deliver({document: effect, workflow, token}) {
  */
 export const touchDelivery = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.12',
     category: 'summons',
     generic: true,
     documents: ['activity'],

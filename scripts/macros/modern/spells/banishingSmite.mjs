@@ -1,10 +1,10 @@
 import {automationUtils, documentUtils, effectUtils, itemUtils, workflowUtils} from '../../../proxy.mjs';
-async function banish({document, actor, workflow}) {
-    if (workflow.activity.identifier !== 'banishing-smite-rider') return;
+async function banish({document, actor, data}) {
+    if (data.activity?.item !== document || data.activity.identifier !== 'banishing-smite-rider') return;
     const activity = itemUtils.getActivityByIdentifier(document, 'banish');
     if (!activity) return;
     const maxHp = automationUtils.getConfigValue(document, 'hp');
-    const targets = workflow.targets.documents.filter(token => token.actor && token.actor.system.attributes.hp.value <= maxHp);
+    const targets = data.targets.filter(token => token.actor && token.actor.system.attributes.hp.value <= maxHp);
     const endSpell = () => effectUtils.endConcentration(actor, document);
     if (!targets.length) return await endSpell();
     await workflowUtils.syntheticActivityRoll(activity, targets, {consumeResources: false, spellSlot: false, config: {concentration: {begin: false}}});
@@ -17,11 +17,11 @@ async function banish({document, actor, workflow}) {
 }
 export const banishingSmite = {
     name: 'Banishing Smite',
-    version: '2.1.9',
+    version: '2.1.12',
     rules: '2024',
-    roll: [
+    called: [
         {
-            pass: 'itemRollFinished',
+            pass: 'actorAttackRiderUsed',
             macro: banish,
             priority: 50
         }

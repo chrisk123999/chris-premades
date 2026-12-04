@@ -1,7 +1,7 @@
 {
   "name": "CPR - Intangible Spirit",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/dnd5e/tokens/undead/WilloWisp.webp",
   "system": {
     "abilities": {
       "str": {
@@ -600,7 +600,7 @@
     "appendNumber": false,
     "prependAdjective": false,
     "texture": {
-      "src": "icons/svg/mystery-man.svg",
+      "src": "systems/dnd5e/tokens/undead/WilloWisp.webp",
       "scaleX": 0.8,
       "scaleY": 0.8,
       "tint": "#ffffff",
@@ -725,7 +725,7 @@
       "identifier": "intangibleSpirit",
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.1.12"
       }
     }
   },

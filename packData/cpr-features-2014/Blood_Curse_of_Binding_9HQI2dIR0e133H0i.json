@@ -119,6 +119,9 @@
             "bonus": ""
           },
           "includeBase": true
+        },
+        "visibility": {
+          "requireMagic": true
         }
       },
       "ROjI3jgTdGwB82UQ": {
@@ -236,6 +239,9 @@
             "bonus": ""
           },
           "includeBase": true
+        },
+        "visibility": {
+          "requireMagic": true
         }
       }
     },
@@ -244,7 +250,9 @@
       "subtype": ""
     },
     "requirements": "",
-    "properties": [],
+    "properties": [
+      "mgc"
+    ],
     "prerequisites": {
       "level": null,
       "repeatable": false
@@ -413,7 +421,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.1.12"
       },
       "macros": {
         "roll": [

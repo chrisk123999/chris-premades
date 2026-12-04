@@ -48,13 +48,10 @@ export const infuseItem = {
     scales: [
         {
             identifier: 'infuse-item',
-            classIdentifier: 'artificer',
+            itemKey: 'class:artificer',
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'infuse-item',
                     type: 'number',
                     scale: {
@@ -65,19 +62,15 @@ export const infuseItem = {
                         18: {value: 6}
                     }
                 },
-                value: {},
-                title: 'Infused Items Limit'
+                name: 'Infused Items Limit'
             }
         },
         {
+            itemKey: 'class:artificer',
             identifier: 'infusions-known',
-            classIdentifier: 'artificer',
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'infusions-known',
                     type: 'number',
                     scale: {
@@ -88,8 +81,7 @@ export const infuseItem = {
                         18: {value: 12}
                     }
                 },
-                value: {},
-                title: 'Infusions Known'
+                name: 'Infusions Known'
             }
         }
     ]

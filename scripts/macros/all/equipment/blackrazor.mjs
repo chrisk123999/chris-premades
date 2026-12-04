@@ -1,13 +1,13 @@
 import {actorUtils, documentUtils, effectUtils, itemUtils, rollUtils, workflowUtils} from '../../../proxy.mjs';
 async function undead({document: item, workflow}) {
-    if (workflow.activity.identifier !== 'blackrazor' || workflow.hitTargets.count !== 1) return;
+    if (workflow.activity.identifier !== 'blackrazor' || workflow.hitTargets.count !== 1 || !itemUtils.getEquipmentState(item) || actorUtils.hasAntimagic(workflow.hitTargets.documents[0].actor)) return;
     if (actorUtils.typeOrRace(workflow.hitTargets.documents[0].actor) !== 'undead') return;
     await workflow.setDamageRolls([await rollUtils.damageRoll('1d10', workflow.activity, {type: 'healing'})]);
     const backlash = itemUtils.getActivityByIdentifier(item, 'blackrazor-backlash');
     if (backlash) await workflowUtils.syntheticActivityRoll(backlash, [workflow.token.document], {consumeResources: false});
 }
 async function devour({document: item, workflow}) {
-    if (workflow.activity.identifier !== 'blackrazor' || workflow.hitTargets.count !== 1) return;
+    if (workflow.activity.identifier !== 'blackrazor' || workflow.hitTargets.count !== 1 || !itemUtils.getEquipmentState(item) || actorUtils.hasAntimagic(workflow.hitTargets.documents[0].actor)) return;
     const [entry] = workflow.damageList ?? [];
     const target = workflow.hitTargets.documents[0].actor;
     if (!entry || entry.newHP || !entry.oldHP || ['construct', 'undead'].includes(actorUtils.typeOrRace(target))) return;
@@ -22,7 +22,7 @@ async function faded({document: effect, ditem}) {
 }
 export const blackrazor = {
     name: 'Blackrazor',
-    version: '2.1.9',
+    version: '2.1.12',
     rules: 'all',
     roll: [
         {

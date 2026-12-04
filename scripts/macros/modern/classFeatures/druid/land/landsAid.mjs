@@ -35,24 +35,13 @@ export const landsAid = {
             priority: 50
         }
     ],
-    config: {
-        classIdentifier: {
-            default: 'druid',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'homebrew'
-        }
-    },
     scales: [
         {
+            itemKey: 'class:druid',
             identifier: 'lands-aid',
-            classIdentifier: 'druid',
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'lands-aid',
                     type: 'dice',
                     scale: {
@@ -61,8 +50,7 @@ export const landsAid = {
                         14: {number: 4, faces: 6}
                     }
                 },
-                value: {},
-                title: 'Land\'s Aid'
+                name: 'Land\'s Aid'
             }
         }
     ]

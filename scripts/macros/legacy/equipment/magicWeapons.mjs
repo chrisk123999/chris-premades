@@ -3,13 +3,16 @@ function slewTarget(workflow) {
     const [entry] = workflow.damageList ?? [];
     return workflow.hitTargets.count === 1 && entry && !entry.newHP && entry.oldHP ? entry : undefined;
 }
-async function bloodSpearKill({workflow}) {
-    if (!slewTarget(workflow)) return;
+function magicApplies(item, workflow) {
+    return itemUtils.getEquipmentState(item) && !workflow.hitTargets.documents.some(token => actorUtils.hasAntimagic(token.actor));
+}
+async function bloodSpearKill({document: item, workflow}) {
+    if (!slewTarget(workflow) || !magicApplies(item, workflow)) return;
     const {roll} = await rollUtils.rollDice('2d6', {document: workflow.actor, message: true, flavor: workflow.item.name});
     await workflowUtils.applyDamage([workflow.token.document], roll.total, 'temphp');
 }
 async function crystalHeal({document: item, workflow}) {
-    if (workflow.activity.type !== 'attack' || workflow.hitTargets.count !== 1 || !item.system.uses.value) return;
+    if (workflow.activity.type !== 'attack' || workflow.hitTargets.count !== 1 || !item.system.uses.value || !magicApplies(item, workflow)) return;
     const radiant = workflow.damageList?.[0]?.calculatedDamages?.filter(detail => detail.type === 'radiant').reduce((total, detail) => total + detail.value, 0);
     const heal = itemUtils.getActivityByIdentifier(item, 'crystal-blade-heal');
     if (!radiant || !heal || !await dialogUtils.confirmUseItem(heal)) return;
@@ -24,7 +27,7 @@ async function crystalLight({document: item, activity}) {
     if (current.flags.cat.identifier === lights[activity.identifier]) return true;
 }
 async function dragonsWrathBurst({document: item, workflow}) {
-    if (workflow.activity.type !== 'attack' || workflow.hitTargets.count !== 1 || workflow.d20AttackRoll !== 20) return;
+    if (workflow.activity.type !== 'attack' || workflow.hitTargets.count !== 1 || workflow.d20AttackRoll !== 20 || !magicApplies(item, workflow)) return;
     const burst = itemUtils.getActivityByIdentifier(item, 'dragons-wrath-critical');
     const target = workflow.hitTargets.documents[0];
     if (!target.object) return;
@@ -61,13 +64,13 @@ async function ruinsWakeKill({document: item, workflow}) {
 }
 export const bloodSpear = {
     name: 'Blood Spear',
-    version: '2.1.7',
+    version: '2.1.12',
     rules: '2014',
     roll: [{pass: 'itemRollFinished', macro: bloodSpearKill, priority: 50}]
 };
 export const crystalBlade = {
     name: 'Crystal Blade',
-    version: '2.1.9',
+    version: '2.1.12',
     rules: '2014',
     roll: [
         {pass: 'itemPreTargeting', macro: crystalLight, priority: 50},
@@ -76,7 +79,7 @@ export const crystalBlade = {
 };
 export const dragonsWrath = {
     name: 'Dragon\'s Wrath Weapon',
-    version: '2.1.9',
+    version: '2.1.12',
     rules: '2014',
     roll: [{pass: 'itemRollFinished', macro: dragonsWrathBurst, priority: 50}]
 };

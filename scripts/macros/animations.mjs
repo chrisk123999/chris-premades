@@ -10,17 +10,22 @@
 /*============================*/
 /*          FEATURES          */
 /*============================*/
+export {berserk} from './animations/features/berserk.mjs';
 export {bewitchedEffigySummon} from './animations/features/bewitchedEffigy.mjs';
 export {cunningActionDash} from './animations/features/cunningActionDash.mjs';
 export {cunningActionDisengage} from './animations/features/cunningActionDisengage.mjs';
 export {divineStrike} from './animations/features/divineStrike.mjs';
+export {dragonDetected} from './animations/features/dragonDetected.mjs';
 export {elementalStrike} from './animations/features/elementalStrike.mjs';
 export {entanglingVines} from './animations/features/entanglingVines.mjs';
+export {eyesOfNight} from './animations/features/eyesOfNight.mjs';
 export {flurryOfBlows} from './animations/features/flurryOfBlows.mjs';
 export {instinctivePounce} from './animations/features/instinctivePounce.mjs';
 export {rageDefault, rageLightning, rageSaiyan} from './animations/features/rage.mjs';
 export {sneakAttack} from './animations/features/sneakAttack.mjs';
 export {stepOfTheWind} from './animations/features/stepOfTheWind.mjs';
+export {twilightSanctuary} from './animations/features/twilightSanctuary.mjs';
+export {vigilantBlessing} from './animations/features/vigilantBlessing.mjs';
 export {airDash, combo, energyBlast, knockOut} from './animations/features/warriorOfTheStreet.mjs';
 
 /*============================*/
@@ -111,8 +116,8 @@ export {spellfireFlare} from './animations/spells/spellfireFlare.mjs';
 export {spikeGrowth} from './animations/spells/spikeGrowth.mjs';
 export {spiritGuardians} from './animations/spells/spiritGuardians.mjs';
 export {spiritualWeapon} from './animations/spells/spiritualWeapon.mjs';
-export {steelWindStrike} from './animations/spells/steelWindStrike.mjs';
 export {sprayOfCards} from './animations/spells/sprayOfCards.mjs';
+export {steelWindStrike} from './animations/spells/steelWindStrike.mjs';
 export {summerWinds} from './animations/spells/summerWinds.mjs';
 export {tashasCausticBrew} from './animations/spells/tashasCausticBrew.mjs';
 export {teleportSpell} from './animations/spells/teleport.mjs';

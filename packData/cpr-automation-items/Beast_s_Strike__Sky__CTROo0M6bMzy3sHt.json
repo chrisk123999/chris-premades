@@ -175,7 +175,7 @@
               },
               "number": 1,
               "denomination": 4,
-              "bonus": "3 + @prof",
+              "bonus": "3",
               "types": [
                 "slashing"
               ],
@@ -273,7 +273,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.0"
+        "version": "2.1.12"
       },
       "macros": {
         "roll": [
