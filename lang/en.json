@@ -4841,6 +4841,10 @@
                 "Hint": "Item compendium used by Critical And Fumble Mode for critical hits.",
                 "Name": "Critical Compendium"
             },
+            "ExplodingHeals": {
+                "Name": "Exploding Heals",
+                "Hint": "When enabled, healing dice explode: each die that rolls its maximum is rolled again and added."
+            },
             "CriticalFumbleMode": {
                 "Hint": "Critical hits and fumbled attack rolls also roll an item from the chosen compendiums.",
                 "Name": "Critical And Fumble Mode",

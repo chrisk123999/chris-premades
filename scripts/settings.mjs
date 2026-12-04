@@ -1,5 +1,5 @@
 import {actions} from './macros/legacy/homebrew/bg3WeaponActions.mjs';
-import {applications, constants} from './proxy.mjs';
+import {api, applications, constants} from './proxy.mjs';
 const itemPackChoices = () => ({'': '', ...Object.fromEntries(game.packs.filter(pack => pack.documentName === 'Item').map(pack => [pack.collection, pack.title]))});
 const settings = {
     dmgCleave: {
@@ -42,6 +42,7 @@ const settings = {
     circleCast: {menu: 'mechanics', type: Boolean, default: false},
     healingImmuneRest: {menu: 'mechanics', type: Boolean, default: false},
     bg3WeaponActions: {type: Boolean, default: false},
+    explodingHeals: {type: Boolean, default: false},
     criticalFumbleMode: {
         type: String,
         default: 'off',
@@ -99,6 +100,26 @@ export function registerSettings() {
             constructor() {
                 super('homebrew', {namespace: 'chris-premades', langPrefix: 'CHRISPREMADES', subMenus: ['bg3Weapons']});
             }
+        }
+    });
+}
+const critFumbleCompendiums = {
+    criticalCompendium: mode => !mode.endsWith('Fumble'),
+    fumbleCompendium: mode => !mode.endsWith('Critical')
+};
+export function registerTroubleshooterChecks() {
+    api.registerTroubleshooterCheck({
+        id: 'required.chris-premades.missingCompendiums',
+        section: 'required',
+        group: 'CAT.Troubleshooter.Groups.MissingCompendiums',
+        run: () => {
+            const mode = game.settings.get('chris-premades', 'criticalFumbleMode');
+            if (mode === 'off') return;
+            return Object.entries(critFumbleCompendiums).filter(([key, needed]) => needed(mode) && !game.packs.has(game.settings.get('chris-premades', key))).map(([key]) => ({
+                status: 'fail',
+                label: 'CHRISPREMADES.Settings.' + key.capitalize() + '.Name',
+                detail: game.settings.get('chris-premades', key) || _loc('CAT.Troubleshooter.Report.NotSet')
+            }));
         }
     });
 }

@@ -4,6 +4,7 @@ import {all, generic, legacy, modern} from './macros.mjs';
 import {genericActionsHooks} from './macros/all/actions/genericActions.mjs';
 import {mountHooks} from './macros/all/actions/mount.mjs';
 import {critFumbleHooks} from './macros/all/homebrew/critFumble.mjs';
+import {explodingHealsHooks} from './macros/all/homebrew/explodingHeals.mjs';
 import * as animations from './macros/animations.mjs';
 import {healingImmunityHooks} from './macros/generic/effectTriggers.mjs';
 import {environmentHooks} from './macros/generic/environment.mjs';
@@ -17,16 +18,18 @@ import {alertHooks} from './macros/modern/feats/alert.mjs';
 import {dirgeHooks} from './macros/modern/spells/dirge.mjs';
 import * as weaponMasteries from './macros/weaponMasteries.mjs';
 import {api, constants as catConstants} from './proxy.mjs';
-import {registerSettings} from './settings.mjs';
+import {registerSettings, registerTroubleshooterChecks} from './settings.mjs';
 
 export {default as cprUtils} from './utils.mjs';
 export {constants as cpr};
 
 Hooks.once('catInit', () => {
     registerSettings();
+    registerTroubleshooterChecks();
     registerFirearms();
     Hooks.on(catConstants.workflowHookNames.rollFinished, dmgCleaveHooks.rollFinished);
     Hooks.on(catConstants.workflowHookNames.attackRollComplete, critFumbleHooks.attackRollComplete);
+    Hooks.on(catConstants.workflowHookNames.damageRollComplete, explodingHealsHooks.damageRollComplete);
     if (game.settings.get('chris-premades', 'spotlightOmnisearchSummons') && game.modules.get('spotlight-omnisearch')?.active) Hooks.on('spotlightOmnisearch.indexBuilt', spotlightOmnisearch.registerSearchTerms);
 });
 Hooks.on('createToken', genericActionsHooks.createToken);

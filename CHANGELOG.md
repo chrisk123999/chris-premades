@@ -2,6 +2,7 @@
 ## Update Notes:
 - New Circle Cast setting in Game Mechanic Options. Adds the Circle Casting ability to the Generic Actions item.
 - New Prone (both rulesets), Mount (both rulesets), Disarm (2014) and Circle Cast (2024) generic actions.
+- New Exploding Heals homebrew setting.
 ## Automated Spells:
 - 2024: Dirge, Doomtide, Songal's Elemental Suffusion and Spellfire Storm. (Circle Casting included)
 ## Automated Misc Features:
