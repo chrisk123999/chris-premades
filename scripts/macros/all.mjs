@@ -17,6 +17,8 @@ export {help, helpAlly} from './all/actions/help.mjs';
 export {suffocationHoldingBreath} from './all/actions/holdBreath.mjs';
 export {jump, longJump} from './all/actions/jump.mjs';
 export {knockOut as 'knock-out', knockOutPrompt as 'knock-out-prompt', knockOutEffect} from './all/actions/knockOut.mjs';
+export {mount, mounted, ridden} from './all/actions/mount.mjs';
+export {prone} from './all/actions/prone.mjs';
 export {readyItem as ready, readySpell as 'ready-spell', readySpellHeld as 'ready-spell-held', readySpellRelease as 'ready-spell-release'} from './all/actions/readySpell.mjs';
 export {stabilize, stabilized} from './all/actions/stabilize.mjs';
 export {underwater} from './all/actions/underwater.mjs';
@@ -124,8 +126,7 @@ export {baitAndSwitch as 'maneuvers-bait-and-switch'} from './all/classFeatures/
 export {commandersStrike as 'maneuvers-commanders-strike'} from './all/classFeatures/fighter/battleMaster/commandersStrike.mjs';
 export {maneuveringAttack as 'maneuvers-maneuvering-attack'} from './all/classFeatures/fighter/battleMaster/maneuveringAttack.mjs';
 export {brace as 'maneuvers-brace', riposte as 'maneuvers-riposte'} from './all/classFeatures/fighter/battleMaster/riposte.mjs';
-export {superiorityDice as 'superiority-dice'} from './all/classFeatures/fighter/battleMaster/superiorityDice.mjs';
-export {superiorityDice as 'combat-superiority'} from './all/classFeatures/fighter/battleMaster/superiorityDice.mjs';
+export {superiorityDice as 'combat-superiority', superiorityDice as 'superiority-dice'} from './all/classFeatures/fighter/battleMaster/superiorityDice.mjs';
 export {sweepingAttack as 'maneuvers-sweeping-attack'} from './all/classFeatures/fighter/battleMaster/sweepingAttack.mjs';
 
 /*********************************/

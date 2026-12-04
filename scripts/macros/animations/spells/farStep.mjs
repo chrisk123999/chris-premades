@@ -39,7 +39,7 @@ export const farStep = {
         preAnimation: token => flash(token, false),
         postAnimation: token => flash(token, true)
     },
-    inputs: ['token', 'options'],
+    inputs: ['token', 'options', 'teleport'],
     requirements: ['JB2A_DnD5e'],
     category: 'spell',
     get credits() { return [animationUtils.getCredits('tyler')]; }

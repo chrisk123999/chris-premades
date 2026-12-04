@@ -83,7 +83,7 @@ export const teleport = {
                 identifier: 'teleportSpell'
             },
             type: 'selectAnimation',
-            inputs: ['token', 'options'],
+            inputs: ['token', 'options', 'teleport'],
             label: 'CHRISPREMADES.Config.Animation',
             category: 'animations'
         }

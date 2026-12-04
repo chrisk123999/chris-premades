@@ -53,7 +53,7 @@ export const relentlessHex = {
                 identifier: 'mistyStep'
             },
             type: 'selectAnimation',
-            inputs: ['token', 'options'],
+            inputs: ['token', 'options', 'teleport'],
             label: 'CHRISPREMADES.Config.Animation',
             category: 'visuals'
         }

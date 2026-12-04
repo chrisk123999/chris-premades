@@ -68,6 +68,6 @@ export const otherworldlySteedFeyStep = {
         {pass: 'itemRollFinished', macro: feyStep, priority: 50}
     ],
     config: {
-        animation: {default: {source: 'chris-premades', identifier: 'mistyStep'}, type: 'selectAnimation', inputs: ['token', 'options'], label: 'CHRISPREMADES.Config.Animation', category: 'animations'}
+        animation: {default: {source: 'chris-premades', identifier: 'mistyStep'}, type: 'selectAnimation', inputs: ['token', 'options', 'teleport'], label: 'CHRISPREMADES.Config.Animation', category: 'animations'}
     }
 };

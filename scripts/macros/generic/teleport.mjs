@@ -102,7 +102,7 @@ async function use({document, workflow}) {
  */
 export const teleport = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'movement',
     generic: true,
     documents: ['activity'],
@@ -209,7 +209,7 @@ export const teleport = {
                 identifier: 'mistyStep'
             },
             type: 'selectAnimation',
-            inputs: ['token', 'options'],
+            inputs: ['token', 'options', 'teleport'],
             category: 'animations',
             label: 'CHRISPREMADES.Config.Animation',
             hint: 'CHRISPREMADES.Macros.Generic.Teleport.Animation.Hint'

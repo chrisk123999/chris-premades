@@ -119,7 +119,7 @@ export const compelledDuel = {
                 identifier: 'mistyStep'
             },
             type: 'selectAnimation',
-            inputs: ['token', 'options'],
+            inputs: ['token', 'options', 'teleport'],
             label: 'CHRISPREMADES.Macros.All.CompelledDuel.TeleportAnimation',
             category: 'animations'
         }

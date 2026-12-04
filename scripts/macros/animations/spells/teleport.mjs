@@ -132,7 +132,7 @@ export const teleportSpell = {
         preAnimation: teleOut,
         postAnimation: teleIn
     },
-    inputs: ['token', 'options'],
+    inputs: ['token', 'options', 'teleport'],
     requirements: ['jb2a_patreon'],
     category: 'spell'
 };

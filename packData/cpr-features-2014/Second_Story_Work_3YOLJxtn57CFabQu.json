@@ -1,0 +1,72 @@
+{
+  "_id": "3YOLJxtn57CFabQu",
+  "name": "Second-Story Work",
+  "type": "feat",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "book": "",
+      "page": "",
+      "license": "",
+      "rules": "2014"
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Thief 3",
+    "properties": [],
+    "activities": {},
+    "enchant": {},
+    "prerequisites": {
+      "level": null
+    },
+    "identifier": "second-story-work"
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13"
+      },
+      "macros": {
+        "called": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "jumpModifier"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "jumpModifier": {
+            "bonus": "@abilities.dex.mod",
+            "jumpTypes": [
+              "long-jump",
+              "running-high-jump"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/environment/settlement/stone-stairs.webp",
+  "effects": [],
+  "folder": "UGubU4CHP9hh2IMX",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!3YOLJxtn57CFabQu"
+}

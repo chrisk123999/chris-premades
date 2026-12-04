@@ -79,7 +79,7 @@ export const thunderStep = {
         preAnimation,
         postAnimation
     },
-    inputs: ['token', 'options'],
+    inputs: ['token', 'options', 'teleport'],
     requirements: ['JB2A_DnD5e'],
     category: 'spell',
     get credits() { return [animationUtils.getCredits('tyler')]; }

@@ -1,3 +1,20 @@
+# 2.1.13 Release:
+## Update Notes:
+- New Circle Cast setting in Game Mechanic Options. Adds the Circle Casting ability to the Generic Actions item.
+- New Prone (both rulesets), Mount (both rulesets), Disarm (2014) and Circle Cast (2024) generic actions.
+## Automated Spells:
+- 2024: Dirge, Doomtide, Songal's Elemental Suffusion and Spellfire Storm. (Circle Casting included)
+## Automated Misc Features:
+- Jump (both rulesets), Boots of Striding and Springing (both rulesets) and 2014 Second-Story Work.
+## Generic Macros:
+- New `grantedAction` generic: an activity offers chosen generic actions, optionally with its own activation type.
+- New `jumpModifier` generic: multiplies, adds to or replaces jump distances, or swaps the ability used.
+- `teleport`: new Leap animation. Animations without teleport support no longer appear in its animation list.
+## Automation Improvements:
+- 2024 Pact of the Blade is recognized under the Eldritch Invocations: Pact of the Blade identifier.
+- Using a generic action no longer posts an extra Generic Actions chat card, and cancelling its selection spends nothing.
+- 2024 Second-Story Work uses Dexterity for jump distance.
+
 # 2.1.12 Pre-Release:
 ## Update Notes:
 - New Critical And Fumble Mode setting in Homebrew Options. Critical hits and fumbles roll an item from a chosen compendium.
