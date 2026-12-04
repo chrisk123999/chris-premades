@@ -4,18 +4,11 @@ export const circleOfMortality = {
     version: '2.1.11',
     rules: '2024',
     roll: mortalityAll.roll,
-    config: {
-        ...mortalityAll.config,
-        subclassIdentifier: {
-            default: 'grave-domain',
-            type: 'text',
-            category: 'behavior',
-            label: 'CHRISPREMADES.Config.SubclassIdentifier'
-        }
-    },
+    config: mortalityAll.config,
     scales: [
         {
             identifier: 'pull-of-death',
+            itemKey: 'subclass:grave-domain',
             data: {
                 type: 'ScaleValue',
                 configuration: {
@@ -26,7 +19,7 @@ export const circleOfMortality = {
                         11: {number: 1, faces: 6}
                     }
                 },
-                title: 'Pull of Death'
+                name: 'Pull of Death'
             }
         }
     ]

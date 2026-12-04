@@ -1,6 +1,6 @@
 import {activityUtils, animationUtils, effectUtils} from '../../../proxy.mjs';
 import {getCastDamageType} from '../../generic/selectDamageType.mjs';
-import {auraSize, colorOption, endPersist, persistName, pickFile} from '../generic/spellParts.mjs';
+import {auraSize, colorOption, endPersist, persistName} from '../generic/spellParts.mjs';
 const colorMap = {
     blueyellow: 'BlueYellow',
     blue: 'Blue',
@@ -24,7 +24,7 @@ async function create(effect, token, {color = 'auto'} = {}) {
     await new Sequence()
         .effect()
             .name(persistName('spiritGuardians', effect))
-            .file(pickFile('jb2a.spirit_guardians.' + color + '.ring', 'jb2a.spirit_guardians.blueyellow.ring', 'jb2a.template_circle.aura.01.loop.large.bluepurple'))
+            .file(animationUtils.pickFile('jb2a.spirit_guardians.' + color + '.ring', 'jb2a.spirit_guardians.blueyellow.ring', 'jb2a.template_circle.aura.01.loop.large.bluepurple'))
             .attachTo(token)
             .size(size, {gridUnits: true})
             .belowTokens()
@@ -34,7 +34,7 @@ async function create(effect, token, {color = 'auto'} = {}) {
             .tieToDocuments(effect)
         .effect()
             .name(persistName('spiritGuardians', effect))
-            .file(pickFile('jb2a.spirit_guardians.' + color + '.spirits', 'jb2a.spirit_guardians.blueyellow.spirits'))
+            .file(animationUtils.pickFile('jb2a.spirit_guardians.' + color + '.spirits', 'jb2a.spirit_guardians.blueyellow.spirits'))
             .attachTo(token)
             .size(size, {gridUnits: true})
             .fadeIn(1000)

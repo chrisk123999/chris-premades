@@ -171,6 +171,7 @@ export const castBeam = {
         create: playOnEffect(play)
     },
     inputs: ['sourceToken', 'targetToken', 'options'],
+    manual: ['cast', 'beam', 'hit'],
     requirements: ['JB2A_DnD5e'],
     category: 'generic',
     get config() {

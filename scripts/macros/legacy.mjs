@@ -454,6 +454,9 @@ export {sharpshooter} from './legacy/feats/sharpshooter.mjs';
 /*           Autognome           */
 export {healingMachine as 'healing-machine'} from './legacy/speciesFeatures/autognome/healingMachine.mjs';
 
+/*           Dragonborn          */
+export * from './legacy/speciesFeatures/dragonborn/breathWeapon.mjs';
+
 /*===============================*/
 /*            SPELLS             */
 /*===============================*/

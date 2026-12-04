@@ -62,24 +62,15 @@ export const channelDivinity = {
             category: 'homebrew',
             label: 'CHRISPREMADES.Config.CreatureTypes',
             get options() { return constants.creatureTypeOptions; }
-        },
-        classIdentifier: {
-            default: 'cleric',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'homebrew'
         }
     },
     scales: [
         {
+            itemKey: 'class:cleric',
             identifier: 'channel-divinity',
-            classIdentifier: 'cleric',
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'channel-divinity',
                     type: 'number',
                     scale: {
@@ -88,8 +79,7 @@ export const channelDivinity = {
                         18: {value: 3}
                     }
                 },
-                value: {},
-                title: 'Channel Divinity'
+                name: 'Channel Divinity'
             }
         }
     ]

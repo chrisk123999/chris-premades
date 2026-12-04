@@ -1,5 +1,4 @@
 import {actorUtils, animationUtils, automationUtils, documentUtils, genericUtils, itemUtils, Logging, summonUtils, tokenUtils} from '../../../proxy.mjs';
-import {pickFile} from '../../animations/generic/spellParts.mjs';
 import {getDamageType, getTargetResult} from '../../generic/spellAnimation.mjs';
 const attackIdentifier = 'dancing-attack';
 function getSword(item) {
@@ -8,7 +7,7 @@ function getSword(item) {
 async function preCreate({document, updates}) {
     if (genericUtils.getProperty(updates, 'prototypeToken.texture.src') || !animationUtils.jb2aCheck()) return;
     const base = 'jb2a.spiritual_weapon.' + (document.system.type?.baseItem || 'greatsword') + '.01.spectral.02.green';
-    const path = pickFile(base, 'jb2a.spiritual_weapon.greatsword.01.spectral.02.green');
+    const path = animationUtils.pickFile(base, 'jb2a.spiritual_weapon.greatsword.01.spectral.02.green');
     const file = path && Sequencer.Database.getEntry(path)?.file;
     if (file) genericUtils.setProperty(updates, 'prototypeToken.texture.src', file);
 }

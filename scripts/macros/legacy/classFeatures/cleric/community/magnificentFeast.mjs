@@ -4,8 +4,8 @@ async function cook({macroClass: {identifier, source}, workflow}) {
     const meal = await compendiumUtils.getDocumentByIdentifier(cpr.packs.misc.automationItems, 'magnificent-feast', {
         object: true, translate: 'CHRISPREMADES.Macros.Legacy.MagnificentFeast.Name', description: workflow.item.system.description.value
     });
-    if (!meal) return Logging.addMacroWarning(source, identifier, `Magnificent Feat could not locate its pack item! (activity) ${workflow.activity.uuid} (pack) ${cpr.packs.misc.automationItems} (item identifier) magnificent-feast`);
-    const config = automationUtils.getConfigValues(workflow.item, ['formula', 'mealTypes', 'targets']);
+    if (!meal) return Logging.addMacroWarning(source, identifier, `Magnificent Feast could not locate its pack item! (activity) ${workflow.activity.uuid} (pack) ${cpr.packs.misc.automationItems} (item identifier) magnificent-feast`);
+    const config = automationUtils.getConfigValues(workflow.item, ['formula', 'targets']);
     config.targets = dnd5e.utils.replaceFormulaData(config.targets, dataUtils.getFormulaData({workflow}), {item: workflow.item, property: _loc('DND5E.TARGET.FIELDS.target.affects.count.label')});
     const maxAmount = (await rollUtils.rollDice(config.targets, {workflow}))?.total;
     const selection = await dialogUtils.selectTargetDialog(
@@ -61,21 +61,16 @@ export const magnificentFeast = {
             label: 'CHRISPREMADES.Config.Formula'
         },
         targets: {
-            default: '@scale.community.magnificent-feast',
+            default: '@scale.community-domain.magnificent-feast',
             type: 'formula',
             category: 'behavior',
             label: 'DND5E.TARGET.FIELDS.target.affects.count.label'
-        },
-        subclassIdentifier: {
-            default: 'community',
-            type: 'text',
-            category: 'behavior',
-            label: 'CHRISPREMADES.Config.SubclassIdentifier'
         }
     },
     scales: [
         {
             identifier: 'magnificent-feast',
+            itemKey: 'subclass:community-domain',
             data: {
                 type: 'ScaleValue',
                 configuration: {
@@ -86,7 +81,7 @@ export const magnificentFeast = {
                         17: {value: '2 * max(1, @abilities.wis.mod)'}
                     }
                 },
-                title: 'Magnificent Feast'
+                name: 'Magnificent Feast'
             }
         }
     ]

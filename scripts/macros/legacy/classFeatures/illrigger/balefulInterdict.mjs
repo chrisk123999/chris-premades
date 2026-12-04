@@ -153,33 +153,29 @@ export const balefulInterdict = {
     },
     scales: [
         {
+            itemKey: 'class:illrigger',
             identifier: 'baleful-interdict',
-            classIdentifier: 'illrigger',
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {units: ''},
                     identifier: 'baleful-interdict',
                     type: 'number',
                     scale: {1: {value: 3}, 3: {value: 4}, 7: {value: 5}, 13: {value: 6}, 18: {value: 7}}
                 },
-                value: {},
-                title: 'Seals'
+                name: 'Seals'
             }
         },
         {
+            itemKey: 'class:illrigger',
             identifier: 'baleful-interdict-damage',
-            classIdentifier: 'illrigger',
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {units: ''},
                     identifier: 'baleful-interdict-damage',
                     type: 'dice',
                     scale: {1: {number: 1, faces: 6, modifiers: []}, 5: {number: 2, faces: 6, modifiers: []}, 11: {number: 3, faces: 6, modifiers: []}, 20: {number: 4, faces: 6, modifiers: []}}
                 },
-                value: {},
-                title: 'Seal Damage'
+                name: 'Seal Damage'
             }
         }
     ],

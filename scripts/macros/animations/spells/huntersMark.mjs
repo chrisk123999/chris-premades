@@ -1,5 +1,5 @@
 import {animationUtils} from '../../../proxy.mjs';
-import {colorOption, endPersist, persistName, pickFile} from '../generic/spellParts.mjs';
+import {colorOption, endPersist, persistName} from '../generic/spellParts.mjs';
 const colorMap = {
     green: 'Green',
     blue: 'Blue',
@@ -11,12 +11,12 @@ async function create(effect, targetToken, {color = 'green'} = {}) {
     /* eslint-disable indent */
     await new Sequence()
         .effect()
-            .file(pickFile('jb2a.hunters_mark.pulse.01.' + color, 'jb2a.hunters_mark.pulse.01.green'))
+            .file(animationUtils.pickFile('jb2a.hunters_mark.pulse.01.' + color, 'jb2a.hunters_mark.pulse.01.green'))
             .attachTo(targetToken)
             .scaleToObject(1.5)
         .effect()
             .name(persistName('huntersMark', effect))
-            .file(pickFile('jb2a.hunters_mark.loop.01.' + color, 'jb2a.hunters_mark.loop.01.green'))
+            .file(animationUtils.pickFile('jb2a.hunters_mark.loop.01.' + color, 'jb2a.hunters_mark.loop.01.green'))
             .attachTo(targetToken)
             .scaleToObject(1.2)
             .delay(500)

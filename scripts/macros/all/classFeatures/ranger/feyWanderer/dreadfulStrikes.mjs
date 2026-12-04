@@ -2,24 +2,13 @@ export const dreadfulStrikes = {
     name: 'Dreadful Strikes',
     version: '2.0.0',
     rules: 'all',
-    config: {
-        subclassIdentifier: {
-            default: 'fey-wanderer',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.SubclassIdentifier',
-            category: 'homebrew'
-        }
-    },
     scales: [
         {
             identifier: 'dreadful-strikes',
-            classIdentifier: 'fey-wanderer',
+            itemKey: 'subclass:fey-wanderer',
             data: {
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'dreadful-strikes',
                     type: 'dice',
                     scale: {
@@ -35,9 +24,7 @@ export const dreadfulStrikes = {
                         }
                     }
                 },
-                value: {},
-                title: 'Dreadful Strikes',
-                icon: null
+                name: 'Dreadful Strikes'
             }
         }
     ]

@@ -4,7 +4,7 @@ async function rage({data, document: activity, macroClass: {source}}) {
     const macro = {source, rules: spiritShield.rules, identifier: 'spiritShieldProtect'};
     if (data.effectData.flags.cat?.macros?.roll)
         data.effectData.flags.cat.macros.roll.push(macro);
-    else 
+    else
         genericUtils.setProperty(data.effectData, 'flags.cat.macros.roll', [macro]);
 }
 async function damage({ditem, macroClass: {identifier, source}, targetToken, token: attacker}) {
@@ -46,23 +46,13 @@ export const spiritShield = {
             priority: 250
         }
     ],
-    config: {
-        subclassIdentifier: {
-            default: 'ancestral-guardian',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.SubclassIdentifier',
-            category: 'behavior'
-        }
-    },
     scales: [
         {
             identifier: 'spirit-shield',
+            itemKey: 'subclass:ancestral-guardian',
             data:{
                 type: 'ScaleValue',
                 configuration: {
-                    distance: {
-                        units: ''
-                    },
                     identifier: 'spirit-shield',
                     type: 'dice',
                     scale: {
@@ -83,9 +73,7 @@ export const spiritShield = {
                         }
                     }
                 },
-                value: {},
-                title: 'Spirit Shield',
-                icon: null
+                name: 'Spirit Shield'
             }
         }
     ]

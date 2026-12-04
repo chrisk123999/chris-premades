@@ -1,5 +1,5 @@
 import {animationUtils} from '../../../proxy.mjs';
-import {addCast, casts, getPalette, partOption, persistName, pickFile} from '../generic/spellParts.mjs';
+import {addCast, casts, getPalette, partOption, persistName} from '../generic/spellParts.mjs';
 import {addDome, addStrips, castPoint} from '../generic/wallParts.mjs';
 const prismaticColors = {red: 'red', orange: 'orange', yellow: 'yellow', green: 'green', blue: 'blue', indigo: 'purple', violet: 'purple'};
 function layerPrefix(layer) {
@@ -13,10 +13,10 @@ async function playPrismatic(sourceToken, region, {cast = true, path} = {}) {
     layers.forEach((layer, index) => {
         const color = prismaticColors[layer];
         if (path.ring) {
-            const sphere = pickFile(`jb2a.wall_of_force.sphere.${color}`);
+            const sphere = animationUtils.pickFile(`jb2a.wall_of_force.sphere.${color}`);
             if (sphere) addDome(sequence, region, {...path.ring, radius: path.ring.radius * (1 - index * 0.03)}, sphere, {prefix: layerPrefix(layer), opacity: 0.45});
         } else {
-            const strip = pickFile(`jb2a.wall_of_force.horizontal.${color}`);
+            const strip = animationUtils.pickFile(`jb2a.wall_of_force.horizontal.${color}`);
             if (strip) addStrips(sequence, region, path, strip, {prefix: layerPrefix(layer), scale: 0.35 + index * 0.08, opacity: 0.45});
         }
     });

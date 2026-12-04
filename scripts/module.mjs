@@ -4,6 +4,7 @@ import {all, generic, legacy, modern} from './macros.mjs';
 import {genericActionsHooks} from './macros/all/actions/genericActions.mjs';
 import {critFumbleHooks} from './macros/all/homebrew/critFumble.mjs';
 import * as animations from './macros/animations.mjs';
+import {healingImmunityHooks} from './macros/generic/effectTriggers.mjs';
 import {environmentHooks} from './macros/generic/environment.mjs';
 import {registerFirearms} from './macros/generic/firearm.mjs';
 import {selectDamageTypeHooks} from './macros/generic/selectDamageType.mjs';
@@ -32,6 +33,7 @@ Hooks.on('dnd5e.preRollDamageV2', selectDamageTypeHooks.preRollDamage);
 Hooks.on('updateCombatant', alertHooks.updateCombatant);
 Hooks.on('updateItem', bg3Hooks.equipped);
 Hooks.on('dnd5e.restCompleted', bg3Hooks.rest);
+Hooks.on('dnd5e.preRestCompleted', healingImmunityHooks.preRestCompleted);
 Hooks.on('dnd5e.canEnchant', crimsonRiteHooks.canEnchant);
 Hooks.once('setup', () => {
     const validKeys = [...catConstants.triggerTypes, 'rules', 'generic', 'genericConfig', 'documents', 'category'];
@@ -59,7 +61,7 @@ Hooks.once('setup', () => {
                     source: 'chris-premades',
                     rules: value.rules ?? 'all',
                     identifier: i.identifier,
-                    classIdentifier: i.classIdentifier,
+                    itemKey: i.itemKey,
                     data: i.data
                 });
             });
@@ -105,9 +107,9 @@ function getMacroCollection(rules) {
 function getScale(macro, rules) {
     if (!macro?.scales?.length) return;
     return macro.scales.map(i => ({
-        classIdentifier: i.classIdentifier,
         identifier: i.identifier,
         source: 'chris-premades',
+        itemKey: i.itemKey,
         rules
     }));
 }

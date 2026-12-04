@@ -125,6 +125,7 @@ export {commandersStrike as 'maneuvers-commanders-strike'} from './all/classFeat
 export {maneuveringAttack as 'maneuvers-maneuvering-attack'} from './all/classFeatures/fighter/battleMaster/maneuveringAttack.mjs';
 export {brace as 'maneuvers-brace', riposte as 'maneuvers-riposte'} from './all/classFeatures/fighter/battleMaster/riposte.mjs';
 export {superiorityDice as 'superiority-dice'} from './all/classFeatures/fighter/battleMaster/superiorityDice.mjs';
+export {superiorityDice as 'combat-superiority'} from './all/classFeatures/fighter/battleMaster/superiorityDice.mjs';
 export {sweepingAttack as 'maneuvers-sweeping-attack'} from './all/classFeatures/fighter/battleMaster/sweepingAttack.mjs';
 
 /*********************************/

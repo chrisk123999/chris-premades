@@ -30,33 +30,48 @@ export const fisticuffs = {
             priority: 50
         }
     ],
-    config: {
-        classIdentifier: {
-            default: 'pugilist',
-            type: 'text',
-            label: 'CHRISPREMADES.Config.ClassIdentifier',
-            category: 'homebrew'
-        }
-    },
     scales: [
         {
             identifier: 'fisticuffs',
-            classIdentifier: 'pugilist',
+            itemKey: 'class:pugilist',
             data: {
                 type: 'ScaleValue',
-                configuration: {distance: {units: ''}, identifier: 'fisticuffs', type: 'dice', scale: {1: {number: 1, faces: 8}, 5: {number: 1, faces: 10}, 11: {number: 1, faces: 12}, 17: {number: 2, faces: 6}}},
-                value: {},
-                title: 'Fisticuffs'
+                configuration: {
+                    identifier: 'fisticuffs',
+                    type: 'dice',
+                    scale: {
+                        1: {number: 1, faces: 8},
+                        5: {number: 1, faces: 10},
+                        11: {number: 1, faces: 12},
+                        17: {number: 2, faces: 6}
+                    }
+                },
+                name: 'Fisticuffs'
             }
         },
         {
             identifier: 'moxie',
-            classIdentifier: 'pugilist',
+            itemKey: 'class:pugilist',
             data: {
                 type: 'ScaleValue',
-                configuration: {distance: {units: ''}, identifier: 'moxie', type: 'number', scale: {2: {value: 2}, 4: {value: 3}, 6: {value: 4}, 8: {value: 5}, 10: {value: 6}, 12: {value: 7}, 14: {value: 8}, 16: {value: 9}, 18: {value: 10}, 19: {value: 11}, 20: {value: 12}}},
-                value: {},
-                title: 'Moxie'
+                configuration: {
+                    identifier: 'moxie',
+                    type: 'number',
+                    scale: {
+                        2: {value: 2},
+                        4: {value: 3},
+                        6: {value: 4},
+                        8: {value: 5},
+                        10: {value: 6},
+                        12: {value: 7},
+                        14: {value: 8},
+                        16: {value: 9},
+                        18: {value: 10},
+                        19: {value: 11},
+                        20: {value: 12}
+                    }
+                },
+                name: 'Moxie'
             }
         }
     ]

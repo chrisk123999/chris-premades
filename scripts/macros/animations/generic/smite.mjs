@@ -1,5 +1,4 @@
 import {animationUtils} from '../../../proxy.mjs';
-import {pickFile} from './spellParts.mjs';
 const colorMap = {
     orange: 'Orange',
     blueyellow: 'Blue',
@@ -11,7 +10,7 @@ const colorMap = {
     yellowhite: 'Yellow'
 };
 function play(targetToken, {color = 'blueyellow'} = {}) {
-    const path = pickFile('jb2a.divine_smite.target.' + color, 'jb2a.divine_smite.target.blueyellow');
+    const path = animationUtils.pickFile('jb2a.divine_smite.target.' + color, 'jb2a.divine_smite.target.blueyellow');
     /* eslint-disable indent */
     new Sequence()
         .effect()
@@ -19,13 +18,14 @@ function play(targetToken, {color = 'blueyellow'} = {}) {
             .atLocation(targetToken)
         .play();
     /* eslint-enable indent */
-} 
+}
 export const smite = {
     name: 'CHRISPREMADES.Animations.Smite',
     macros: {
         play
     },
     inputs: ['targetToken'],
+    manual: ['hit'],
     category: 'generic',
     get config() {
         return {
