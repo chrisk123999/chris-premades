@@ -1,0 +1,77 @@
+{
+  "name": "Arcane Advantage",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "arcane-advantage",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13",
+        "monsterIdentifier": "hobgoblin-devastator"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "damageBonusToOneRoll"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "damageBonusToOneRoll": {
+            "bonus": "2d6",
+            "attackType": "spellAttack",
+            "requireHit": true,
+            "allyNearTarget": 5,
+            "oncePerTurn": true
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+  "folder": "RGEpcxaB40FC8rEL",
+  "_id": "RwMTUOvU6ehxn95W",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!RwMTUOvU6ehxn95W"
+}

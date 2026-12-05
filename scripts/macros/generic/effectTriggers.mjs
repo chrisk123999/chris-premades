@@ -107,11 +107,16 @@ async function damaged({document: effect, workflow, sourceToken}) {
     if (!saveWorkflow || saveWorkflow.failedSaves.count) return;
     await documentUtils.deleteDocument(effect);
 }
-async function zeroHP({document: effect, workflow}) {
-    const actor = effectUtils.getActor(effect);
+async function killAtZeroHP(actor, workflow) {
     const ditem = workflow.damageList?.find(ditem => ditem.actorUuid === actor?.uuid);
     if (!ditem || ditem.oldHP <= 0 || ditem.newHP > 0 || actor.statuses.has('dead')) return;
     await actorUtils.applyConditions(actor, ['dead'], {overlay: true});
+}
+async function zeroHP({document: effect, workflow}) {
+    await killAtZeroHP(effectUtils.getActor(effect), workflow);
+}
+async function zeroHPTargets({workflow}) {
+    for (const target of workflow.targets.documents) await killAtZeroHP(target.actor, workflow);
 }
 function healingImmuneRest(actor, result) {
     if (!game.settings.get('chris-premades', 'healingImmuneRest')) return;
@@ -349,18 +354,24 @@ export const rerollSaveOnDamage = {
     }
 };
 /**
- * The effect's owner dies when damage drops it to 0 hit points.
+ * The effect's owner dies when damage drops it to 0 hit points. On an activity, each target this activity's damage
+ * drops to 0 hit points dies.
  */
 export const dieAtZeroHP = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'conditions',
     generic: true,
-    documents: ['activeeffect'],
+    documents: ['activeeffect', 'activity'],
     roll: [
         {
             pass: 'targetRollFinished',
             macro: zeroHP,
+            priority: 100
+        },
+        {
+            pass: 'activityRollFinished',
+            macro: zeroHPTargets,
             priority: 100
         }
     ]
