@@ -73,14 +73,14 @@ async function stress({document, workflow}) {
     const {roll: chance} = await rollUtils.rollDice(chanceFormula, {document, message: true, flavor: document.name});
     if (chance.total <= chanceNumber) await automationUtils.setConfigValue(workflow.actor.items.get(document.id) ?? document, 'blocked', true);
 }
-async function stressDamage({document: effect, workflow}) {
+async function stressDamage({document: effect, macroClass: {identifier, source}, workflow}) {
     if (workflow.item?.type !== 'spell' || !effect.flags['chris-premades']?.wish?.castDamage) return;
     const level = workflowUtils.getCastLevel(workflow);
     if (!level || !workflow.token) return;
     const item = fromUuidSync(effect.flags['chris-premades'].wish.itemUuid, {strict: false});
     if (!item || workflow.item.uuid === item.uuid) return;
     const activity = itemUtils.getActivityByIdentifier(item, 'wish-stress');
-    if (!activity) return;
+    if (!activity) return Logging.addMacroWarning(source, identifier, `Wish skipped stress damage because the wish-stress activity is missing. (item) ${item.uuid}`);
     const activityData = activity.toObject();
     activityData.damage.parts[0].number = level;
     await workflowUtils.syntheticActivityDataRoll(activityData, item, [workflow.token.document]);
@@ -176,7 +176,7 @@ export const wish = {
 };
 export const wishStress = {
     name: 'Wish: Stress',
-    version: wish.version,
+    version: '2.1.13',
     rules: wish.rules,
     roll: [
         {

@@ -1,10 +1,10 @@
-import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, Logging, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
 import {attackTypeConfig} from './damageBonusToOneRoll.mjs';
 function isMagical(workflow) {
     if (workflow.item?.type === 'spell' || workflow.item?.system.properties?.has('mgc')) return true;
     return !!(workflow.activity?.midiProperties?.magicEffect || workflow.activity?.midiProperties?.magicDamage);
 }
-async function damage({document: item, ditem, workflow, targetToken, macroClass: {identifier}}) {
+async function damage({document: item, ditem, workflow, targetToken, macroClass: {identifier, source}}) {
     if (!ditem.isHit || ditem.totalDamage <= 0) return;
     const ownTarget = targetToken.actor === item.actor;
     if (!ownTarget && !Number(automationUtils.getGenericConfigValue(item, 'chris-premades', identifier, 'range'))) return;
@@ -20,10 +20,10 @@ async function damage({document: item, ditem, workflow, targetToken, macroClass:
     if (config.attackType && !workflowUtils.isAttackType(workflow, config.attackType)) return;
     if (config.damageTypes.length && !workflowUtils.getDamageTypes(workflow.damageRolls).intersects(new Set(config.damageTypes))) return;
     if (config.skipIncapacitated && item.actor.statuses.has('incapacitated')) return;
-    if (config.seeSource && (!workflow.token || !tokenUtils.canSee(bearerToken, workflow.token.document))) return;
+    if (config.seeSource && (!workflow.token || !tokenUtils.canSee(bearerToken, workflow.token.document))) return Logging.addMacroWarning(source, identifier, `Reduce Damage Taken skipped: the bearer cannot see the source. (item) ${item.uuid} (self) ${bearerToken.uuid} (attacker) ${workflow.token?.document.uuid}`);
     const activity = config.rollActivity.map(id => item.system.activities.get(id)).find(candidate => candidate && activityUtils.checkCosts(candidate));
-    if (!activity) return;
-    if (activity.activation.type === 'reaction' && actorUtils.hasUsedReaction(item.actor)) return;
+    if (!activity) return Logging.addMacroWarning(source, identifier, `Reduce Damage Taken skipped: no roll activity with uses or resources left. (item) ${item.uuid}`);
+    if (activity.activation.type === 'reaction' && actorUtils.hasUsedReaction(item.actor)) return Logging.addMacroWarning(source, identifier, `Reduce Damage Taken skipped: reaction already used. (activity) ${activity.uuid} (target) ${targetToken.uuid}`);
     if (config.confirm) {
         const userId = queryUtils.firstOwner(item.actor, true);
         const selection = ownTarget
@@ -41,7 +41,7 @@ async function damage({document: item, ditem, workflow, targetToken, macroClass:
  */
 export const reduceDamageTaken = {
     rules: 'all',
-    version: '2.1.10',
+    version: '2.1.13',
     category: 'damage',
     generic: true,
     documents: ['item'],

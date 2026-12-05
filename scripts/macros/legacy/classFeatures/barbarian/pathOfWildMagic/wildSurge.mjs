@@ -38,9 +38,9 @@ async function infuse(item, marker) {
         flags: {dnd5e: {dependentOn: marker.uuid}}
     });
 }
-async function surge({document: item, data: {effect: rage, token} = {}}) {
+async function surge({document: item, data: {effect: rage, token} = {}, macroClass: {identifier, source}}) {
     const activity = itemUtils.getActivityByIdentifier(item, 'wild-surge');
-    if (!activity || !rage || actorUtils.hasAntimagic(item.actor)) return;
+    if (!activity || !rage || actorUtils.hasAntimagic(item.actor)) return Logging.addMacroWarning(source, identifier, `Wild Surge exited early due to antimagic, a missing rage effect, or a missing activity. (item) ${item.uuid}, (rage) ${rage?.uuid}, (activity) ${activity?.uuid}`);
     const previous = actorUtils.getEffectByIdentifier(item.actor, 'wildSurge');
     if (previous) await documentUtils.deleteDocument(previous);
     const result = await pickResult(item, token);
@@ -77,16 +77,16 @@ async function surge({document: item, data: {effect: rage, token} = {}}) {
             break;
         case 'boltOfLight': {
             const nearby = tokenUtils.findNearby(token, 30, {disposition: 'enemy'});
-            if (!nearby.length) return;
+            if (!nearby.length) return Logging.addMacroWarning(source, identifier, `Wild Surge: Bolt of Light skipped with no enemies within range. (item) ${item.uuid}, (token) ${token.uuid} (range) 30`);
             const selection = nearby.length > 1 ? await dialogUtils.selectTargetDialog(item.name, translations + 'Target', nearby, {skipDeadAndUnconscious: false, userId: queryUtils.firstOwner(item.actor, true)}) : {result: nearby[0]};
             if (selection?.result) await use('bolt-of-light', [selection.result]);
         }
     }
 }
-async function manualSurge({document: activity, token}) {
-    if (!token) return;
+async function manualSurge({document: activity, macroClass, token}) {
+    if (!token) return Logging.addMacroWarning(macroClass.source, macroClass.identifier, `Wild Surge exited early without a placed token. (activity) ${activity.uuid}`);
     const effect = actorUtils.getEffectByIdentifier(activity.actor, 'rage');
-    if (effect) await surge({document: activity.item, data: {effect, token}});
+    if (effect) await surge({document: activity.item, data: {effect, token}, macroClass});
 }
 async function explode({document}) {
     const activity = itemUtils.getActivityByIdentifier(document, 'intangible-explode');
@@ -123,7 +123,7 @@ async function flowers({document: region, workflow}) {
 }
 export const wildSurge = {
     name: 'Wild Surge',
-    version: '2.1.12',
+    version: '2.1.13',
     rules: '2014',
     called: [{pass: 'actorRageBegin', macro: surge, priority: 50}],
     combat: [{pass: 'actorEveryTurn', macro: explode, priority: 50}]

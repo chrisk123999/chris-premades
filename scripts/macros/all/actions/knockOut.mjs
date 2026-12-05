@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, genericUtils, queryUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, genericUtils, Logging, queryUtils, workflowUtils} from '../../../proxy.mjs';
 function isKnockOutHit(ditem, workflow, attackTypes) {
     return ditem.isHit && ditem.oldHP > 0 && ditem.newHP === 0 && (attackTypes ?? ['melee']).includes(workflow.activity?.attack?.type?.value);
 }
@@ -7,9 +7,9 @@ function knockOutTarget(ditem, workflow, rules) {
     const targets = Object.fromEntries(workflowUtils.getWorkflowProperty(workflow, 'knockOut') ?? []);
     workflowUtils.setWorkflowProperty(workflow, 'knockOut', Object.entries({...targets, [ditem.actorUuid]: rules}));
 }
-async function early({document: activity, workflow}) {
+async function early({document: activity, macroClass: {identifier, source}, workflow}) {
     const sourceEffect = activity.item.effects.find(effect => effect.flags.cat?.identifier === 'knockOutEffect');
-    if (!sourceEffect) return;
+    if (!sourceEffect) return Logging.addMacroWarning(source, identifier, `Knock Out exited early with a missing effect on the item. (item) ${activity.item.uuid} (effect identifier) knockOutEffect`);
     const effectData = documentUtils.getEffectData(activity.item, sourceEffect.id, {duration: {value: 1, units: 'seconds'}});
     genericUtils.setProperty(effectData, 'flags.chris-premades.knockOut', {rules: documentUtils.getRules(activity.item), attackTypes: automationUtils.getConfigValue(activity.item, 'attackTypes')});
     await effectUtils.createEffects(workflow.actor, [effectData]);
@@ -48,7 +48,7 @@ async function done({workflow}) {
 }
 export const knockOut = {
     name: 'Knock Out',
-    version: '2.1.8',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

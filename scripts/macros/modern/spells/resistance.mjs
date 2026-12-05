@@ -1,8 +1,11 @@
 import {automationUtils, combatUtils, constants, dialogUtils, documentUtils, effectUtils, genericUtils, Logging, rollUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
-async function use({document, workflow}) {
+async function use({document, macroClass: {identifier, source}, workflow}) {
     const concentrationEffect = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);
     const cancel = () => effectUtils.endConcentration(workflow.actor, workflow.item);
-    if (!workflow.targets.count) return await cancel();
+    if (!workflow.targets.count) {
+        Logging.addMacroWarning(source, identifier, `Resistance ended concentration because no target was selected. (activity) ${workflow.activity.uuid}`);
+        return await cancel();
+    }
     const damageTypes = automationUtils.getConfigValue(document, 'damageTypes');
     const damageType = await dialogUtils.selectDamageType(damageTypes, document.name, 'CHRISPREMADES.Generic.SelectDamageType');
     if (!damageType) return await cancel();
@@ -34,7 +37,7 @@ async function reduce({document, ditem, targetToken, workflow}) {
 }
 export const resistance = {
     name: 'Resistance',
-    version: '2.0.0',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

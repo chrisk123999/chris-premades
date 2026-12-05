@@ -1,5 +1,5 @@
 import {cpr} from '../../module.mjs';
-import {activityUtils, automationUtils, compendiumUtils, crosshairUtils, dialogUtils, distanceUtils, documentUtils, effectUtils, genericUtils, itemUtils, queryUtils, regionUtils, workflowUtils} from '../../proxy.mjs';
+import {activityUtils, automationUtils, compendiumUtils, crosshairUtils, dialogUtils, distanceUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, queryUtils, regionUtils, workflowUtils} from '../../proxy.mjs';
 /**
  * Actor that destructible wall panels are copied from.
  * @returns {Promise<object|undefined>}
@@ -91,7 +91,10 @@ export async function castWall(item, workflow, {shape, thickness, height, walls,
         sideDepth: side?.depth,
         sideData: sideActivity ? {name: `${item.name}: ${side.name ?? ''}`, color: side.color, elevation, flags: {dnd5e: {...dnd5e, activity: sideActivity.uuid}}} : undefined
     });
-    if (!region) return {aborted: true};
+    if (!region) {
+        Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(item), `Wall skipped: the wall region could not be created. (item) ${item.uuid} (activity) ${workflow.activity.uuid}`);
+        return {aborted: true};
+    }
     if (concentration && permanent) {
         await documentUtils.update(concentration, {
             'flags.chris-premades.wallRegion': region.uuid,
@@ -104,7 +107,7 @@ export async function castWall(item, workflow, {shape, thickness, height, walls,
     await Promise.all([
         auraActivity && createAura(region, path, {name: `${item.name}: ${aura.name ?? ''}`, color: aura.color, elevation: elevation && region.toObject().elevation, width: thickness + aura.distance * 2, flags: {dnd5e: {...dnd5e, activity: auraActivity.uuid}}}),
         light && regionUtils.createRegionLight(region, light),
-        panels && getWallPanelActor().then(sourceActor => sourceActor && regionUtils.addWallPanels(region, {owner: workflow.actor, sourceActor, updates: panels, parent: region, sourceDocument: workflow.activity}))
+        panels && getWallPanelActor().then(sourceActor => sourceActor ? regionUtils.addWallPanels(region, {owner: workflow.actor, sourceActor, updates: panels, parent: region, sourceDocument: workflow.activity}) : Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(item), `Wall skipped panels: wall panel actor not found in the summons compendium. (item) ${item.uuid} (region) ${region.uuid}`, {notify: 'warn'}))
     ]);
     await workflowUtils.updateTargets(workflow, targets);
     const {animation, options} = automationUtils.getResolvedAnimation(item, 'animation');
@@ -137,7 +140,7 @@ export function wallMacro({roll = [], config = {}, ...data}, {animation, shapes,
         if (result.aborted) return true;
     }
     return {
-        version: '2.1.8',
+        version: '2.1.13',
         rules: 'all',
         ...data,
         roll: [{pass: 'itemPreambleComplete', macro: draw, priority: 50}, ...roll],
@@ -278,6 +281,7 @@ export async function spareDesignated(item, workflow) {
     const spared = workflow.targets.documents.filter(token => designated.has(token.actor?.uuid));
     if (!spared.length) return;
     if (spared.length === workflow.targets.count) {
+        Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(item), `Wall aborted: every target is a designated creature. (item) ${item.uuid} (activity) ${workflow.activity.uuid}`);
         workflow.aborted = true;
         return true;
     }

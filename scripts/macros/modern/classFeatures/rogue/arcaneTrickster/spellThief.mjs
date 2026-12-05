@@ -1,7 +1,7 @@
 import {actorUtils, dialogUtils, documentUtils, effectUtils, itemUtils, Logging, queryUtils, workflowUtils} from '../../../../../proxy.mjs';
 async function react({document: item, workflow, sourceToken}) {
     if (workflow.item?.type !== 'spell' || !item.system.uses.value) return;
-    if (actorUtils.hasUsedReaction(sourceToken.actor)) return;
+    if (actorUtils.hasUsedReaction(sourceToken.actor)) return Logging.addMacroWarning('chris-premades', 'spell-thief', `Spell Thief skipped with a spent reaction. (item) ${item.uuid}, (caster) ${workflow.token.document.uuid}`);
     const userId = queryUtils.firstOwner(sourceToken.actor, true);
     const selection = await dialogUtils.confirmUseItem(item, {userId});
     if (!selection) return;
@@ -40,7 +40,7 @@ async function react({document: item, workflow, sourceToken}) {
 }
 export const spellThief = {
     name: 'Spell Thief',
-    version: '2.0.0',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

@@ -1,12 +1,12 @@
 import {activityUtils, automationUtils, constants, DamageBonus, dialogUtils, documentUtils, itemUtils, Logging, tokenUtils, workflowUtils} from '../../../proxy.mjs';
-async function attack({document: item, workflow}) {
+async function attack({document: item, macroClass: {identifier, source}, workflow}) {
     if (workflow.targets.count !== 1 || !workflow.token) return;
     if (!workflow.targets.documents[0].actor) return;
     const attackType = automationUtils.getConfigValue(item, 'attackType');
     if (attackType && !workflowUtils.isAttackType(workflow, attackType)) return;
     const combatData = tokenUtils.getCombatData(workflow.token.document);
     const activity = itemUtils.getActivityByIdentifier(item, 'precise-strike');
-    if (!activity || !activityUtils.checkCosts(activity) || (activity.uses.max && !activity.uses.value)) return;
+    if (!activity || !activityUtils.checkCosts(activity) || (activity.uses.max && !activity.uses.value)) return Logging.addMacroWarning(source, identifier, `Precise Strike skipped without uses or its activity. (item) ${item.uuid} (activity identifier) precise-strike`);
     if (!await dialogUtils.confirmUseItem(item)) return;
     workflow.tracker.advantage.add('precise-strike', item.name);
     workflowUtils.setWorkflowProperty(workflow, 'preciseStrike', true);
@@ -23,7 +23,7 @@ async function damage({document: item, workflow}) {
 }
 export const preciseStrike = {
     name: 'Precise Strike',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

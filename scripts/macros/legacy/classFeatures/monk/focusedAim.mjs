@@ -1,8 +1,8 @@
-import {actorUtils, automationUtils, D20Bonus, rollUtils} from '../../../../proxy.mjs';
-async function missed({document: activity}) {
+import {actorUtils, automationUtils, D20Bonus, Logging, rollUtils} from '../../../../proxy.mjs';
+async function missed({document: activity, macroClass}) {
     const identifier = automationUtils.getConfigValue(activity.item, 'pointsItem');
     const points = actorUtils.getItemByIdentifier(activity.actor, identifier, {type: 'feat'});
-    if (!points?.system.uses.value) return;
+    if (!points?.system.uses.value) return Logging.addMacroWarning(macroClass.source, macroClass.identifier, `Focused Aim skipped with no remaining points. (activity) ${activity.uuid} (points item) ${identifier}`);
     let maxScaling = 3;
     if (activity.consumption.scaling.max)
         maxScaling = rollUtils.rollDiceSync(activity.consumption.scaling.max, {document: activity})?.total;
@@ -14,7 +14,7 @@ async function missed({document: activity}) {
 }
 export const focusedAim = {
     name: 'Focused Aim',
-    version: '2.0.4',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

@@ -1,8 +1,9 @@
-import {activityUtils, actorUtils, dialogUtils, documentUtils, effectUtils, itemUtils, queryUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+import {activityUtils, actorUtils, dialogUtils, documentUtils, effectUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
 const damageTypes = ['acid', 'cold', 'fire', 'lightning', 'thunder'];
 async function pulse(item, token, atLevel) {
     const activity = itemUtils.getActivityByIdentifier(item, 'songals-elemental-suffusion-pulse');
-    if (!activity || !token) return;
+    if (!token) return;
+    if (!activity) return Logging.addMacroWarning('chris-premades', 'songals-elemental-suffusion', `Songal's Elemental Suffusion skipped the pulse because the pulse activity is missing. (item) ${item.uuid}`);
     const userId = queryUtils.firstOwner(item.actor, true);
     const nearby = tokenUtils.findNearby(token, 15);
     if (!nearby.length) return;
@@ -15,7 +16,7 @@ async function pulse(item, token, atLevel) {
     const activityData = activityUtils.getDamageModifiedActivityData(activity, '2d6', {types: [damageType]});
     await workflowUtils.syntheticActivityDataRoll(activityData, item, targets, {atLevel, userId, consumeResources: false, spellSlot: false});
 }
-async function cast({workflow}) {
+async function cast({macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier === 'songals-elemental-suffusion-pulse' || !workflow.token) return;
     const item = workflow.item;
     const userId = queryUtils.firstOwner(workflow.actor, true);
@@ -23,7 +24,7 @@ async function cast({workflow}) {
     if (!resistance) return;
     const sourceEffect = documentUtils.getEffectByIdentifier(item, 'songalsElementalSuffusion');
     const effectData = sourceEffect && documentUtils.getEffectData(workflow.activity, sourceEffect.id, {activityUuid: workflow.activity.uuid, concentrationItem: item, parentEntity: effectUtils.getConcentrationEffect(workflow.actor, item)});
-    if (!effectData) return;
+    if (!effectData) return Logging.addMacroWarning(source, identifier, `Songal's Elemental Suffusion exited early because the songalsElementalSuffusion effect is missing from the item. (item) ${item.uuid}`);
     effectData.system.changes.find(change => change.key === 'system.traits.dr.value').value = resistance;
     const circle = workflow.activity.flags['chris-premades']?.circleSpell;
     const extra = (circle?.targets ?? []).map(uuid => fromUuidSync(uuid, {strict: false})).filter(token => token?.actor && token.actor !== workflow.actor).slice(0, Math.min(circle?.count ?? 0, 9));

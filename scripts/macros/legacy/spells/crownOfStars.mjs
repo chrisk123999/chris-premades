@@ -1,8 +1,8 @@
-import {documentUtils, itemUtils, workflowUtils} from '../../../proxy.mjs';
-async function use({workflow}) {
+import {documentUtils, itemUtils, Logging, workflowUtils} from '../../../proxy.mjs';
+async function use({macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'crown-of-stars') return;
     const attack = itemUtils.getActivityByIdentifier(workflow.item, 'crown-of-stars-attack');
-    if (!attack) return;
+    if (!attack) return Logging.addMacroWarning(source, identifier, `Crown of Stars skipped setting motes because the crown-of-stars-attack activity is missing. (item) ${workflow.item.uuid}`);
     const castLevel = workflowUtils.getCastLevel(workflow) ?? workflow.item.system.level;
     const item = workflow.actor.items.get(workflow.item.id);
     if (item) await documentUtils.update(item, {['system.activities.' + attack.id + '.uses']: {max: String(7 + 2 * (castLevel - 7)), spent: 0}});
@@ -21,7 +21,7 @@ async function attack({workflow}) {
 }
 export const crownOfStars = {
     name: 'Crown of Stars',
-    version: '2.1.4',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

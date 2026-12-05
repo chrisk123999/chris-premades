@@ -3,9 +3,9 @@ function log(msg, notify) {
     Logging.addMacroWarning('chris-premades', 'cutting-words', msg, {notify});
 }
 async function validTarget(activity, target, rules, type, total) {
-    if (actorUtils.hasUsedReaction(activity.actor)) return;
+    if (actorUtils.hasUsedReaction(activity.actor)) return log(`Cutting Words skipped with a spent reaction. (activity) ${activity.uuid} (target) ${target?.uuid}`);
     const self = actorUtils.getFirstToken(activity.actor);
-    if (!self || !target?.actor) return;
+    if (!self || !target?.actor) return log(`Cutting Words skipped with no placed token. (activity) ${activity.uuid} (target) ${target?.uuid}`);
     if (rules === '2014' && target.actor.statuses.has('deafened'))
         return log(`Cutting Words exited early on a target who cannot hear. (activity) ${activity.uuid} (target) ${target.uuid}`);
     if (!automationUtils.getConfigValue(activity.item, type))
@@ -73,7 +73,7 @@ const toggle = label => ({
 const d20 = [macro('nearbyBonus', checkSkillTool)];
 export const cuttingWords = {
     name: 'Cutting Words',
-    version: '2.1.7',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         macro('nearbyAttackRollBonuses', attack),

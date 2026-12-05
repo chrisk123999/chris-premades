@@ -1,4 +1,4 @@
-import {actorUtils, dialogUtils, documentUtils, effectUtils, itemUtils, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, dialogUtils, documentUtils, effectUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 const traits = [['dv', 'damageTypes'], ['dr', 'damageTypes'], ['di', 'damageTypes'], ['ci', 'conditionTypes']];
 async function use({document: item, workflow}) {
     const target = workflow.targets.documents[0]?.actor;
@@ -22,15 +22,15 @@ async function use({document: item, workflow}) {
 function analyzed(actor, item) {
     return actorUtils.getEffects(actor).some(effect => documentUtils.getIdentifier(effect) === 'extractAspectsAnalyzed' && effect.origin === item.uuid);
 }
-async function missed({document: item, workflow}) {
+async function missed({document: item, macroClass: {identifier, source}, workflow}) {
     const owner = actorUtils.getFirstToken(item.actor);
     const attacker = workflow.token?.document;
     if (!owner || !attacker || !workflow.attackRoll || !workflow.targets.has(owner) || workflow.hitTargets.has(owner)) return;
     if (!workflow.actor || !analyzed(workflow.actor, item) || actorUtils.hasUsedReaction(item.actor) || item.actor.statuses.has('incapacitated')) return;
     const strike = actorUtils.getItemByIdentifier(item.actor, 'unarmed-strike');
-    if (!strike) return;
+    if (!strike) return Logging.addMacroWarning(source, identifier, `Extract Aspects skipped the reaction strike without an unarmed strike item. (item) ${item.uuid}`);
     const reach = itemUtils.getRange(strike).reach || 5;
-    if (!tokenUtils.isWithinDistance(owner, attacker, reach)) return;
+    if (!tokenUtils.isWithinDistance(owner, attacker, reach)) return Logging.addMacroWarning(source, identifier, `Extract Aspects skipped an attacker out of reach. (item) ${item.uuid}, (attacker) ${attacker.uuid} (range) ${reach}`);
     if (!await dialogUtils.confirm(item.name, _loc('CHRISPREMADES.Macros.Legacy.ExtractAspects.Strike', {name: attacker.name}), {userId: queryUtils.firstOwner(item.actor, true)})) return;
     const reactionsUsed = () => item.actor.getFlag('midi-qol', 'actions')?.reactionsUsed ?? 0;
     const before = reactionsUsed();
@@ -44,7 +44,7 @@ async function rested({document: item}) {
 }
 export const extractAspects = {
     name: 'Extract Aspects',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

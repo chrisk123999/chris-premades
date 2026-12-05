@@ -65,14 +65,14 @@ async function summon({workflow}) {
 async function dismiss({workflow}) {
     await Promise.all(summonUtils.getSummonsBySource(workflow.item).map(steed => summonUtils.deleteSummon(steed)));
 }
-async function shareSpell({document, workflow}) {
+async function shareSpell({document, macroClass: {identifier, source}, workflow}) {
     if (workflow.item.type !== 'spell') return;
     if (workflow.targets.count !== 1 || workflow.targets.documents[0].id !== workflow.token?.id) return;
     const originActivity = await effectUtils.getOriginActivity(document);
     if (!originActivity) return;
     const steedToken = summonUtils.getSummonsBySource(originActivity.item).find(steed => steed.token)?.token;
     if (!steedToken) return;
-    if (!tokenUtils.isWithinDistance(workflow.token.document, steedToken, 5)) return;
+    if (!tokenUtils.isWithinDistance(workflow.token.document, steedToken, 5)) return Logging.addMacroWarning(source, identifier, `Find Steed skipped sharing a spell with a steed out of range. (activity) ${workflow.activity.uuid}, (steed) ${steedToken.uuid} (range) 5`);
     const selection = await dialogUtils.confirm(originActivity.item.name, 'CHRISPREMADES.Macros.Legacy.FindSteed.Target');
     if (selection) await workflowUtils.updateTargets(workflow, [workflow.tokenDocument, steedToken]);
 }
@@ -148,7 +148,7 @@ export const findSteedDismiss = {
 };
 export const findSteedActive = {
     name: 'Find Steed: Active',
-    version: findSteed.version,
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

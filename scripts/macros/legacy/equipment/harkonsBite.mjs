@@ -46,7 +46,7 @@ async function curse(document, workflow) {
     if (actorUtils.typeOrRace(target.actor) !== 'humanoid') return;
     if (documentUtils.getEffectByIdentifier(target.actor, 'curseOfLycanthropy')) return;
     const activity = itemUtils.getActivityByIdentifier(document, 'humanoid');
-    if (!activity) return;
+    if (!activity) return Logging.addMacroWarning('chris-premades', 'harkons-bite', `Harkon's Bite skipped the curse because the humanoid activity is missing. (item) ${document.uuid}, (target) ${target.uuid}`);
     await workflowUtils.completeActivityUse(activity, workflow.hitTargets.documents);
 }
 async function bite({document, workflow}) {
@@ -76,7 +76,7 @@ export const harkonsBiteEffect = {
 };
 export const harkonsBite = {
     name: 'Harkon\'s Bite',
-    version: '2.1.7',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: shapechange, priority: 50},

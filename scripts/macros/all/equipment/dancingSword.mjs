@@ -15,11 +15,11 @@ async function created({document}) {
     const activity = itemUtils.getActivityByIdentifier(document, attackIdentifier);
     if (activity?.uses.spent) await documentUtils.update(activity, {'uses.spent': 0});
 }
-async function fly({document, workflow}) {
+async function fly({document, macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== attackIdentifier) return;
     const sword = getSword(document);
     const target = workflow.targets.tokens[0]?.document;
-    if (!sword || !target) return;
+    if (!sword || !target) return Logging.addMacroWarning(source, identifier, `Dancing Sword skipped with no placed sword or no target. (item) ${document.uuid}`);
     if (actorUtils.hasAntimagic(sword.actor)) {
         Logging.addMacroWarning('chris-premades', 'dancing-sword', 'CHRISPREMADES.Macros.Legacy.DancingSword.Antimagic', {notify: 'info'});
         workflow.aborted = true;
@@ -51,7 +51,7 @@ async function returned({document, workflow}) {
 }
 export const dancingSword = {
     name: 'Dancing Sword',
-    version: '2.1.12',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {pass: 'itemPreambleComplete', macro: fly, priority: 50},

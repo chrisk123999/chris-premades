@@ -2,8 +2,8 @@ import {actorUtils, automationUtils, DamageBonus, dialogUtils, documentUtils, it
 async function attackRiders({document: item, macroClass: {identifier, source}, workflow}) {
     const target = workflow.hitTargets.documents[0]?.actor;
     if (!target) return;
-    if (!item.system.uses.value) return;
     if (!automationUtils.getConfigValue(item, 'identifiers').includes(documentUtils.getIdentifier(workflow.item))) return;
+    if (!item.system.uses.value) return Logging.addMacroWarning(source, identifier, `Infectious Fury skipped without item uses. (item) ${item.uuid}, (target) ${target.uuid}`);
     const reaction = actorUtils.hasUsedReaction(target);
     const damageActivity = itemUtils.getActivityByIdentifier(item, 'if-damage');
     if (reaction) item.name = `${item._source.name}: ${damageActivity.name}`;
@@ -69,7 +69,7 @@ async function reactionAttack({macroClass: {identifier, source}, workflow}) {
 }
 export const infectiousFury = {
     name: 'Infectious Fury',
-    version: '2.1.4',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

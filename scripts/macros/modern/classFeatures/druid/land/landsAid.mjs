@@ -1,4 +1,4 @@
-import {dialogUtils, itemUtils, queryUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {dialogUtils, itemUtils, Logging, queryUtils, workflowUtils} from '../../../../../proxy.mjs';
 async function early({workflow}) {
     if (workflow.activity.identifier !== 'lands-aid' || !workflow.token) return;
     const area = workflow.targets.documents;
@@ -10,18 +10,18 @@ async function early({workflow}) {
     const spared = area.filter(token => !chosen.includes(token));
     if (spared.length) await workflowUtils.removeTargets(workflow, spared);
 }
-async function late({workflow}) {
+async function late({macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'lands-aid') return;
     const candidates = (workflowUtils.getWorkflowProperty(workflow, 'landsAidArea') ?? []).map(uuid => fromUuidSync(uuid, {strict: false})).filter(Boolean);
     if (!candidates.length) return;
     const activity = itemUtils.getActivityByIdentifier(workflow.item, 'lands-aid-heal');
-    if (!activity) return;
+    if (!activity) return Logging.addMacroWarning(source, identifier, `Land's Aid skipped healing without locating its heal activity. (item) ${workflow.item.uuid} (identifier) lands-aid-heal`);
     const target = candidates.length > 1 ? (await dialogUtils.selectTargetDialog(workflow.item.name, 'CHRISPREMADES.Macros.Modern.LandsAid.Select', candidates, {skipDeadAndUnconscious: false, userId: queryUtils.firstOwner(workflow.actor, true)}))?.result : candidates[0];
     if (target) await workflowUtils.completeActivityUse(activity, [target], {consumeResources: false});
 }
 export const landsAid = {
     name: 'Land\'s Aid',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

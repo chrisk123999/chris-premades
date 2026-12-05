@@ -1,16 +1,18 @@
-import {actorUtils, dialogUtils, documentUtils, queryUtils} from '../../../proxy.mjs';
+import {actorUtils, dialogUtils, documentUtils, Logging, queryUtils} from '../../../proxy.mjs';
 import {wallMacro, wallSummary} from '../../generic/wallSpell.mjs';
-async function siphon({document: item, workflow}) {
+async function siphon({document: item, macroClass: {identifier, source}, workflow}) {
     if (!['wall-of-death', 'wall-of-death-ring', 'wall-of-death-damage'].includes(workflow.activity.identifier)) return;
     const caster = workflow.actor;
     const dealt = Math.max(0, ...(workflow.damageList ?? []).map(damage => (damage.hpDamage ?? 0) + (damage.tempDamage ?? 0)));
-    if (!dealt || actorUtils.hasUsedReaction(caster)) return;
+    if (!dealt) return;
+    if (actorUtils.hasUsedReaction(caster)) return Logging.addMacroWarning(source, identifier, `Wall of Death skipped the siphon with a spent reaction. (item) ${item.uuid}`);
     if (!await dialogUtils.confirm(item.name, _loc('CHRISPREMADES.Macros.All.WallOfDeath.Siphon', {amount: dealt}), {userId: queryUtils.firstOwner(caster, true)})) return;
     if (dealt > (caster.system.attributes.hp.temp ?? 0)) await documentUtils.update(caster, {'system.attributes.hp.temp': dealt});
     await actorUtils.setReactionUsed(caster);
 }
 export const wallOfDeath = wallMacro({
     name: 'Wall of Death',
+    version: '2.1.13',
     roll: [
         {pass: 'itemRollFinished', macro: siphon, priority: 50}
     ]

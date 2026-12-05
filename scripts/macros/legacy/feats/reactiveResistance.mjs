@@ -1,8 +1,9 @@
-import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, itemUtils, queryUtils, workflowUtils} from '../../../proxy.mjs';
-async function resist({document: item, ditem}) {
-    if (!ditem.isHit || ditem.totalDamage <= 0 || !item.system.uses.value) return;
+import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, itemUtils, Logging, queryUtils, workflowUtils} from '../../../proxy.mjs';
+async function resist({document: item, ditem, macroClass: {identifier, source}}) {
+    if (!ditem.isHit || ditem.totalDamage <= 0) return;
+    if (!item.system.uses.value) return Logging.addMacroWarning(source, identifier, `Reactive Resistance skipped damage with no uses left. (item) ${item.uuid}`);
     const actor = item.actor;
-    if (actorUtils.hasUsedReaction(actor) || actor.statuses.has('incapacitated')) return;
+    if (actorUtils.hasUsedReaction(actor) || actor.statuses.has('incapacitated')) return Logging.addMacroWarning(source, identifier, `Reactive Resistance skipped damage because the reaction is spent or the actor is incapacitated. (item) ${item.uuid}, (actor) ${actor.uuid}`);
     const typeTotal = type => ditem.calculatedDamages.filter(detail => detail.type === type).reduce((total, detail) => total + detail.value, 0);
     const types = automationUtils.getConfigValue(item, 'damageTypes').filter(type => typeTotal(type) > 1 && !actorUtils.checkTrait(actor, 'dr', type) && !actorUtils.checkTrait(actor, 'di', type));
     if (!types.length) return;
@@ -22,7 +23,7 @@ async function resist({document: item, ditem}) {
 }
 export const reactiveResistance = {
     name: 'Gift of the Chromatic Dragon: Reactive Resistance',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: '2014',
     config: {
         damageTypes: {

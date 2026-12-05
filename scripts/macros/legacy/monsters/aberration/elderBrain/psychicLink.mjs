@@ -1,4 +1,4 @@
-import {actorUtils, documentUtils, effectUtils, genericUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, documentUtils, effectUtils, genericUtils, Logging, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 function getLink(actor, item) {
     return actorUtils.getEffects(actor).find(effect => documentUtils.getIdentifier(effect) === 'psychicLink' && effect.origin?.startsWith(item.uuid));
 }
@@ -30,7 +30,7 @@ async function pulse({workflow}) {
     const enemies = tokenUtils.findNearby(target, 30).filter(nearby => nearby !== source && tokenUtils.isEnemy(source, nearby));
     await workflowUtils.updateTargets(workflow, [...new Set([target, ...enemies])]);
 }
-async function breakConcentration({document: item, workflow}) {
+async function breakConcentration({document: item, macroClass: {identifier, source}, workflow}) {
     const target = workflow.targets.documents[0];
     const concentration = [...(target?.actor?.concentration?.effects ?? [])];
     if (!concentration.length) return;
@@ -38,7 +38,7 @@ async function breakConcentration({document: item, workflow}) {
     await Promise.all(concentration.map(effect => documentUtils.deleteDocument(effect)));
     if (!level) return;
     const damage = item.system.activities.find(activity => activity.identifier === 'break-concentration-damage');
-    if (!damage) return;
+    if (!damage) return Logging.addMacroWarning(source, identifier, `Psychic Link skipped damage because the break-concentration-damage activity is missing. (item) ${item.uuid}, (target) ${target.uuid}`);
     const activityData = damage.toObject();
     activityData.damage.parts[0].custom.formula = level + 'd4';
     await workflowUtils.syntheticActivityDataRoll(activityData, item, [target], {consumeResources: false, spellSlot: false});

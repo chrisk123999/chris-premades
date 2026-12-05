@@ -1,6 +1,6 @@
-import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, itemUtils, queryUtils, regionUtils, summonUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, itemUtils, Logging, queryUtils, regionUtils, summonUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 const translations = 'CHRISPREMADES.Macros.Legacy.CauterizingFlames.';
-async function died({document: item, effect}) {
+async function died({document: item, effect, macroClass: {identifier, source}}) {
     if (!effect.statuses.has('dead') || !item.system.uses.value) return;
     const actor = effect.parent;
     const token = actor instanceof Actor ? actorUtils.getFirstToken(actor) : undefined;
@@ -20,14 +20,16 @@ async function died({document: item, effect}) {
         }
     }]) ?? [];
     const activity = itemUtils.getActivityByIdentifier(item, 'heal');
+    if (region && !activity) return Logging.addMacroWarning(source, identifier, `Cauterizing Flames could not add a region timer without its heal activity. (item) ${item.uuid} (region) ${region.uuid}`);
     if (region && activity) await regionUtils.addRegionTimer(activity, region, automationUtils.getConfigValue(item, 'rounds') ?? cauterizingFlames.config.rounds.default);
 }
-async function enter({document: region, tokens}) {
+async function enter({document: region, macroClass: {identifier, source}, tokens}) {
     const token = tokens?.[0];
     const item = fromUuidSync(region.flags['chris-premades']?.cauterizingFlames, {strict: false});
-    if (!item?.actor || !token?.actor || token.actor.statuses.has('dead') || !item.system.uses.value || actorUtils.hasUsedReaction(item.actor)) return;
+    if (!item?.actor || !token?.actor || token.actor.statuses.has('dead')) return;
+    if (!item.system.uses.value || actorUtils.hasUsedReaction(item.actor)) return Logging.addMacroWarning(source, identifier, `Cauterizing Flames skipped with no uses remaining or a spent reaction. (item) ${item.uuid}, (region) ${region.uuid}, (token) ${token.uuid}`);
     const owner = actorUtils.getFirstToken(item.actor);
-    if (!owner || !tokenUtils.canSee(owner, token)) return;
+    if (!owner || !tokenUtils.canSee(owner, token)) return Logging.addMacroWarning(source, identifier, `Cauterizing Flames skipped a creature the druid could not see. (item) ${item.uuid}, (region) ${region.uuid}, (token) ${token.uuid}`);
     const buttons = [['Heal', 'heal'], ['Damage', 'damage'], ['None', false]].map(([label, value]) => [_loc(translations + label), value]);
     const choice = await dialogUtils.buttonDialog(item.name, _loc(translations + 'Prompt', {name: token.name}), buttons, {userId: queryUtils.firstOwner(item.actor, true)});
     const activity = choice ? itemUtils.getActivityByIdentifier(item, choice) : undefined;
@@ -37,7 +39,7 @@ async function enter({document: region, tokens}) {
 }
 export const cauterizingFlames = {
     name: 'Cauterizing Flames',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: '2014',
     effect: [
         {

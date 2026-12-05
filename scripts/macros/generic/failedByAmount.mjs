@@ -1,5 +1,5 @@
 import {automationUtils, documentUtils, Logging, workflowUtils} from '../../proxy.mjs';
-async function use({document: activity, workflow}) {
+async function use({document: activity, macroClass: {identifier, source}, workflow}) {
     if (!workflow.failedSaves?.count) return;
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'failedByAmount', configKeys);
     if (!config.triggerActivities.length) {
@@ -13,6 +13,7 @@ async function use({document: activity, workflow}) {
     for (const id of config.triggerActivities) {
         const triggered = activity.item.system.activities.get(id);
         if (triggered) await workflowUtils.syntheticActivityRoll(triggered, targets);
+        else Logging.addMacroWarning(source, identifier, `Failed By Amount skipped a trigger activity that was not found. (activity) ${activity.uuid} (activityId) ${id}`);
     }
 }
 /**
@@ -21,7 +22,7 @@ async function use({document: activity, workflow}) {
  */
 export const failedByAmount = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['activity'],

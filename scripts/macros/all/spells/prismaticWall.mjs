@@ -1,4 +1,4 @@
-import {automationUtils, documentUtils, effectUtils, genericUtils, itemUtils, regionUtils, rollUtils, workflowUtils} from '../../../proxy.mjs';
+import {automationUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, regionUtils, rollUtils, workflowUtils} from '../../../proxy.mjs';
 import {spareDesignated, wallMacro, wallSummary} from '../../generic/wallSpell.mjs';
 export const prismaticLayers = ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'];
 function getWall(item, scene) {
@@ -49,20 +49,20 @@ async function violet({document: effect, token, combatant}) {
     const shifted = {name: _loc('CHRISPREMADES.Macros.All.PrismaticWall.OtherPlane'), img: effect.img, origin: effect.origin, flags: {cat: {banish: {permanent: true}, macros: {effect: [{source: 'chris-premades', rules: 'all', identifier: 'banish'}]}}}};
     await effectUtils.createEffects(token.actor, [shifted]);
 }
-async function passThrough({document: item, workflow}) {
+async function passThrough({document: item, macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'prismatic-wall-pass') return;
     const target = workflow.targets.documents[0];
     const wall = getWall(item, target?.parent);
-    if (!target || !wall) return;
+    if (!target || !wall) return Logging.addMacroWarning(source, identifier, `Prismatic Wall skipped with no target or placed wall. (item) ${item.uuid}`);
     for (const layer of wall.flags['chris-premades'].prismaticLayers) {
         const activity = itemUtils.getActivityByIdentifier(item, `prismatic-wall-${layer}`);
         if (activity) await workflowUtils.syntheticActivityRoll(activity, [target], {atLevel: wall.flags.dnd5e?.spellLevel, consumeResources: false, spellSlot: false});
     }
 }
-async function destroyLayer({document: item, workflow}) {
+async function destroyLayer({document: item, macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'prismatic-wall-destroy') return;
     const wall = getWall(item, workflow.token?.document.parent ?? canvas.scene);
-    if (!wall) return;
+    if (!wall) return Logging.addMacroWarning(source, identifier, `Prismatic Wall skipped a layer destroy with no placed wall. (item) ${item.uuid}`);
     const [layer, ...remaining] = wall.flags['chris-premades'].prismaticLayers;
     if (!layer) return;
     if (!remaining.length) {
@@ -76,6 +76,7 @@ async function destroyLayer({document: item, workflow}) {
 }
 export const prismaticWall = wallMacro({
     name: 'Prismatic Wall',
+    version: '2.1.13',
     roll: [
         {pass: 'itemPreambleComplete', macro: spare, priority: 40},
         {pass: 'itemRollFinished', macro: passThrough, priority: 50},

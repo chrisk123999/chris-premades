@@ -1,9 +1,9 @@
 import {cpr} from '../../../module.mjs';
 import {actorUtils, automationUtils, compendiumUtils, documentUtils, itemUtils, Logging} from '../../../proxy.mjs';
-async function use({workflow}) {
+async function use({macroClass: {identifier, source}, workflow}) {
     const actor = (workflow.targets.documents[0] ?? workflow.tokenDocument)?.actor ?? workflow.actor;
     const effect = actorUtils.getEffectByIdentifier(actor, 'potionOfFireBreath');
-    if (!effect) return;
+    if (!effect) return Logging.addMacroWarning(source, identifier, `Potion of Fire Breath exited early without its effect on the drinker. (item) ${workflow.item.uuid} (actor) ${actor.uuid}`);
     const featureData = await compendiumUtils.getDocumentByIdentifier(cpr.packs.misc.automationItems, 'potion-of-fire-breath-attack', {object: true, translate: 'CHRISPREMADES.Macros.All.PotionOfFireBreath.Attack'});
     if (!featureData) {
         Logging.addMacroWarning('chris-premades', 'potion-of-fire-breath', 'Potion of Fire Breath Attack missing from the automation items compendium.', {notify: 'warn'});
@@ -23,7 +23,7 @@ async function exhale({workflow}) {
 }
 export const potionOfFireBreath = {
     name: 'Potion of Fire Breath',
-    version: '2.1.5',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

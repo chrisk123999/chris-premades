@@ -1,21 +1,24 @@
-import {activityUtils, actorUtils, automationUtils, constants, D20Bonus, dataUtils, dialogUtils, documentUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {activityUtils, actorUtils, automationUtils, constants, D20Bonus, dataUtils, dialogUtils, documentUtils, Logging, tokenUtils, workflowUtils} from '../../proxy.mjs';
 import {attackTypeConfig, identifiersConfig} from './damageBonusToOneRoll.mjs';
 const keyOf = (identifier, document) => identifier + '.' + document.id;
 const getOwner = document => document.actor ?? (document.parent?.documentName === 'Actor' ? document.parent : document.parent?.actor);
 const getRange = settings => Number(settings.enemyRange) || Number(settings.range) || 0;
-function inReach(owner, token, settings) {
+function getOwnerToken(owner, token, settings) {
     const ownerToken = actorUtils.getFirstToken(owner);
-    if (!ownerToken || !token || ownerToken.parent !== token.parent) return false;
+    if (!ownerToken || !token || ownerToken.parent !== token.parent) return;
     const disposition = settings.enemyRange ? 'enemy' : settings.disposition;
-    if (disposition === 'enemy' && !tokenUtils.isEnemy(ownerToken, token)) return false;
-    if (disposition === 'ally' && tokenUtils.isEnemy(ownerToken, token)) return false;
+    if (disposition === 'enemy' && !tokenUtils.isEnemy(ownerToken, token)) return;
+    if (disposition === 'ally' && tokenUtils.isEnemy(ownerToken, token)) return;
+    return ownerToken;
+}
+function inReach(ownerToken, token, settings) {
     return tokenUtils.isWithinDistance(ownerToken, token, getRange(settings)) && tokenUtils.canSee(ownerToken, token);
 }
 function createBonus(document, settings, holder, identifier, roll, {targetActor, targets} = {}) {
     const item = document.documentName === 'Activity' ? document.item : document;
     for (const id of [settings.rollActivity, settings.failActivity]) {
         const activity = id ? item?.system?.activities?.get(id) : undefined;
-        if (activity && !activityUtils.checkCosts(activity)) return;
+        if (activity && !activityUtils.checkCosts(activity)) return Logging.addMacroWarning('chris-premades', identifier, `Roll Bonus skipped: not enough uses or resources. (activity) ${activity.uuid}`);
     }
     const bonus = new D20Bonus(document, {
         phase: settings.phase === 'all' ? Object.values(constants.bonusPhases) : settings.phase,
@@ -30,7 +33,7 @@ function createBonus(document, settings, holder, identifier, roll, {targetActor,
     });
     if (settings.useActivityCosts) {
         bonus.withDefaultCosts().initialize();
-        if (!D20Bonus.CheckCost(bonus)) return;
+        if (!D20Bonus.CheckCost(bonus)) return Logging.addMacroWarning('chris-premades', identifier, `Roll Bonus skipped: not enough uses or resources. (document) ${document.uuid}`);
     }
     return bonus;
 }
@@ -47,7 +50,7 @@ function roll({document, config, macroClass: {identifier}, message, actor, skill
     const roll = new D20Bonus.rollClass(settings.bonus, dataUtils.getFormulaData({document, workflow: config.midiOptions?.workflow}));
     return createBonus(document, settings, message, identifier, roll);
 }
-function otherRoll({document, config, macroClass: {identifier}, message, token}) {
+function otherRoll({document, config, macroClass: {identifier, source}, message, token}) {
     const settings = automationUtils.getGenericConfigValues(document, 'chris-premades', identifier, configKeys);
     const owner = getOwner(document);
     const actor = token?.actor;
@@ -55,7 +58,10 @@ function otherRoll({document, config, macroClass: {identifier}, message, token})
     if (settings.ability?.length && !settings.ability.includes(config.ability)) return;
     if (settings.skill?.length && !settings.skill.includes(config.skill)) return;
     if (settings.tool?.length && !settings.tool.includes(config.tool)) return;
-    if (!inReach(owner, token, settings) || actorUtils.hasUsedReaction(owner)) return;
+    const ownerToken = getOwnerToken(owner, token, settings);
+    if (!ownerToken) return;
+    if (!inReach(ownerToken, token, settings)) return Logging.addMacroWarning(source, identifier, `Roll Bonus skipped a creature out of range or sight. (document) ${document.uuid} (self) ${ownerToken.uuid} (target) ${token.uuid} (range) ${getRange(settings)}`);
+    if (actorUtils.hasUsedReaction(owner)) return Logging.addMacroWarning(source, identifier, `Roll Bonus skipped a creature: reaction already used. (document) ${document.uuid} (self) ${ownerToken.uuid} (target) ${token.uuid}`);
     const roll = new D20Bonus.rollClass(settings.bonus, dataUtils.getFormulaData({document, workflow: config.midiOptions?.workflow}));
     return createBonus(document, settings, message, identifier, roll, {targetActor: actor})?.withDefaultRequest();
 }
@@ -78,7 +84,7 @@ function attack({document, macroClass: {identifier}, workflow}) {
     const roll = new D20Bonus.rollClass(settings.bonus, dataUtils.getFormulaData({document, workflow}));
     return createBonus(document, settings, workflow, identifier, roll);
 }
-function enemyAttack({document, macroClass: {identifier}, workflow}) {
+function enemyAttack({document, macroClass: {identifier, source}, workflow}) {
     const settings = automationUtils.getGenericConfigValues(document, 'chris-premades', identifier, configKeys);
     const owner = getOwner(document);
     if (!settings.bonus?.length || !getRange(settings) || !owner || !workflow.token || (workflow.actor === owner && !settings.includeOwner) || owner.statuses.has('incapacitated')) return;
@@ -86,7 +92,10 @@ function enemyAttack({document, macroClass: {identifier}, workflow}) {
     if (settings.immuneCondition && actorUtils.checkTrait(workflow.actor, 'ci', settings.immuneCondition)) return;
     const roll = new D20Bonus.rollClass(settings.bonus, dataUtils.getFormulaData({document, workflow}));
     if (settings.autoEffect.some(identifier => documentUtils.getEffectByIdentifier(workflow.actor, identifier, {sourceActor: owner}))) return new D20Bonus(document, {phase: settings.phase === 'all' ? Object.values(constants.bonusPhases) : settings.phase, optional: false, roll});
-    if (actorUtils.hasUsedReaction(owner) || !inReach(owner, workflow.token.document, settings)) return;
+    const ownerToken = getOwnerToken(owner, workflow.token.document, settings);
+    if (!ownerToken) return;
+    if (!inReach(ownerToken, workflow.token.document, settings)) return Logging.addMacroWarning(source, identifier, `Roll Bonus skipped an attacker out of range or sight. (document) ${document.uuid} (self) ${ownerToken.uuid} (attacker) ${workflow.token.document.uuid} (range) ${getRange(settings)}`);
+    if (actorUtils.hasUsedReaction(owner)) return Logging.addMacroWarning(source, identifier, `Roll Bonus skipped an attacker: reaction already used. (document) ${document.uuid} (self) ${ownerToken.uuid} (attacker) ${workflow.token.document.uuid}`);
     return createBonus(document, settings, workflow, identifier, roll, {targets: [workflow.token.document]})?.withDefaultRequest();
 }
 async function onHit({document, macroClass: {identifier}, workflow}) {
@@ -241,7 +250,7 @@ genericConfig.includeOwner = {
 const configKeys = [...Object.keys(genericConfig), 'skill', 'tool', 'proficientOnly', 'identifiers', 'attackType', 'enemyRange', 'autoEffect', 'immuneCondition'];
 const base = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.13',
     category: 'behavior',
     generic: true,
     documents: ['activeeffect', 'activity', 'item'],

@@ -1,10 +1,10 @@
-import {actorUtils, automationUtils, documentUtils, effectUtils, genericUtils, rollUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, automationUtils, documentUtils, effectUtils, genericUtils, Logging, rollUtils, workflowUtils} from '../../../proxy.mjs';
 function getEffectId(item, identifier) {
     return item.effects.find(effect => effect.flags.cat?.identifier === identifier)?.id;
 }
 async function createEffect(actor, item, identifier, {flags, ...options} = {}) {
     const effectData = documentUtils.getEffectData(item, getEffectId(item, identifier), options);
-    if (!effectData) return;
+    if (!effectData) return Logging.addMacroWarning('chris-premades', 'hold-breath', `Hold Breath skipped a missing effect on the item. (item) ${item.uuid} (effect identifier) ${identifier}`);
     if (flags) genericUtils.mergeObject(effectData, {flags});
     await effectUtils.createEffects(actor, [effectData]);
 }
@@ -20,11 +20,12 @@ export async function startHoldingBreath(actor, item, {flags, macros, parentEnti
 async function use({document: item, workflow}) {
     await startHoldingBreath(workflow.actor, item);
 }
-async function breathRanOut({document: effect}) {
+async function breathRanOut({document: effect, macroClass: {identifier, source}}) {
     if (effect.duration.remaining > 0) return;
     const actor = effectUtils.getActor(effect);
     const item = (await fromUuid(effect.origin))?.parent;
-    if (!actor || !item) return;
+    if (!actor) return;
+    if (!item) return Logging.addMacroWarning(source, identifier, `Hold Breath exited early without its origin item. (effect) ${effect.uuid}`);
     const parentUuid = effect.flags.dnd5e?.dependentOn;
     const parentEntity = parentUuid ? await fromUuid(parentUuid) : undefined;
     if (parentUuid && !parentEntity) return;
@@ -61,7 +62,7 @@ async function turnStart({document: effect, token}) {
 }
 const holdBreath = {
     name: 'Hold Breath',
-    version: '2.1.12',
+    version: '2.1.13',
     roll: [
         {
             pass: 'itemRollFinished',

@@ -1,4 +1,4 @@
-import {actorUtils, applications, automationUtils, documentUtils, itemUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, applications, automationUtils, documentUtils, itemUtils, Logging, workflowUtils} from '../../../proxy.mjs';
 async function formula({workflow}) {
     const data = {
         jumpType: documentUtils.getIdentifier(workflow.activity),
@@ -12,7 +12,7 @@ async function formula({workflow}) {
     activityData.roll.formula = data.formula;
     await workflowUtils.setActivity(workflow, activityData);
 }
-async function doLongJump({workflow}) {
+async function doLongJump({macroClass: {identifier, source}, workflow}) {
     workflow.rangeDetails.range = workflow.utilityRoll.total; // used in movementAnimation generic
     const selection = await applications.DialogApp.dialog(workflow.item.name, undefined, [
         ['checkbox', [
@@ -23,13 +23,13 @@ async function doLongJump({workflow}) {
     if (!selection?.buttons) return;
     if (selection.lowObstacle) {
         const activity = itemUtils.getActivityByIdentifier(workflow.item, 'lowObstacle');
-        if (!activity) return;
+        if (!activity) return Logging.addMacroWarning(source, identifier, `Jump skipped the low obstacle check with a missing activity. (item) ${workflow.item.uuid} (activity identifier) lowObstacle`);
         const lowObstacle = await workflowUtils.syntheticActivityRoll(activity, [workflow.token.document]);
         if (lowObstacle.failedSaves.count) return workflow.aborted = true;
     }
     if (selection.difficultTerrain) {
         const activity = itemUtils.getActivityByIdentifier(workflow.item, 'difficultTerrain');
-        if (!activity) return;
+        if (!activity) return Logging.addMacroWarning(source, identifier, `Jump skipped the difficult terrain check with a missing activity. (item) ${workflow.item.uuid} (activity identifier) difficultTerrain`);
         const options = {};
         workflowUtils.addMacroConditions(options, 'prone');
         const difficultTerrain = await workflowUtils.syntheticActivityRoll(activity, [workflow.token.document], {options});
@@ -50,7 +50,7 @@ export const jump = {
     ]
 };
 export const longJump = {
-    version: jump.version,
+    version: '2.1.13',
     rules: jump.rules,
     roll: [
         {

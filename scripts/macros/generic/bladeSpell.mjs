@@ -7,7 +7,7 @@ async function selectNearby(document, targets, count) {
     if (!selection?.result) return [];
     return [selection.result].flat();
 }
-async function use({document, workflow}) {
+async function use({document, macroClass: {identifier, source}, workflow}) {
     const config = automationUtils.getGenericConfigValues(document, 'chris-premades', 'bladeSpell', configKeys);
     if (config.activityId && config.activityId !== workflow.activity.id) return;
     if (workflow.targets.count !== 1) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(workflow.item), 'Select exactly one target.');
@@ -78,7 +78,7 @@ async function use({document, workflow}) {
     }
     if (config.activityNearby) {
         const activity = document.system.activities.get(config.activityNearby);
-        if (!activity) return;
+        if (!activity) return Logging.addMacroWarning(source, identifier, `Blade Spell skipped the nearby effect: configured activity not found. (item) ${document.uuid} (activityId) ${config.activityNearby}`, {notify: 'warn'});
         const targets = hitTarget.object ? await selectNearby(document, tokenUtils.findNearby(hitTarget, config.activityNearbyRange).filter(token => token.id !== workflow.token.id), Number(activity.target.affects.count) || 1) : [];
         if (!targets.length) return;
         if (animation?.macros.leap) await Promise.all(targets.map(token => animation.macros.leap(hitTarget, token, animationOptions)));
@@ -92,7 +92,7 @@ async function use({document, workflow}) {
  */
 export const bladeSpell = {
     rules: 'all',
-    version: '2.1.10',
+    version: '2.1.13',
     category: 'damage',
     generic: true,
     documents: ['item'],

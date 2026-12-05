@@ -1,6 +1,6 @@
 import {actorUtils, dialogUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
-async function activate({document: activity}) {
-    if (!activity.item.system.uses.value) return;
+async function activate({document: activity, macroClass: {identifier, source}}) {
+    if (!activity.item.system.uses.value) return Logging.addMacroWarning(source, identifier, `Rage of the Gods skipped without item uses. (activity) ${activity.uuid}`);
     if (!await dialogUtils.confirmUseItem(activity.item)) return;
     await workflowUtils.syntheticActivityRoll(activity);
 }
@@ -35,7 +35,7 @@ async function revivification({document: effect, ditem, macroClass: {identifier,
 }
 export const rageOfTheGods = {
     name: 'Rage of the Gods',
-    version: '2.1.4',
+    version: '2.1.13',
     rules: '2024',
     called: [
         {

@@ -13,7 +13,7 @@ async function early({document, message}) {
     }
     genericUtils.setProperty(message, 'data.flags.dnd5e.transform.uuid', actor.uuid);
 }
-async function use({document, workflow}) {
+async function use({document, macroClass: {identifier, source}, workflow}) {
     const newActor = workflow.transformedActors?.[0];
     if (!newActor) return;
     const equippedItems = workflow.actor.items.filter(item => item.system.equipped && item.type !== 'container');
@@ -26,7 +26,7 @@ async function use({document, workflow}) {
     }
     if (keepItems.length) await documentUtils.createEmbeddedDocuments(newActor, 'Item', keepItems);
     const featureData = await compendiumUtils.getDocumentByIdentifier(cpr.packs.modern.features, 'feline-form-revert', {object: true});
-    if (!featureData) return;
+    if (!featureData) return Logging.addMacroWarning(source, identifier, `Feline Form exited early without the Feline Form: Revert pack item. (item) ${document.uuid} (identifier) feline-form-revert`, {notify: 'warn'});
     const classIdentifier = automationUtils.getConfigValue(document, 'classIdentifier');
     const levels = workflow.actor.classes[classIdentifier]?.system.levels ?? 1;
     const effectData = documentUtils.getBaseEffectData(workflow.activity, {
@@ -61,7 +61,7 @@ async function revert({document: effect}) {
 }
 export const felineForm = {
     name: 'Feline Form',
-    version: '2.0.0',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {pass: 'itemPreTargeting', macro: early, priority: 50},

@@ -1,9 +1,9 @@
-import {actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 const identifiers = {weal: 'cosmicOmenWeal', woe: 'cosmicOmenWoe'};
 function omenEffects(actor) {
     return actorUtils.getEffects(actor).filter(effect => Object.values(identifiers).includes(documentUtils.getIdentifier(effect)));
 }
-async function use({workflow}) {
+async function use({macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'omen') return;
     const total = workflow.utilityRolls?.[0]?.total;
     if (!total) return;
@@ -11,7 +11,7 @@ async function use({workflow}) {
     await Promise.all(omenEffects(workflow.actor).map(effect => documentUtils.deleteDocument(effect)));
     const activity = itemUtils.getActivityByIdentifier(workflow.item, omen);
     const effect = workflow.item.effects.find(entry => documentUtils.getIdentifier(entry) === identifiers[omen]);
-    if (!activity || !effect) return;
+    if (!activity || !effect) return Logging.addMacroWarning(source, identifier, `Cosmic Omen exited early with a missing activity or effect. (item) ${workflow.item.uuid} (omen) ${omen}`);
     const effectData = documentUtils.getEffectData(activity, effect.id);
     genericUtils.setProperty(effectData, 'flags.cat.activityUuid', activity.uuid);
     await effectUtils.createEffects(workflow.actor, [effectData]);
@@ -48,7 +48,7 @@ async function initiative({document: effect, token}) {
 }
 export const cosmicOmen = {
     name: 'Cosmic Omen',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

@@ -9,7 +9,7 @@ export async function arcaneWardHelper({document: item, ditem, projectedWard, to
     const absorbed = Math.min(hpDamage, uses);
     if (projectedWard) {
         if (targetToken.disposition !== token.disposition) return;
-        if (!targetToken.object || !tokenUtils.isWithinDistance(token, targetToken, automationUtils.getConfigValue(projectedWard, 'range'))) return;
+        if (!targetToken.object || !tokenUtils.isWithinDistance(token, targetToken, automationUtils.getConfigValue(projectedWard, 'range'))) return Logging.addMacroWarning('chris-premades', 'projected-ward', `Projected Ward skipped a target that is out of range or has no placed token. (item) ${projectedWard.uuid}, (self) ${token.uuid}, (target) ${targetToken.uuid} (range) ${automationUtils.getConfigValue(projectedWard, 'range')}`);
         const selection = await dialogUtils.confirm(item.name, _loc('CHRISPREMADES.Macros.Legacy.ArcaneWard.Protect', {tokenName: targetToken.name}), {userId: queryUtils.firstOwner(token.actor, true)});
         if (!selection) return;
         if (!await workflowUtils.completeItemUse(projectedWard)) return;
@@ -40,7 +40,7 @@ async function longRest({document}) {
 }
 export const arcaneWard = {
     name: 'Arcane Ward',
-    version: '2.1.12',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

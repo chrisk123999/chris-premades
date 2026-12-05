@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, queryUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, Logging, queryUtils} from '../../../../../proxy.mjs';
 const translations = 'CHRISPREMADES.Macros.Modern.WickerRising.';
 async function ward({document: item, data: {itemData}}) {
     if (itemData.system?.identifier !== 'bewitched-effigy-ward') return;
@@ -10,12 +10,12 @@ async function ward({document: item, data: {itemData}}) {
     if (!damageType) return;
     return {changes: [{key: 'system.traits.dr.value', type: 'add', value: damageType, priority: 20}]};
 }
-async function soothe({document: item, data: {workflow, summon}}) {
+async function soothe({document: item, data: {workflow, summon}, macroClass: {identifier, source}}) {
     const targetToken = workflow.targets.documents[0];
     if (!targetToken?.actor || !summon.actor) return;
     const {conditions, hitPointCost} = automationUtils.getConfigValues(item, ['conditions', 'hitPointCost']);
     const hp = summon.actor.system.attributes.hp.value;
-    if (hp < hitPointCost) return;
+    if (hp < hitPointCost) return Logging.addMacroWarning(source, identifier, `Wicker Rising skipped, the effigy has too few hit points. (item) ${item.uuid} (hp) ${hp} (cost) ${hitPointCost}`);
     const effects = actorUtils.getStatusSources(targetToken.actor, conditions) ?? [];
     if (!effects.length) return;
     const content = _loc(translations + 'RemoveCondition', {cost: hitPointCost, name: targetToken.name});
@@ -26,7 +26,7 @@ async function soothe({document: item, data: {workflow, summon}}) {
 }
 export const wickerRising = {
     name: 'Wicker Rising',
-    version: '2.1.4',
+    version: '2.1.13',
     rules: '2024',
     called: [
         {

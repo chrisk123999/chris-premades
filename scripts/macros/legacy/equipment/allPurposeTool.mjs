@@ -1,6 +1,7 @@
 import {actorUtils, compendiumUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging} from '../../../proxy.mjs';
-async function transform({document: item, workflow}) {
-    if (workflow.activity.identifier !== 'transform-tool' || !itemUtils.getEquipmentState(item)) return;
+async function transform({document: item, macroClass: {identifier, source}, workflow}) {
+    if (workflow.activity.identifier !== 'transform-tool') return;
+    if (!itemUtils.getEquipmentState(item)) return Logging.addMacroWarning(source, identifier, `All-Purpose Tool skipped Transform Tool because the item is not equipped. (activity) ${workflow.activity.uuid}, (item) ${item.uuid}`);
     const packIds = compendiumUtils.getEnabledCompendiumIds('itemCompendiums');
     const [tool] = await compendiumUtils.selectFromCompendiumBrowser('physical', {packIds: packIds.length ? packIds : undefined, lockedFilters: {types: new Set(['tool'])}, maxAmount: 1, title: item.name}) ?? [];
     if (!tool) return;
@@ -11,8 +12,9 @@ async function transform({document: item, workflow}) {
     genericUtils.setProperty(toolData, 'flags.cat.allPurposeTool', item.id);
     await itemUtils.createItems(item.actor, [toolData], {parentEntity: item});
 }
-async function channel({document: item, workflow}) {
-    if (workflow.activity.identifier !== 'channel-creative-forces' || !itemUtils.getEquipmentState(item)) return;
+async function channel({document: item, macroClass: {identifier, source}, workflow}) {
+    if (workflow.activity.identifier !== 'channel-creative-forces') return;
+    if (!itemUtils.getEquipmentState(item)) return Logging.addMacroWarning(source, identifier, `All-Purpose Tool skipped Channel Creative Forces because the item is not equipped. (activity) ${workflow.activity.uuid}, (item) ${item.uuid}`);
     const packIds = compendiumUtils.getEnabledCompendiumIds('spellCompendiums');
     if (!packIds.length) return Logging.addMacroWarning('chris-premades', 'all-purpose-tool', 'CAT.Error.NoSpellCompendiums', {notify: 'warn'});
     const [spell] = await compendiumUtils.selectFromCompendiumBrowser('spells', {packIds, lockedFilters: {additional: {level: {min: 0, max: 0}}}, maxAmount: 1, title: item.name}) ?? [];
@@ -27,7 +29,7 @@ async function channel({document: item, workflow}) {
 }
 export const allPurposeTool = {
     name: 'All-Purpose Tool',
-    version: '2.1.7',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

@@ -1,5 +1,5 @@
 import {cpr} from '../../../module.mjs';
-import {compendiumUtils, documentUtils, genericUtils, itemUtils, rollUtils} from '../../../proxy.mjs';
+import {compendiumUtils, documentUtils, genericUtils, itemUtils, Logging, rollUtils} from '../../../proxy.mjs';
 const gear = {
     lantern: {2014: 'bullseye-lantern', 2024: 'lantern-bullseye'},
     dagger: {2014: 'dagger', 2024: 'dagger'},
@@ -44,7 +44,7 @@ async function patchData(template, key, rules) {
         const identifier = typeof gear[key] === 'string' ? gear[key] : gear[key][rules];
         stored = {uuid: await findItem(identifier, rules), quantity: quantities[key]};
     }
-    if (!stored.uuid) return;
+    if (!stored.uuid) return Logging.addMacroWarning('chris-premades', 'robe-of-useful-items', `Robe of Useful Items skipped a patch not found in compendiums. (key) ${key} (rules) ${rules}`, {notify: 'warn'});
     const source = await fromUuid(stored.uuid);
     const data = genericUtils.duplicate(template);
     delete data._id;
@@ -80,7 +80,7 @@ async function setup({document: item, workflow}) {
 }
 export const robeOfUsefulItemsSetup = {
     name: 'Robe of Useful Items: Setup',
-    version: '2.1.7',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

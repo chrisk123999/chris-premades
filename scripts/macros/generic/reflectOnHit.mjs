@@ -8,13 +8,13 @@ function isStrongest(effect, actor) {
         return otherLevel > castLevel || (otherLevel === castLevel && other.id < effect.id);
     });
 }
-async function attacked({document: effect, sourceToken, workflow, castData}) {
+async function attacked({document: effect, macroClass: {identifier, source}, sourceToken, workflow, castData}) {
     if (!workflow.token || workflow.token.document === sourceToken) return;
     if (!workflow.hitTargets.has(sourceToken)) return;
     const config = automationUtils.getGenericConfigValues(effect, 'chris-premades', 'reflectOnHit', configKeys);
     if (!workflowUtils.isAttackType(workflow, config.attackType || 'attack')) return;
     if (config.requireTempHP && !sourceToken.actor.system.attributes.hp.temp) return;
-    if (config.range && (!sourceToken.object || !tokenUtils.isWithinDistance(sourceToken, workflow.token.document, config.range))) return;
+    if (config.range && (!sourceToken.object || !tokenUtils.isWithinDistance(sourceToken, workflow.token.document, config.range))) return Logging.addMacroWarning(source, identifier, `Reflect On Hit skipped an attacker out of range. (effect) ${effect.uuid} (self) ${sourceToken.uuid} (attacker) ${workflow.token.document.uuid} (range) ${config.range}`);
     if (!isStrongest(effect, sourceToken.actor)) return;
     const item = effect.transfer && effect.parent?.documentName === 'Item' ? effect.parent : effectUtils.getOriginActivitySync(effect)?.item;
     const activity = item?.system.activities.get(config.rollActivity);
@@ -36,7 +36,7 @@ async function attacked({document: effect, sourceToken, workflow, castData}) {
  */
 export const reflectOnHit = {
     rules: 'all',
-    version: '2.1.9',
+    version: '2.1.13',
     category: 'damage',
     generic: true,
     documents: ['activeeffect'],

@@ -1,4 +1,4 @@
-import {automationUtils, documentUtils, effectUtils, rollUtils} from '../../../proxy.mjs';
+import {automationUtils, documentUtils, effectUtils, Logging, rollUtils} from '../../../proxy.mjs';
 function getStanchDC(actor) {
     const dcs = actor.effects.filter(effect => effect.active).flatMap(effect => {
         const raw = effect.flags['midi-qol']?.stanch ?? effect.system.changes?.find(change => change.key === 'flags.midi-qol.stanch')?.value;
@@ -10,11 +10,11 @@ function getStanchDC(actor) {
     });
     return dcs.length ? Math.min(...dcs) : undefined;
 }
-async function use({document: item, workflow}) {
+async function use({document: item, macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'stabilize') return;
     const token = workflow.targets.documents[0];
     const actor = token?.actor;
-    if (!actor || actor.statuses.has('dead')) return;
+    if (!actor || actor.statuses.has('dead')) return Logging.addMacroWarning(source, identifier, `Stabilize skipped with no living target. (activity) ${workflow.activity.uuid} (target) ${token?.uuid}`);
     if (actor.system.attributes.hp.value > 0) {
         const dc = getStanchDC(actor);
         if (dc === undefined) return;

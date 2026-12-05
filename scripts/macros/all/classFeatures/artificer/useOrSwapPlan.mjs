@@ -228,16 +228,22 @@ async function markPlansNotPrepared(source, actor, planTemplate, identifier) {
 }
 async function rollFeature(actor, activityID, plan, targets) {
     const feature = actorUtils.getItemByIdentifiers(actor, ['replicate-magic-item', 'infuse-item'], {type: 'feat'});
-    if (!feature) return true;
+    if (!feature) {
+        Logging.addMacroWarning('chris-premades', 'artificer-plan', `Artificer plan exited early without a Replicate Magic Item or Infuse Item feature. (actor) ${actor.uuid} (plan) ${plan.uuid}`);
+        return true;
+    }
     const activity = itemUtils.getActivityByIdentifier(feature, activityID);
-    if (!activity) return true;
+    if (!activity) {
+        Logging.addMacroWarning('chris-premades', 'artificer-plan', `Artificer plan exited early with a missing activity. (item) ${feature.uuid} (activity identifier) ${activityID}`);
+        return true;
+    }
     const options = {};
     workflowUtils.setWorkflowProperty(options, keys.preselectedMarker, plan.uuid);
     await workflowUtils.syntheticActivityRoll(activity, targets, {options});
     return true;
 }
 export const swapArtificerPlan = {
-    version: '2.1.3',
+    version: '2.1.13',
     rules: 'all',
     notes: 'Target a willing creature to create an item or infusion in their inventory. The item is otherwise made on this character.\n\nUse the "actorArtificerPlanFilter" called event (async) to modify the compendium filters used to present plans to learn.\n\tData available: classIdentifier, createdLimit, itemTypes, known, packIds, tab.\nSet additional required filters under "lockedFilters.additional".\nReturn an item or array of items from the "actorInfusionItems" called event (async) to create the list of items available for an infusion.\n\tData available: infusionIdentifier, targetActor.',
     keys,

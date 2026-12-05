@@ -1,5 +1,5 @@
 import {cpr} from '../../../../../module.mjs';
-import {actorUtils, automationUtils, compendiumUtils, dialogUtils, genericUtils, itemUtils, queryUtils, summonUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, compendiumUtils, dialogUtils, genericUtils, itemUtils, Logging, queryUtils, summonUtils, workflowUtils} from '../../../../../proxy.mjs';
 async function familiar({document, summon, updates}) {
     const sourceIdentifier = summon.sourceDocument?.identifier;
     if (!['find-familiar', 'flock-of-familiars'].includes(sourceIdentifier)) return;
@@ -23,10 +23,11 @@ async function familiar({document, summon, updates}) {
     if (sourceIdentifier === 'flock-of-familiars' && summonUtils.getSummonsByIdentifier('find-familiar', {actor: summon.owner}).length) return;
     await itemUtils.unhideActivities(document, [sourceIdentifier + '-command']);
 }
-async function hit({document, workflow, sourceToken}) {
+async function hit({document, macroClass: {identifier, source}, workflow, sourceToken}) {
     if (!sourceToken || !workflow.hitTargets.has(sourceToken)) return;
     const sourceActor = summonUtils.getSummonData(sourceToken.actor)?.owner;
-    if (!sourceActor || actorUtils.hasUsedReaction(sourceActor)) return;
+    if (!sourceActor) return;
+    if (actorUtils.hasUsedReaction(sourceActor)) return Logging.addMacroWarning(source, identifier, `Investment of the Chain Master skipped because the owner's reaction is spent. (item) ${document.uuid}, (familiar) ${sourceToken.uuid}, (owner) ${sourceActor.uuid}`);
     const selection = await dialogUtils.confirmUseItem(document, {userId: queryUtils.firstOwner(sourceActor, true)});
     if (!selection) return;
     await actorUtils.setReactionUsed(sourceActor);
@@ -50,7 +51,7 @@ export const investmentOfTheChainMaster = {
 };
 export const investmentOfTheChainMasterResistance = {
     name: 'Investment of the Chain Master: Familiar Resistance',
-    version: '2.0.0',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {pass: 'targetDamageRollComplete', macro: hit, priority: 50}

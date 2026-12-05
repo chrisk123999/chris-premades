@@ -1,5 +1,5 @@
 import {cpr} from '../../../module.mjs';
-import {actorUtils, automationUtils, compendiumUtils, dialogUtils, documentUtils, genericUtils, itemUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, automationUtils, compendiumUtils, dialogUtils, documentUtils, genericUtils, itemUtils, Logging, workflowUtils} from '../../../proxy.mjs';
 import {influence} from '../../modern/actions/influence.mjs';
 import {holdBreathLegacy, holdBreathModern} from './holdBreath.mjs';
 import {knockOut} from './knockOut.mjs';
@@ -39,7 +39,7 @@ export async function rollGenericAction(actor, source, {actions: offered, rules,
         const reference = CONFIG.DND5E.rules[ruleKeys[entry.system.identifier] ?? entry.system.identifier.replaceAll('-', '')];
         return reference ? {...entry, reference} : entry;
     });
-    if (!actions.length) return;
+    if (!actions.length) return Logging.addMacroWarning('chris-premades', 'generic-actions', `Generic Actions skipped with no available actions. (rules) ${rules} (offered) ${offered?.join(', ')}`, {notify: 'warn'});
     const selection = actions.length === 1 ? await fromUuid(actions[0].uuid) : await dialogUtils.selectDocumentDialog(source.name, 'CHRISPREMADES.Macros.All.GenericActions.Select', actions, {sort: 'alphabetical', displayReference: true});
     if (!selection) return;
     const isHealingSurge = documentUtils.getIdentifier(selection) === 'healing-surge';
@@ -121,7 +121,8 @@ async function addActions(token) {
     if (game.settings.get('chris-premades', 'genericActionsItem')) {
         if (actorUtils.getItemByIdentifier(actor, 'generic-actions')) return;
         const itemData = await compendiumUtils.getDocumentByIdentifier(misc, 'generic-actions', {object: true});
-        itemDatas = itemData ? [itemData] : [];
+        if (!itemData) return Logging.addMacroWarning('chris-premades', 'generic-actions', `Generic Actions skipped adding actions, none found in the pack. (pack) ${misc} (actor) ${actor.uuid}`, {notify: 'warn'});
+        itemDatas = [itemData];
     } else {
         const actions = getActions(rules).filter(entry => !actorUtils.getItemByIdentifier(actor, entry.system.identifier));
         itemDatas = (await Promise.all(actions.map(entry => fromUuid(entry.uuid)))).map(document => document.toObject());

@@ -13,7 +13,7 @@ function getChoices(actor, traits, proficiency, options, limit) {
         return true;
     });
 }
-async function use({document: activity, workflow}) {
+async function use({document: activity, macroClass: {identifier, source}, workflow}) {
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'proficiencyChoice', configKeys);
     if (!config.effect) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(activity.item), 'No proficiency effect configured.', {notify: 'warn'});
     const actors = workflow.targets.count ? workflow.targets.documents.map(token => token.actor).filter(Boolean) : [workflow.actor];
@@ -21,7 +21,10 @@ async function use({document: activity, workflow}) {
     const options = {skills: constants.skillOptions, tools: constants.toolOptions, abilities: constants.abilityOptions};
     for (const actor of actors) {
         const choices = getChoices(actor, config.traits, config.proficiency, options, config.limit);
-        if (!choices.length) continue;
+        if (!choices.length) {
+            Logging.addMacroWarning(source, identifier, `Proficiency Choice skipped an actor with no eligible proficiencies. (activity) ${activity.uuid} (actor) ${actor.uuid}`);
+            continue;
+        }
         const tags = Object.fromEntries(choices.filter(choice => choice.current).map(choice => [choice.id, CONFIG.DND5E.proficiencyLevels[choice.current]]));
         const selection = await dialogUtils.selectDocumentDialog(activity.item.name, _loc('CHRISPREMADES.Macros.Generic.ProficiencyChoice.Prompt', {name: actor.name}), choices, {combobox: true, sort: 'alphabetical', tags});
         if (!selection) continue;
@@ -45,7 +48,7 @@ async function use({document: activity, workflow}) {
  */
 export const proficiencyChoice = {
     rules: 'all',
-    version: '2.0.0',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['activity'],

@@ -10,7 +10,7 @@ async function creatureDeath({document: activity, ditem, macroClass: {identifier
         else return Logging.addMacroWarning(source, identifier, `Keeper of Souls exited early without item uses or eligible spell slots. (activity) ${activity.uuid}`);
     }
     if (config.blocking.length && config.blocking.some(s => activity.actor.statuses.has(s)))
-        return Logging(source, identifier, `Keeper of Souls exited early one or more blocking statuses. (activity) ${activity.uuid} (possible blocking) ${config.blocking.join(', ')}`);
+        return Logging.addMacroWarning(source, identifier, `Keeper of Souls exited early with a blocking status. (activity) ${activity.uuid} (possible blocking) ${config.blocking.join(', ')}`);
     const self = actorUtils.getFirstToken(activity.actor);
     if (!self)
         return Logging.addMacroWarning(source, identifier, `Keeper of Souls exited early without locating the caster token. (activity) ${activity.uuid}`);
@@ -55,7 +55,7 @@ async function creatureDeath({document: activity, ditem, macroClass: {identifier
 }
 export const keeperOfSouls = {
     name: 'Keeper of Souls',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

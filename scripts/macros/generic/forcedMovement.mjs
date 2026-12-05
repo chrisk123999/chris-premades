@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, dialogUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, constants, dialogUtils, Logging, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
 const variants = {
     pullOnFail: {direction: -1, targets: 'failedSaves'},
     pullOnHit: {direction: -1, targets: 'hitTargets'},
@@ -29,13 +29,15 @@ async function moveTarget(activity, config, sourceToken, targetToken, direction,
     if (move) await move();
     await targetToken.object?.movementAnimationPromise;
 }
-async function finished({document: activity, macroClass: {identifier}, workflow}) {
+async function finished({document: activity, macroClass: {identifier, source}, workflow}) {
     if (!workflow.token) return;
     const {direction, targets} = variants[identifier];
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', identifier, configKeys);
     const size = CONFIG.DND5E.actorSizes[config.maxSize]?.numerical;
-    const tokens = workflow[targets].tokens.filter(t => t.actor && (size === undefined || actorUtils.getSize(t.actor) <= size) && (targets !== 'failedSaves' || !workflow.activity?.attack || workflow.hitTargets.has(t.document)));
-    if (!tokens.length) return;
+    const affected = workflow[targets].tokens.filter(t => t.actor && (targets !== 'failedSaves' || !workflow.activity?.attack || workflow.hitTargets.has(t.document)));
+    if (!affected.length) return;
+    const tokens = affected.filter(t => size === undefined || actorUtils.getSize(t.actor) <= size);
+    if (!tokens.length) return Logging.addMacroWarning(source, identifier, `Forced Movement skipped: every affected target is larger than the size limit. (activity) ${activity.uuid} (maxSize) ${config.maxSize}`);
     const maximum = (await rollUtils.rollDice(config.distance, {workflow}))?.total ?? 5;
     const animation = automationUtils.getResolvedAnimation(activity, 'animation', {source: 'chris-premades', identifier});
     const damageType = workflowUtils.getDamageTypes(workflow.damageRolls ?? []).first();
@@ -89,7 +91,7 @@ function buildConfig(animationIdentifier) {
 }
 const base = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'movement',
     generic: true,
     documents: ['activity'],

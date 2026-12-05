@@ -1,11 +1,11 @@
-import {dialogUtils, distanceUtils, documentUtils, effectUtils, genericUtils, queryUtils, rollUtils} from '../../../proxy.mjs';
-async function use({document: item, workflow}) {
+import {dialogUtils, distanceUtils, documentUtils, effectUtils, genericUtils, Logging, queryUtils, rollUtils} from '../../../proxy.mjs';
+async function use({document: item, macroClass: {identifier, source}, workflow}) {
     const tokenDocument = workflow.token?.document;
     const combat = game.combat;
-    if (!tokenDocument?.inCombat || !combat) return;
+    if (!tokenDocument?.inCombat || !combat) return Logging.addMacroWarning(source, identifier, `Time Stop skipped extra turns because the caster is not in combat. (activity) ${workflow.activity.uuid}, (token) ${tokenDocument?.uuid}`);
     const combatant = combat.getCombatantsByToken(tokenDocument)[0];
     const sourceEffect = item.effects.contents[0];
-    if (!combatant || !sourceEffect) return;
+    if (!combatant || !sourceEffect) return Logging.addMacroWarning(source, identifier, `Time Stop exited early because the combatant or the item effect is missing. (item) ${item.uuid}, (token) ${tokenDocument.uuid}`);
     const turns = rollUtils.getRollsTotal(workflow.utilityRolls ?? []);
     const combatantData = Array.from({length: turns}, (_, index) => ({
         tokenId: tokenDocument.id,
@@ -40,7 +40,7 @@ async function turnEnd({document: effect}) {
 }
 export const timeStop = {
     name: 'Time Stop',
-    version: '2.1.4',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}

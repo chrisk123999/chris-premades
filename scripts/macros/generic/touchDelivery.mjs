@@ -32,14 +32,14 @@ async function prepare({document: activity, workflow}) {
     const [casterEffect] = await effectUtils.createEffects(workflow.actor, [effectData([{type: 'roll', macros: [{source: 'chris-premades', rules: 'all', identifier: 'touchDeliveryEffect'}]}])]);
     await Promise.all(summons.map(summon => effectUtils.createEffects(summon.actor, [effectData()], {parentEntity: casterEffect})));
 }
-async function deliver({document: effect, workflow, token}) {
+async function deliver({document: effect, macroClass: {identifier, source}, workflow, token}) {
     if (workflow.item.type !== 'spell') return;
     if (workflow.item.system.range.units !== 'touch') {
         warn('InvalidSpell');
         return;
     }
     const originActivity = await effectUtils.getOriginActivity(effect);
-    if (!originActivity) return;
+    if (!originActivity) return Logging.addMacroWarning(source, identifier, `Touch Delivery skipped: origin activity not found. (effect) ${effect.uuid}`);
     const config = automationUtils.getGenericConfigValues(originActivity, 'chris-premades', 'touchDelivery', configKeys);
     const inRange = getSummons(originActivity, config).map(summon => summon.token).filter(summonToken => summonToken && tokenUtils.isWithinDistance(token, summonToken, config.range));
     if (!inRange.length) {
@@ -62,7 +62,7 @@ async function deliver({document: effect, workflow, token}) {
  */
 export const touchDelivery = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'summons',
     generic: true,
     documents: ['activity'],
