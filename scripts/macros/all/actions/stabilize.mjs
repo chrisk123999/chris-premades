@@ -29,17 +29,19 @@ async function use({document: item, workflow}) {
     }
     await documentUtils.update(actor, {'system.attributes.death.success': 0, 'system.attributes.death.failure': 0});
     const {roll} = await rollUtils.rollDice('1d4', {document: workflow.actor, message: true, flavor: _loc('CHRISPREMADES.Macros.All.Stabilize.WakeUp'), mode: 'blind'});
+    const status = CONFIG.statusEffects.find(entry => entry.id === 'stable');
     await effectUtils.createEffects(actor, [{
-        name: _loc(CONFIG.statusEffects.find(status => status.id === 'stable')?.name ?? 'EFFECT.DND5E.StatusStable'),
+        _id: status?._id,
+        name: _loc(status?.name ?? 'EFFECT.DND5E.StatusStable'),
         img: 'systems/dnd5e/icons/svg/statuses/stable.svg',
         origin: item.uuid,
-        statuses: ['stable'],
+        statuses: ['stable', ...(status?.statuses ?? [])],
         duration: {value: roll.total * 3600, units: 'seconds'},
         flags: {
             dae: {specialDuration: ['isHealed', 'isDamaged']},
             cat: {identifier: 'stabilized', macros: {effect: [{source: 'chris-premades', rules: 'all', identifier: 'stabilized'}], roll: [{source: 'chris-premades', rules: 'all', identifier: 'stabilized'}]}}
         }
-    }]);
+    }], {effectOptions: {keepId: true}});
 }
 async function damaged({document: effect, ditem}) {
     if (ditem.totalDamage > 0) await documentUtils.deleteDocument(effect);
@@ -51,7 +53,7 @@ async function wake({document: effect}) {
 }
 export const stabilize = {
     name: 'Stabilize',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

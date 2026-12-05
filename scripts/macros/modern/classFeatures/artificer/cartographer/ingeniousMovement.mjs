@@ -38,7 +38,7 @@ export const ingeniousMovement = {
                 identifier: 'mistyStep'
             },
             type: 'selectAnimation',
-            inputs: ['token', 'options'],
+            inputs: ['token', 'options', 'teleport'],
             category: 'animations',
             label: 'CHRISPREMADES.Config.Animation'
         }

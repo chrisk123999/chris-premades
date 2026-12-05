@@ -1,6 +1,6 @@
 import {actorUtils, automationUtils, crosshairUtils, distanceUtils, documentUtils, genericUtils, itemUtils, workflowUtils} from '../../../proxy.mjs';
 const maxCubes = 10;
-function isValidCube(cubes, cube, slack) {
+export function isValidCube(cubes, cube, slack) {
     if (!cubes.length) return true;
     let touching = false;
     for (const other of cubes) {

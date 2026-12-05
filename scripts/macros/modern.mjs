@@ -12,6 +12,7 @@
 export {genericActionsModern as 'generic-actions'} from './all/actions/genericActions.mjs';
 export {holdBreathModern as 'hold-breath', suffocationOutOfAir} from './all/actions/holdBreath.mjs';
 export {underwaterModern as underwater} from './all/actions/underwater.mjs';
+export {circleCast, circleCastComplete, circleCastEffect, circleCastJoin, circleCastRegion, circleCastSafeguard} from './modern/actions/circleCast.mjs';
 export {influence} from './modern/actions/influence.mjs';
 
 /*===============================*/
@@ -361,6 +362,8 @@ export {commandEffect as 'command-effect'} from './modern/spells/command.mjs';
 export {conjureCelestial as 'conjure-celestial'} from './modern/spells/conjureCelestial.mjs';
 export {conjureElementalElement as 'conjure-elemental-element', conjureElementalFree as 'conjure-elemental-free'} from './modern/spells/conjureElemental.mjs';
 export {crimsonLash as 'crimson-lash'} from './modern/spells/crimsonLash.mjs';
+export {dirge} from './modern/spells/dirge.mjs';
+export {doomtide} from './modern/spells/doomtide.mjs';
 export {findSteed as 'find-steed', findSteedLifeBond as 'find-steed-life-bond', otherworldlySteedFeyStep as 'otherworldly-steed-fey-step'} from './modern/spells/findSteed.mjs';
 export {forestGuard as 'forest-guard'} from './modern/spells/forestGuard.mjs';
 export {guidance} from './modern/spells/guidance.mjs';
@@ -373,7 +376,9 @@ export {rayOfEnfeeblement as 'ray-of-enfeeblement'} from './modern/spells/rayOfE
 export {resistance, resistanceEffect as 'resistance-effect'} from './modern/spells/resistance.mjs';
 export {sanctumOfTheShepherd as 'sanctum-of-the-shepherd', sanctumOfTheShepherdMarker as 'sanctum-of-the-shepherd-marker'} from './modern/spells/sanctumOfTheShepherd.mjs';
 export {shockingGrasp as 'shocking-grasp'} from './modern/spells/shockingGrasp.mjs';
+export {songalsElementalSuffusion as 'songals-elemental-suffusion', songalsElementalSuffusionTurn as 'songals-elemental-suffusion-turn'} from './modern/spells/songalsElementalSuffusion.mjs';
 export {spellfireFlare as 'spellfire-flare'} from './modern/spells/spellfireFlare.mjs';
+export {spellfireStorm as 'spellfire-storm'} from './modern/spells/spellfireStorm.mjs';
 export {sproutFoliage as 'sprout-foliage'} from './modern/spells/sproutFoliage.mjs';
 export {steelWindStrike as 'steel-wind-strike'} from './modern/spells/steelWindStrike.mjs';
 export {summerWinds as 'summer-winds'} from './modern/spells/summerWinds.mjs';

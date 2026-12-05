@@ -12,6 +12,7 @@
 export {genericActionsLegacy as 'generic-actions'} from './all/actions/genericActions.mjs';
 export {holdBreathLegacy as 'hold-breath', suffocationOutOfAirLegacy as suffocationOutOfAir} from './all/actions/holdBreath.mjs';
 export {underwaterLegacy as underwater} from './all/actions/underwater.mjs';
+export {disarm} from './legacy/actions/disarm.mjs';
 
 /*===============================*/
 /*        CLASS FEATURES         */
@@ -196,10 +197,10 @@ export {piercingShot as 'piercing-shot-trick-shot', violentShot as 'violent-shot
 
 /*          Rune Knight          */
 export {cloudRune as 'cloud-rune'} from './legacy/classFeatures/fighter/runeKnight/cloudRune.mjs';
+export {fireRune as 'fire-rune'} from './legacy/classFeatures/fighter/runeKnight/fireRune.mjs';
 export {giantsMight as 'giants-might'} from './legacy/classFeatures/fighter/runeKnight/giantsMight.mjs';
 export {runicShield as 'runic-shield'} from './legacy/classFeatures/fighter/runeKnight/runicShield.mjs';
 export {stormRune as 'storm-rune'} from './legacy/classFeatures/fighter/runeKnight/stormRune.mjs';
-export {fireRune as 'fire-rune'} from './legacy/classFeatures/fighter/runeKnight/fireRune.mjs';
 
 /*            Samurai            */
 export {rapidStrike as 'rapid-strike'} from './legacy/classFeatures/fighter/samurai/rapidStrike.mjs';
@@ -248,8 +249,8 @@ export {draconicStrike as 'draconic-strike'} from './legacy/classFeatures/monk/a
 /*          Cobalt Soul          */
 export {debilitatingBarrage as 'debilitating-barrage', debilitatingBarrageEffect} from './legacy/classFeatures/monk/cobaltSoul/debilitatingBarrage.mjs';
 export {extractAspects as 'extract-aspects'} from './legacy/classFeatures/monk/cobaltSoul/extractAspects.mjs';
-export {shadowStep as 'shadow-step', cloakOfShadows as 'cloak-of-shadows', cloakOfShadowsEffect as 'cloak-of-shadows-effect'} from './legacy/classFeatures/monk/wayOfShadow/shadowLight.mjs';
 export {mindOfMercury as 'mind-of-mercury'} from './legacy/classFeatures/monk/cobaltSoul/mindOfMercury.mjs';
+export {cloakOfShadows as 'cloak-of-shadows', cloakOfShadowsEffect as 'cloak-of-shadows-effect', shadowStep as 'shadow-step'} from './legacy/classFeatures/monk/wayOfShadow/shadowLight.mjs';
 
 /*            Shadow             */
 export {opportunist} from './legacy/classFeatures/monk/wayOfShadow/opportunist.mjs';

@@ -80,6 +80,7 @@
             "GreenFlameBlade": "Green-Flame Blade",
             "Guidance": "Guidance",
             "Hide": "Hide",
+            "Leap": "Leap",
             "MagicMissile": "Magic Missile",
             "MistyStep": "Misty Step",
             "MoonFrenzy": "Moon Frenzy",
@@ -326,6 +327,8 @@
             "Banishment": "Banishment",
             "CallLightning": "Call Lightning",
             "Cloudkill": "Cloudkill",
+            "Doomtide": "Doomtide",
+            "SpellfireStorm": "Spellfire Storm",
             "FarStep": "Far Step",
             "FarStepBorder": "Far Step: Border",
             "FireShield": "Fire Shield",
@@ -719,8 +722,24 @@
                 "GrinningSinner": {
                     "Jinx": "Sinner's Jinx"
                 },
+                "Mount": {
+                    "AlreadyMounted": "You are already mounted.",
+                    "NotMounted": "You aren't mounted.",
+                    "NoSpeed": "You have no speed to mount or dismount.",
+                    "TooSmall": "{mount} must be at least one size larger than you.",
+                    "Occupied": "{mount} already has a rider.",
+                    "Mounted": "Mounted: {mount}",
+                    "Ridden": "Ridden by {rider}",
+                    "Dismounted": "Dismounted",
+                    "LandOnFeet": "{mount} falls prone. Use your reaction to dismount and land on your feet?"
+                },
                 "Piercer": {
                     "Reroll": "Reroll which damage die?"
+                },
+                "Prone": {
+                    "NoSpeed": "You can't stand up with a speed of 0.",
+                    "NotProne": "You aren't prone.",
+                    "StoodUp": "Stood Up"
                 },
                 "SavageAttacker": {
                     "Use": "Use {name}? (Weapon Damage: {total}; Average Damage: {average})"
@@ -1488,8 +1507,49 @@
                     },
                     "Name": "Gaze"
                 },
+                "GrantedAction": {
+                    "Name": "Granted Action",
+                    "Actions": {
+                        "Label": "Actions",
+                        "Hint": "Generic actions this activity offers. One action is used without a prompt."
+                    },
+                    "ActivationType": {
+                        "Label": "Activation Type",
+                        "Hint": "Activation the chosen action uses. None uses this activity's activation."
+                    }
+                },
                 "GrappleOnHit": {
                     "Name": "Grapple on Hit"
+                },
+                "JumpModifier": {
+                    "Name": "Jump Modifier",
+                    "Ability": {
+                        "Label": "Ability",
+                        "Hint": "Ability that sets the jump distance instead of Strength."
+                    },
+                    "Bonus": {
+                        "Label": "Bonus",
+                        "Hint": "Feet added to the jump distance."
+                    },
+                    "Distance": {
+                        "Label": "Distance",
+                        "Hint": "Feet the jump covers, replacing its normal distance. 0 keeps the normal distance."
+                    },
+                    "JumpTypes": {
+                        "Label": "Jump Types",
+                        "Hint": "Jumps the modifier applies to. None selected applies to every jump."
+                    },
+                    "LongJump": "Long Jump",
+                    "Multiplier": {
+                        "Label": "Multiplier",
+                        "Hint": "Number the jump distance is multiplied by."
+                    },
+                    "OncePerTurn": {
+                        "Label": "Once Per Turn",
+                        "Hint": "In combat, the modifier applies to one jump on each of the creature's turns."
+                    },
+                    "RunningHighJump": "Running High Jump",
+                    "StandingHighJump": "Standing High Jump"
                 },
                 "KeenSenses": {
                     "HearingSmell": "Relies on hearing or smell",
@@ -3399,6 +3459,13 @@
                 }
             },
             "Legacy": {
+                "Disarm": {
+                    "Dropped": "{target} drops {item}.",
+                    "Failed": "{target} keeps hold.",
+                    "NothingHeld": "{target} isn't holding a weapon or shield.",
+                    "Weapon": "Which weapon do you attack with?",
+                    "Which": "Which item do you knock away?"
+                },
                 "WayOfShadow": {
                     "LightCheck": "Check Light Level"
                 },
@@ -4142,6 +4209,35 @@
                 }
             },
             "Modern": {
+                "CircleCast": {
+                    "NoSpells": "You have no spell that can be cast as a Circle spell.",
+                    "NoOptions": "No Circle casting option applies to this spell.",
+                    "SelectSpell": "Choose the spell to cast as a Circle spell.",
+                    "SelectOption": "Choose a Circle casting option.",
+                    "Dimension": "Which dimension of the Line grows?",
+                    "Length": "Length",
+                    "Width": "Width",
+                    "NoCircle": "There is no Circle spell to contribute to.",
+                    "NotSpellcaster": "Only a creature with Spellcasting or Pact Magic can contribute.",
+                    "SelectSlot": "Choose a spell slot to expend.",
+                    "NoSlots": "You have no spell slot to expend for this Circle spell.",
+                    "NoParticipants": "A Circle spell needs at least one secondary caster.",
+                    "OutOfRange": "A target is out of range of {spell}.",
+                    "Supplanted": "{spell}: the consumed Material component costs {cost} GP.",
+                    "Distributed": "{name} (Distributed)",
+                    "PlaceSafeguard": "Place the safe zone's 5-foot Cubes. Right-click to stop.",
+                    "SafeZone": "{spell}: Safe Zone",
+                    "Options": {
+                        "Augment": "Augment",
+                        "Circle": "Circle Spell",
+                        "Distribute": "Distribute",
+                        "Expand": "Expand",
+                        "Prolong": "Prolong",
+                        "Safeguard": "Safeguard",
+                        "Supplant": "Supplant"
+                    },
+                    "MinCasters": "{spell} needs at least {count} secondary casters as a Circle spell."
+                },
                 "DigDeep": {
                     "TooExhausted": "You can't gain more Exhaustion this way."
                 },
@@ -4182,6 +4278,18 @@
                 "ShakeItOff": {
                     "Conditions": "Conditions",
                     "Select": "Choose a condition to shake off."
+                },
+                "SongalsElementalSuffusion": {
+                    "Damage": "Choose the Elemental Pulse damage type.",
+                    "Resistance": "Choose a damage type to resist.",
+                    "Select": "Choose the creatures the Elemental Pulse affects."
+                },
+                "SpellfireStorm": {
+                    "Dissipated": "{spell} dissipates in the Spellfire Storm.",
+                    "LightColor": {
+                        "Label": "Light Color",
+                        "Hint": "Hex color of the light that fills the storm. Leave empty for uncolored light."
+                    }
                 },
                 "Vampire": {
                     "FangedBite": {
@@ -4732,9 +4840,17 @@
                 "PlayerLinked": "Player Owned Linked Only",
                 "Player": "All Player Owned and Controlled"
             },
+            "CircleCast": {
+                "Name": "Circle Cast",
+                "Hint": "Include Circle Cast from Heroes of Faerûn with the added actions."
+            },
             "CriticalCompendium": {
                 "Hint": "Item compendium used by Critical And Fumble Mode for critical hits.",
                 "Name": "Critical Compendium"
+            },
+            "ExplodingHeals": {
+                "Name": "Exploding Heals",
+                "Hint": "When enabled, healing dice explode: each die that rolls its maximum is rolled again and added."
             },
             "CriticalFumbleMode": {
                 "Hint": "Critical hits and fumbled attack rolls also roll an item from the chosen compendiums.",
