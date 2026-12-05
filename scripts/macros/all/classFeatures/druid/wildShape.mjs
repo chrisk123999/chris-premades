@@ -189,7 +189,6 @@ async function postWildShape({identifier, workflow}) {
     const effect = await effectUtils.createEffects(newActor, [effectData], {vae: [{type: 'use', name: revertFeature.name, itemIdentifier: 'wild-shape-revert'}]});
     if (!effect || !effect[0]) return;
     const itemData = keepItems.map(i => i instanceof Item.implementation ? i.toObject() : i);
-    genericUtils.setProperty(revertFeature, 'flags.dnd5e.dependentOn', effect[0].uuid);
     itemData.push(revertFeature);
     await documentUtils.createEmbeddedDocuments(newActor, 'Item', itemData, {keepId: true});
     const revert = actorUtils.getItemByIdentifier(newActor, 'wild-shape-revert');

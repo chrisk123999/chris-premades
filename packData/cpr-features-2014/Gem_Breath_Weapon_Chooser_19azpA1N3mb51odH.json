@@ -1,0 +1,85 @@
+{
+  "name": "Gem Breath Weapon Chooser",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ],
+      "spent": 0
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "breath-weapon",
+    "source": {
+      "book": "FToD",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "genericConfig": {
+        "chris-premades": {
+          "chooseAutomationVariant": {
+            "identifiers": [
+              "fizban-breath-weapon-amethyst",
+              "fizban-breath-weapon-crystal",
+              "fizban-breath-weapon-emerald",
+              "fizban-breath-weapon-sapphire",
+              "fizban-breath-weapon-topaz"
+            ]
+          }
+        }
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "chris-premades",
+            "identifier": "chooseAutomationVariant",
+            "rules": "all"
+          }
+        ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12",
+        "sourceType": "race:gem-dragonborn"
+      }
+    }
+  },
+  "img": "icons/creatures/abilities/dragon-fire-breath-orange.webp",
+  "folder": "j6DxNXxSWsHdBdEt",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_id": "19azpA1N3mb51odH",
+  "_key": "!items!19azpA1N3mb51odH"
+}

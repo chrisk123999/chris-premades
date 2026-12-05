@@ -1,0 +1,133 @@
+{
+  "name": "Stout Resilience",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Stout Resilience",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "poison",
+            "priority": 1,
+            "phase": "initial",
+            "_id": "oJ3ZvsbVGss67Yo0",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.cat.CR.poisoned",
+            "type": "custom",
+            "value": true,
+            "phase": "initial",
+            "_id": "1dZuIA1JB8lBgy9m",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": false,
+      "showIcon": 1,
+      "flags": {
+        "dae": {
+          "transfer": true,
+          "stackable": "noneNameOnly",
+          "disableCondition": "",
+          "expiryMode": "delete",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        }
+      },
+      "description": "",
+      "img": "icons/sundries/survival/waterskin-leather-brown.webp",
+      "_id": "Sxyy7k7cSnPJzC7M",
+      "type": "base",
+      "origin": "Compendium.chris-premades.CPRFeatures2014.Item.B1NK4IjUULmWYLk9",
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!B1NK4IjUULmWYLk9.Sxyy7k7cSnPJzC7M"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "stout-resilience",
+    "source": {
+      "book": "SRD 5.1",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/sundries/survival/waterskin-leather-brown.webp",
+  "folder": "uQ1ds75jXLkrsLNZ",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_id": "B1NK4IjUULmWYLk9",
+  "_key": "!items!B1NK4IjUULmWYLk9"
+}
