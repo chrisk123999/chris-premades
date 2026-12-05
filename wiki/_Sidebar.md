@@ -4,6 +4,7 @@
 ### [FAQ](https://github.com/chrisk123999/chris-premades/wiki/FAQ)
 ### [Info](https://github.com/chrisk123999/chris-premades/wiki/Info)
 ### [Generics](https://github.com/chrisk123999/chris-premades/wiki/Generics)
+### [Macro Conversion Guide](https://github.com/chrisk123999/chris-premades/wiki/Macro-Conversion-Guide)
 ## v13 (archive)
 ### [Home](https://github.com/chrisk123999/chris-premades/wiki/v13-Home)
 ### [Getting Started](https://github.com/chrisk123999/chris-premades/wiki/v13-Getting-Started)
