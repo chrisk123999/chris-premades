@@ -17,11 +17,11 @@ function markedEffectData(activity, document, seconds) {
         deleteAnimation: animation
     });
 }
-async function use({document, workflow}) {
+async function use({document, macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'hunters-mark') return;
     if (!workflow.targets.count) {
         await effectUtils.endConcentration(workflow.actor, workflow.item);
-        return;
+        return Logging.addMacroWarning(source, identifier, `Hunter's Mark ended concentration because no target was selected. (activity) ${workflow.activity.uuid}`);
     }
     const concentrationEffect = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);
     const seconds = workflowUtils.getScaledDuration(workflow);
@@ -56,10 +56,10 @@ async function selectNewTarget(document, token, range, marked, prefix, {userId} 
     const selection = await dialogUtils.selectTargetDialog(document.name, _loc(prefix + '.MoveSelect'), candidates, {userId});
     return selection?.result;
 }
-async function move({document, workflow}) {
+async function move({document, macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'hunters-mark-move') return;
     const casterEffect = documentUtils.getEffectByIdentifier(workflow.actor, 'huntersMark');
-    if (!casterEffect) return;
+    if (!casterEffect) return Logging.addMacroWarning(source, identifier, `Hunter's Mark skipped moving the mark because the caster effect is missing. (activity) ${workflow.activity.uuid}, (actor) ${workflow.actor.uuid}`);
     const markData = casterEffect.flags['chris-premades'].huntersMark;
     const current = markData.targets.map(uuid => fromUuidSync(uuid)).filter(token => token);
     let previous = current[0];
@@ -80,7 +80,7 @@ async function move({document, workflow}) {
     const effectData = markedEffectData(workflow.activity, document, casterEffect.duration.secondsRemaining);
     await effectUtils.createEffects(newTarget.actor, [effectData], {parentEntity: casterEffect});
 }
-async function promptMove({document, token}) {
+async function promptMove({document, macroClass: {identifier, source}, token}) {
     if (!automationUtils.getConfigValue(document, 'promptMove')) return;
     const casterEffect = documentUtils.getEffectByIdentifier(document.actor, 'huntersMark');
     if (!casterEffect) return;
@@ -88,7 +88,7 @@ async function promptMove({document, token}) {
     const marked = markedUuids.map(uuid => fromUuidSync(uuid)).filter(target => target?.actor);
     if (marked.some(target => target.actor.system.attributes.hp.value > 0)) return;
     const activity = itemUtils.getActivityByIdentifier(document, 'hunters-mark-move');
-    if (!activity) return;
+    if (!activity) return Logging.addMacroWarning(source, identifier, `Hunter's Mark skipped the move prompt because the hunters-mark-move activity is missing. (item) ${document.uuid}`);
     const userId = queryUtils.firstOwner(document.actor, true);
     if (!await dialogUtils.confirm(document.name, _loc('CHRISPREMADES.Macros.Modern.HuntersMark.MovePrompt'), {userId})) return;
     const newTarget = await selectNewTarget(document, token, activityUtils.getRange(activity), markedUuids, 'CHRISPREMADES.Macros.Modern.HuntersMark', {userId});
@@ -107,7 +107,7 @@ async function damage({document, workflow}) {
 }
 export const huntersMark = {
     name: 'Hunter\'s Mark',
-    version: '2.0.0',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50},

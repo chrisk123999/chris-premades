@@ -8,7 +8,7 @@ async function getHoldBreathItem(actor) {
     const rules = game.settings.get('dnd5e', 'rulesVersion') === 'legacy' ? 'legacy' : 'modern';
     return await compendiumUtils.getDocumentByIdentifier(cpr.packs[rules].misc, 'hold-breath');
 }
-async function use({document: activity, workflow}) {
+async function use({document: activity, macroClass: {identifier, source}, workflow}) {
     const effectId = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'suffocate', 'effect');
     const sourceEffect = activity.item.effects.get(effectId);
     if (!sourceEffect) {
@@ -21,6 +21,7 @@ async function use({document: activity, workflow}) {
         if (!parentEntity) continue;
         const item = await getHoldBreathItem(token.actor);
         if (item) await startHoldingBreath(token.actor, item, {parentEntity});
+        else Logging.addMacroWarning(source, identifier, `Suffocate skipped: Hold Breath action not found. (activity) ${activity.uuid} (target) ${token.uuid}`, {notify: 'warn'});
     }
 }
 /**
@@ -29,7 +30,7 @@ async function use({document: activity, workflow}) {
  */
 export const suffocate = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'conditions',
     generic: true,
     documents: ['activity'],

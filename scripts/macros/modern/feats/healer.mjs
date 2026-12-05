@@ -1,10 +1,13 @@
-import {activityUtils, actorUtils, automationUtils, dialogUtils, queryUtils, rollUtils, workflowUtils} from '../../../proxy.mjs';
-async function battleMedic({workflow}) {
+import {activityUtils, actorUtils, automationUtils, dialogUtils, Logging, queryUtils, rollUtils, workflowUtils} from '../../../proxy.mjs';
+async function battleMedic({macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'battle-medic') return;
     const actor = workflow.targets.documents[0]?.actor;
     const selection = actor && await dialogUtils.selectHitDie(actor, workflow.item.name, 'CHRISPREMADES.Macros.Modern.Healer.SelectHitDie', {userId: queryUtils.firstOwner(actor, true), max: 1});
     const {formula} = selection?.length ? await actorUtils.spendHitDice(actor, selection, {roll: false}) : {};
-    if (!formula) return workflow.aborted = true;
+    if (!formula) {
+        Logging.addMacroWarning(source, identifier, `Healer skipped Battle Medic because the target spent no Hit Die. (activity) ${workflow.activity.uuid}, (target) ${actor?.uuid}`);
+        return workflow.aborted = true;
+    }
     await workflowUtils.setActivity(workflow, activityUtils.getDamageModifiedActivityData(workflow.activity, formula + ' + ' + workflow.actor.system.attributes.prof));
 }
 async function rerolls({document: item, workflow}) {
@@ -19,7 +22,7 @@ async function rerolls({document: item, workflow}) {
 }
 export const healer = {
     name: 'Healer',
-    version: '2.1.7',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

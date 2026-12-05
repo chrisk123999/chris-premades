@@ -1,5 +1,5 @@
-import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, documentUtils, itemUtils, queryUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
-async function push({document: activity, sourceToken, workflow}) {
+import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, documentUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+async function push({document: activity, macroClass: {identifier, source}, sourceToken, workflow}) {
     if (!activity.item.system.uses.value) return;
     if (actorUtils.hasUsedReaction(activity.actor)) return;
     if (!itemUtils.getEquipmentState(activity.item)) return;
@@ -13,13 +13,13 @@ async function push({document: activity, sourceToken, workflow}) {
         if (actorUtils.getSize(workflow.actor) > limit) return;
     }
     const range = activityUtils.getRange(activity);
-    if (range && (!sourceToken.object || !tokenUtils.isWithinDistance(sourceToken, workflow.token.document, range))) return;
+    if (range && (!sourceToken.object || !tokenUtils.isWithinDistance(sourceToken, workflow.token.document, range))) return Logging.addMacroWarning(source, identifier, `Repulsion Shield skipped an attacker out of range. (activity) ${activity.uuid} (attacker) ${workflow.token.document.uuid} (range) ${range}`);
     if (!await dialogUtils.confirmUseItem(activity.item, {userId: queryUtils.firstOwner(activity.actor, true)})) return;
     await workflowUtils.syntheticActivityRoll(activity, [workflow.token.document]);
 }
 export const repulsionShield = {
     name: 'Repulsion Shield',
-    version: '2.1.4',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

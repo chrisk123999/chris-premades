@@ -16,7 +16,7 @@ async function early({document}) {
     if (newConfig.length) await automationUtils.setConfigValue(document.item, 'summons', newConfig);
     document.item.flags.cat.config.summons = newConfig; // Setting the flag in memory because setFlag...doesn't?
 }
-async function use({document, workflow, castData}) {
+async function use({document, workflow, castData, macroClass: {identifier, source}}) {
     const summonsConfig = automationUtils.getConfigValue(document.item, 'summons');
     if (!summonsConfig.length) return Logging.addMacroWarning('chris-premades', 'animate-dead-summon', 'No summon creatures configured.', {notify: 'warn'});
     let maxSummons = automationUtils.getConfigValue(document.item, 'baseMaxSummons') + ((castData.castLevel - 3) * 2);
@@ -81,7 +81,7 @@ async function use({document, workflow, castData}) {
     const summons = await Promise.all(summonsData.map(async summonData => {
         const {sourceActorUuid, name, avatarImg, tokenImg, animation, sounds, items, initiative} = summonData;
         const sourceActor = await fromUuid(sourceActorUuid);
-        if (!sourceActor) return;
+        if (!sourceActor) return Logging.addMacroWarning(source, identifier, `Animate Dead skipped a summon with a missing source actor. (activity) ${document.uuid} (actor uuid) ${sourceActorUuid}`);
         return await summonUtils.createSummon(workflow.actor, sourceActor, {avatarImg, tokenImg, name, animation: animation ?? {source: 'chris-premades', identifier: 'animateDeadSummon'}, sounds, sourceDocument: document, items, initiative, disposition: workflow.token.document.disposition * -1, updates, dismissAtZero: true});
     }));
     if (!summons.length) return;
@@ -209,7 +209,7 @@ export const animateDeadEffectDeleted = {
     ]
 };
 export const animateDead = {
-    version: '2.0.2',
+    version: '2.1.13',
     rules,
     config: {
         baseMaxSummons: {

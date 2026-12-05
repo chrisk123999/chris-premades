@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, documentUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, constants, documentUtils, Logging, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
 async function grappleTargets(activity, token, targets, identifier, {auto, replaceActivity} = {}) {
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', identifier, Object.keys({grapple, grappleOnHit}[identifier].genericConfig));
     const data = {
@@ -13,7 +13,11 @@ async function grappleTargets(activity, token, targets, identifier, {auto, repla
     if (config.bonus && !(auto ?? config.auto)) data.bonus = (await rollUtils.rollDice(config.bonus, {document: activity, message: true, flavor: activity.item.name}))?.roll.total;
     const limit = config.maxSize ? CONFIG.DND5E.actorSizes[config.maxSize]?.numerical : undefined;
     for (const target of targets) {
-        if (!target.actor || (limit !== undefined && actorUtils.getSize(target.actor) > limit)) continue;
+        if (!target.actor) continue;
+        if (limit !== undefined && actorUtils.getSize(target.actor) > limit) {
+            Logging.addMacroWarning('chris-premades', identifier, `Grapple skipped a target larger than the size limit. (activity) ${activity.uuid} (target) ${target.uuid} (maxSize) ${config.maxSize}`);
+            continue;
+        }
         await tokenUtils.grapple(token, target, data);
     }
     return replaceActivity ?? config.replaceActivity;
@@ -38,7 +42,7 @@ const onHitConfig = {};
  */
 export const grappleOnHit = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'conditions',
     generic: true,
     documents: ['activity'],
@@ -56,7 +60,7 @@ export const grappleOnHit = {
  */
 export const grapple = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'conditions',
     generic: true,
     documents: ['activity'],

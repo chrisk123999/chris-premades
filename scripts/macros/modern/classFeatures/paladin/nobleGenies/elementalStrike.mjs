@@ -18,7 +18,7 @@ async function strike({actor, data: {activity, targets}, document: item, token})
     if (!token || !target) return;
     const activities = strikes.map(identifier => itemUtils.getActivityByIdentifier(item, identifier)).filter(Boolean);
     if (activities.length !== strikes.length) return Logging.addMacroWarning('chris-premades', 'elemental-strike', 'Elemental Strike activities are missing from the item.', {notify: 'warn'});
-    if (!activityUtils.checkCosts(activities[0])) return;
+    if (!activityUtils.checkCosts(activities[0])) return Logging.addMacroWarning('chris-premades', 'elemental-strike', `Elemental Strike skipped without uses. (item) ${item.uuid}`);
     const userId = queryUtils.firstOwner(actor, true);
     const buttons = activities.map(strikeActivity => [strikeActivity.name, strikeActivity.id, {image: strikeActivity.img}]);
     const choice = await dialogUtils.buttonDialog(item.name, 'CHRISPREMADES.Macros.Modern.ElementalStrike.Select', [...buttons, ['CAT.Generic.Cancel', false]], {userId});
@@ -32,7 +32,7 @@ async function strike({actor, data: {activity, targets}, document: item, token})
 }
 export const elementalStrike = {
     name: 'Elemental Strike',
-    version: '2.1.4',
+    version: '2.1.13',
     rules: '2024',
     called: [
         {

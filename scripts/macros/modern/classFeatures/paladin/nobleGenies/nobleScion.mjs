@@ -1,9 +1,9 @@
-import {actorUtils, dialogUtils, itemUtils, queryUtils, rollUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, dialogUtils, itemUtils, Logging, queryUtils, rollUtils, workflowUtils} from '../../../../../proxy.mjs';
 async function useWish(item, targetToken, name, total) {
     if (!actorUtils.getEffectByIdentifier(item.actor, 'nobleScion')) return;
-    if (item.actor.statuses.has('incapacitated') || actorUtils.hasUsedReaction(item.actor)) return;
+    if (item.actor.statuses.has('incapacitated') || actorUtils.hasUsedReaction(item.actor)) return Logging.addMacroWarning('chris-premades', 'noble-scion', `Noble Scion skipped, incapacitated or a spent reaction. (item) ${item.uuid}, (target) ${targetToken?.uuid}`);
     const activity = itemUtils.getActivityByIdentifier(item, 'minor-wish');
-    if (!activity) return;
+    if (!activity) return Logging.addMacroWarning('chris-premades', 'noble-scion', `Noble Scion exited early without locating its activity. (item) ${item.uuid} (identifier) minor-wish`);
     const userId = queryUtils.firstOwner(item.actor, true);
     if (!await dialogUtils.confirmUseForRollTotal(activity, name, total, {userId})) return;
     return !!await workflowUtils.syntheticActivityRoll(activity, [targetToken], {userId});
@@ -38,7 +38,7 @@ const bonusPass = [
 ];
 export const nobleScion = {
     name: 'Noble Scion',
-    version: '2.1.4',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

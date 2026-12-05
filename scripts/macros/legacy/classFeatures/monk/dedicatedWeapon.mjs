@@ -3,7 +3,7 @@ async function rest({document: activity}) {
     if (!automationUtils.getConfigValue(activity.item, 'auto')) return;
     await workflowUtils.syntheticActivityRoll(activity);
 }
-async function use({document: activity}) {
+async function use({document: activity, macroClass: {identifier, source}}) {
     const config = automationUtils.getConfigValues(activity.item, Object.keys(dedicatedWeapon.config));
     const tags = {};
     const items = activity.actor.itemTypes.weapon.filter(w => {
@@ -18,7 +18,7 @@ async function use({document: activity}) {
     const choice = await dialogUtils.selectDocumentDialog(activity.item.name, '', items, {displayTooltips: true, addNoneDocument: true, tags});
     if (!choice) return;
     const enchantData = activity.item.effects.contents[0]?.toObject();
-    if (!enchantData) return;
+    if (!enchantData) return Logging.addMacroWarning(source, identifier, `Dedicated Weapon exited early without its enchantment effect. (activity) ${activity.uuid}`);
     const parentEffect = (await effectUtils.createEffects(activity.actor, [{
         name: activity.item.name,
         description: choice.name,
@@ -32,7 +32,7 @@ async function use({document: activity}) {
 }
 export const dedicatedWeapon = {
     name: 'Dedicated Weapon',
-    version: '2.1.4',
+    version: '2.1.13',
     rules: '2014',
     rest: [
         {

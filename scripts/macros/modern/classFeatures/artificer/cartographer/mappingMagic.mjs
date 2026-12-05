@@ -4,7 +4,7 @@ async function portalJump({workflow}) {
     const identifier = workflow.activity.identifier;
     if (!['portal-jump', 'portal-jump-map-holder'].includes(identifier)) return;
     const token = workflow.token?.document;
-    if (!token) return;
+    if (!token) return Logging.addMacroWarning('chris-premades', 'mapping-magic', `Mapping Magic exited early, the actor has no placed token. (activity) ${workflow.activity.uuid}`);
     const speed = actorUtils.getSpeed(workflow.actor, 'max');
     const warn = message => {
         Logging.addMacroWarning('chris-premades', 'mapping-magic', message, {notify: 'warn'});
@@ -21,7 +21,7 @@ async function portalJump({workflow}) {
 }
 export const mappingMagic = {
     name: 'Mapping Magic',
-    version: '2.1.4',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

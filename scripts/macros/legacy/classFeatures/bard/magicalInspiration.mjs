@@ -1,4 +1,4 @@
-import {DamageBonus, dataUtils} from '../../../../proxy.mjs';
+import {DamageBonus, dataUtils, Logging} from '../../../../proxy.mjs';
 import {bardicInspiration} from '../../../all/classFeatures/bard/bardicInspiration.mjs';
 async function modifyInspiration({data}) {
     const effect = data.effectData;
@@ -12,11 +12,11 @@ async function modifyInspiration({data}) {
         }]
     }]});
 }
-async function damageHealing({document: effect, workflow}) {
+async function damageHealing({document: effect, macroClass: {identifier, source}, workflow}) {
     if (!workflow.activity.hasDamage && !workflow.activity.hasHealing) return;
     if (!workflow.hitTargets.count || workflow.item.type !== 'spell') return;
     const formula = effect.flags['chris-premades']?.bardicInspiration;
-    if (!formula) return;
+    if (!formula) return Logging.addMacroWarning(source, identifier, `Magical Inspiration exited early without a bardic inspiration formula on the effect. (effect) ${effect.uuid}`);
     return new DamageBonus(effect, {action: 'special', actor: effect.parent, formula, maxTargets: 1, allowCritical: false})
         .withOnUse(bardicInspiration.use);
 }
@@ -34,7 +34,7 @@ export const magicalInspiration = {
 };
 export const magicalInspirationEffect = {
     name: magicalInspiration.name,
-    version: magicalInspiration.version,
+    version: '2.1.13',
     rules: magicalInspiration.rules,
     roll: [
         {

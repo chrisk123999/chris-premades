@@ -80,23 +80,24 @@ async function turnEnd({document, token}) {
     if (targets && !targets.length) return;
     await use(document, undefined, 'turnEnd', targets);
 }
-async function nearbyTurnEnd({document: activity, token}) {
+async function nearbyTurnEnd({document: activity, macroClass: {identifier, source}, token}) {
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'useOnEvent', configKeys);
     if (!config.events.includes('nearbyTurnEnd') || !token?.actor) return;
     const owner = actorUtils.getFirstToken(activity.actor);
     if (!owner || owner === token || owner.parent !== token.parent || activity.actor.statuses.has('incapacitated')) return;
     if (config.disposition === 'enemy' && !tokenUtils.isEnemy(owner, token)) return;
     if (config.disposition === 'ally' && tokenUtils.isEnemy(owner, token)) return;
-    if (config.canSee && !tokenUtils.canSee(owner, token)) return;
-    if (config.requireReaction && actorUtils.hasUsedReaction(activity.actor)) return;
+    if (config.canSee && !tokenUtils.canSee(owner, token)) return Logging.addMacroWarning(source, identifier, `Use On Event skipped a creature that could not be seen. (activity) ${activity.uuid} (self) ${owner.uuid} (target) ${token.uuid}`);
+    if (config.requireReaction && actorUtils.hasUsedReaction(activity.actor)) return Logging.addMacroWarning(source, identifier, `Use On Event skipped: reaction already used. (activity) ${activity.uuid} (target) ${token.uuid}`);
     await use(activity, owner, 'nearbyTurnEnd', [token]);
 }
-async function damaged({document: activity, workflow}) {
+async function damaged({document: activity, macroClass: {identifier, source}, workflow}) {
     const actor = activity.actor;
     if (!workflow.damageList?.some(ditem => ditem.actorUuid === actor.uuid && (ditem.hpDamage > 0 || ditem.tempDamage > 0))) return;
     if (!automationUtils.getGenericConfigValue(activity, 'chris-premades', 'useOnEvent', 'events')?.includes('damaged')) return;
-    if (actor.statuses.has('incapacitated') || !activityUtils.checkCosts(activity)) return;
-    if (activity.activation.type === 'reaction' && actorUtils.hasUsedReaction(actor)) return;
+    if (actor.statuses.has('incapacitated')) return;
+    if (!activityUtils.checkCosts(activity)) return Logging.addMacroWarning(source, identifier, `Use On Event skipped: not enough uses or resources. (activity) ${activity.uuid}`);
+    if (activity.activation.type === 'reaction' && actorUtils.hasUsedReaction(actor)) return Logging.addMacroWarning(source, identifier, `Use On Event skipped: reaction already used. (activity) ${activity.uuid}`);
     const token = actorUtils.getFirstToken(actor);
     await use(activity, token, 'damaged', token ? [token] : []);
 }
@@ -110,7 +111,7 @@ async function initiative({document, token}) {
  */
 export const useOnEvent = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'uses',
     generic: true,
     documents: ['activity'],

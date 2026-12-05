@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, dialogUtils, documentUtils, genericUtils, itemUtils, queryUtils, rollUtils, summonUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, dialogUtils, documentUtils, genericUtils, itemUtils, Logging, queryUtils, rollUtils, summonUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 const translations = 'CHRISPREMADES.Macros.Modern.BewitchedEffigy.';
 export function getEffigy(item) {
     return summonUtils.getSummonsBySource(item).find(summon => summon.token);
@@ -76,16 +76,16 @@ async function soothe({workflow}) {
     if (!summon || !workflow.targets.count) return;
     await automationUtils.calledEvent('bewitchedEffigySoothe', workflow.actor, {canOverlap: true, data: {workflow, summon}});
 }
-async function sacrifice({document: effect, ditem, targetToken, workflow}) {
+async function sacrifice({document: effect, ditem, macroClass: {identifier, source}, targetToken, workflow}) {
     if (!(ditem.totalDamage > 0)) return;
     const effigyActor = fromUuidSync(effect.flags.cat?.aura?.host ?? '', {strict: false})?.actor;
     const summon = effigyActor ? summonUtils.getSummonData(effigyActor) : undefined;
     const item = summon?.sourceDocument;
     const druid = summon?.owner;
     if (!item || !druid || workflow.item?.uuid === item.uuid) return;
-    if (druid.statuses.has('incapacitated') || actorUtils.hasUsedReaction(druid)) return;
+    if (druid.statuses.has('incapacitated') || actorUtils.hasUsedReaction(druid)) return Logging.addMacroWarning(source, identifier, `Bewitched Effigy: Sacrifice skipped, the druid is incapacitated or has a spent reaction. (item) ${item.uuid}, (target) ${targetToken.uuid}`);
     const activity = itemUtils.getActivityByIdentifier(item, 'sacrifice');
-    if (!activity) return;
+    if (!activity) return Logging.addMacroWarning(source, identifier, `Bewitched Effigy: Sacrifice exited early without locating its activity. (item) ${item.uuid} (identifier) sacrifice`);
     const target = targetToken;
     const selection = await dialogUtils.confirm(item.name, _loc(translations + 'Sacrifice', {name: target.name}), {userId: queryUtils.firstOwner(druid, true)});
     if (!selection) return;
@@ -118,7 +118,7 @@ export const bewitchedEffigy = {
 };
 export const bewitchedEffigySacrifice = {
     name: 'Bewitched Effigy: Sacrifice',
-    version: bewitchedEffigy.version,
+    version: '2.1.13',
     rules: bewitchedEffigy.rules,
     roll: [
         {

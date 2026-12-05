@@ -1,4 +1,4 @@
-import {activityUtils, actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, queryUtils, tokenUtils, workflowUtils} from '../../../../proxy.mjs';
+import {activityUtils, actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../../proxy.mjs';
 import {rollThroughBond, throughBond} from './eyesOfTheGate.mjs';
 async function chooseTarget(item, ownerToken) {
     const range = Math.max(5, ...item.actor.items.filter(weapon => weapon.type === 'weapon' && weapon.system.equipped).map(weapon => weapon.system.range.long || weapon.system.range.value || weapon.system.range.reach || 5));
@@ -28,7 +28,7 @@ async function resolveSourceValues(activity, targets) {
     }
 }
 function offer(trigger) {
-    return async function({document: item, data}) {
+    return async function({document: item, data, macroClass: {identifier, source}}) {
         const config = automationUtils.getConfigValues(item, configKeys);
         if (config.trigger !== trigger || !data.target?.actor) return;
         if (trigger === 'placed' && config.bonusActionOnly && !data.bonusAction) return;
@@ -39,7 +39,7 @@ function offer(trigger) {
             activity,
             use: async () => {
                 const targets = await getTargets(item, data.target, config);
-                if (!targets.length) return;
+                if (!targets.length) return Logging.addMacroWarning(source, identifier, `Interdict Boon skipped with no valid targets. (activity) ${activity.uuid}, (target) ${data.target.uuid} (mode) ${config.targets}`);
                 if (config.damageFromBurn) {
                     const activityData = activity.toObject();
                     activityData.damage.parts[0].custom = {enabled: true, formula: String(data.damageTotal)};
@@ -57,7 +57,7 @@ function offer(trigger) {
 }
 export const interdictBoon = {
     name: 'Interdict Boon',
-    version: '2.1.10',
+    version: '2.1.13',
     rules: '2014',
     called: [
         {

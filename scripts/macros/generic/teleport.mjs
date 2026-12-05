@@ -46,7 +46,7 @@ function getSpacesNear(token, target, range) {
     }
     return points;
 }
-async function use({document, workflow}) {
+async function use({document, macroClass: {identifier, source}, workflow}) {
     if (workflow.workflowOptions?.rollAttackPerTarget) return;
     if (!workflow.token) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(workflow.item), 'No token on the scene.');
     const config = automationUtils.getGenericConfigValues(document, 'chris-premades', 'teleport', configKeys);
@@ -57,6 +57,7 @@ async function use({document, workflow}) {
     const range = rolledRange || configRange || activityUtils.getRange(workflow.activity);
     if (config.targets === 'nearTarget') {
         const targets = workflow.targets.tokens.map(token => token.document).filter(token => token !== workflow.token.document);
+        if (!targets.length) return Logging.addMacroWarning(source, identifier, `Teleport skipped: no target to teleport near. (activity) ${workflow.activity.uuid}`);
         const selection = targets.length > 1 ? await dialogUtils.selectTargetDialog(workflow.item.name, 'CHRISPREMADES.Macros.Generic.Teleport.SelectNear', targets, {skipDeadAndUnconscious: false, userId: queryUtils.firstOwner(workflow.actor, true)}) : {result: targets[0]};
         const target = selection?.result;
         if (!target) return;

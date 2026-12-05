@@ -1,12 +1,12 @@
-import {automationUtils, dialogUtils, documentUtils, DamageBonus} from '../../../../../proxy.mjs';
-async function use({document, workflow}) {
+import {automationUtils, dialogUtils, documentUtils, DamageBonus, Logging} from '../../../../../proxy.mjs';
+async function use({document, macroClass: {identifier, source}, workflow}) {
     const names = new Set();
     const spells = workflow.actor.itemTypes.spell.filter(spell => {
         if (spell.system.level !== 0 || names.has(spell.name)) return false;
         names.add(spell.name);
         return true;
     });
-    if (!spells.length) return;
+    if (!spells.length) return Logging.addMacroWarning(source, identifier, `Agonizing Blast skipped, the actor has no cantrips. (item) ${document.uuid}`);
     const max = automationUtils.getConfigValue(document, 'max');
     const selection = await dialogUtils.selectDocumentDialog(document.name, _loc('CHRISPREMADES.Macros.Modern.AgonizingBlast.Select'), spells, {max, sort: 'alphabetical', checkbox: true});
     if (!selection) return;
@@ -23,7 +23,7 @@ function damage({document, workflow}) {
 }
 export const agonizingBlast = {
     name: 'Eldritch Invocations: Agonizing Blast',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50},

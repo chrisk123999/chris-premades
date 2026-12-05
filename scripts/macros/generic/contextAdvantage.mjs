@@ -1,4 +1,4 @@
-import {activityUtils, automationUtils, constants, dialogUtils, itemUtils, queryUtils, workflowUtils} from '../../proxy.mjs';
+import {activityUtils, automationUtils, constants, dialogUtils, itemUtils, Logging, queryUtils, workflowUtils} from '../../proxy.mjs';
 function getSettings({actor, config, document, options, saveId, skillId, toolId}) {
     if (config.advantage || options?.advantage || !itemUtils.getEquipmentState(document)) return;
     const settings = automationUtils.getGenericConfigValues(document, 'chris-premades', 'contextAdvantage', ['check', 'save', 'skill', 'tool', 'statuses', 'label', 'rollActivity']);
@@ -13,8 +13,9 @@ function context(data) {
 }
 async function situational(data) {
     const settings = getSettings(data);
-    const activity = settings?.rollActivity ? data.document.system.activities?.get(settings.rollActivity) : undefined;
-    if (!activity || !activityUtils.checkCosts(activity)) return;
+    if (!settings?.rollActivity) return;
+    const activity = data.document.system.activities?.get(settings.rollActivity);
+    if (!activity || !activityUtils.checkCosts(activity)) return Logging.addMacroWarning(data.macroClass.source, data.macroClass.identifier, `Context Advantage skipped: roll activity not found or out of uses. (item) ${data.document.uuid} (activityId) ${settings.rollActivity}`);
     if (!await dialogUtils.confirmUseItem(data.document, {userId: queryUtils.firstOwner(data.actor, true)})) return;
     if (!await workflowUtils.completeActivityUse(activity, [])) return;
     data.options.advantage = true;
@@ -38,7 +39,7 @@ const contextPass = [
  */
 export const contextAdvantage = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.13',
     category: 'rolls',
     generic: true,
     documents: ['activeeffect', 'item'],

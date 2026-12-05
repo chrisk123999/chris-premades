@@ -21,7 +21,7 @@ async function manifest({workflow, macroClass: {identifier}}) {
     const activity = workflow.activity;
     const token = workflow.token?.document;
     const actor = activity.actor;
-    if (!token || !actor) return;
+    if (!token || !actor) return Logging.addMacroWarning('chris-premades', identifier, `Wrath of the Sea exited early, the actor has no placed token. (activity) ${activity.uuid}`);
     const ongoing = await compendiumUtils.getDocumentByIdentifier(cpr.packs.modern.features, 'wrath-of-the-sea-ongoing', {object: true});
     if (!ongoing) return Logging.addMacroWarning('chris-premades', identifier, 'Missing the Wrath of the Sea: Ongoing pack item.', {notify: 'warn'});
     const ongoingActivity = Object.values(ongoing.system.activities)[0];
@@ -56,7 +56,7 @@ async function manifest({workflow, macroClass: {identifier}}) {
 }
 export const wrathOfTheSea = {
     name: 'Wrath of the Sea',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: '2024',
     config: {
         stormbornDamageTypes: {

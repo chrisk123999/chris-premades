@@ -1,4 +1,4 @@
-import {actorUtils, dialogUtils, itemUtils, queryUtils, regionUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, dialogUtils, itemUtils, Logging, queryUtils, regionUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
 import {wallMacro, wallPanel, wallSummary} from '../../generic/wallSpell.mjs';
 const panelHP = {'wall-of-stone': 180, 'wall-of-stone-thin': 90};
 function isEnclosed(token, bounds) {
@@ -10,11 +10,11 @@ function isEnclosed(token, bounds) {
         return CONFIG.Canvas.polygonBackends.move.testCollision(origin, destination, {type: 'move', mode: 'any'});
     });
 }
-async function escape({document: item, workflow}) {
+async function escape({document: item, macroClass: {identifier, source}, workflow}) {
     if (!panelHP[workflow.activity.identifier] || workflow.aborted) return;
     const activity = itemUtils.getActivityByIdentifier(item, 'wall-of-stone-escape');
     const region = regionUtils.getPlacedRegions(workflow.token?.document.parent ?? canvas.scene, item).at(-1);
-    if (!activity || !region) return;
+    if (!activity || !region) return Logging.addMacroWarning(source, identifier, `Wall of Stone skipped the escape save with no activity or placed wall. (item) ${item.uuid} (activity identifier) wall-of-stone-escape`);
     const scene = region.parent;
     const {x, y, width, height} = region.bounds;
     const margin = scene.grid.size * 6;
@@ -33,6 +33,7 @@ async function escape({document: item, workflow}) {
 }
 export const wallOfStone = wallMacro({
     name: 'Wall of Stone',
+    version: '2.1.13',
     roll: [
         {pass: 'itemRollFinished', macro: escape, priority: 50}
     ]

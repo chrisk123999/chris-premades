@@ -26,12 +26,18 @@ async function rollTriggers(effect, activityIds, token) {
         Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(effect), 'The source item of this effect no longer exists.');
         return [];
     }
-    if (!token) return [];
+    if (!token) {
+        Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(effect), `Effect Trigger skipped: no token found for the affected actor. (effect) ${effect.uuid}`);
+        return [];
+    }
     const userId = item.actor?.items.has(item.id) ? undefined : game.user.id;
     const results = [];
     for (const id of activityIds) {
         const activity = item.system.activities.get(id);
-        if (!activity) continue;
+        if (!activity) {
+            Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(effect), `Effect Trigger skipped a trigger activity that was not found. (effect) ${effect.uuid} (item) ${item.uuid} (activityId) ${id}`);
+            continue;
+        }
         results.push({activity, workflow: await workflowUtils.syntheticActivityRoll(activity, [token], {userId})});
     }
     return results;
@@ -65,15 +71,16 @@ async function expired({document: effect, options}) {
     if (!actor) return;
     await rollTriggers(effect, config.triggerActivities, getAnyToken(actor));
 }
-async function timeUpdated({document: effect, worldTime, token}) {
+async function timeUpdated({document: effect, macroClass: {identifier, source}, worldTime, token}) {
     token ??= getAnyToken(effectUtils.getActor(effect));
     if (!token) return;
     const config = automationUtils.getGenericConfigValues(effect, 'chris-premades', 'timeTrigger', ['triggerActivities', 'interval', 'units', 'expireOnSave']);
     const interval = effectUtils.durationToSeconds({value: Number(config.interval), units: config.units});
-    if (!interval) return;
+    if (!interval) return Logging.addMacroWarning(source, identifier, `Time Trigger skipped: no interval configured. (effect) ${effect.uuid} (interval) ${config.interval} ${config.units}`);
     const lastUsed = effect.flags['chris-premades']?.timeTrigger?.lastUsed ?? effect.start?.time ?? worldTime;
     const passed = Math.floor((worldTime - lastUsed) / interval);
-    if (passed <= 0 || !(await getTriggerItem(effect))) return;
+    if (passed <= 0) return;
+    if (!(await getTriggerItem(effect))) return Logging.addMacroWarning(source, identifier, `Time Trigger skipped: the source item of this effect no longer exists. (effect) ${effect.uuid}`);
     await documentUtils.setFlag(effect, 'chris-premades', 'timeTrigger.lastUsed', lastUsed + passed * interval);
     for (let i = 0; i < passed; i++) {
         const results = await rollTriggers(effect, config.triggerActivities, token);
@@ -82,11 +89,11 @@ async function timeUpdated({document: effect, worldTime, token}) {
         return;
     }
 }
-async function damaged({document: effect, workflow, sourceToken}) {
+async function damaged({document: effect, macroClass: {identifier, source}, workflow, sourceToken}) {
     const actor = effectUtils.getActor(effect);
     if (!actor || !workflow.damageList?.some(ditem => ditem.actorUuid === actor.uuid && (ditem.hpDamage > 0 || ditem.tempDamage > 0))) return;
     const activity = await effectUtils.getOriginActivity(effect);
-    if (!activity?.save) return;
+    if (!activity?.save) return Logging.addMacroWarning(source, identifier, `Reroll Save On Damage skipped: origin activity not found or has no save. (effect) ${effect.uuid}`);
     const config = automationUtils.getGenericConfigValues(effect, 'chris-premades', 'rerollSaveOnDamage', ['excludeSource', 'saveDC']);
     if (config.excludeSource && workflow.actor?.uuid === activity.actor?.uuid) return;
     const token = sourceToken ?? actorUtils.getFirstToken(actor);
@@ -179,7 +186,7 @@ const triggerActivities = {
  */
 export const activityOnRest = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['activeeffect'],
@@ -238,7 +245,7 @@ const restKeys = Object.keys(activityOnRest.genericConfig);
  */
 export const activityOnEffectExpiry = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['activeeffect'],
@@ -271,7 +278,7 @@ export const activityOnEffectExpiry = {
  */
 export const timeTrigger = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['activeeffect'],
@@ -325,7 +332,7 @@ export const timeTrigger = {
  */
 export const rerollSaveOnDamage = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'conditions',
     generic: true,
     documents: ['activeeffect'],

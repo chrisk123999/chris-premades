@@ -72,14 +72,17 @@ async function turnEnd({document: effect, token}) {
         await documentUtils.deleteDocument(effect);
     }
 }
-async function early({activity, actor}) {
+async function early({activity, actor, macroClass: {identifier, source}}) {
     if (activity.item.type !== 'spell') {
         Logging.addMacroWarning('chris-premades', 'manifest-mind-cast', 'CHRISPREMADES.Macros.Legacy.ManifestMind.Invalid', {notify: 'warn'});
         return true;
     }
     const effect = actorUtils.getEffectByIdentifier(actor, 'manifestMind');
     const originItem = actorUtils.getItemByIdentifier(actor, 'manifest-mind');
-    if (!effect || !originItem) return true;
+    if (!effect || !originItem) {
+        Logging.addMacroWarning(source, identifier, `Manifest Mind blocked the cast because the Manifest Mind effect or feature is missing. (activity) ${activity.uuid}, (actor) ${actor.uuid}`);
+        return true;
+    }
 }
 export const manifestMind = {
     name: 'Manifest Mind: Summon',
@@ -103,7 +106,7 @@ export const manifestMind = {
 };
 export const manifestMindCast = {
     name: 'Manifest Mind: Cast',
-    version: '2.0.0',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {pass: 'actorPreTargeting', macro: early, priority: 50}

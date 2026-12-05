@@ -1,10 +1,10 @@
 import {automationUtils, constants, dialogUtils, documentUtils, itemUtils, Logging, rollUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
 import {applyDamageType} from '../../generic/selectDamageType.mjs';
 import {getDamageType} from '../../generic/spellAnimation.mjs';
-async function damage({document, workflow}) {
+async function damage({document, macroClass: {identifier, source}, workflow}) {
     if (!workflow.hitTargets.count) return;
     const damageTypes = automationUtils.getConfigValue(document, 'damageTypes');
-    if (!damageTypes.length) return;
+    if (!damageTypes.length) return Logging.addMacroWarning(source, identifier, `Chromatic Orb skipped the damage type choice because no damage types are configured. (item) ${document.uuid}`, {notify: 'warn'});
     await applyDamageType(workflow, workflow.workflowOptions?.['chris-premades']?.chromaticOrb?.damageType ?? (await dialogUtils.selectDamageType(damageTypes, document.name, 'CHRISPREMADES.Generic.SelectDamageType') || damageTypes[0]));
 }
 export async function playBolt(document, workflow, target, state) {
@@ -15,7 +15,7 @@ export async function playBolt(document, workflow, target, state) {
 export async function bounce(document, target, {state, stateKey, activityIdentifier, range, dialogText, castLevel, extraState = {}}) {
     const ignoredUuids = [...(state?.ignoredUuids ?? []), target.document.uuid];
     const nearbyTargets = tokenUtils.findNearby(target.document, range, {disposition: 'ally'}).filter(token => !ignoredUuids.includes(token.uuid));
-    if (!nearbyTargets.length) return;
+    if (!nearbyTargets.length) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(document), `${document.name} skipped the bounce with no creature in range. (item) ${document.uuid}, (target) ${target.document.uuid} (range) ${range}`);
     let nextTarget = nearbyTargets[0];
     if (nearbyTargets.length > 1) {
         nextTarget = (await dialogUtils.selectTargetDialog(document.name, dialogText, nearbyTargets, {skipDeadAndUnconscious: false}))?.result;
@@ -53,7 +53,7 @@ async function use({document, workflow, castData}) {
 }
 export const chromaticOrb = {
     name: 'Chromatic Orb',
-    version: '2.1.3',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

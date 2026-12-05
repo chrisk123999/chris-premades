@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, documentUtils, effectUtils} from '../../../../proxy.mjs';
+import {actorUtils, automationUtils, constants, documentUtils, effectUtils, Logging} from '../../../../proxy.mjs';
 function hemocraftAbility(item) {
     return automationUtils.getConfigValue(item, 'ability') || 'int';
 }
@@ -21,12 +21,12 @@ function canEnchant(activity, item, errors) {
     errors.push(new Error(_loc('CHRISPREMADES.Macros.Legacy.CrimsonRite.NotHolding')));
 }
 export const crimsonRiteHooks = {canEnchant};
-async function dawn({document: enchantment}) {
+async function dawn({document: enchantment, macroClass}) {
     const item = effectUtils.getOriginActivitySync(enchantment)?.item;
     const actor = enchantment.parent?.actor;
     if (!item || !actor) return;
     const source = documentUtils.getEffectByIdentifier(item, 'riteOfTheDawnWard');
-    if (!source) return;
+    if (!source) return Logging.addMacroWarning(macroClass.source, macroClass.identifier, `Rite of the Dawn exited early due to a missing ward effect. (item) ${item.uuid} (identifier) riteOfTheDawnWard`);
     const effectData = documentUtils.getEffectData(item, source.id);
     await effectUtils.createEffects(actor, [effectData], {parentEntity: enchantment});
 }
@@ -101,7 +101,7 @@ export const crimsonRite = {
 };
 export const riteOfTheDawn = {
     name: 'Crimson Rite: Rite of the Dawn',
-    version: bloodMaledict.version,
+    version: '2.1.13',
     rules: '2014',
     effect: [
         {

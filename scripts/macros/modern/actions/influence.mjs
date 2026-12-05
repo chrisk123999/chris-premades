@@ -1,5 +1,5 @@
-import {automationUtils, constants, dialogUtils, itemUtils, queryUtils, workflowUtils} from '../../../proxy.mjs';
-async function use({document: activity, workflow}) {
+import {automationUtils, constants, dialogUtils, itemUtils, Logging, queryUtils, workflowUtils} from '../../../proxy.mjs';
+async function use({document: activity, macroClass: {identifier, source}, workflow}) {
     const target = workflow.targets.documents[0];
     if (!workflow.token || !target?.actor) return;
     const item = activity.item;
@@ -17,11 +17,11 @@ async function use({document: activity, workflow}) {
     ], {userId});
     if (!attitude) return;
     const skills = automationUtils.getConfigValue(item, 'skills').filter(key => CONFIG.DND5E.skills[key]);
-    if (!skills.length) return;
+    if (!skills.length) return Logging.addMacroWarning(source, identifier, `Influence exited early because no valid skills are configured. (item) ${item.uuid}`, {notify: 'warn'});
     const skill = skills.length === 1 ? skills[0] : await dialogUtils.buttonDialog(item.name, 'CHRISPREMADES.Macros.Modern.Influence.Skill', skills.map(key => [CONFIG.DND5E.skills[key].label, key, {image: CONFIG.DND5E.skills[key].icon}]), {userId});
     if (!skill) return;
     const checkActivity = itemUtils.getActivityByIdentifier(item, 'check');
-    if (!checkActivity) return;
+    if (!checkActivity) return Logging.addMacroWarning(source, identifier, `Influence exited early because the check activity is missing. (item) ${item.uuid}`);
     const activityData = checkActivity.toObject();
     activityData.check.associated = [skill];
     activityData.check.dc = {calculation: '', formula: String(Math.max(automationUtils.getConfigValue(item, 'minimumDC') ?? 15, target.actor.system.abilities.int.value))};
@@ -32,7 +32,7 @@ async function use({document: activity, workflow}) {
 }
 export const influence = {
     name: 'Influence',
-    version: '2.1.8',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

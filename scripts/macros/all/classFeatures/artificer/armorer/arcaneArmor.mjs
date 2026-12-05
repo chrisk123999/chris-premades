@@ -1,4 +1,4 @@
-import {actorUtils, dataUtils, dialogUtils, documentUtils, itemUtils} from '../../../../../proxy.mjs';
+import {actorUtils, dataUtils, dialogUtils, documentUtils, itemUtils, Logging} from '../../../../../proxy.mjs';
 const bodyArmor = ['light', 'medium', 'heavy'];
 function getEnchantment(armor) {
     return armor?.effects.find(effect => documentUtils.getIdentifier(effect) === 'arcaneArmorEnchantment');
@@ -16,13 +16,13 @@ async function refreshModel(actor) {
 }
 async function select({document: item, workflow}) {
     const armors = workflow.actor.items.filter(armor => armor.type === 'equipment' && armor.system.equipped && bodyArmor.includes(armor.system.type?.value));
-    if (!armors.length) return;
+    if (!armors.length) return Logging.addMacroWarning('chris-premades', 'arcane-armor', `Arcane Armor skipped with no equipped body armor. (activity) ${workflow.activity.uuid}`);
     const selection = armors.length === 1 ? armors[0] : await dialogUtils.selectDocumentDialog(item.name, 'CHRISPREMADES.Macros.All.ArcaneArmor.Select', armors, {sort: 'alphabetical'});
     if (!selection) return;
     const previous = getEnchantment(getArmor(workflow.actor));
     if (previous) await documentUtils.deleteDocument(previous);
     const source = item.effects.find(effect => documentUtils.getIdentifier(effect) === 'arcaneArmorEnchantment');
-    if (!source) return;
+    if (!source) return Logging.addMacroWarning('chris-premades', 'arcane-armor', `Arcane Armor exited early with a missing enchantment on the item. (item) ${item.uuid} (effect identifier) arcaneArmorEnchantment`);
     const effectData = source.toObject();
     delete effectData._id;
     dataUtils.setOrigin(effectData, item);
@@ -54,7 +54,7 @@ async function unequipped({actor, item}) {
 }
 export const arcaneArmor = {
     name: 'Arcane Armor',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

@@ -25,9 +25,7 @@ function applies(activity, actor, workflow, config) {
     if (!workflow.hitTargets.count || workflow.activity?.uuid === activity.uuid) return false;
     if (!itemUtils.getEquipmentState(activity.item)) return false;
     if (config.ownTurn && !combatUtils.isOwnTurn(workflow.token.document)) return false;
-    if (activity.item.type === 'spell' && !itemUtils.canCast(activity.item)) return false;
     if (config.workflowProperty && !workflowUtils.getWorkflowProperty(workflow, config.workflowProperty)) return false;
-    if (activity.consumption.targets.length && !activityUtils.checkCosts(activity)) return false;
     const own = workflow.actor?.uuid === actor.uuid;
     if (own && config.identifiers.length && !config.identifiers.includes(documentUtils.getIdentifier(workflow.item))) return false;
     if (own && config.excludeIdentifiers.length && config.excludeIdentifiers.includes(documentUtils.getIdentifier(workflow.item))) return false;
@@ -53,6 +51,14 @@ function applies(activity, actor, workflow, config) {
     if (config.oncePerTurn && isStamped(activity, config)) return false;
     if (config.requiredItems.length && !actorUtils.getItemByIdentifiers(actor, config.requiredItems)) return false;
     if (config.suppressedBy.length && actorUtils.getItemByIdentifiers(actor, config.suppressedBy)) return false;
+    if (activity.item.type === 'spell' && !itemUtils.canCast(activity.item)) {
+        Logging.addMacroWarning('chris-premades', 'attackRider', `Attack Rider skipped: the spell cannot be cast, no spell slots available. (activity) ${activity.uuid}`);
+        return false;
+    }
+    if (activity.consumption.targets.length && !activityUtils.checkCosts(activity)) {
+        Logging.addMacroWarning('chris-premades', 'attackRider', `Attack Rider skipped: not enough uses or resources. (activity) ${activity.uuid}`);
+        return false;
+    }
     return true;
 }
 export async function getTaggedRiders(actor, workflow, tag) {
@@ -172,6 +178,7 @@ async function castRider(activity, token, workflow) {
     if (activity.midiProperties?.targetMustBeSeen && viewer) targets = targets.filter(target => tokenUtils.canSee(viewer, target));
     if (documentUtils.isMagical(activity)) targets = targets.filter(target => !actorUtils.hasAntimagic(target.actor));
     if (!selfOnly && automationUtils.getGenericConfigValue(activity, 'chris-premades', 'attackRider', 'riderPick')) {
+        if (!targets.length) return Logging.addMacroWarning('chris-premades', 'attackRider', `Attack Rider skipped: no valid rider targets after sight and antimagic filtering. (activity) ${activity.uuid} (workflow) ${workflow.activity.uuid}`);
         const selection = await dialogUtils.selectTargetDialog(activity.name, 'CHRISPREMADES.Macros.Generic.AttackRider.RiderPickPrompt', targets, {skipDeadAndUnconscious: false, userId: queryUtils.firstOwner(activity.actor, true)});
         if (!selection?.result) return;
         targets = [selection.result];
@@ -218,7 +225,7 @@ async function summonRider({document: activity, workflow}) {
  */
 export const attackRider = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'damage',
     generic: true,
     documents: ['activity'],

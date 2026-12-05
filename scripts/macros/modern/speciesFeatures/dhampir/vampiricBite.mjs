@@ -1,7 +1,8 @@
-import {actorUtils, activityUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, itemUtils, workflowUtils} from '../../../../proxy.mjs';
-async function empower({document: item, workflow}) {
+import {actorUtils, activityUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, itemUtils, Logging, workflowUtils} from '../../../../proxy.mjs';
+async function empower({document: item, macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'bite') return;
-    if (!item.system.uses.value || !workflow.token) return;
+    if (!workflow.token) return;
+    if (!item.system.uses.value) return Logging.addMacroWarning(source, identifier, `Vampiric Bite skipped empowerment with no uses left. (item) ${item.uuid}`);
     const target = workflow.hitTargets.documents[0];
     if (!target?.actor) return;
     if (automationUtils.getConfigValue(item, 'ignoredCreatureTypes').includes(actorUtils.typeOrRace(target.actor))) return;
@@ -17,7 +18,7 @@ async function empower({document: item, workflow}) {
     const selection = await dialogUtils.buttonDialog(item.name, _loc('CHRISPREMADES.Macros.Modern.VampiricBite.Empower', {damage: dealt}), buttons);
     if (!selection) return;
     const activity = itemUtils.getActivityByIdentifier(item, selection);
-    if (!activity) return;
+    if (!activity) return Logging.addMacroWarning(source, identifier, `Vampiric Bite exited early because the ${selection} activity is missing. (item) ${item.uuid}`);
     if (selection === 'drain') {
         await workflowUtils.syntheticActivityDataRoll(activityUtils.getDamageModifiedActivityData(activity, dealt), item, [workflow.token.document]);
         return;
@@ -25,14 +26,14 @@ async function empower({document: item, workflow}) {
     const strengthenWorkflow = await workflowUtils.completeActivityUse(activity, [workflow.token.document]);
     if (!strengthenWorkflow) return;
     const effect = documentUtils.getEffectByIdentifier(item, 'vampiricBiteStrengthen');
-    if (!effect) return;
+    if (!effect) return Logging.addMacroWarning(source, identifier, `Vampiric Bite skipped Strengthen because the vampiricBiteStrengthen effect is missing from the item. (item) ${item.uuid}`);
     const effectData = documentUtils.getEffectData(item, effect.id);
     effectData.system.changes.forEach(change => change.value = String(dealt));
     await effectUtils.createEffects(workflow.actor, [effectData]);
 }
 export const vampiricBite = {
     name: 'Vampiric Bite',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

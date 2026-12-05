@@ -1,5 +1,5 @@
-import {actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, genericUtils, workflowUtils} from '../../../../proxy.mjs';
-async function stun({document: activity, workflow}) {
+import {actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, genericUtils, Logging, workflowUtils} from '../../../../proxy.mjs';
+async function stun({document: activity, macroClass: {identifier, source}, workflow}) {
     if (!workflow.hitTargets.count) return;
     if (!activity.item.system.uses.value) return;
     if (workflow.item.uuid === activity.item.uuid) return;
@@ -11,7 +11,7 @@ async function stun({document: activity, workflow}) {
     });
     if (!valid.length) return;
     const focus = actorUtils.getItemByIdentifier(activity.actor, 'monks-focus', {type: 'feat'});
-    if (!focus?.system.uses.value) return;
+    if (!focus?.system.uses.value) return Logging.addMacroWarning(source, identifier, `Stunning Strike skipped without Focus Points. (activity) ${activity.uuid} (focus) ${focus?.uuid}`);
     if (automationUtils.getConfigValue(activity.item, 'validate') && !workflow.item.flags['chris-premades']?.dedicatedWeapon) {
         const type = workflow.item.system.type.value;
         const unarmed = type === 'unarmed' || documentUtils.getIdentifier(workflow.item) === 'unarmed-strike';
@@ -38,7 +38,7 @@ async function stun({document: activity, workflow}) {
 }
 export const stunningStrike = {
     name: 'Stunning Strike',
-    version: '2.1.4',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

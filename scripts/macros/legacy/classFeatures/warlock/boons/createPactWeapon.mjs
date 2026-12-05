@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging} from '../../../../../proxy.mjs';
 function hexWarriorChange(hexWarrior) {
     return {
         key: 'activities[attack].attack.abilities',
@@ -22,7 +22,7 @@ async function pactEffect({document, workflow}) {
 async function conjure({document, workflow, improved, hexWarrior}) {
     const baseWeapons = automationUtils.getConfigValue(document, 'weapons').concat(improved ? automationUtils.getConfigValue(document, 'rangedWeapons') : []);
     const documents = (await Promise.all(baseWeapons.map(async id => await fromUuid(CONFIG.DND5E.weaponIds[id])))).filter(item => item);
-    if (!documents.length) return;
+    if (!documents.length) return Logging.addMacroWarning('chris-premades', 'create-pact-weapon', `Create Pact Weapon skipped conjuring because no configured weapon could be found. (item) ${document.uuid}, (weapons) ${baseWeapons.join(', ')}`, {notify: 'warn'});
     const selection = await dialogUtils.selectDocumentDialog(document.name, _loc('CHRISPREMADES.Macros.Legacy.CreatePactWeapon.Select'), documents, {sort: 'alphabetical'});
     if (!selection) return;
     const weaponData = selection.toObject();
@@ -98,7 +98,7 @@ async function dismiss({workflow}) {
 }
 export const createPactWeapon = {
     name: 'Create Pact Weapon',
-    version: '2.0.0',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50},

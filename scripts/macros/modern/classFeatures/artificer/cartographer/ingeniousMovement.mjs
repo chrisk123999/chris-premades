@@ -1,7 +1,7 @@
-import {actorUtils, automationUtils, dialogUtils, itemUtils, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
-async function teleport({document: item}) {
+import {actorUtils, automationUtils, dialogUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+async function teleport({document: item, macroClass: {identifier, source}}) {
     const token = actorUtils.getFirstToken(item.actor);
-    if (!token) return;
+    if (!token) return Logging.addMacroWarning(source, identifier, `Ingenious Movement skipped, the actor has no placed token. (item) ${item.uuid}`);
     const range = automationUtils.getConfigValue(item, 'range');
     const userId = queryUtils.firstOwner(item.actor, true);
     const candidates = tokenUtils.findNearby(token, range, {disposition: 'ally', includeToken: true}).filter(target => target === token || tokenUtils.canSee(token, target));
@@ -16,7 +16,7 @@ async function teleport({document: item}) {
 }
 export const ingeniousMovement = {
     name: 'Ingenious Movement',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: '2024',
     called: [
         {

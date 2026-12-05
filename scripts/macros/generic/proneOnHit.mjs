@@ -1,10 +1,10 @@
-import {actorUtils, automationUtils, constants} from '../../proxy.mjs';
-async function late({document: activity, workflow}) {
+import {actorUtils, automationUtils, constants, Logging} from '../../proxy.mjs';
+async function late({document: activity, macroClass: {identifier, source}, workflow}) {
     const maxSize = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'proneOnHit', 'maxSize');
     const limit = maxSize ? CONFIG.DND5E.actorSizes[maxSize]?.numerical : undefined;
     await Promise.all(workflow.hitTargets.documents.map(async token => {
         if (!token.actor) return;
-        if (limit !== undefined && actorUtils.getSize(token.actor) > limit) return;
+        if (limit !== undefined && actorUtils.getSize(token.actor) > limit) return Logging.addMacroWarning(source, identifier, `Prone On Hit skipped a target larger than the size limit. (activity) ${activity.uuid} (target) ${token.uuid} (maxSize) ${maxSize}`);
         await actorUtils.applyConditions(token.actor, ['prone']);
     }));
 }
@@ -13,7 +13,7 @@ async function late({document: activity, workflow}) {
  */
 export const proneOnHit = {
     rules: 'all',
-    version: '2.1.4',
+    version: '2.1.13',
     category: 'conditions',
     generic: true,
     documents: ['activity'],

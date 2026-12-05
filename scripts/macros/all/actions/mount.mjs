@@ -1,4 +1,4 @@
-import {actorUtils, dialogUtils, documentUtils, effectUtils, genericUtils, queryUtils, rollUtils, tokenUtils} from '../../../proxy.mjs';
+import {actorUtils, dialogUtils, documentUtils, effectUtils, genericUtils, Logging, queryUtils, rollUtils, tokenUtils} from '../../../proxy.mjs';
 import {spendHalfSpeed} from './prone.mjs';
 function getEffect(actor, identifier) {
     return actor ? actorUtils.getEffects(actor).find(effect => effect.flags.cat?.identifier === identifier) : undefined;
@@ -30,10 +30,10 @@ async function check({activity, actor}) {
     genericUtils.notify('CHRISPREMADES.Macros.All.Mount.NoSpeed', {type: 'warn'});
     return true;
 }
-async function use({workflow}) {
+async function use({macroClass: {identifier: macroIdentifier, source}, workflow}) {
     const identifier = workflow.activity.identifier;
     const rider = workflow.token?.document;
-    if (!rider) return;
+    if (!rider) return Logging.addMacroWarning(source, macroIdentifier, `Mount skipped with no placed token. (activity) ${workflow.activity.uuid}`);
     if (identifier === 'dismount') {
         await dismount(rider, {cost: true});
         return;
@@ -44,7 +44,7 @@ async function use({workflow}) {
     }
     if (identifier !== 'mount') return;
     const mount = workflow.targets.documents[0];
-    if (!mount?.actor || mount === rider) return;
+    if (!mount?.actor || mount === rider) return Logging.addMacroWarning(source, macroIdentifier, `Mount skipped with no valid mount targeted. (activity) ${workflow.activity.uuid} (rider) ${rider.uuid}`);
     const grid = rider.parent.grid.size;
     const center = mount.getCenterPoint();
     const destination = {x: Math.round(center.x - rider.width * grid / 2), y: Math.round(center.y - rider.height * grid / 2), elevation: mount.elevation, action: 'displace'};

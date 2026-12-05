@@ -1,16 +1,16 @@
 import {actorUtils, automationUtils, constants, DamageBonus, dialogUtils, itemUtils, Logging, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
-async function turnStart({document: item, round}) {
+async function turnStart({document: item, macroClass: {identifier, source}, round}) {
     if (round !== 1) return;
     const activity = itemUtils.getActivityByIdentifier(item, 'dread-ambusher-ambush');
-    if (!activity) return;
+    if (!activity) return Logging.addMacroWarning(source, identifier, `Dread Ambusher exited early without locating its activity. (item) ${item.uuid} (identifier) dread-ambusher-ambush`);
     await workflowUtils.completeActivityUse(activity, []);
 }
-async function damage({document: item, workflow, token}) {
+async function damage({document: item, macroClass, workflow, token}) {
     if (!item.system.uses.value) return;
     if (workflow.hitTargets.count !== 1) return;
     if (!workflowUtils.isAttackType(workflow, 'weaponAttack')) return;
     const activity = itemUtils.getActivityByIdentifier(item, 'dread-ambusher-strike');
-    if (!activity?.uses.value) return;
+    if (!activity?.uses.value) return Logging.addMacroWarning(macroClass.source, macroClass.identifier, `Dread Ambusher skipped without strike activity uses. (item) ${item.uuid} (activity) ${activity?.uuid}`);
     const source = actorUtils.getItemByIdentifier(workflow.actor, 'stalkers-flurry') ?? item;
     const bonus = new DamageBonus(item, {formula: automationUtils.getConfigValue(source, 'formula'), maxTargets: 1, type: automationUtils.getConfigValue(source, 'damageType')})
         .withOnUse(async () => {
@@ -50,7 +50,7 @@ async function suddenStrike(workflow, stalkersFlurry) {
 }
 async function massFear(workflow, stalkersFlurry) {
     const activity = itemUtils.getActivityByIdentifier(stalkersFlurry, 'stalkers-flurry-mass-fear');
-    if (!activity) return;
+    if (!activity) return Logging.addMacroWarning('chris-premades', 'dread-ambusher', `Stalker's Flurry: Mass Fear exited early without locating its activity. (item) ${stalkersFlurry.uuid} (identifier) stalkers-flurry-mass-fear`);
     const range = automationUtils.getConfigValue(stalkersFlurry, 'range');
     const includeSelf = automationUtils.getConfigValue(stalkersFlurry, 'includeSelf');
     const targetToken = workflow.hitTargets.tokens[0]?.document;
@@ -62,7 +62,7 @@ async function massFear(workflow, stalkersFlurry) {
 }
 export const dreadAmbusher = {
     name: 'Dread Ambusher',
-    version: '2.1.12',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

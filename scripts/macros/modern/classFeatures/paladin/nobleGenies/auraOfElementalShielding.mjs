@@ -4,7 +4,7 @@ async function setType(item, {initial = false} = {}) {
     if (!effect) return Logging.addMacroWarning('chris-premades', 'aura-of-elemental-shielding', 'Aura of Elemental Shielding effect is missing from the item.', {notify: 'warn'});
     const changes = effect.toObject().system.changes;
     const change = changes.find(entry => entry.key === 'system.traits.dr.value');
-    if (!change) return;
+    if (!change) return Logging.addMacroWarning('chris-premades', 'aura-of-elemental-shielding', `Aura of Elemental Shielding exited early, its effect has no resistance change. (effect) ${effect.uuid}`);
     let type = automationUtils.getConfigValue(item, 'damageType');
     if (!type) {
         const types = automationUtils.getConfigValue(item, 'damageTypes').filter(damageType => initial || damageType !== change.value);
@@ -22,7 +22,7 @@ async function turnStart({document: item}) {
 }
 export const auraOfElementalShielding = {
     name: 'Aura of Elemental Shielding',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: '2024',
     item: [
         {

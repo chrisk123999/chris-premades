@@ -73,20 +73,22 @@ async function use({document, workflow}) {
     if (!summon) return;
     await summonUtils.placeSummons([summon], automationUtils.getConfigValue(document, 'range'), {token: workflow.token.document});
 }
-async function resistance({document, workflow}) {
+async function resistance({document, macroClass: {identifier, source}, workflow}) {
     if (!workflow.hitTargets.count) return;
     const actor = effectUtils.getActor(document);
-    if (!actor || actorUtils.hasUsedReaction(actor)) return;
+    if (!actor) return;
     const sourceItem = actorUtils.getItemByIdentifier(actor, 'drake-companion-summon');
     const activity = sourceItem ? itemUtils.getActivityByIdentifier(sourceItem, 'drake-companion-reflexive-resistance') : undefined;
-    if (!activity?.uses.value) return;
     const ownerToken = actorUtils.getFirstToken(actor);
     const summonToken = summonUtils.getSummonsByIdentifier('drakeCompanion', {actor})[0]?.token;
     if (!ownerToken || !summonToken) return;
     const hitOwner = workflow.hitTargets.has(ownerToken);
     const hitSummon = workflow.hitTargets.has(summonToken);
     if (!hitOwner && !hitSummon) return;
-    if (!tokenUtils.isWithinDistance(ownerToken, summonToken, automationUtils.getConfigValue(sourceItem, 'reactionRange'))) return;
+    if (actorUtils.hasUsedReaction(actor)) return Logging.addMacroWarning(source, identifier, `Reflexive Resistance skipped with a spent reaction. (actor) ${actor.uuid}`);
+    if (!activity?.uses.value) return Logging.addMacroWarning(source, identifier, `Reflexive Resistance skipped with no remaining uses. (item) ${sourceItem?.uuid}`);
+    const reactionRange = automationUtils.getConfigValue(sourceItem, 'reactionRange');
+    if (!tokenUtils.isWithinDistance(ownerToken, summonToken, reactionRange)) return Logging.addMacroWarning(source, identifier, `Reflexive Resistance skipped with the drake out of range. (owner) ${ownerToken.uuid}, (summon) ${summonToken.uuid} (range) ${reactionRange}`);
     const userId = queryUtils.firstOwner(actor, true);
     let selection;
     if (hitOwner && hitSummon) {
@@ -112,17 +114,18 @@ async function resistance({document, workflow}) {
     await actorUtils.setReactionUsed(actor);
     await documentUtils.update(activity, {'uses.spent': activity.uses.spent + 1});
 }
-async function infuse({document, workflow}) {
+async function infuse({document, macroClass: {identifier, source}, workflow}) {
     if (!workflow.hitTargets.count) return;
     if (!workflowUtils.isAttackType(workflow, 'weaponAttack')) return;
     const damageType = automationUtils.getConfigValue(document, 'damageType');
     if (!damageType) return;
     const actor = document.actor;
-    if (actorUtils.hasUsedReaction(actor)) return;
     const summonToken = actorUtils.getFirstToken(actor);
     if (!summonToken || tokenUtils.isEnemy(summonToken, workflow.token.document)) return;
-    if (!tokenUtils.isWithinDistance(summonToken, workflow.token.document, automationUtils.getConfigValue(document, 'range'))) return;
-    if (!tokenUtils.canSee(summonToken, workflow.token.document)) return;
+    const range = automationUtils.getConfigValue(document, 'range');
+    if (!tokenUtils.isWithinDistance(summonToken, workflow.token.document, range)) return Logging.addMacroWarning(source, identifier, `Infused Strikes skipped an attacker out of range. (item) ${document.uuid}, (attacker) ${workflow.token.document.uuid} (self) ${summonToken.uuid} (range) ${range}`);
+    if (actorUtils.hasUsedReaction(actor)) return Logging.addMacroWarning(source, identifier, `Infused Strikes skipped with a spent drake reaction. (item) ${document.uuid}, (attacker) ${workflow.token.document.uuid}`);
+    if (!tokenUtils.canSee(summonToken, workflow.token.document)) return Logging.addMacroWarning(source, identifier, `Infused Strikes skipped an attacker the drake could not see. (item) ${document.uuid}, (attacker) ${workflow.token.document.uuid} (self) ${summonToken.uuid}`);
     const bonus = new DamageBonus(document, {formula: automationUtils.getConfigValue(document, 'formula'), type: damageType, actor, action: 'reaction'})
         .withDefaultCosts()
         .withDefaultRequest()
@@ -172,7 +175,7 @@ export const drakeCompanionSummon = {
 };
 export const drakeCompanionResistance = {
     name: 'Drake Companion: Reflexive Resistance',
-    version: drakeCompanionSummon.version,
+    version: '2.1.13',
     rules: drakeCompanionSummon.rules,
     roll: [
         {pass: 'sceneAttackRollComplete', macro: resistance, priority: 50},
@@ -181,7 +184,7 @@ export const drakeCompanionResistance = {
 };
 export const drakeCompanionInfuse = {
     name: 'Drake Companion: Infused Strikes',
-    version: drakeCompanionSummon.version,
+    version: '2.1.13',
     rules: drakeCompanionSummon.rules,
     roll: [
         {pass: 'sceneOptionalBonusDamage', macro: infuse, priority: 50}

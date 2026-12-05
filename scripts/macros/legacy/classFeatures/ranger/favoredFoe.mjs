@@ -1,4 +1,4 @@
-import {automationUtils, DamageBonus, documentUtils, effectUtils, genericUtils, itemUtils, workflowUtils} from '../../../../proxy.mjs';
+import {automationUtils, DamageBonus, documentUtils, effectUtils, genericUtils, itemUtils, Logging, workflowUtils} from '../../../../proxy.mjs';
 async function use({document: item, workflow}) {
     if (workflow.targets.count !== 1) return;
     const targetToken = workflow.targets.documents[0];
@@ -24,13 +24,13 @@ async function use({document: item, workflow}) {
     });
     await effectUtils.createEffects(targetToken.actor, [targetEffectData], {parentEntity: sourceEffect});
 }
-async function damage({document: item, workflow}) {
+async function damage({document: item, macroClass: {identifier, source}, workflow}) {
     if (workflow.hitTargets.count !== 1) return;
     if (!workflowUtils.isAttackType(workflow, 'attack')) return;
     const targetToken = workflow.hitTargets.documents[0];
     const effect = documentUtils.getEffectByIdentifier(workflow.actor, 'favoredFoe');
     if (effect && effect.flags['chris-premades']?.favoredFoe?.target !== targetToken.id) return;
-    if (!effect && !item.system.uses.value) return;
+    if (!effect && !item.system.uses.value) return Logging.addMacroWarning(source, identifier, `Favored Foe skipped with no remaining uses. (item) ${item.uuid}, (target) ${targetToken.uuid}`);
     const turnLimit = itemUtils.getActivityByIdentifier(item, 'favored-foe-turn');
     if (!turnLimit?.uses.value) return;
     const bonus = new DamageBonus(item, {formula: automationUtils.getConfigValue(item, 'formula'), optional: !effect, maxTargets: 1, type: workflow.defaultDamageType})
@@ -43,7 +43,7 @@ async function damage({document: item, workflow}) {
 }
 export const favoredFoe = {
     name: 'Favored Foe',
-    version: '2.0.0',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

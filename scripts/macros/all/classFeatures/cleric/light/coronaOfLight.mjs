@@ -3,7 +3,7 @@ async function disadvantage({document: effect, macroClass: {identifier, source},
     if (!workflow.activity.hasSave || !workflow.activity.hasDamage) return;
     const origin = await fromUuid(effect.system.origin.effect);
     const activity = await fromUuid(origin?.system.origin.activity);
-    if (!activity) return Logging(source, identifier, `Corona of Light exited early without locating its origin activity. (effect) ${effect.uuid}`);
+    if (!activity) return Logging.addMacroWarning(source, identifier, `Corona of Light exited early without locating its origin activity. (effect) ${effect.uuid}`);
     const config = automationUtils.getConfigValues(activity.item, Object.keys(coronaOfLight.config));
     const id = documentUtils.getIdentifier(workflow.item);
     const exception = config.identifiers?.length && config.identifiers.includes(id);
@@ -19,7 +19,7 @@ async function disadvantage({document: effect, macroClass: {identifier, source},
 }
 export const coronaOfLight = {
     name: 'Corona of Light',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

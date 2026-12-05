@@ -1,6 +1,6 @@
 import {actorUtils, automationUtils, combatUtils, DamageBonus, dialogUtils, Logging, rollUtils, tokenUtils, workflowUtils} from '../../../../proxy.mjs';
 async function preAttack({document: activity, identifier, workflow}) {
-    if (!activity.item.system.uses.value) return;
+    if (!activity.item.system.uses.value) return Logging.addMacroWarning('chris-premades', 'brutal-strike', `Brutal Strike skipped without item uses. (activity) ${activity.uuid}`);
     if (workflow.activity.ability !== 'str') return;
     if (workflow.disadvantage || !workflow.advantage) return;
     if (!combatUtils.isOwnTurn(workflow.token) || !workflowUtils.isAttackType(workflow, 'attack')) return;
@@ -52,7 +52,7 @@ async function forcefulBlowPush({document: activity, workflow}) {
 }
 export const brutalStrike = {
     name: 'Brutal Strike',
-    version: '2.0.2',
+    version: '2.1.13',
     rules: '2024',
     notes: 'Use the "actorBrutalStrike" called event (async) to modify the array of activities used as choices.\n\tData available: activities, workflow.',
     roll: [

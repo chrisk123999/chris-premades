@@ -1,4 +1,4 @@
-import {actorUtils, dialogUtils, documentUtils, genericUtils, itemUtils, queryUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, dialogUtils, documentUtils, genericUtils, itemUtils, Logging, queryUtils, workflowUtils} from '../../../proxy.mjs';
 function isValid(combatant, self) {
     const token = combatant.token;
     if (!token?.actor || combatant.initiative === null || combatant.initiative === undefined) return false;
@@ -30,7 +30,8 @@ async function updateCombatant(combatant, updates, context, userId) {
     if (!combat || !token?.actor || combat.round > 1 || combat.turn > 0) return;
     const item = actorUtils.getItemByIdentifier(token.actor, 'alert');
     const activity = item && itemUtils.getActivityByIdentifier(item, 'initiative-swap');
-    if (!activity || !isValid(combatant, token)) return;
+    if (!item || !isValid(combatant, token)) return;
+    if (!activity) return Logging.addMacroWarning('chris-premades', 'alert', `Alert skipped the initiative swap prompt because the initiative-swap activity is missing. (item) ${item.uuid}`);
     if (!combat.combatants.some(other => other !== combatant && isValid(other, token))) return;
     const selection = await dialogUtils.confirmUseItem(item, {userId: queryUtils.firstOwner(token.actor, true)});
     if (!selection) return;
@@ -41,7 +42,7 @@ export const alertHooks = {
 };
 export const alert = {
     name: 'Alert',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

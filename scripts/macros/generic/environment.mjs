@@ -1,5 +1,5 @@
 import {cpr} from '../../module.mjs';
-import {actorUtils, automationUtils, compendiumUtils, constants, documentUtils, effectUtils, genericUtils, itemUtils, rollUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, compendiumUtils, constants, documentUtils, effectUtils, genericUtils, itemUtils, Logging, rollUtils} from '../../proxy.mjs';
 import {startHoldingBreath} from '../all/actions/holdBreath.mjs';
 import {underwaterLegacy, underwaterModern} from '../all/actions/underwater.mjs';
 import {getBreathing} from './breathing.mjs';
@@ -40,7 +40,7 @@ async function getActionItem(actor, identifier) {
 async function getUnderwaterData(actor, flags) {
     const item = await getActionItem(actor, 'underwater');
     const effect = item?.effects.find(effect => effect.flags.cat?.identifier === 'underwater');
-    if (!effect) return;
+    if (!effect) return Logging.addMacroWarning('chris-premades', 'environment', `Environment skipped underwater: Underwater action or its effect not found. (actor) ${actor.uuid}`, {notify: 'warn'});
     const effectData = documentUtils.getEffectData(item, effect.id, {macros: effectMacros});
     const {config} = documentUtils.getRules(item) === '2014' ? underwaterLegacy : underwaterModern;
     genericUtils.mergeObject(effectData, {flags: {...flags, cat: {config: automationUtils.getConfigValues(item, Object.keys(config))}}});
@@ -80,6 +80,7 @@ async function sync(token) {
         if (environment === 'breath') {
             const item = await getActionItem(actor, 'hold-breath');
             if (item) await startHoldingBreath(actor, item, {flags, macros: effectMacros});
+            else Logging.addMacroWarning('chris-premades', 'environment', `Environment skipped breath holding: Hold Breath action not found. (actor) ${actor.uuid}`, {notify: 'warn'});
         } else if (environment === 'underwater') {
             const effectData = await getUnderwaterData(actor, flags);
             if (effectData) effectDatas.push(effectData);
@@ -95,11 +96,12 @@ async function syncTokens({token, tokens}) {
 async function syncEffect({document: effect, token}) {
     if (token) await syncEnvironment(token);
 }
-async function grantDrinkWater({document: effect}) {
+async function grantDrinkWater({document: effect, macroClass: {identifier, source}}) {
     const actor = effectUtils.getActor(effect);
     if (effect.flags['chris-premades']?.environment !== 'extremeHeat' || !actor || actorUtils.getItemByIdentifier(actor, 'drink-water')) return;
     const itemData = await compendiumUtils.getDocumentByIdentifier(cpr.packs.misc.automationItems, 'drink-water', {object: true});
-    if (itemData) await itemUtils.createItems(actor, [itemData], {favorite: true, parentEntity: effect});
+    if (!itemData) return Logging.addMacroWarning(source, identifier, `Environment skipped Drink Water: item not found in the automation items compendium. (actor) ${actor.uuid}`, {notify: 'warn'});
+    await itemUtils.createItems(actor, [itemData], {favorite: true, parentEntity: effect});
 }
 function hasIdentifier(actor, identifiers) {
     if (!identifiers?.length) return false;
@@ -139,7 +141,7 @@ async function exposure({document: effect, worldTime}) {
  */
 export const environment = {
     rules: 'all',
-    version: '2.1.8',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['scene', 'level', 'region'],

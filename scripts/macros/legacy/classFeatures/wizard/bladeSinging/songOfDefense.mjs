@@ -1,8 +1,8 @@
-import {actorUtils, automationUtils, dialogUtils, queryUtils, workflowUtils} from '../../../../../proxy.mjs';
-async function damageApplication({targetToken, ditem}) {
+import {actorUtils, automationUtils, dialogUtils, Logging, queryUtils, workflowUtils} from '../../../../../proxy.mjs';
+async function damageApplication({ditem, macroClass: {identifier, source}, targetToken}) {
     if (!ditem.isHit || !ditem.totalDamage) return;
-    if (!actorUtils.hasSpellSlots(targetToken.actor)) return;
-    if (actorUtils.hasUsedReaction(targetToken.actor)) return;
+    if (!actorUtils.hasSpellSlots(targetToken.actor)) return Logging.addMacroWarning(source, identifier, `Song of Defense skipped because no spell slots remain. (target) ${targetToken.uuid}`);
+    if (actorUtils.hasUsedReaction(targetToken.actor)) return Logging.addMacroWarning(source, identifier, `Song of Defense skipped because the reaction is spent. (target) ${targetToken.uuid}`);
     const originItem = actorUtils.getItemByIdentifier(targetToken.actor, 'song-of-defense');
     if (!originItem) return;
     const selection = await dialogUtils.selectSpellSlots(targetToken.actor, originItem.name, _loc('CHRISPREMADES.Macros.Legacy.SongOfDefense.Select'), {maxAmount: 1, maxAmountMode: 'count', userId: queryUtils.firstOwner(targetToken.actor, true)});
@@ -15,7 +15,7 @@ async function damageApplication({targetToken, ditem}) {
 }
 export const songOfDefense = {
     name: 'Song of Defense',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

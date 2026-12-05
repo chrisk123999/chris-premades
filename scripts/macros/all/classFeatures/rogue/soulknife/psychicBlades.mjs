@@ -10,14 +10,14 @@ async function range({document, actor, token, activity, workflow}) {
     if (actorUtils.getItemByIdentifier(actor, 'sharpshooter')) return;
     workflow.tracker.disadvantage.add('psychic-blades', document.name);
 }
-async function late({document, actor, activity, token}) {
+async function late({document, actor, activity, macroClass: {identifier, source}, token}) {
     if (activity.type !== 'attack') return;
     const effect = documentUtils.getEffectByIdentifier(actor, 'psychicBladesBonus');
     const isBonus = bonusAttacks.includes(activity.identifier);
     if (effect && (isBonus || !effect.active)) await documentUtils.deleteDocument(effect);
     if (isBonus || effect?.active || actorUtils.hasUsedBonusAction(actor) || (token && !combatUtils.isOwnTurn(token))) return;
     const sourceEffect = documentUtils.getEffectByIdentifier(document, 'psychicBladesBonus');
-    if (!sourceEffect) return;
+    if (!sourceEffect) return Logging.addMacroWarning(source, identifier, `Psychic Blades exited early with a missing bonus effect on the item. (item) ${document.uuid} (effect identifier) psychicBladesBonus`);
     await effectUtils.createEffects(actor, [documentUtils.getEffectData(document, sourceEffect.id, {activityUuid: activity.uuid})]);
 }
 async function vex({document, workflow}) {
@@ -28,7 +28,7 @@ async function vex({document, workflow}) {
 }
 export const psychicBlades = {
     name: 'Psychic Blades',
-    version: '2.0.0',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

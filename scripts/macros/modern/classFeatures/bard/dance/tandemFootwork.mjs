@@ -1,7 +1,7 @@
 import {actorUtils, automationUtils, dialogUtils, documentUtils, genericUtils, Logging, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
-async function trigger({document: activity}) {
+async function trigger({document: activity, macroClass: {identifier, source}}) {
     const inspiration = actorUtils.getItemByIdentifier(activity.actor, 'bardic-inspiration', {type: 'feat'});
-    if (!inspiration?.system.uses.value) return;
+    if (!inspiration?.system.uses.value) return Logging.addMacroWarning(source, identifier, `Tandem Footwork skipped without Bardic Inspiration uses. (activity) ${activity.uuid} (inspiration) ${inspiration?.uuid}`);
     if (!await dialogUtils.confirmUseItem(activity.item)) return;
     await workflowUtils.syntheticActivityRoll(activity);
 }
@@ -48,7 +48,7 @@ async function initBonus({document: activity, macroClass: {identifier, source}, 
 }
 export const tandemFootwork = {
     name: 'Tandem Footwork',
-    version: '2.1.8',
+    version: '2.1.13',
     rules: '2024',
     combat: [
         {

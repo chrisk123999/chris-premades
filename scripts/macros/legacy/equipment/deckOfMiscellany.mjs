@@ -1,5 +1,5 @@
 import {cpr} from '../../../module.mjs';
-import {compendiumUtils, documentUtils, genericUtils, itemUtils} from '../../../proxy.mjs';
+import {compendiumUtils, documentUtils, genericUtils, itemUtils, Logging} from '../../../proxy.mjs';
 import {findItem} from '../../all/equipment/robeOfUsefulItems.mjs';
 const cards = [
     ['abacus', {prefix: 'Wooden'}], ['perfume', {quantity: 4}], ['rations', {quantity: 5}], ['iron-pot'], ['disguise-kit'], ['window'], ['manacles'],
@@ -8,7 +8,7 @@ const cards = [
     ['crowbar', {quantity: 2}], ['healers-kit'], ['gems', {quantity: 8, price: 5}], ['lamp'], ['chain-10-feet'], ['spear', {quantity: 3}], ['steel-mirror'],
     ['pole'], ['sack', {prefix: 'Burlap'}], ['light-hammer'], ['arrow', {quantity: 10}]
 ];
-async function setup({document: item, workflow}) {
+async function setup({document: item, macroClass: {identifier: macroIdentifier, source: macroSource}, workflow}) {
     const template = await compendiumUtils.getDocumentByIdentifier(cpr.packs.misc.automationItems, 'miscellany-card', {object: true});
     if (!template) return genericUtils.notify('CHRISPREMADES.Macros.Legacy.DeckOfMiscellany.NoCard', {type: 'warn'});
     const deck = workflow.actor.items.find(other => other.type === 'container' && documentUtils.getIdentifier(other) === 'deck-of-miscellany');
@@ -16,7 +16,10 @@ async function setup({document: item, workflow}) {
     for (const [identifier, {prefix, quantity, gold, price} = {}] of cards) {
         const uuid = await findItem(identifier, '2014');
         const source = uuid && await fromUuid(uuid);
-        if (!source) continue;
+        if (!source) {
+            Logging.addMacroWarning(macroSource, macroIdentifier, `Deck of Miscellany skipped a card because its item was not found. (identifier) ${identifier}, (item) ${item.uuid}`);
+            continue;
+        }
         const name = (prefix ? _loc('CHRISPREMADES.Macros.Legacy.DeckOfMiscellany.' + prefix) + ' ' : '') + source.name;
         const updates = {name};
         if (gold) genericUtils.setProperty(updates, 'system.currency.gp', gold);
@@ -33,7 +36,7 @@ async function setup({document: item, workflow}) {
 }
 export const deckOfMiscellanySetup = {
     name: 'Deck of Miscellany: Setup',
-    version: '2.1.7',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

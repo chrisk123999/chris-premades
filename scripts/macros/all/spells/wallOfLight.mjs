@@ -1,10 +1,10 @@
-import {distanceUtils, effectUtils, regionUtils} from '../../../proxy.mjs';
+import {distanceUtils, effectUtils, Logging, regionUtils} from '../../../proxy.mjs';
 import {playWallReshape, wallMacro, wallSummary} from '../../generic/wallSpell.mjs';
-async function beam({document: item, workflow}) {
+async function beam({document: item, macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'wall-of-light-beam') return;
     const scene = workflow.token?.document.parent ?? canvas.scene;
     const region = regionUtils.getPlacedRegions(scene, item).find(placed => placed.flags.cat?.path);
-    if (!region) return;
+    if (!region) return Logging.addMacroWarning(source, identifier, `Wall of Light skipped the beam with no placed wall. (item) ${item.uuid}`);
     const path = region.flags.cat.path;
     const points = regionUtils.trimPath(path.points, distanceUtils.toPixels(scene, 10));
     if (points.length < 2) {
@@ -17,6 +17,7 @@ async function beam({document: item, workflow}) {
 }
 export const wallOfLight = wallMacro({
     name: 'Wall of Light',
+    version: '2.1.13',
     roll: [
         {pass: 'itemRollFinished', macro: beam, priority: 50}
     ]

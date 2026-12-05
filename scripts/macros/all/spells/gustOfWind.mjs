@@ -20,7 +20,7 @@ async function push(item, workflow, region) {
     if (!shape) return Logging.addMacroWarning('chris-premades', 'gust-of-wind', 'CHRISPREMADES.Macros.All.GustOfWind.NoRegion');
     const ray = foundry.canvas.geometry.Ray.fromAngle(0, 0, Math.toRadians(shape.rotation), 1);
     const distance = Number(automationUtils.getConfigValue(item, 'distance'));
-    if (!distance) return;
+    if (!distance) return Logging.addMacroWarning('chris-premades', 'gust-of-wind', `Gust of Wind skipped the push with no configured distance. (item) ${item.uuid} (distance) ${distance}`, {notify: 'warn'});
     await Promise.all(tokens.map(token => tokenUtils.slideToken(token.document, {ray, distance})));
 }
 async function use({document, workflow}) {
@@ -42,7 +42,7 @@ async function use({document, workflow}) {
 }
 export const gustOfWind = {
     name: 'Gust of Wind',
-    version: '2.1.3',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {
