@@ -9,7 +9,7 @@ async function veryEarly({activity, dialog, actor, config}) {
     genericUtils.setProperty(config, 'consume.resources', false);
     await genericUtils.update(rage, {'system.uses.spent': rage.system.uses.spent + 1});
 }
-async function early({trigger, workflow}) {
+async function early({workflow}) {
     if (workflow.targets.size <= 10) return;
     let oldTargets = Array.from(workflow.targets);
     let newTargets;
@@ -23,7 +23,7 @@ async function early({trigger, workflow}) {
 }
 export let zealousPresence = {
     name: 'Zealous Presence',
-    version: '1.5.1',
+    version: '1.5.55',
     rules: 'modern',
     midi: {
         item: [

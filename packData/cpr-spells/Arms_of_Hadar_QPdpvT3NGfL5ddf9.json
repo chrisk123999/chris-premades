@@ -4,59 +4,10 @@
   "img": "icons/commodities/biological/tentacle-purple-white.webp",
   "effects": [],
   "flags": {
-    "core": {},
-    "midi-qol": {
-      "effectActivation": false,
-      "rollAttackPerTarget": "default",
-      "removeAttackDamageButtons": "default",
-      "itemCondition": "",
-      "effectCondition": "",
-      "AoETargetType": "any",
-      "AoETargetTypeIncludeSelf": false,
-      "autoTarget": "default",
-      "reactionCondition": "",
-      "otherCondition": ""
-    },
-    "midiProperties": {
-      "nodam": false,
-      "fulldam": false,
-      "halfdam": false,
-      "rollOther": false,
-      "critOther": false,
-      "magicdam": false,
-      "magiceffect": false,
-      "concentration": false,
-      "toggleEffect": false,
-      "ignoreTotalCover": false,
-      "autoFailFriendly": false,
-      "offHandWeapon": false,
-      "autoSaveFriendly": false,
-      "confirmTargets": "default",
-      "saveDamage": "default",
-      "bonusSaveDamage": "default",
-      "noConcentrationCheck": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
-    "dnd5e": {
-      "riders": {
-        "activity": [],
-        "effect": []
-      },
-      "last": {
-        "dnd5eactivity000": {
-          "damageType": {
-            "0": "necrotic"
-          }
-        }
-      }
-    },
     "chris-premades": {
       "info": {
         "name": "Arms of Hadar",
-        "version": "1.1.10",
+        "version": "1.5.55",
         "identifier": "armsOfHadar",
         "source": "chris-premades"
       },
@@ -93,7 +44,7 @@
         "type": "creature",
         "count": "",
         "choice": false,
-        "special": ""
+        "special": "-self"
       },
       "template": {
         "units": "ft",

@@ -1,3 +1,18 @@
+# 1.5.55
+## Bug Fixes
+- Arms of Hadar
+- Call the Hunt
+- Celestial Revelation
+- Deck of Illusions
+- Group Recovery
+- Invoke Hell: Grand Strategist
+- Mantle of Inspiration
+- Steps of the Fey
+- Summon Aberration
+- Travel along the Tree
+- Warping Implosion
+- Zealous Presence
+
 # 1.5.54 Release
 ## API Update Notes
 - Backported a CAT improvement: `dialogUtils.selectDocumentDialog` can show enriched descriptions in tooltips for items, activities, active effects and actors.

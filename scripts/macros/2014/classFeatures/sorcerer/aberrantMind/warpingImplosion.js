@@ -11,7 +11,7 @@ async function veryEarly({activity, dialog, actor, config}) {
     genericUtils.setProperty(config, 'consume.resources', false);
     await genericUtils.update(sorceryPoints, {'system.uses.spent': sorceryPoints.system.uses.spent + 5});
 }
-async function use({trigger, workflow}) {
+async function use({workflow}) {
     if (!workflow.token) return;
     let animation = itemUtils.getConfig(workflow.item, 'animation');
     if (animationUtils.jb2aCheck() === 'free' && animation != 'none') animation = 'mistyStep';
@@ -30,7 +30,7 @@ async function use({trigger, workflow}) {
 }
 export let warpingImplosion = {
     name: 'Warping Implosion',
-    version: '1.2.17',
+    version: '1.5.55',
     rules: 'legacy',
     midi: {
         item: [

@@ -19,7 +19,7 @@ async function added({trigger: {entity: item}}) {
 }
 export let groupRecovery = {
     name: 'Group Recovery',
-    version: '1.3.164',
+    version: '1.5.55',
     rules: 'modern',
     midi: {
         item: [

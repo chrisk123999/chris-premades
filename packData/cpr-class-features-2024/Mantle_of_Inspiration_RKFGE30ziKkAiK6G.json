@@ -19,8 +19,7 @@
             {
               "type": "itemUses",
               "value": "1",
-              "target": "CTlm1E3rfsKSp32i",
-              "scaling": {}
+              "target": "CTlm1E3rfsKSp32i"
             }
           ],
           "scaling": {
@@ -51,7 +50,7 @@
             "count": "",
             "type": "ally",
             "choice": false,
-            "special": ""
+            "special": "-self"
           },
           "template": {
             "count": "",
@@ -71,7 +70,7 @@
         },
         "healing": {
           "number": null,
-          "denomination": 0,
+          "denomination": null,
           "bonus": "@scale.bard.bardic-inspiration.die * 2",
           "types": [
             "temphp"
@@ -112,7 +111,17 @@
           "autoTargetAction": "default",
           "otherActivityCompatible": false
         },
-        "name": ""
+        "name": "",
+        "img": "",
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "identifier": ""
+        },
+        "flags": {},
+        "otherActivityId": ""
       }
     },
     "uses": {
@@ -149,34 +158,12 @@
     }
   },
   "flags": {
-    "midi-qol": {
-      "onUseMacroName": "",
-      "removeAttackDamageButtons": "default",
-      "forceCEOff": true
-    },
-    "midiProperties": {
-      "confirmTargets": "default"
-    },
-    "dnd5e": {
-      "advancementOrigin": "wLL6TnmxaO2tTpKg",
-      "riders": {
-        "activity": [],
-        "effect": []
-      },
-      "last": {
-        "healManOfInclass": {
-          "damageType": {
-            "0": "temphp"
-          }
-        }
-      }
-    },
     "chris-premades": {
       "info": {
         "identifier": "mantleOfInspiration",
         "source": "chris-premades",
         "rules": "modern",
-        "version": "1.2.36"
+        "version": "1.5.55"
       },
       "macros": {
         "midi": {

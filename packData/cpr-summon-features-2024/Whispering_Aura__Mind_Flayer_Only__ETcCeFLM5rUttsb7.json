@@ -78,7 +78,7 @@
             "count": "",
             "type": "creature",
             "choice": false,
-            "special": ""
+            "special": "-self"
           },
           "prompt": true,
           "override": false
@@ -101,10 +101,7 @@
               "bonus": "",
               "types": [
                 "psychic"
-              ],
-              "scaling": {
-                "number": 1
-              }
+              ]
             }
           ],
           "critical": {
@@ -160,7 +157,16 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": ""
+        "otherActivityId": "",
+        "img": "",
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "identifier": ""
+        },
+        "flags": {}
       }
     },
     "identifier": "whispering-aura-mind-flayer-only",
@@ -171,54 +177,16 @@
   },
   "effects": [],
   "flags": {
-    "midi-qol": {
-      "effectActivation": false,
-      "rollAttackPerTarget": "default",
-      "removeAttackDamageButtons": "default",
-      "itemCondition": "",
-      "effectCondition": "",
-      "AoETargetType": "any",
-      "AoETargetTypeIncludeSelf": true,
-      "autoTarget": "default",
-      "reactionCondition": "",
-      "otherCondition": ""
-    },
-    "midiProperties": {
-      "nodam": true,
-      "fulldam": false,
-      "halfdam": false,
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "rollOther": false,
-      "critOther": false,
-      "offHandWeapon": false,
-      "magicdam": false,
-      "magiceffect": true,
-      "concentration": false,
-      "toggleEffect": false,
-      "ignoreTotalCover": false,
-      "confirmTargets": "default",
-      "saveDamage": "nodam",
-      "bonusSaveDamage": "default",
-      "noConcentrationCheck": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
-    "core": {},
     "chris-premades": {
       "macros": {
         "combat": [
           "summonAberrationWhisperingAura"
-        ]
-      }
-    },
-    "dnd5e": {
-      "persistSourceMigration": true,
-      "riders": {
-        "activity": [],
-        "effect": []
+        ],
+        "midi": {
+          "item": [
+            "summonAberrationWhisperingAura"
+          ]
+        }
       }
     }
   },

@@ -1,6 +1,5 @@
-import {activityUtils, compendiumUtils, constants, effectUtils, errors, genericUtils, itemUtils, workflowUtils} from '../../../utils.js';
+import {activityUtils, effectUtils, genericUtils, itemUtils} from '../../../utils.js';
 import {proneOnFail} from '../generic/proneOnFail.js';
-
 async function use({workflow}) {
     let concentrationEffect = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);
     let feature = activityUtils.getActivityByIdentifier(workflow.item, 'investitureOfStoneEarthquake', {strict: true});
@@ -23,13 +22,13 @@ async function use({workflow}) {
         ]
     };
     await effectUtils.createEffect(workflow.actor, effectData, {
-        concentrationItem: workflow.item, 
-        strictlyInterdependent: true, 
-        identifier: 'investitureOfStone', 
+        concentrationItem: workflow.item,
+        strictlyInterdependent: true,
+        identifier: 'investitureOfStone',
         vae: [{
-            type: 'use', 
+            type: 'use',
             name: feature.name,
-            identifier: 'investitureOfStone', 
+            identifier: 'investitureOfStone',
             activityIdentifier: 'investitureOfStoneEarthquake'
         }],
         unhideActivities: {
@@ -45,7 +44,7 @@ async function early({dialog}) {
 }
 export let investitureOfStone = {
     name: 'Investiture of Stone',
-    version: '1.2.28',
+    version: '1.5.55',
     midi: {
         item: [
             {

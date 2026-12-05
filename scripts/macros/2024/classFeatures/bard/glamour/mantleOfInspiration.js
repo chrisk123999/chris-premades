@@ -1,6 +1,6 @@
 import {actorUtils, combatUtils, dialogUtils, genericUtils, itemUtils, socketUtils, workflowUtils} from '../../../../../utils.js';
 import {bardicInspiration} from '../bardicInspiration.js';
-async function early({trigger, workflow}) {
+async function early({workflow}) {
     let maxTargets = Math.max(1, workflow.actor.system.abilities.cha.mod);
     if (workflow.targets.size <= maxTargets) return;
     let selection = await dialogUtils.selectTargetDialog(workflow.item.name, genericUtils.format('CHRISPREMADES.Macros.MantleOfInspiration.Targets', {maxTargets}), Array.from(workflow.targets), {type: 'multiple', maxAmount: maxTargets, skipDeadAndUnconscious: false});
@@ -11,7 +11,7 @@ async function early({trigger, workflow}) {
     }
     await workflowUtils.updateTargets(workflow, selection);
 }
-async function use({trigger, workflow}) {
+async function use({workflow}) {
     await Promise.all(workflow.targets.map(async token => {
         if (actorUtils.hasUsedReaction(token.actor)) return;
         let selection = await dialogUtils.confirm(workflow.item.name, 'CHRISPREMADES.Macros.MantleOfInspiration.Reaction', {userId: socketUtils.firstOwner(token.actor, true)});
@@ -32,7 +32,7 @@ async function added({trigger: {entity: item}}) {
 }
 export let mantleOfInspiration = {
     name: 'Mantle of Inspiration',
-    version: '1.1.40',
+    version: '1.5.55',
     rules: 'modern',
     midi: {
         item: [

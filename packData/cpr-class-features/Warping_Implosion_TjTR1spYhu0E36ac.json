@@ -20,8 +20,7 @@
             {
               "type": "itemUses",
               "value": "1",
-              "target": "",
-              "scaling": {}
+              "target": ""
             }
           ],
           "scaling": {
@@ -52,7 +51,7 @@
             "count": "",
             "type": "creature",
             "choice": false,
-            "special": ""
+            "special": "-self"
           },
           "template": {
             "count": "",
@@ -82,10 +81,7 @@
               "bonus": "",
               "types": [
                 "force"
-              ],
-              "scaling": {
-                "number": 1
-              }
+              ]
             }
           ],
           "critical": {
@@ -138,7 +134,17 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "name": ""
+        "name": "",
+        "img": "",
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "identifier": ""
+        },
+        "flags": {},
+        "otherActivityId": ""
       }
     },
     "uses": {
@@ -180,26 +186,12 @@
     }
   },
   "flags": {
-    "dnd5e": {
-      "advancementOrigin": "D4bCdOW32AWybI7v",
-      "riders": {
-        "activity": [],
-        "effect": []
-      },
-      "last": {
-        "saveWarpImpclass": {
-          "damageType": {
-            "0": "force"
-          }
-        }
-      }
-    },
     "chris-premades": {
       "info": {
         "identifier": "warpingImplosion",
         "source": "chris-premades",
         "rules": "legacy",
-        "version": "1.2.17"
+        "version": "1.5.55"
       },
       "macros": {
         "midi": {

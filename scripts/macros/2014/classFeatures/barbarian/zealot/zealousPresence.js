@@ -1,5 +1,4 @@
 import {dialogUtils, genericUtils, workflowUtils} from '../../../../../utils.js';
-
 async function early({workflow}) {
     let maxTargets = 10;
     if (workflow.targets.size <= maxTargets) return;
@@ -15,7 +14,7 @@ async function early({workflow}) {
 }
 export let zealousPresence = {
     name: 'Zealous Presence',
-    version: '1.5.1',
+    version: '1.5.55',
     midi: {
         item: [
             {

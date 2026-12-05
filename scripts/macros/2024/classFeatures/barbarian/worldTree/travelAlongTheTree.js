@@ -1,18 +1,18 @@
 import {Teleport} from '../../../../../lib/teleport.js';
 import {animationUtils, constants, dialogUtils, effectUtils, genericUtils, itemUtils, tokenUtils} from '../../../../../utils.js';
-async function early({trigger, workflow}) {
+async function early({workflow}) {
     let effect = effectUtils.getEffectByIdentifier(workflow.actor, 'rage');
     if (effect) return;
     genericUtils.notify('CHRISPREMADES.Macros.BranchesOfTheTree.Rage');
     workflow.aborted = true;
 }
-async function single({trigger, workflow}) {
+async function single({workflow}) {
     if (!workflow.token) return;
     let animation = itemUtils.getConfig(workflow.item, 'animation');
     if (animationUtils.jb2aCheck() === 'free' && animation != 'none') animation = 'mistyStep';
     await Teleport.target(workflow.token, workflow.token, {animation, range: workflow.activity.range.value});
 }
-async function group({trigger, workflow}) {
+async function group({workflow}) {
     if (!workflow.token) return;
     let animation = itemUtils.getConfig(workflow.item, 'animation');
     if (animationUtils.jb2aCheck() === 'free' && animation != 'none') animation = 'mistyStep';
@@ -25,7 +25,7 @@ async function group({trigger, workflow}) {
 }
 export let travelAlongTheTree = {
     name: 'Travel along the Tree',
-    version: '1.1.27',
+    version: '1.5.55',
     rules: 'modern',
     midi: {
         item: [

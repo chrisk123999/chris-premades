@@ -3,7 +3,7 @@ import {compendiumUtils, constants, genericUtils, itemUtils} from '../../../../u
 let monsters = [
     'Adult Red Dragon',
     'Archmage',
-    'Assasin',
+    'Assassin',
     'Bandit Captain',
     'Beholder',
     'Berserker',
@@ -36,7 +36,7 @@ let monsters = [
     'The Card Drawer (1)',
     'The Card Drawer (2)'
 ];
-async function roll({trigger, workflow}) {
+async function roll({workflow}) {
     if (!itemUtils.getEquipmentState(workflow.item)) return;
     let cardsAvailable = itemUtils.getConfig(workflow.item, 'cardsAvailable');
     if (!cardsAvailable.length) return;
@@ -64,13 +64,11 @@ async function roll({trigger, workflow}) {
     if (newRoll) await workflow.setUtilityRolls([newRoll]);
     genericUtils.setProperty(workflow, 'chris-premades.deckOfIllusions.selected', monster);
 }
-async function use({trigger, workflow}) {
+async function use({workflow}) {
     if (!itemUtils.getEquipmentState(workflow.item)) return;
     if (!workflow.token) return;
     let monster = workflow['chris-premades']?.deckOfIllusions.selected;
     if (!monster) return;
-    let cardsAvailable = itemUtils.getConfig(workflow.item, 'cardsAvailable').filter(i => i != monster);
-    await itemUtils.setConfig(workflow.item, 'cardsAvailable', cardsAvailable);
     let monsterName;
     if (monster === monsters[32].slugify() || monster === monsters[33].slugify()) {
         monsterName = 'Commoner';
@@ -81,6 +79,8 @@ async function use({trigger, workflow}) {
     if (!game.packs.get(monsterPack)) return;
     let actor = await compendiumUtils.getActorFromCompendium(monsterPack, monsterName);
     if (!actor) return;
+    let cardsAvailable = itemUtils.getConfig(workflow.item, 'cardsAvailable').filter(i => i != monster);
+    await itemUtils.setConfig(workflow.item, 'cardsAvailable', cardsAvailable);
     let updates = {};
     if (monsterName === 'Commoner') {
         updates = {

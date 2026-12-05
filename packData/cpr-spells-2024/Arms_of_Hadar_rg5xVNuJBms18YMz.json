@@ -45,7 +45,7 @@
             "choice": false,
             "count": "",
             "type": "creature",
-            "special": ""
+            "special": "-self"
           },
           "override": true,
           "prompt": true
@@ -112,7 +112,16 @@
           "automationOnly": false,
           "identifier": ""
         },
-        "name": ""
+        "name": "",
+        "img": "",
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          }
+        },
+        "flags": {},
+        "otherActivityId": ""
       }
     },
     "uses": {
@@ -183,31 +192,10 @@
   "effects": [],
   "name": "Arms of Hadar",
   "flags": {
-    "midi-qol": {
-      "removeAttackDamageButtons": "default"
-    },
-    "midiProperties": {
-      "confirmTargets": "default",
-      "magicdam": true,
-      "magiceffect": true
-    },
-    "dnd5e": {
-      "riders": {
-        "activity": [],
-        "effect": []
-      },
-      "last": {
-        "saveArmsOfHadaII": {
-          "damageType": {
-            "0": "necrotic"
-          }
-        }
-      }
-    },
     "chris-premades": {
       "info": {
         "identifier": "armsOfHadar",
-        "version": "1.1.12",
+        "version": "1.5.55",
         "source": "chris-premades",
         "rules": "modern"
       },

@@ -91,8 +91,7 @@
             {
               "type": "itemUses",
               "value": "1",
-              "target": "0b0bZ4hW3ONQX1XS",
-              "scaling": {}
+              "target": "0b0bZ4hW3ONQX1XS"
             }
           ]
         },
@@ -107,7 +106,11 @@
         },
         "effects": [
           {
-            "_id": "pIjnGiv2ug0ac4MF"
+            "_id": "pIjnGiv2ug0ac4MF",
+            "level": {
+              "min": null,
+              "max": null
+            }
           }
         ],
         "range": {
@@ -128,7 +131,7 @@
             "choice": false,
             "type": "ally",
             "count": "",
-            "special": ""
+            "special": "-self"
           },
           "override": false,
           "prompt": true
@@ -194,7 +197,16 @@
         },
         "otherActivityId": "none",
         "otherActivityAsParentType": true,
-        "name": ""
+        "name": "",
+        "img": "",
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "identifier": ""
+        },
+        "flags": {}
       }
     },
     "uses": {
@@ -231,12 +243,6 @@
     }
   },
   "flags": {
-    "dnd5e": {
-      "advancementOrigin": "dGvGTF6VBn4DxXZx",
-      "riders": {
-        "activity": []
-      }
-    },
     "chris-premades": {
       "hiddenActivities": [],
       "activityIdentifiers": {
@@ -246,7 +252,7 @@
         "identifier": "grandStrategist",
         "rules": "legacy",
         "source": "chris-premades",
-        "version": "1.3.78"
+        "version": "1.5.55"
       },
       "macros": {
         "item": [

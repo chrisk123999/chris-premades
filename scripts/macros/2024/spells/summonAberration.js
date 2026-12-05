@@ -98,8 +98,8 @@ async function use({workflow}){
     if (workflow.workflowOptions['chris-premades']?.createThrall) updates = addThrallBonuses(updates, workflow);
     let animation = itemUtils.getConfig(workflow.item, creatureType + 'Animation') ?? 'none';
     await Summons.spawn(sourceActor, updates, workflow.item, workflow.token, {
-        duration: itemUtils.convertDuration(workflow.activity)?.seconds || 3600, 
-        range: 90, 
+        duration: itemUtils.convertDuration(workflow.activity)?.seconds || 3600,
+        range: 90,
         animation,
         initiativeType: 'follows',
         additionalSummonVaeButtons:
@@ -110,6 +110,11 @@ async function use({workflow}){
 }
 async function turnStart({trigger: {entity: item}}) {
     await workflowUtils.completeItemUse(item);
+}
+async function whisperingAura({workflow}) {
+    const summoner = workflow.actor.flags['chris-premades']?.summons?.control.actor;
+    const targets = summoner ? workflow.targets.filter(t => t.actor && t.actor.uuid !== summoner) : workflow.targets;
+    if (targets.size !== workflow.targets.size) await workflowUtils.updateTargets(workflow, targets);
 }
 export let summonAberration = {
     name: 'Summon Aberration',
@@ -238,5 +243,14 @@ export let summonAberrationWhisperingAura = {
             macro: turnStart,
             priority: 50
         }
-    ]
+    ],
+    midi: {
+        item: [
+            {
+                pass: 'preambleComplete',
+                macro: whisperingAura,
+                priority: 50
+            }
+        ]
+    }
 };

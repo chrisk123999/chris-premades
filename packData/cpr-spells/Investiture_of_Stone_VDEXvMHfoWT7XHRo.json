@@ -207,7 +207,7 @@
             "choice": false,
             "count": "",
             "type": "creature",
-            "special": ""
+            "special": "-self"
           },
           "override": true,
           "prompt": true
@@ -341,7 +341,7 @@
     "chris-premades": {
       "info": {
         "name": "Investiture of Stone",
-        "version": "1.2.28",
+        "version": "1.5.55",
         "mutation": {
           "self": "Investiture of Stone"
         },

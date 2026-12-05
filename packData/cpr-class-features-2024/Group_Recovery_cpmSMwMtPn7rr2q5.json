@@ -19,8 +19,7 @@
             {
               "type": "itemUses",
               "value": "1",
-              "target": "",
-              "scaling": {}
+              "target": ""
             }
           ],
           "scaling": {
@@ -51,7 +50,7 @@
             "count": "",
             "type": "ally",
             "choice": false,
-            "special": ""
+            "special": "-self"
           },
           "template": {
             "count": "",
@@ -133,7 +132,17 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "name": ""
+        "name": "",
+        "img": "",
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "identifier": ""
+        },
+        "flags": {},
+        "otherActivityId": ""
       }
     },
     "uses": {
@@ -175,19 +184,6 @@
     "identifier": "group-recovery"
   },
   "flags": {
-    "dnd5e": {
-      "advancementOrigin": "Z6GBliyiPm2MFjHd",
-      "last": {
-        "healGrouRecclass": {
-          "damageType": {
-            "0": "healing"
-          }
-        }
-      },
-      "riders": {
-        "activity": []
-      }
-    },
     "chris-premades": {
       "hiddenActivities": [],
       "activityIdentifiers": {
@@ -197,7 +193,7 @@
         "identifier": "groupRecovery",
         "rules": "modern",
         "source": "chris-premades",
-        "version": "1.3.164"
+        "version": "1.5.55"
       },
       "macros": {
         "item": [
