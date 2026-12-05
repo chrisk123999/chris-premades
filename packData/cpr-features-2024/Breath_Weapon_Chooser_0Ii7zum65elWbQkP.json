@@ -1,0 +1,86 @@
+{
+  "name": "Breath Weapon Chooser",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "@prof",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "breath-weapon",
+    "source": {
+      "book": "PHB 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [
+      "mgc"
+    ],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "chooseAutomationVariant": {
+            "identifiers": [
+              "breath-weapon-acid",
+              "breath-weapon-cold",
+              "breath-weapon-fire",
+              "breath-weapon-lightning",
+              "breath-weapon-poison"
+            ]
+          }
+        }
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "chris-premades",
+            "identifier": "chooseAutomationVariant",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/creatures/abilities/dragon-fire-breath-orange.webp",
+  "folder": "biYTkdkHlTtXvzMQ",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_id": "0Ii7zum65elWbQkP",
+  "_key": "!items!0Ii7zum65elWbQkP"
+}

@@ -1,0 +1,122 @@
+{
+  "name": "Lucky",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Lucky",
+      "img": "icons/equipment/neck/necklace-charm-clover.webp",
+      "system": {
+        "magical": false,
+        "origin": {
+          "item": "Compendium.chris-premades.CPRFeatures2014.Item.wqVQUFCoQhcHeoi9",
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [
+          {
+            "key": "flags.dnd5e.halflingLucky",
+            "type": "override",
+            "value": true,
+            "phase": "initial",
+            "_id": "kNAq6Tzj1w7AMcqS",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "conditions": "{}",
+        "rider": {
+          "statuses": []
+        }
+      },
+      "type": "base",
+      "_id": "xLa9W6xLaNgvu5oq",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": "Compendium.chris-premades.CPRFeatures2014.Item.wqVQUFCoQhcHeoi9",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "expiryMode": "delete",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!bRSzwR41uIAcG0EP.xLa9W6xLaNgvu5oq"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "lucky",
+    "source": {
+      "book": "PHB 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/equipment/neck/necklace-charm-clover.webp",
+  "folder": "OU2C9ZQW1g4bp4oK",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_id": "bRSzwR41uIAcG0EP",
+  "_key": "!items!bRSzwR41uIAcG0EP"
+}

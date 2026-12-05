@@ -1,9 +1,9 @@
-import {actorUtils, animationUtils, automationUtils, rollUtils, workflowUtils} from '../../../../proxy.mjs';
+import {actorUtils, automationUtils, rollUtils, workflowUtils} from '../../../../proxy.mjs';
 async function checkCR({workflow}) {
     if (!workflow.targets.count) return;
-    const config = automationUtils.getConfigValues(workflow.item, ['animation', 'scaleFormula']);
-    const {animation, options} = automationUtils.getResolvedAnimation(workflow.item, 'animation', config.animation);
-    const cr = (await rollUtils.rollDice(config.scaleFormula || '0', {document: workflow.activity}))?.total ?? 0;
+    const formula = automationUtils.getConfigValue(workflow.item, 'scaleFormula');
+    const {animation, options} = automationUtils.getResolvedAnimation(workflow.item, 'animation');
+    const cr = (await rollUtils.rollDice(formula || '0', {document: workflow.activity}))?.total ?? 0;
     const targets = [];
     for (const t of workflow.targets.documents) {
         if (!t.actor) continue;

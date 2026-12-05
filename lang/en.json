@@ -1929,6 +1929,12 @@
                     "NoTargetConditions": "The target has no removable conditions.",
                     "NoConditions": "You have no removable conditions."
                 },
+                "ChooseAutomationVariant": {
+                    "Failed": "Choose Automation Variant could not find automations for any variants of {name}. (identifiers) {identifiers}",
+                    "Identifiers": "Identifiers for each item variant.",
+                    "Name": "Choose Automation Variant",
+                    "Prompt": "Choose a variant of {feature}."
+                },
                 "Common": {
                     "Costs": "Use Activity Costs",
                     "Phase": {
@@ -3710,6 +3716,7 @@
                 "HarnessDivinePower": {
                     "Prompt": "Choose {maxAmount} slots to recover."
                 },
+                "HealingMachine": "Don't prompt for hit dice when allies use Mending.",
                 "HexbladesCurse": {
                     "CriticalThreshold": "Critical Threshold",
                     "Transfer": "Move your curse to another creature?",
