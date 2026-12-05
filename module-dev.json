@@ -95,14 +95,14 @@
         "id": "midi-qol",
         "type": "module",
         "compatibility": {
-          "minimum": "14.7.0"
+          "minimum": "14.7.2"
         }
       },
       {
         "id": "dae",
         "type": "module",
         "compatibility": {
-          "minimum": "14.6.10"
+          "minimum": "14.6.11"
         }
       },
       {
