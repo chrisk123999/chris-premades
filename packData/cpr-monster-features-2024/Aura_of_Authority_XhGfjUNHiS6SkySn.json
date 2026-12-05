@@ -1,0 +1,130 @@
+{
+  "_id": "XhGfjUNHiS6SkySn",
+  "name": "Aura of Authority",
+  "type": "feat",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "aura-of-authority",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Aura of Authority",
+      "img": "icons/sundries/flags/banner-skull-red.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "IH7EBWIP6H8HaC2a",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "custom",
+            "key": "flags.midi-qol.advantage.attack.all",
+            "value": "1"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "custom",
+            "key": "flags.midi-qol.advantage.ability.save.all",
+            "value": "1"
+          }
+        ],
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "auraOfAuthority"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!XhGfjUNHiS6SkySn.IH7EBWIP6H8HaC2a"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13",
+        "monsterIdentifier": "hobgoblin-captain"
+      },
+      "macros": {
+        "aura": [
+          {
+            "source": "cat",
+            "rules": "all",
+            "identifier": "aura"
+          }
+        ]
+      },
+      "genericConfig": {
+        "cat": {
+          "aura": {
+            "radius": "10",
+            "dispositions": [
+              "ally"
+            ],
+            "includeSelf": true,
+            "sourceDisable": [
+              "incapacitated",
+              "dead"
+            ],
+            "effect": "IH7EBWIP6H8HaC2a"
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/sundries/flags/banner-skull-red.webp",
+  "folder": "6P17Gxvkzo06Ex46",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_srcPack": "world.ddb-dev-dnd5e-ddb-monsters",
+  "_key": "!items!XhGfjUNHiS6SkySn"
+}

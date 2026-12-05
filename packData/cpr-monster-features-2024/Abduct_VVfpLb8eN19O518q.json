@@ -1,0 +1,98 @@
+{
+  "name": "Abduct",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Abduct",
+      "img": "icons/creatures/tentacles/tentacles-suctioncups-pink.webp",
+      "origin": null,
+      "transfer": true,
+      "_id": "FmiIP2mmAm9E0hiE",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "override",
+            "key": "flags.cat.grappleDrag.freeSizeOffset",
+            "value": "5"
+          }
+        ],
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!VVfpLb8eN19O518q.FmiIP2mmAm9E0hiE"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "abduct",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13",
+        "monsterIdentifier": "grell"
+      }
+    }
+  },
+  "img": "icons/creatures/tentacles/tentacles-suctioncups-pink.webp",
+  "folder": "xjziQ4vQMXqXH3xM",
+  "_id": "VVfpLb8eN19O518q",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!VVfpLb8eN19O518q"
+}
