@@ -1,27 +1,31 @@
 {
-  "name": "Celestial Revelation",
+  "name": "Chromatic Breath Weapon Chooser",
   "type": "feat",
   "effects": [],
   "system": {
     "activities": {},
     "uses": {
-      "spent": 0,
+      "max": "1",
       "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll"
+        },
         {
           "period": "lr",
           "type": "recoverAll"
         }
       ],
-      "max": "1"
+      "spent": 0
     },
     "advancement": {},
     "description": {
       "value": "",
       "chat": ""
     },
-    "identifier": "celestial-revelation",
+    "identifier": "breath-weapon",
     "source": {
-      "book": "MotM",
+      "book": "FToD",
       "page": "",
       "license": "",
       "custom": "",
@@ -32,8 +36,8 @@
     "enchant": {},
     "prerequisites": {
       "items": [],
-      "level": 3,
-      "repeatable": false
+      "repeatable": false,
+      "level": null
     },
     "properties": [],
     "requirements": "",
@@ -44,17 +48,15 @@
   },
   "flags": {
     "cat": {
-      "automation": {
-        "source": "chris-premades",
-        "version": "2.1.12"
-      },
       "genericConfig": {
         "chris-premades": {
           "chooseAutomationVariant": {
             "identifiers": [
-              "celestial-revelation-necrotic-shroud",
-              "celestial-revelation-radiant-consumption",
-              "celestial-revelation-radiant-soul"
+              "fizban-breath-weapon-black",
+              "fizban-breath-weapon-blue",
+              "fizban-breath-weapon-green",
+              "fizban-breath-weapon-red",
+              "fizban-breath-weapon-white"
             ]
           }
         }
@@ -67,16 +69,21 @@
             "rules": "all"
           }
         ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12",
+        "sourceType": "race:chromatic-dragonborn"
       }
     }
   },
-  "img": "icons/magic/control/buff-flight-wings-runes-purple-orange.webp",
-  "folder": "fvZcid6wTVfRKu0q",
+  "img": "icons/creatures/abilities/dragon-fire-breath-orange.webp",
+  "folder": "5Y1QnoLRwwgFUS68",
   "_stats": {
     "coreVersion": "14.369",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },
-  "_id": "MBxMROsXJT3QFKsB",
-  "_key": "!items!MBxMROsXJT3QFKsB"
+  "_id": "uwvVpfEHrXRBDgft",
+  "_key": "!items!uwvVpfEHrXRBDgft"
 }

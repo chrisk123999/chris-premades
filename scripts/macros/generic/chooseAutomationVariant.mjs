@@ -23,12 +23,15 @@ async function chooseVariant({document: item, macroClass: {identifier, source}})
                     image: o.item.img,
                     isChecked: i === 0 && j === 0,
                     tags: [
-                        {label: `${_loc('DND5E.SOURCE.FIELDS.source.book.label')} ${o.item.system.source.book}`, id: 'book'},
+                        {
+                            label: `${_loc('DND5E.SOURCE.FIELDS.source.book.label')}: ${o.item.system.source.book}`,
+                            tooltip: CONFIG.DND5E.sourceBooks[o.item.system.source.book],
+                            id: 'book'
+                        },
                         {label: `${_loc('PACKAGE.TagVersion')} ${o.version}`, id: 'version'}
                     ],
                     tooltip: await uiUtils.enrichHTML(o.item.system.description.value, o.item.getRollData()),
                     onchange: ({input, fullContext}) => {
-                        console.log('CHANGE', {input, fullContext});
                         fullContext.inputs.forEach(inp =>
                             inp.options.forEach(opt => opt.isChecked = opt.id === input.id)
                         );
@@ -42,7 +45,6 @@ async function chooseVariant({document: item, macroClass: {identifier, source}})
     );
     const selection = Object.values(choice ?? {}).find(c => c.automation)?.automation;
     const automation = selection ? options.find(o => o.item.id === selection) : undefined;
-    console.log('CHOICE', {choice, options, selection, automation});
     if (!choice?.buttons) return;
     if (!automation) return;
     item.system.identifier = automation.item.system.identifier;

@@ -322,6 +322,9 @@ export {handOfDeath as 'hand-of-death', handOfDeathClingToLife, handOfDeathDeath
 /*            Dhampir            */
 export {vampiricBite as 'vampiric-bite'} from './modern/speciesFeatures/dhampir/vampiricBite.mjs';
 
+/*           Dragonborn          */
+export * from './modern/speciesFeatures/dragonborn/breathWeapon.mjs';
+
 /*  Grim Hollow Heritage Traits  */
 export {etherealFade as 'ethereal-fade', etherealFadeEnd} from './modern/speciesFeatures/grimHollowHeritageTraits/etherealFade.mjs';
 export {extremeResilience as 'extreme-resilience'} from './modern/speciesFeatures/grimHollowHeritageTraits/extremeResilience.mjs';

@@ -456,6 +456,7 @@ export {healingMachine as 'healing-machine'} from './legacy/speciesFeatures/auto
 
 /*           Dragonborn          */
 export * from './legacy/speciesFeatures/dragonborn/breathWeapon.mjs';
+export {draconblood} from './legacy/speciesFeatures/dragonborn/draconblood.mjs';
 
 /*===============================*/
 /*            SPELLS             */
