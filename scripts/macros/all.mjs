@@ -229,6 +229,9 @@ export {unarmedFighting} from './all/fightingStyles/unarmedFighting.mjs';
 /*********************************/
 export {amorphous} from './all/speciesFeatures/plasmoid/amorphous.mjs';
 
+/*            Shifter            */
+export {shiftingRevert as 'shifting-revert'} from './all/speciesFeatures/shifter/shifting.mjs';
+
 /*===============================*/
 /*            SPELLS             */
 /*===============================*/

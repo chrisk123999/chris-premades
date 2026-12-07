@@ -2357,6 +2357,13 @@
                         "Label": "Speed Fraction",
                         "Hint": "Share of each target's walking speed it can move. 0.5 is half its speed."
                     },
+                    "Distance": {
+                        "Hint": "Fixed distance in feet each target can move. Above 0 it replaces Speed Fraction."
+                    },
+                    "Self": {
+                        "Label": "Move User",
+                        "Hint": "The activity's user moves instead of its targets."
+                    },
                     "Name": "Move Targets"
                 },
                 "LanguageChoice": {
@@ -2624,6 +2631,10 @@
                     },
                     "Distance": {
                         "Hint": "The save is offered only when the creature ends its turn farther than this from the effect's source."
+                    },
+                    "WhileGrappling": {
+                        "Label": "Skip While Grappling",
+                        "Hint": "No save is offered while the creature still grapples the effect's source."
                     }
                 },
                 "SelectDamageType": {
