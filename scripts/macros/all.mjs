@@ -274,7 +274,7 @@ export {sleetStorm as 'sleet-storm'} from './all/spells/sleetStorm.mjs';
 export {spiritualWeapon as 'spiritual-weapon'} from './all/spells/spiritualWeapon.mjs';
 export {summonCelestialMace as 'summon-celestial-mace'} from './all/spells/summonCelestial.mjs';
 export {summonDraconicSpirit as 'summon-draconic-spirit'} from './all/spells/summonDraconicSpirit.mjs';
-export {summonFeyFeyStep as 'fey-step', summonFey as 'summon-fey'} from './all/spells/summonFey.mjs';
+export {summonFeyFeyStep as 'fey-step|spell:summon-fey', summonFey as 'summon-fey'} from './all/spells/summonFey.mjs';
 export {summonFiend as 'summon-fiend'} from './all/spells/summonFiend.mjs';
 export {summonUndeadRottingClaw as 'summon-undead-rotting-claw'} from './all/spells/summonUndead.mjs';
 export {tollTheDead as 'toll-the-dead'} from './all/spells/tollTheDead.mjs';

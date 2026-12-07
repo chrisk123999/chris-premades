@@ -36,7 +36,7 @@ export const summonFey = {
 };
 export const summonFeyFeyStep = {
     name: 'Fey Step',
-    version: '2.0.0',
+    version: '2.1.12',
     rules: summonFey.rules,
     roll: [
         {pass: 'itemRollFinished', macro: feyStep, priority: 50}

@@ -71,6 +71,7 @@
             "DivineStrike": "Divine Strike",
             "DragonDetected": "Dragon Detected",
             "EarthSummon": "Earth Summon",
+            "EladrinFeyStep": "Eladrin Fey Step",
             "EldritchBlast": "Eldritch Blast",
             "EyesOfNight": "Eyes of Night",
             "FiendSummon": "Fiend Summon",
@@ -2374,7 +2375,7 @@
                     "Prompt": "Choose a proficiency for {name}.",
                     "Traits": {
                         "Label": "Choices",
-                        "Hint": "Offer skills, tools, saving throws, or any mix."
+                        "Hint": "Offer skills, tools, saving throws, weapons, or any mix."
                     },
                     "Name": "Proficiency Choice",
                     "Effect": {
@@ -2382,8 +2383,9 @@
                     },
                     "Limit": {
                         "Label": "Limit Choices",
-                        "Hint": "Only offer these saving throws, skills or tools. Empty offers every choice of the selected kinds."
-                    }
+                        "Hint": "Only offer these saving throws, skills, weapons or tools. Empty offers every choice of the selected kinds."
+                    },
+                    "Count": "The number of proficiencies that may be chosen, minimum 1."
                 },
                 "PushOnFail": {
                     "Choose": {
@@ -3511,6 +3513,15 @@
                     "Prompt": "{name} entered the spectral flame. Use your reaction?",
                     "ExcludedSizes": "Excluded Sizes"
                 },
+                "ChangeSeason": {
+                    "Autumn": "Autumn",
+                    "Chat": "Changed season: <b>{previous} → {season}</b>",
+                    "Item": "Item Icon",
+                    "Prompt": "Which season?",
+                    "Spring": "Spring",
+                    "Summer": "Summer",
+                    "Winter": "Winter"
+                },
                 "CombatMasteryLies": {
                     "Select": "Choose the melee weapon type that uses Charisma."
                 },
@@ -3657,6 +3668,10 @@
                     "MaxSlotLevel": "Maximum Slot Level",
                     "Select": "What level spell slot do you want to regain?",
                     "SlotRegained": "Spell slot (level {slotLevel}) regained!"
+                },
+                "FeyStep": {
+                    "Additional": "Grant Additional Effects",
+                    "NoSeason": "{actor} has no season. Use the Eladrin Season feature to select one."
                 },
                 "FeyPresence": {
                     "Select": "Choose a condition to apply."
