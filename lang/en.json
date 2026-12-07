@@ -45,8 +45,15 @@
                 }
             },
             "AirSummon": "Air Summon",
+            "AlchemistsFire": "Alchemist's Fire",
             "Berserk": "Berserk",
             "BoomingBlade": "Booming Blade",
+            "BurningOil": {
+                "Name": "Burning Oil",
+                "Color": {
+                    "Hint": "Color of the flames over a lit pool of oil."
+                }
+            },
             "CastBeam": "Beam Spell",
             "CastBuff": "Buff Spell",
             "CastBurst": "Burst Spell",
@@ -72,6 +79,12 @@
             "DragonDetected": "Dragon Detected",
             "EarthSummon": "Earth Summon",
             "EldritchBlast": "Eldritch Blast",
+            "Entangle": {
+                "Name": "Entangle",
+                "Color": {
+                    "Hint": "Color of the cast and the plants."
+                }
+            },
             "EyesOfNight": "Eyes of Night",
             "FiendSummon": "Fiend Summon",
             "FireSummon": "Fire Summon",
@@ -80,6 +93,12 @@
             "GreenFlameBlade": "Green-Flame Blade",
             "Guidance": "Guidance",
             "Hide": "Hide",
+            "HideousLaughter": {
+                "Name": "Tasha's Hideous Laughter",
+                "Wobble": {
+                    "Hint": "Rock the target's token while it laughs."
+                }
+            },
             "Leap": "Leap",
             "MagicMissile": "Magic Missile",
             "MistyStep": "Misty Step",
@@ -90,6 +109,12 @@
                 "Default": "Rage",
                 "Lightning": "Lightning",
                 "Saiyan": "Saiyan"
+            },
+            "SacredFlame": {
+                "Name": "Sacred Flame",
+                "Color": {
+                    "Hint": "Color of the flame."
+                }
             },
             "ScorchingRay": "Scorching Ray",
             "SelectLocations": {
@@ -109,6 +134,12 @@
             },
             "ShadowSummon": "Shadow Summon",
             "ShapeChange": "Shape Change",
+            "Shatter": {
+                "Name": "Shatter",
+                "Color": {
+                    "Hint": "Color of the burst."
+                }
+            },
             "ShockingGrasp": "Shocking Grasp",
             "Smite": "Smite",
             "SmokeSummon": "Smoke Summon",
@@ -196,6 +227,7 @@
             "StepOfTheWind": "Step of the Wind",
             "TollTheDead": "Toll the Dead",
             "TrueStrike": "True Strike",
+            "ViciousMockery": "Vicious Mockery",
             "WaterSummon": "Water Summon",
             "CastArea": "Area Spell",
             "ArmorOfAgathys": "Armor of Agathys",
@@ -737,6 +769,7 @@
                     "Reroll": "Reroll which damage die?"
                 },
                 "Prone": {
+                    "CannotStand": "Something keeps you from standing up.",
                     "NoSpeed": "You can't stand up with a speed of 0.",
                     "NotProne": "You aren't prone.",
                     "StoodUp": "Stood Up"
@@ -779,6 +812,9 @@
                     "ChaliceRange": "Healing Chalice Range",
                     "ArcherRange": "Luminous Arrow Range",
                     "SwapLevel": "Form Swap Level"
+                },
+                "SteadyAim": {
+                    "Moved": "You've already moved this turn."
                 },
                 "SteelDefender": {
                     "RepairTarget": "Repair can only target the defender itself or a Construct or object it can see."
@@ -914,7 +950,7 @@
                     "Choose": "Choose a familiar.",
                     "CreatureType": {
                         "Label": "Familiar Creature Type",
-                        "Hint": "Always summon this creature type instead of prompting. Wild Companion always summons a fey."
+                        "Hint": "Always summon this creature type instead of prompting."
                     },
                     "Folder": "Familiar Actor Folder",
                     "NoActors": "No actors were found in the {folder} folder.",
@@ -1636,6 +1672,10 @@
                     }
                 },
                 "RerollSaveOnDamage": {
+                    "Advantage": {
+                        "Hint": "The repeat save is rolled with advantage.",
+                        "Label": "Advantage"
+                    },
                     "ExcludeSource": {
                         "Hint": "Damage from the creature that applied the effect doesn't allow a new save.",
                         "Label": "Exclude Source"
@@ -4220,6 +4260,19 @@
                 }
             },
             "Modern": {
+                "Charger": {
+                    "Push": "Push {target} away?",
+                    "Distance": {
+                        "Hint": "Minimum straight-line distance moved toward the target."
+                    },
+                    "PushDistance": {
+                        "Label": "Push Distance",
+                        "Hint": "Farthest push offered."
+                    },
+                    "SizeLimit": {
+                        "Hint": "Sizes larger than you a target can be and still be pushed."
+                    }
+                },
                 "CircleCast": {
                     "NoSpells": "You have no spell that can be cast as a Circle spell.",
                     "NoOptions": "No Circle casting option applies to this spell.",
@@ -4249,8 +4302,17 @@
                     },
                     "MinCasters": "{spell} needs at least {count} secondary casters as a Circle spell."
                 },
+                "ClimbersKit": {
+                    "Distance": {
+                        "Hint": "Farthest a creature can move from its anchor point."
+                    },
+                    "Limit": "{name} can't move farther from the anchor point."
+                },
                 "DigDeep": {
                     "TooExhausted": "You can't gain more Exhaustion this way."
+                },
+                "DivineOrder": {
+                    "Choose": "Choose an order."
                 },
                 "ElementalAttunement": {
                     "Move": "Push or pull the target up to 10 feet?",
@@ -4264,12 +4326,76 @@
                 "Fisticuffs": {
                     "Armored": "Fisticuffs needs Light or no armor and no Shield."
                 },
+                "Goodberry": {
+                    "Count": {
+                        "Label": "Berries"
+                    },
+                    "Hours": {
+                        "Label": "Duration (Hours)"
+                    }
+                },
                 "Groundwork": {
                     "Inescapable": "Spend 1 Moxie to give the target disadvantage on the saving throw?"
+                },
+                "InspiringLeader": {
+                    "Select": "Choose up to {maxAmount} allies who witness the performance.",
+                    "MaxTargets": {
+                        "Hint": "Most creatures that gain temporary hit points."
+                    },
+                    "RestType": {
+                        "Label": "Rest Prompt",
+                        "Hint": "Rest that offers the performance.",
+                        "Any": "Short or Long Rest",
+                        "Short": "Short Rest Only",
+                        "Long": "Long Rest Only",
+                        "None": "Never"
+                    }
                 },
                 "LandsAid": {
                     "Select": "Choose a creature to regain hit points.",
                     "Damage": "Choose the creatures that must save against the damage."
+                },
+                "LightSource": {
+                    "AlreadyLit": "{item} is already lit.",
+                    "AutoFace": {
+                        "Label": "Face Movement Direction",
+                        "Hint": "Turns the token toward its movement while lit."
+                    },
+                    "NotLit": "The light isn't lit.",
+                    "NoFuel": "{item} has no fuel.",
+                    "Fuel": {
+                        "Hint": "Comma-separated identifiers of the items spent to light it. Empty burns the item itself."
+                    },
+                    "BurnTime": {
+                        "Hint": "Total burn time in seconds. 0 burns until put out."
+                    }
+                },
+                "Lucky": {
+                    "Advantage": "Spend a Luck Point for Advantage? ({uses} left)",
+                    "Disadvantage": "{attacker} is attacking you. Spend a Luck Point to impose Disadvantage? ({uses} left)",
+                    "RollTypes": {
+                        "Label": "Prompt On",
+                        "Hint": "Rolls that offer a Luck Point.",
+                        "Attack": "Your Attack Rolls",
+                        "Attacked": "Attacks Against You",
+                        "Check": "Ability Checks",
+                        "Save": "Saving Throws",
+                        "Skill": "Skill Checks",
+                        "Tool": "Tool Checks"
+                    }
+                },
+                "Manacles": {
+                    "BindDC": "Bind DC",
+                    "Burst": "Manacles: Burst",
+                    "BurstDC": "Burst DC",
+                    "Escape": "Manacles: Escape",
+                    "EscapeDC": "Escape DC",
+                    "Fixed": "Are the manacles on {target} attached to a chain or hook fixed in place?",
+                    "Invalid": "The target must be Grappled, Incapacitated or Restrained, and a size the manacles can bind.",
+                    "Sizes": {
+                        "Label": "Sizes",
+                        "Hint": "Creature sizes the manacles can bind. Empty allows any size."
+                    }
                 },
                 "MeatShield": {
                     "Redirect": "Redirect the attack to a creature you are grappling?"
@@ -4277,6 +4403,18 @@
                 "MoxieFueledFists": {
                     "AutoApply": "Always Deal Force Damage",
                     "Force": "Deal force damage with this attack?"
+                },
+                "Oil": {
+                    "Bonus": {
+                        "Hint": "Extra Fire damage an oiled creature takes from its next Fire damage."
+                    },
+                    "BurnAnimation": "Burning Pool Animation",
+                    "BurnRounds": {
+                        "Hint": "Rounds a lit pool burns."
+                    },
+                    "Empty": "{item} has no flasks left.",
+                    "NoPool": "There is no unlit pool of oil from this item on the scene.",
+                    "ThrowAnimation": "Throw Animation"
                 },
                 "PerfectWeapon": {
                     "Convert": "Change the weapon's damage to {type}?",
@@ -4286,9 +4424,30 @@
                 "RunesOfWar": {
                     "NotWielding": "You must be wielding your Ghaal'Shaarat."
                 },
+                "SacredFlame": {
+                    "MaxCover": {
+                        "Hint": "Highest cover the spell ignores."
+                    }
+                },
+                "SentrysRest": {
+                    "Spells": {
+                        "Hint": "Spells that can't affect this creature."
+                    }
+                },
                 "ShakeItOff": {
                     "Conditions": "Conditions",
                     "Select": "Choose a condition to shake off."
+                },
+                "Shatter": {
+                    "CreatureTypes": {
+                        "Hint": "Creature types that have Disadvantage on the save."
+                    }
+                },
+                "Shillelagh": {
+                    "InvalidWeapon": "Shillelagh only works on a Club or Quarterstaff.",
+                    "Weapons": {
+                        "Hint": "Weapons the spell can imbue."
+                    }
                 },
                 "SongalsElementalSuffusion": {
                     "Damage": "Choose the Elemental Pulse damage type.",
@@ -4300,6 +4459,24 @@
                     "LightColor": {
                         "Label": "Light Color",
                         "Hint": "Hex color of the light that fills the storm. Leave empty for uncolored light."
+                    }
+                },
+                "SpiritsFromBeyond": {
+                    "Channel": "Channel a spirit from beyond?",
+                    "Creatures": "Choose the creatures within 30 feet of the target that {spirit} affects.",
+                    "Die": {
+                        "Hint": "Die rolled to pick a spirit."
+                    },
+                    "NoReaction": "The target has already used its Reaction.",
+                    "NoSpirits": "You have no channeled spirits to unleash.",
+                    "Prompt": {
+                        "Label": "Prompt To Channel",
+                        "Hint": "Ask before channeling a spirit when you give Bardic Inspiration."
+                    },
+                    "Select": "Choose a spirit to channel.",
+                    "Unleash": "Choose a channeled spirit to unleash.",
+                    "Range": {
+                        "Hint": "Range around the target for spirits that affect nearby creatures."
                     }
                 },
                 "Vampire": {
@@ -4314,6 +4491,11 @@
                     },
                     "Stage": "Transformation Stage",
                     "StageHint": "Adds to the Fanged Bite save DC. 0 uses the highest Stage boon or flaw the actor has."
+                },
+                "Wardaway": {
+                    "CreatureTypes": {
+                        "Hint": "Creature types that automatically succeed on the save."
+                    }
                 },
                 "WrathOfTheSea": {
                     "Ally": "An Ally",

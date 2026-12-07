@@ -1,0 +1,269 @@
+{
+  "name": "Climber's Kit",
+  "type": "consumable",
+  "img": "icons/sundries/survival/climbing-anchor-steel-grey.webp",
+  "folder": "7oCfRMcgCyAkhSWB",
+  "_id": "T0fVaLt9cLxMcoEJ",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "book": "SRD 5.2",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 12,
+      "units": "lb"
+    },
+    "price": {
+      "value": 25,
+      "denomination": "gp"
+    },
+    "attunement": "",
+    "equipped": false,
+    "rarity": "",
+    "identified": true,
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": [],
+      "autoDestroy": false
+    },
+    "damage": {
+      "base": {
+        "number": null,
+        "denomination": null,
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "type": {
+      "value": "trinket",
+      "subtype": ""
+    },
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "properties": [],
+    "magicalBonus": null,
+    "activities": {
+      "iGt2YbRJxBPyezgF": {
+        "_id": "iGt2YbRJxBPyezgF",
+        "sort": 0,
+        "name": "Anchor",
+        "img": "",
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "self",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "type": "utility",
+        "identifier": "anchor",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "midiProperties": {
+          "identifier": "anchor"
+        }
+      },
+      "CiBVA7DbSnePRias": {
+        "_id": "CiBVA7DbSnePRias",
+        "sort": 1,
+        "name": "Undo Anchor",
+        "img": "",
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "self",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "type": "utility",
+        "identifier": "undo",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "midiProperties": {
+          "identifier": "undo"
+        }
+      }
+    },
+    "attuned": false,
+    "identifier": "climbers-kit"
+  },
+  "effects": [
+    {
+      "_id": "pe5a4ANzclKnQYMS",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "description": "",
+      "origin": null,
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "anchored",
+          "macros": {
+            "move": [
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "climbers-kit-anchored"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Anchored",
+      "img": "icons/sundries/survival/climbing-anchor-steel-grey.webp",
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.ci.value",
+            "type": "add",
+            "value": "falling",
+            "phase": "initial",
+            "priority": 20
+          }
+        ],
+        "magical": false
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!T0fVaLt9cLxMcoEJ.pe5a4ANzclKnQYMS"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13",
+        "aliases": [
+          "climbing-kit"
+        ]
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "climbers-kit"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_key": "!items!T0fVaLt9cLxMcoEJ"
+}

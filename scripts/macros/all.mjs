@@ -174,6 +174,7 @@ export {arcaneGrimoire as 'arcane-grimoire-1', arcaneGrimoire as 'arcane-grimoir
 export {blackrazor as 'blackrazor', blackrazorDevoured as 'blackrazor-devoured'} from './all/equipment/blackrazor.mjs';
 export {capOfWaterBreathing as 'cap-of-water-breathing'} from './all/equipment/capOfWaterBreathing.mjs';
 export {charlatansDie as 'charlatans-die'} from './all/equipment/charlatansDie.mjs';
+export {climbersKit as 'climbers-kit', climbersKitAnchored as 'climbers-kit-anchored'} from './all/equipment/climbersKit.mjs';
 export {
     dancingSword as 'dancing-greatsword',
     dancingSword as 'dancing-longsword',
@@ -185,6 +186,7 @@ export {
 export {grinningSinner as 'grinning-sinner'} from './all/equipment/grinningSinner.mjs';
 export {javelinOfLightning as 'javelin-of-lightning'} from './all/equipment/javelinOfLightning.mjs';
 export {lanternOfRevealing as 'lantern-of-revealing'} from './all/equipment/lanternOfRevealing.mjs';
+export {lightSource as 'lamp', lightSource as 'lantern-hooded', lightSourceBullseye as 'lantern-bullseye', lightSourceBullseye as 'bullseye-lantern', lightSource as 'hooded-lantern', lightSourceEffect as 'light-source-effect', lightSourceSelf as 'candle', lightSourceSelf as torch} from './all/equipment/lightSource.mjs';
 export {meatHookshot as 'meat-hookshot'} from './all/equipment/meatHookshot.mjs';
 export {mindSharpener as 'mind-sharpener'} from './all/equipment/mindSharpener.mjs';
 export {mysteryKey as 'mystery-key'} from './all/equipment/mysteryKey.mjs';
@@ -250,7 +252,7 @@ export {deathWard as 'death-ward'} from './all/spells/deathWard.mjs';
 export {disintegrate} from './all/spells/disintegrate.mjs';
 export {dragonsBreath as 'dragons-breath'} from './all/spells/dragonsBreath.mjs';
 export {enlargeReduce as 'enlarge-reduce', enlargeReduceEffect as 'enlarge-reduce-effect'} from './all/spells/enlargeReduce.mjs';
-export {findFamiliar as 'find-familiar', findFamiliarPocket as 'find-familiar-pocket'} from './all/spells/findFamiliar.mjs';
+export {findFamiliar as 'find-familiar', findFamiliarPocket as 'find-familiar-pocket', wildCompanion as 'wild-companion'} from './all/spells/findFamiliar.mjs';
 export {fireShield as 'fire-shield'} from './all/spells/fireShield.mjs';
 export {fireStorm as 'fire-storm'} from './all/spells/fireStorm.mjs';
 export {fogCloud as 'fog-cloud'} from './all/spells/fogCloud.mjs';

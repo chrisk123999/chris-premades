@@ -177,7 +177,7 @@ async function attack(sourceToken, targetTokens, {soundMelee, soundRanged, enabl
     calculatedThrowFile = animationUtils.pickFile(calculatedThrowFile, 'jb2a.dagger.throw.01.white');
     const bloodFile = animationUtils.pickFile('jb2a.liquid.splash_side.red', 'jb2a.liquid.splash_side02.red');
     const gridSize = sourceToken.parent.grid.size;
-    async function meleeAttack(targetToken, randMelee, randTrail, impact, isMirrored, targetScale) {
+    async function meleeAttack(targetToken, randMelee, randTrail, impact, isMirrored) {
         const amplitude = Sequencer.Helpers.random_float_between(0.0, 0.2);
         const hitRay = new foundry.canvas.geometry.Ray(sourceToken, targetToken);
         const shakeDirection = {x: Math.sign(hitRay.dx), y: Math.sign(hitRay.dy)};
@@ -246,7 +246,6 @@ async function attack(sourceToken, targetTokens, {soundMelee, soundRanged, enabl
                     gridUnits: true,
                     ease: easeOption
                 })
-                .scale({x: targetScale.x, y: targetScale.y})
                 .duration(interval * 9)
                 .playIf(enableShake)
                 .zIndex(1)
@@ -258,7 +257,7 @@ async function attack(sourceToken, targetTokens, {soundMelee, soundRanged, enabl
             .play();
         /* eslint-enable indent */
     }
-    async function rangedAttack(targetToken, targetScale) {
+    async function rangedAttack(targetToken) {
         const amplitude = Sequencer.Helpers.random_float_between(0.0, 0.2);
         const hitRay = new foundry.canvas.geometry.Ray(sourceToken, targetToken);
         const shakeDirection = {x: Math.sign(hitRay.dx), y: Math.sign(hitRay.dy)};
@@ -318,7 +317,6 @@ async function attack(sourceToken, targetTokens, {soundMelee, soundRanged, enabl
                     gridUnits: true,
                     ease: easeOption
                 })
-                .scale({x: targetScale.x, y: targetScale.y})
                 .duration(interval * 9)
                 .playIf(enableShake)
                 .zIndex(1)
@@ -332,7 +330,6 @@ async function attack(sourceToken, targetTokens, {soundMelee, soundRanged, enabl
     }
     for (let targetToken of targetTokens) {
         if (!targetToken.object) continue;
-        const targetScale = {x: targetToken.texture.scaleX, y: targetToken.texture.scaleY};
         const rand = Math.floor(Math.random() * entriesLength);
         let randMelee = dbPath + '.' + rand;
         const randTrail = enableTrail ? 'jb2a.' + weaponGroup + '.trail.' + calculatedTrail + '.' + calculatedTrailColor + '.' + rand : 'jb2a.antilife_shell.blue_no_circle';
@@ -342,10 +339,10 @@ async function attack(sourceToken, targetTokens, {soundMelee, soundRanged, enabl
         const sourceBounds = sourceToken.object.bounds;
         const withinSwitchDistance = targetBounds.intersects(sourceBounds);
         if (withinSwitchDistance || !enableSwitchDistance) {
-            await meleeAttack(targetToken, randMelee, randTrail, impact, isMirrored, targetScale);
+            await meleeAttack(targetToken, randMelee, randTrail, impact, isMirrored);
             await Sequencer.Helpers.wait(attackDelay);
         } else {
-            await rangedAttack(targetToken, targetScale);
+            await rangedAttack(targetToken);
             await Sequencer.Helpers.wait(attackDelay);
         }
     }

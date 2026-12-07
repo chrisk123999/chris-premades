@@ -1,3 +1,4 @@
+import {anchoredFallLimit} from '../equipment/climbersKit.mjs';
 import {actorUtils, applications, automationUtils, dialogUtils, Logging, rollUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
 async function doFall({workflow}) {
     const rollDC = automationUtils.getConfigValue(workflow.item, 'rollDC');
@@ -20,7 +21,8 @@ async function doFall({workflow}) {
         ]]
     ], 'okCancel');
     if (!selection?.buttons) return;
-    let formula = dnd5e.rules.getFallDamageFormula(selection.distance, canvas.grid.units);
+    const limit = anchoredFallLimit(workflow.actor, workflow.token?.document);
+    let formula = dnd5e.rules.getFallDamageFormula(Math.min(selection.distance, limit ?? Infinity), canvas.grid.units);
     if (!formula) return;
     let otherTarget = false;
     let target;
@@ -67,7 +69,7 @@ async function ground(actor) {
 }
 export const fall =  {
     name: 'Fall',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

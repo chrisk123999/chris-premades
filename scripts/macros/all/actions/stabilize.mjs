@@ -27,8 +27,11 @@ async function use({document: item, macroClass: {identifier, source}, workflow})
         const [roll] = await workflow.actor.rollSkill({skill: 'med', target: 10}) ?? [];
         if (!roll || roll.total < 10) return;
     }
+    await stabilizeActor(actor, item, workflow.actor);
+}
+export async function stabilizeActor(actor, item, roller) {
     await documentUtils.update(actor, {'system.attributes.death.success': 0, 'system.attributes.death.failure': 0});
-    const {roll} = await rollUtils.rollDice('1d4', {document: workflow.actor, message: true, flavor: _loc('CHRISPREMADES.Macros.All.Stabilize.WakeUp'), mode: 'blind'});
+    const {roll} = await rollUtils.rollDice('1d4', {document: roller, message: true, flavor: _loc('CHRISPREMADES.Macros.All.Stabilize.WakeUp'), mode: 'blind'});
     const status = CONFIG.statusEffects.find(entry => entry.id === 'stable');
     await effectUtils.createEffects(actor, [{
         _id: status?._id,

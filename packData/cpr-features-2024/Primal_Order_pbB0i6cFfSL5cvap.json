@@ -1,0 +1,361 @@
+{
+  "name": "Primal Order",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Magician",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.scale.druid.cantrips-known.value",
+            "value": 1,
+            "type": "add",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "c6rF4E92YjyFFU6G",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.skills.arc.bonuses.check",
+            "value": "max(1, @abilities.wis.mod)",
+            "type": "add",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "dI159NmVG76NvvfD",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.skills.nat.bonuses.check",
+            "value": "max(1, @abilities.wis.mod)",
+            "type": "add",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "B34DMLKo8e9zyq4s",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ]
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": true,
+      "showIcon": 1,
+      "flags": {
+        "cat": {
+          "identifier": "magician"
+        }
+      },
+      "description": "",
+      "img": "icons/magic/nature/leaf-hand-green.webp",
+      "_id": "oS7Hc3cbD0RCfg2R",
+      "type": "base",
+      "origin": null,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!pbB0i6cFfSL5cvap.oS7Hc3cbD0RCfg2R"
+    },
+    {
+      "name": "Warden",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.weaponProf.value",
+            "value": "mar",
+            "type": "add",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "CEwlb4RHb6AxW6zU",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.armorProf.value",
+            "value": "med",
+            "type": "add",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "jg4ZH9trnL9hsRCN",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ]
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": true,
+      "showIcon": 1,
+      "flags": {
+        "cat": {
+          "identifier": "warden"
+        }
+      },
+      "description": "",
+      "img": "icons/equipment/shield/heater-wooden-brown-axe.webp",
+      "_id": "IAIofOI5MRZbiiqR",
+      "type": "base",
+      "origin": null,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!pbB0i6cFfSL5cvap.IAIofOI5MRZbiiqR"
+    }
+  ],
+  "system": {
+    "activities": {
+      "W2VMr4GEpYWeV9A6": {
+        "_id": "W2VMr4GEpYWeV9A6",
+        "type": "utility",
+        "name": "Choose Order",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "special": "",
+          "override": false,
+          "units": "inst",
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "special": "",
+          "override": false,
+          "units": "self"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "useConditionText": "",
+        "midiProperties": {
+          "identifier": "choose",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "flags": {},
+        "behaviors": [],
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true,
+        "identifier": "choose"
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "primal-order",
+    "source": {
+      "book": "PHB 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 1,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Druid",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "primal-order"
+          }
+        ],
+        "item": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "primal-order"
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/magic/nature/leaf-hand-green.webp",
+  "folder": "bbR7kJffMX4MkL49",
+  "_id": "pbB0i6cFfSL5cvap",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!pbB0i6cFfSL5cvap"
+}

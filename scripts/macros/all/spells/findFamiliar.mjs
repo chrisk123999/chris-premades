@@ -5,24 +5,36 @@ async function preventRecast({document: activity}) {
     Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(activity.item), 'A familiar is already summoned.');
     return true;
 }
+function creatureTypeConfig(defaultValue) {
+    return {
+        default: defaultValue,
+        type: 'select',
+        label: 'CHRISPREMADES.Macros.All.FindFamiliar.CreatureType.Label',
+        hint: 'CHRISPREMADES.Macros.All.FindFamiliar.CreatureType.Hint',
+        category: 'summons',
+        get options() { return [{value: '', label: 'CHRISPREMADES.Macros.All.FindFamiliar.Ask'}, ...constants.spiritTypeOptions]; }
+    };
+}
 async function summon({workflow}) {
     const identifier = documentUtils.getIdentifier(workflow.item);
-    const folder = automationUtils.getConfigValue(workflow.item, 'folder');
+    const linkedItem = workflow.item.system.linkedActivity?.item;
+    const getConfig = key => (linkedItem && automationUtils.getConfigValue(linkedItem, key)) ?? automationUtils.getConfigValue(workflow.item, key);
+    const folder = getConfig('folder');
     const actors = folder ? await folderUtils.getActorsInFolder(folder) : await compendiumUtils.getDocumentsBySlug('dnd5e.monsters', srdFamiliars);
     if (!actors.length) {
         Logging.addMacroWarning('chris-premades', identifier, 'CHRISPREMADES.Macros.All.FindFamiliar.NoActors', {notify: 'warn', format: {folder}});
         return;
     }
-    const sourceActor = await dialogUtils.selectDocumentDialog(workflow.item.name, 'CHRISPREMADES.Macros.All.FindFamiliar.Choose', actors, {sort: 'alphabetical'});
+    const sourceActor = actors.length === 1 ? actors[0] : await dialogUtils.selectDocumentDialog(workflow.item.name, 'CHRISPREMADES.Macros.All.FindFamiliar.Choose', actors, {sort: 'alphabetical'});
     if (!sourceActor) return;
-    const creatureType = automationUtils.getConfigValue(workflow.item, 'creatureType') || await dialogUtils.buttonDialog(workflow.item.name, 'CHRISPREMADES.Macros.All.FindFamiliar.Type', constants.spiritTypeOptions.map(option => [option.label, option.value, {image: option.image}]));
+    const creatureType = getConfig('creatureType') || await dialogUtils.buttonDialog(workflow.item.name, 'CHRISPREMADES.Macros.All.FindFamiliar.Type', constants.spiritTypeOptions.map(option => [option.label, option.value, {image: option.image}]));
     if (!creatureType) return;
-    const name = automationUtils.getConfigValue(workflow.item, 'name') || sourceActor.name;
+    const name = getConfig('name') || sourceActor.name;
     const updates = {system: {details: {type: {value: creatureType}}}};
     const summon = await summonUtils.createSummon(workflow.actor, sourceActor, {
         name,
         updates,
-        animation: automationUtils.getConfigValue(workflow.item, creatureType + 'Animation'),
+        animation: getConfig(creatureType + 'Animation'),
         disposition: workflow.token.document.disposition,
         sourceDocument: workflow.item,
         identifier,
@@ -44,7 +56,7 @@ async function pocket({workflow}) {
 }
 export const findFamiliar = {
     name: 'Find Familiar',
-    version: '2.1.10',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {
@@ -71,14 +83,7 @@ export const findFamiliar = {
             label: 'CHRISPREMADES.Macros.All.FindFamiliar.Folder',
             category: 'summons'
         },
-        creatureType: {
-            default: '',
-            type: 'select',
-            label: 'CHRISPREMADES.Macros.All.FindFamiliar.CreatureType.Label',
-            hint: 'CHRISPREMADES.Macros.All.FindFamiliar.CreatureType.Hint',
-            category: 'summons',
-            get options() { return [{value: '', label: 'CHRISPREMADES.Macros.All.FindFamiliar.Ask'}, ...constants.spiritTypeOptions]; }
-        },
+        creatureType: creatureTypeConfig(''),
         celestialAnimation: {
             default: {source: 'chris-premades', identifier: 'celestialSummon'},
             type: 'selectAnimation',
@@ -113,4 +118,24 @@ export const findFamiliarPocket = {
             priority: 50
         }
     ]
+};
+async function longRest({document: item}) {
+    const summons = item.actor.items.filter(spell => spell.system.linkedActivity?.item?.id === item.id).flatMap(spell => summonUtils.getSummonsBySource(spell));
+    await Promise.all(summons.map(summon => summonUtils.deleteSummon(summon)));
+}
+export const wildCompanion = {
+    name: 'Wild Companion',
+    version: findFamiliar.version,
+    rules: 'all',
+    rest: [
+        {
+            pass: 'actorLong',
+            macro: longRest,
+            priority: 50
+        }
+    ],
+    config: {
+        ...findFamiliar.config,
+        creatureType: creatureTypeConfig('fey')
+    }
 };

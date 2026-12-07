@@ -112,7 +112,7 @@ function knockDown(target) {
     /* eslint-enable indent */
 }
 function afterimage(token, point, previous, next, delay) {
-    const scale = token.texture.scaleX * 0.95;
+    const scale = 0.95;
     /* eslint-disable indent */
     return new Sequence()
         .wait(delay)
