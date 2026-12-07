@@ -1,9 +1,9 @@
-import {dialogUtils, documentUtils, effectUtils, rollUtils, tokenUtils} from '../../../../../proxy.mjs';
-async function swap({workflow}) {
+import {dialogUtils, documentUtils, effectUtils, Logging, rollUtils, tokenUtils} from '../../../../../proxy.mjs';
+async function swap({macroClass: {identifier, source}, workflow}) {
     const activity = workflow.activity;
     const token = workflow.token?.document;
     const target = workflow.targets.documents[0];
-    if (!token || !target || target === token) return;
+    if (!token || !target || target === token) return Logging.addMacroWarning(source, identifier, `Bait and Switch skipped with no valid target. (activity) ${activity.uuid}`);
     await tokenUtils.swapTokens(token, target);
     const amount = rollUtils.getRollsTotal(workflow.utilityRolls ?? []);
     if (!amount) return;
@@ -22,7 +22,7 @@ async function swap({workflow}) {
 }
 export const baitAndSwitch = {
     name: 'Maneuvers: Bait and Switch',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

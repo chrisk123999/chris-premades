@@ -1,4 +1,4 @@
-import {actorUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, queryUtils, summonUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, queryUtils, summonUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 const translations = 'CHRISPREMADES.Macros.Legacy.ManifestEcho.';
 function getEchoes(actor) {
     const item = actorUtils.getItemByIdentifier(actor, 'manifest-echo');
@@ -25,14 +25,15 @@ async function preCreate({document, updates}) {
     genericUtils.setProperty(updates, 'prototypeToken.height', ownerToken.height);
     if (!genericUtils.getProperty(updates, 'prototypeToken.texture.src')) genericUtils.setProperty(updates, 'prototypeToken.texture.src', ownerToken.texture.src);
 }
-async function swap({workflow}) {
+async function swap({macroClass: {identifier, source}, workflow}) {
     const echo = await pickEcho(workflow);
+    if (!echo) return Logging.addMacroWarning(source, identifier, `Manifest Echo skipped the swap with no echo on the scene. (activity) ${workflow.activity.uuid}`);
     if (echo && workflow.token) await tokenUtils.swapTokens(workflow.token.document, echo, {teleport: true});
 }
-export async function attackFromEcho({workflow}, meleeOnly = false) {
+export async function attackFromEcho({macroClass: {identifier, source}, workflow}, meleeOnly = false) {
     if (!workflow.targets.count) return;
     const echo = await pickEcho(workflow);
-    if (!echo) return;
+    if (!echo) return Logging.addMacroWarning(source, identifier, `${workflow.item.name} skipped the attack with no echo on the scene. (activity) ${workflow.activity.uuid}`);
     const weapons = workflow.actor.items.filter(item => item.hasAttack && (item.type !== 'weapon' || item.system.equipped) && (!meleeOnly || item.system.activities.some(activity => activity.type === 'attack' && activity.attack?.type?.value === 'melee')));
     if (!weapons.length) {
         genericUtils.notify(translations + 'NoWeapons', {type: 'info'});
@@ -60,10 +61,10 @@ async function unleash(args) {
 async function dismiss({workflow}) {
     await Promise.all(getEchoes(workflow.actor).map(echo => summonUtils.deleteSummon(echo)));
 }
-async function use({workflow}) {
+async function use({macroClass, workflow}) {
     switch (workflow.activity.identifier) {
-        case 'teleport': await swap({workflow}); break;
-        case 'attack': await attackFromEcho({workflow}); break;
+        case 'teleport': await swap({macroClass, workflow}); break;
+        case 'attack': await attackFromEcho({macroClass, workflow}); break;
         case 'dismiss': await dismiss({workflow}); break;
     }
 }
@@ -74,12 +75,12 @@ async function turnEnd({document, token}) {
         if (await dialogUtils.confirm(document.name, _loc(translations + 'Far', {actorName: token.name}), {userId: queryUtils.gmID()})) await summonUtils.deleteSummon(echo);
     }
 }
-async function destroyed({document, summon}) {
+async function destroyed({document, macroClass: {identifier, source}, summon}) {
     if (summon.actor?.system.attributes.hp.value > 0) return;
     const owner = document.actor;
     if (owner.system.attributes.hp.temp) return;
     const reclaim = actorUtils.getItemByIdentifier(owner, 'reclaim-potential');
-    if (!reclaim?.system.uses.value) return;
+    if (!reclaim?.system.uses.value) return Logging.addMacroWarning(source, identifier, `Reclaim Potential skipped with no uses remaining or no item. (item) ${document.uuid} (reclaim) ${reclaim?.uuid}`);
     if (!await dialogUtils.confirmUseItem(reclaim, {userId: queryUtils.firstOwner(owner, true)})) return;
     await workflowUtils.completeItemUse(reclaim);
 }
@@ -93,7 +94,7 @@ function freeSpace(echo, target) {
         }
     }
 }
-async function martyr({document: item, workflow}) {
+async function martyr({document: item, macroClass: {identifier, source}, workflow}) {
     if (!workflow.token || workflow.actor === item.actor || workflow.targets.count !== 1 || !workflowUtils.isAttackType(workflow, 'attack')) return;
     if (!item.system.uses.value || actorUtils.hasUsedReaction(item.actor) || item.actor.statuses.has('incapacitated')) return;
     const target = workflow.targets.documents[0];
@@ -103,7 +104,7 @@ async function martyr({document: item, workflow}) {
     const echo = echoes.find(token => token.parent === target.parent);
     if (!echo) return;
     const position = freeSpace(echo, target);
-    if (!position) return;
+    if (!position) return Logging.addMacroWarning(source, identifier, `Shadow Martyr skipped with no free space beside the target. (item) ${item.uuid}, (target) ${target.uuid}, (echo) ${echo.uuid}`);
     const userId = queryUtils.firstOwner(item.actor, true);
     if (!await dialogUtils.queuedConfirmDialog(item.name, _loc(translations + 'Martyr', {item: item.name, name: target.name}), {userId})) return;
     const activity = itemUtils.getActivityByIdentifier(item, 'use') ?? item.system.activities.contents[0];
@@ -123,7 +124,7 @@ async function avatar({workflow}) {
 }
 export const manifestEcho = {
     name: 'Manifest Echo',
-    version: '2.1.12',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}
@@ -138,7 +139,7 @@ export const manifestEcho = {
 };
 export const unleashIncarnation = {
     name: 'Unleash Incarnation',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: manifestEcho.rules,
     roll: [
         {pass: 'itemRollFinished', macro: unleash, priority: 50}
@@ -146,7 +147,7 @@ export const unleashIncarnation = {
 };
 export const shadowMartyr = {
     name: 'Shadow Martyr',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: manifestEcho.rules,
     roll: [
         {pass: 'sceneAttackRollConfig', macro: martyr, priority: 40, canOverlap: true}

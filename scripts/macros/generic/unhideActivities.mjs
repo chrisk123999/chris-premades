@@ -1,11 +1,11 @@
-import {automationUtils, effectUtils} from '../../proxy.mjs';
-async function created({document}) {
+import {automationUtils, effectUtils, Logging} from '../../proxy.mjs';
+async function created({document, macroClass: {identifier, source}}) {
     const activity = await effectUtils.getOriginActivity(document);
-    if (!activity) return;
+    if (!activity) return Logging.addMacroWarning(source, identifier, `Unhide Activities skipped: origin activity not found. (effect) ${document.uuid}`);
     const activityIds = automationUtils.getGenericConfigValue(document, 'chris-premades', 'unhideActivities', 'activityIds');
     const favorite = automationUtils.getGenericConfigValue(document, 'chris-premades', 'unhideActivities', 'favorite');
     const identifiers = activityIds.map(id => activity.item.system.activities.get(id)?.identifier).filter(Boolean);
-    if (!identifiers.length) return;
+    if (!identifiers.length) return Logging.addMacroWarning(source, identifier, `Unhide Activities skipped: none of the configured activities were found. (effect) ${document.uuid} (activityIds) ${activityIds.join(', ')}`);
     const all = [...(document.flags.cat?.unhideActivities ?? []), ...identifiers];
     document.updateSource({
         'flags.cat.unhideActivities': all,
@@ -18,7 +18,7 @@ async function created({document}) {
  */
 export const unhideActivities = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['activeeffect'],

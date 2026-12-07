@@ -1,4 +1,4 @@
-import {actorUtils, documentUtils, effectUtils, itemUtils, rollUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, documentUtils, effectUtils, itemUtils, Logging, rollUtils, workflowUtils} from '../../../proxy.mjs';
 async function undead({document: item, workflow}) {
     if (workflow.activity.identifier !== 'blackrazor' || workflow.hitTargets.count !== 1 || !itemUtils.getEquipmentState(item) || actorUtils.hasAntimagic(workflow.hitTargets.documents[0].actor)) return;
     if (actorUtils.typeOrRace(workflow.hitTargets.documents[0].actor) !== 'undead') return;
@@ -6,7 +6,7 @@ async function undead({document: item, workflow}) {
     const backlash = itemUtils.getActivityByIdentifier(item, 'blackrazor-backlash');
     if (backlash) await workflowUtils.syntheticActivityRoll(backlash, [workflow.token.document], {consumeResources: false});
 }
-async function devour({document: item, workflow}) {
+async function devour({document: item, macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'blackrazor' || workflow.hitTargets.count !== 1 || !itemUtils.getEquipmentState(item) || actorUtils.hasAntimagic(workflow.hitTargets.documents[0].actor)) return;
     const [entry] = workflow.damageList ?? [];
     const target = workflow.hitTargets.documents[0].actor;
@@ -14,7 +14,8 @@ async function devour({document: item, workflow}) {
     const maxHP = target.system.attributes.hp.max;
     await workflowUtils.applyDamage([workflow.token.document], maxHP, 'temphp');
     const sourceEffect = documentUtils.getEffectByIdentifier(item, 'blackrazorDevoured');
-    if (!sourceEffect || actorUtils.getEffectByIdentifier(workflow.actor, 'blackrazorDevoured')) return;
+    if (actorUtils.getEffectByIdentifier(workflow.actor, 'blackrazorDevoured')) return;
+    if (!sourceEffect) return Logging.addMacroWarning(source, identifier, `Blackrazor skipped Devour Soul with a missing effect on the item. (item) ${item.uuid} (effect identifier) blackrazorDevoured`);
     await effectUtils.createEffects(workflow.actor, [documentUtils.getEffectData(item, sourceEffect.id)]);
 }
 async function faded({document: effect, ditem}) {
@@ -22,7 +23,7 @@ async function faded({document: effect, ditem}) {
 }
 export const blackrazor = {
     name: 'Blackrazor',
-    version: '2.1.12',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

@@ -1,17 +1,23 @@
 import {cpr} from '../../../module.mjs';
-import {automationUtils, compendiumUtils, summonUtils, activityUtils, effectUtils, itemUtils, dialogUtils, genericUtils, actorUtils} from '../../../proxy.mjs';
-async function use({document, workflow, castData}) {
+import {automationUtils, compendiumUtils, summonUtils, activityUtils, effectUtils, itemUtils, dialogUtils, genericUtils, actorUtils, Logging} from '../../../proxy.mjs';
+async function use({document, workflow, castData, macroClass: {identifier, source}}) {
     const concentrationEffect = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);
     const exit = () => effectUtils.endConcentration(workflow.actor, workflow.item);
     const baseCount = workflow.activity.target.affects.count ?? 10;
     const scaling = castData.scaling ?? 0;
     const totalSummons = Math.floor(baseCount + (scaling * automationUtils.getConfigValue(workflow.item, 'extraPerLevel')));
     const sourceActor = await compendiumUtils.getDocumentByIdentifier('chris-premades.CPRSummons2014', 'animatedObject');
-    if (!sourceActor) return await exit();
+    if (!sourceActor) {
+        Logging.addMacroWarning(source, identifier, `Animate Objects exited early because the animatedObject actor is missing from the summons compendium. (activity) ${workflow.activity.uuid}`, {notify: 'warn'});
+        return await exit();
+    }
     const description = automationUtils.getConfigValue(workflow.item, 'slamDescription');
     const translate = 'CHRISPREMADES.Summons.Features.Slam';
     const attackData = await compendiumUtils.getDocumentByIdentifier(cpr.packs.misc.automationItems, 'animate-objects-slam', {object: true, description, translate});
-    if (!attackData) return await exit();
+    if (!attackData) {
+        Logging.addMacroWarning(source, identifier, `Animate Objects exited early because the slam item is missing from the automation items compendium. (activity) ${workflow.activity.uuid}`, {notify: 'warn'});
+        return await exit();
+    }
     const weights = {};
     const documents = [];
     const defaultName = _loc('CHRISPREMADES.Macros.Legacy.AnimateObjects.SummonName');
@@ -138,7 +144,7 @@ function getDataForSize(size) {
     }
 }
 export const animateObjects = {
-    version: '2.0.2',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

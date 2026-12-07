@@ -1,6 +1,6 @@
 import {actorUtils, dialogUtils, itemUtils, Logging, queryUtils, workflowUtils} from '../../../../proxy.mjs';
 async function offer(item, token, message) {
-    if (!item.system.uses.value || actorUtils.hasUsedReaction(item.actor)) return;
+    if (!item.system.uses.value || actorUtils.hasUsedReaction(item.actor)) return Logging.addMacroWarning('chris-premades', 'pack-hunter', `Pack Hunter skipped an ally's roll with no uses left or a spent reaction. (item) ${item.uuid}, (target) ${token.uuid}`);
     const activity = itemUtils.getActivityByIdentifier(item, 'pack-hunter');
     if (!activity) return Logging.addMacroWarning('chris-premades', 'pack-hunter', 'Pack Hunter activity is missing.', {notify: 'warn'});
     if (!await dialogUtils.confirm(item.name, _loc(message, {name: token.name}), {userId: queryUtils.firstOwner(item.actor, true)})) return;
@@ -22,7 +22,7 @@ async function save({document: item, actor, token, options}) {
 const nearby = {configDistance: 'distance', dispositions: ['ally'], disabled: ['incapacitated'], canOverlap: true};
 export const packHunter = {
     name: 'Pack Hunter',
-    version: '2.1.10',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

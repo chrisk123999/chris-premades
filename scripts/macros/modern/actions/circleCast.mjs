@@ -1,4 +1,4 @@
-import {actorUtils, animationUtils, crosshairUtils, dialogUtils, distanceUtils, documentUtils, effectUtils, genericUtils, regionUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, animationUtils, crosshairUtils, dialogUtils, distanceUtils, documentUtils, effectUtils, genericUtils, Logging, regionUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
 import {isValidCube} from '../../all/spells/fireStorm.mjs';
 const timedUnits = ['minute', 'hour', 'day', 'week', 'month', 'year'];
 const schools = {abj: 'abjuration', con: 'conjuration', div: 'divination', enc: 'enchantment', evo: 'evocation', ill: 'illusion', nec: 'necromancy', trs: 'transmutation'};
@@ -203,7 +203,7 @@ function getActivityData(spellActivity, circle, count) {
     }
     return data;
 }
-async function complete({workflow}) {
+async function complete({macroClass: {identifier, source}, workflow}) {
     const effect = getCircle(workflow.actor);
     if (!effect) {
         genericUtils.notify('CHRISPREMADES.Macros.Modern.CircleCast.NoCircle', {type: 'warn'});
@@ -215,7 +215,7 @@ async function complete({workflow}) {
         return;
     }
     const spellActivity = await fromUuid(circle.activityUuid);
-    if (!spellActivity) return;
+    if (!spellActivity) return Logging.addMacroWarning(source, identifier, `Circle Cast exited early because the chosen spell activity no longer exists. (effect) ${effect.uuid}, (activity) ${circle.activityUuid}`);
     const spell = spellActivity.item;
     const count = circle.participants.length;
     const circleSpell = circle.option === 'circle' ? circleSpells[spell.system.identifier] : undefined;
@@ -232,7 +232,7 @@ async function complete({workflow}) {
         return;
     }
     const slots = await dialogUtils.selectSpellSlots(workflow.actor, spell.name, 'CHRISPREMADES.Macros.Modern.CircleCast.SelectSlot', {maxAmount: 1, maxAmountMode: 'count', minLevel: spell.system.level});
-    if (!slots?.length) return;
+    if (!slots?.length) return Logging.addMacroWarning(source, identifier, `Circle Cast exited early because no spell slot was chosen or available. (effect) ${effect.uuid}, (spell) ${spell.uuid} (level) ${spell.system.level}`);
     const atLevel = workflow.actor.system.spells[slots[0].key].level;
     await documentUtils.setFlag(effect, 'chris-premades', 'circleCast.complete', true);
     const concentration = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);

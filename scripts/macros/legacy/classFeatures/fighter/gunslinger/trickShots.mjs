@@ -1,4 +1,4 @@
-import {crosshairUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {crosshairUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 function isFirearm(workflow) {
     return workflow.item?.system.type?.value === 'firearm' && workflowUtils.isAttackType(workflow, 'weaponAttack');
 }
@@ -13,12 +13,12 @@ function lineTargets(token, point, range) {
         return new PIXI.Rectangle(x + 1, y + 1, width - 2, height - 2).lineSegmentIntersects(origin, end, {inside: true});
     }).sort((a, b) => tokenUtils.getDistance(token, a) - tokenUtils.getDistance(token, b));
 }
-async function piercing({workflow}) {
-    if (!await piercingShots(workflow)) await workflowUtils.refundUse(workflow);
+async function piercing({macroClass, workflow}) {
+    if (!await piercingShots(workflow, macroClass)) await workflowUtils.refundUse(workflow);
 }
-async function piercingShots(workflow) {
+async function piercingShots(workflow, {identifier, source}) {
     const token = workflow.token?.document;
-    if (!token) return;
+    if (!token) return Logging.addMacroWarning(source, identifier, `Piercing Shot skipped a character with no placed token. (activity) ${workflow.activity.uuid}`);
     const weapons = workflow.actor.items.filter(item => item.system.type?.value === 'firearm' && item.system.equipped);
     if (!weapons.length) {
         genericUtils.notify('CHRISPREMADES.Macros.Legacy.TrickShots.NoFirearm', {type: 'info'});
@@ -30,9 +30,9 @@ async function piercingShots(workflow) {
     const point = await crosshairUtils.aimCrosshair({token, maxRange: range, crosshairsConfig: {icon: workflow.item.img, size: 5, anchorTopLeft: false}, checkOverlap: false});
     if (!point || point.cancelled) return;
     const [first, ...rest] = lineTargets(token, point, range);
-    if (!first) return;
+    if (!first) return Logging.addMacroWarning(source, identifier, `Piercing Shot skipped with no creatures in the line. (activity) ${workflow.activity.uuid}, (weapon) ${weapon.uuid} (range) ${range}`);
     const activity = weapon.system.activities.find(activity => activity.type === 'attack');
-    if (!activity) return;
+    if (!activity) return Logging.addMacroWarning(source, identifier, `Piercing Shot skipped a firearm without an attack activity. (activity) ${workflow.activity.uuid}, (weapon) ${weapon.uuid}`);
     const firstWorkflow = await workflowUtils.syntheticActivityRoll(activity, [first], {options: {workflowOptions: {cat: {firearmMisfireBonus: 1}}}});
     if (!firstWorkflow) return;
     if (!firstWorkflow.hitTargets.count || !rest.length) return true;
@@ -70,7 +70,7 @@ async function violentFinished({document: effect, workflow}) {
 }
 export const piercingShot = {
     name: 'Piercing Shot',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

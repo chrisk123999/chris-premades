@@ -1,7 +1,7 @@
-import {automationUtils, queryUtils, tokenUtils} from '../../proxy.mjs';
+import {automationUtils, Logging, queryUtils, tokenUtils} from '../../proxy.mjs';
 export async function moveWithin(token, fraction = 0.5) {
     const range = Math.floor((token.actor?.system.attributes.movement.walk ?? 0) * fraction);
-    if (!range) return;
+    if (!range) return Logging.addMacroWarning('chris-premades', 'moveTargets', `Move Targets skipped a target with no walking speed. (token) ${token.uuid}`);
     const destination = await tokenUtils.aimDestinationAs(queryUtils.firstOwner(token.actor, true), token, {range});
     if (!destination || destination.cancelled) return;
     await tokenUtils.displaceToken(token, {sourceToken: token, destination, range});
@@ -17,7 +17,7 @@ async function use({document: activity, workflow}) {
  */
 export const moveTargets = {
     rules: 'all',
-    version: '2.1.10',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['activity'],

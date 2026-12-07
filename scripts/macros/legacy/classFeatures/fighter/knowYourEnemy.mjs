@@ -1,4 +1,4 @@
-import {dialogUtils} from '../../../../proxy.mjs';
+import {dialogUtils, Logging} from '../../../../proxy.mjs';
 const traits = {
     str: actor => actor.system.abilities.str?.value,
     dex: actor => actor.system.abilities.dex?.value,
@@ -8,9 +8,9 @@ const traits = {
     levels: actor => actor.system.details.level ?? 0,
     fighter: actor => actor.classes?.fighter?.system.levels ?? 0
 };
-async function discern({workflow}) {
+async function discern({macroClass: {identifier, source}, workflow}) {
     const target = workflow.targets.first()?.actor;
-    if (!target) return;
+    if (!target) return Logging.addMacroWarning(source, identifier, `Know Your Enemy skipped with no target. (activity) ${workflow.activity.uuid}`);
     const fields = Object.keys(traits).map(key => ({label: _loc('CHRISPREMADES.Macros.Legacy.KnowYourEnemy.' + key.capitalize()), name: key, options: {isChecked: false}}));
     const selection = await dialogUtils.runDialog(game.user.id, workflow.item.name, 'CHRISPREMADES.Macros.Legacy.KnowYourEnemy.Select', [['checkbox', fields, {totalMax: 2, displayAsRows: true}]], 'okCancel');
     if (!selection?.buttons) return;
@@ -29,7 +29,7 @@ async function discern({workflow}) {
 }
 export const knowYourEnemy = {
     name: 'Know Your Enemy',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

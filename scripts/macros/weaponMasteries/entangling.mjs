@@ -1,7 +1,8 @@
-import {actorUtils, documentUtils, genericUtils, itemUtils, rollUtils, tokenUtils} from '../../proxy.mjs';
+import {actorUtils, documentUtils, genericUtils, itemUtils, Logging, rollUtils, tokenUtils} from '../../proxy.mjs';
 async function hit({workflow, hit}) {
     const target = hit[0];
-    if (!target || actorUtils.getSize(target.actor) >= CONFIG.DND5E.actorSizes.huge.numerical) return;
+    if (!target) return;
+    if (actorUtils.getSize(target.actor) >= CONFIG.DND5E.actorSizes.huge.numerical) return Logging.addMacroWarning('chris-premades', 'entangling', `Entangling skipped a target that is Huge or larger. (item) ${workflow.item.uuid} (target) ${target.uuid}`);
     if (!await actorUtils.confirmBonusAction(workflow.actor, itemUtils.getMasteryLabel('entangling'), _loc('CHRISPREMADES.WeaponMasteries.Entangling.Prompt', {target: target.name}))) return;
     const dc = 10 + workflow.actor.system.attributes.prof;
     const roll = await rollUtils.requestRoll(target.actor, 'save', 'dex', {rollDC: dc});

@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, combatUtils, constants, DamageBonus, dataUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, combatUtils, constants, DamageBonus, dataUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 import {applyDamageType} from '../../../../generic/selectDamageType.mjs';
 function isGhaalShaarat(item) {
     return !!item?.flags['chris-premades']?.ghaalShaarat;
@@ -26,7 +26,7 @@ async function wielding({workflow}) {
     workflow.aborted = true;
     return true;
 }
-async function transfer({document: item, workflow}) {
+async function transfer({document: item, macroClass: {identifier, source}, workflow}) {
     if (!isGhaalShaarat(workflow.item) || !workflow.token || !combatUtils.isOwnTurn(workflow.token.document)) return;
     const combatData = tokenUtils.getCombatData(workflow.token.document);
     const stamps = item.flags['chris-premades']?.perfectWeapon?.stamps ?? [];
@@ -38,7 +38,7 @@ async function transfer({document: item, workflow}) {
     const amount = await dialogUtils.buttonDialog(item.name, 'CHRISPREMADES.Macros.Modern.PerfectWeapon.Transfer', [...buttons, ['CHRISPREMADES.Config.None', false]], {displayAsRows: false, userId: queryUtils.firstOwner(workflow.actor, true)});
     if (!amount) return;
     const effectData = documentUtils.getEffectData(item, 'sQNULfaQtW9uocvK');
-    if (!effectData) return;
+    if (!effectData) return Logging.addMacroWarning(source, identifier, `Perfect Weapon exited early without locating its AC effect. (item) ${item.uuid} (effect) sQNULfaQtW9uocvK`);
     effectData.system.changes[0].value = String(amount);
     const acEffect = (await effectUtils.createEffects(workflow.actor, [effectData]))?.[0];
     if (!acEffect) return;
@@ -49,11 +49,11 @@ async function transfer({document: item, workflow}) {
     if (enchantment) await documentUtils.makeDependent(acEffect, [enchantment]);
     workflow.item.system.magicalBonus = String(total - amount);
 }
-async function elementalStrike({document: item, workflow}) {
+async function elementalStrike({document: item, macroClass: {identifier, source}, workflow}) {
     if (!workflow.hitTargets.count || !isGhaalShaarat(workflow.item) || !workflowUtils.isAttackType(workflow, 'attack')) return;
     const userId = queryUtils.firstOwner(workflow.actor, true);
     const elements = automationUtils.getConfigValue(item, 'damageTypes');
-    if (!elements.length) return;
+    if (!elements.length) return Logging.addMacroWarning(source, identifier, `Elemental Strike skipped, no damage types are configured. (item) ${item.uuid}`, {notify: 'warn'});
     const buttons = elements.map(element => [CONFIG.DND5E.damageTypes[element].label, element]);
     const type = elements.length > 1 ? await dialogUtils.buttonDialog(item.name, 'CHRISPREMADES.Macros.Modern.PerfectWeapon.Element', buttons, {userId}) ?? elements[0] : elements[0];
     const base = workflow.damageRolls?.[0];
@@ -97,7 +97,7 @@ export const runesOfWar = {
 };
 export const perfectWeapon = {
     name: 'Perfect Weapon',
-    version: ghaalShaarat.version,
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

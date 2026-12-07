@@ -1,7 +1,8 @@
-import {actorUtils, dialogUtils, effectUtils, itemUtils, queryUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, dialogUtils, effectUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
 async function heal(item, token, firstCast, atLevel) {
     const activity = itemUtils.getActivityByIdentifier(item, 'aura-of-vitality-heal');
-    if (!activity || !token) return;
+    if (!token) return;
+    if (!activity) return Logging.addMacroWarning('chris-premades', 'aura-of-vitality', `Aura of Vitality skipped healing because the aura-of-vitality-heal activity is missing. (item) ${item.uuid}`);
     const nearby = tokenUtils.findNearby(token, 30, {disposition: 'ally', includeToken: true});
     const selection = await dialogUtils.selectTargetDialog(item.name, 'CHRISPREMADES.Macros.Modern.AuraOfVitality.Select', nearby, {skipDeadAndUnconscious: false, userId: queryUtils.firstOwner(item.actor, true)});
     if (!selection?.result) return;
@@ -20,7 +21,7 @@ async function turnStart({document: effect, token}) {
 }
 export const auraOfVitality = {
     name: 'Aura of Vitality',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {pass: 'itemRollFinished', macro: cast, priority: 50}

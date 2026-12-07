@@ -94,13 +94,18 @@ async function use({document, workflow}) {
  */
 export const reduceMaxHP = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['activity'],
     roll: [
         {
             pass: 'activityRollFinished',
+            macro: use,
+            priority: 25
+        },
+        {
+            pass: 'castEnchantmentRollFinished',
             macro: use,
             priority: 25
         }

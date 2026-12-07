@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, Logging, tokenUtils, workflowUtils} from '../../proxy.mjs';
 function charged(activity, workflow, config) {
     const token = workflow.token?.document;
     const movementId = token?.movementHistory.at(-1)?.movementId;
@@ -17,7 +17,7 @@ async function damage({document: activity, workflow}) {
     if (config.sizeLimitsBonus && !workflow.hitTargets.documents.some(token => inSize(token, config))) return;
     await workflowUtils.bonusDamage(workflow, config.bonus, {source: activity.item.name});
 }
-async function late({document: activity, workflow}) {
+async function late({document: activity, macroClass: {identifier, source}, workflow}) {
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'movementBonusActivity', configKeys);
     const movementId = workflow.hitTargets.count || config.consumeOnMiss ? charged(activity, workflow, config) : undefined;
     if (!movementId) return;
@@ -27,6 +27,7 @@ async function late({document: activity, workflow}) {
     for (const id of config.triggerActivities) {
         const triggered = activity.item.system.activities.get(id);
         if (triggered) await workflowUtils.syntheticActivityRoll(triggered, targets);
+        else Logging.addMacroWarning(source, identifier, `Movement Bonus Activity skipped a trigger activity that was not found. (activity) ${activity.uuid} (activityId) ${id}`);
     }
     const followUp = config.followUpItem ? actorUtils.getItemByIdentifier(activity.actor, config.followUpItem) : undefined;
     const prone = followUp ? targets.find(token => token.actor?.statuses.has('prone')) : undefined;
@@ -39,7 +40,7 @@ async function late({document: activity, workflow}) {
  */
 export const movementBonusActivity = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'damage',
     generic: true,
     documents: ['activity'],

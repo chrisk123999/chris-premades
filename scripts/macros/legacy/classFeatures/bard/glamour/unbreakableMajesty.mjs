@@ -5,12 +5,12 @@ async function retarget({document: effect, macroClass: {identifier, source}, sou
     if (!origin) return Logging.addMacroWarning(source, identifier, `Unbreakable Majesty exited early without locating the origin item. (effect) ${effect.uuid}`);
     const save = itemUtils.getActivityByIdentifier(origin.item, 'majesty-save');
     if (!save) return Logging.addMacroWarning(source, identifier, `Unbreakable Majesty exited early without locating its save activity (item) ${origin.item.uuid}`);
-    if (!save.uses.value) return;
+    if (!save.uses.value) return Logging.addMacroWarning(source, identifier, `Unbreakable Majesty skipped without save activity uses. (activity) ${save.uuid}, (attacker) ${workflow.token.document.uuid}`);
     const result = await workflowUtils.syntheticActivityRoll(save, [workflow.token.document]);
     if (!result.failedSaves.count) return;
     await workflowUtils.removeTargets(workflow, [sourceToken]);
     const near = tokenUtils.findNearby(workflow.token.document, workflowUtils.getRange(workflow), {disposition: 'enemy'}).filter(t => t.id !== sourceToken.id);
-    if (!near.length) return;
+    if (!near.length) return Logging.addMacroWarning(source, identifier, `Unbreakable Majesty skipped with no other target in range for the attacker. (effect) ${effect.uuid}, (attacker) ${workflow.token.document.uuid}`);
     const newTarget = await dialogUtils.selectTargetDialog(effect.name, 'CHRISPREMADES.Macros.Legacy.UnbreakableMajesty', near, {skipDeadAndUnconscious: false});
     if (!newTarget?.result) return;
     workflow.targets.add(newTarget.result);
@@ -18,7 +18,7 @@ async function retarget({document: effect, macroClass: {identifier, source}, sou
 }
 export const unbreakableMajesty = {
     name: 'Unbreakable Majesty',
-    version: '2.1.7',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

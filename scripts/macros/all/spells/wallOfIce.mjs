@@ -1,9 +1,9 @@
-import {distanceUtils, documentUtils, itemUtils, regionUtils} from '../../../proxy.mjs';
+import {distanceUtils, documentUtils, itemUtils, Logging, regionUtils} from '../../../proxy.mjs';
 import {wallMacro, wallPanel, wallSummary} from '../../generic/wallSpell.mjs';
-async function broken({document: region, options}) {
+async function broken({document: region, macroClass: {identifier, source}, options}) {
     const item = regionUtils.getActivity(region)?.item;
     const frigid = item && itemUtils.getActivityByIdentifier(item, 'wall-of-ice-frigid');
-    if (!frigid) return;
+    if (!frigid) return Logging.addMacroWarning(source, identifier, `Wall of Ice skipped frigid air with a missing activity. (region) ${region.uuid} (activity identifier) wall-of-ice-frigid`);
     const scene = region.parent;
     const flat = options?.flat;
     let shapes;
@@ -21,6 +21,7 @@ async function broken({document: region, options}) {
 }
 export const wallOfIce = wallMacro({
     name: 'Wall of Ice',
+    version: '2.1.13',
     region: [
         {pass: 'panelBroken', macro: broken, priority: 50}
     ]

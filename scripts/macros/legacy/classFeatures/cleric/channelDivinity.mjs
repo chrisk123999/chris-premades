@@ -1,9 +1,9 @@
-import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, itemUtils, workflowUtils} from '../../../../proxy.mjs';
-async function collectChannelDivinities({workflow}) {
+import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, itemUtils, Logging, workflowUtils} from '../../../../proxy.mjs';
+async function collectChannelDivinities({macroClass: {identifier, source}, workflow}) {
     const activity = workflow.activity;
     const activities = await automationUtils.calledEvent('channelDivinityCleric', workflow.actor, {canOverlap: true, multiResult: true, data: {workflow}});
     const choices = activities.flat().filter(a => a instanceof dnd5e.dataModels.activity.BaseActivityData);
-    if (!choices?.length) return;
+    if (!choices?.length) return Logging.addMacroWarning(source, identifier, `Channel Divinity exited early without finding any channel divinity options. (activity) ${activity.uuid}`);
     const options = {addNoneDocument: true, checkbox: true, max: 1};
     const choice = await dialogUtils.selectDocumentDialog(activity.item.name, 'CHRISPREMADES.Macros.All.ChannelDivinity', choices, options);
     if (!choice) {
@@ -24,10 +24,10 @@ async function preTurnUndead({workflow}) {
     );
     if (targets.length !== workflow.targets.count) await workflowUtils.updateTargets(workflow, targets);
 }
-async function postTurnUndead({workflow}) {
+async function postTurnUndead({macroClass: {identifier, source}, workflow}) {
     if (!workflow.failedSaves.count) return;
     const turnedEffect = (await workflow.activity.effects[0]?.getEffect()) ?? workflow.item.effects.contents[0];
-    if (!turnedEffect) return;
+    if (!turnedEffect) return Logging.addMacroWarning(source, identifier, `Turn Undead exited early without locating its active effect. (activity) ${workflow.activity.uuid}`);
     const destroyUndead = actorUtils.getItemByIdentifier(workflow.actor, 'destroy-undead');
     if (destroyUndead) await workflowUtils.syntheticItemRoll(destroyUndead, workflow.failedSaves.documents);
     const turnData = documentUtils.getEffectData(workflow.activity, turnedEffect.id);
@@ -38,7 +38,7 @@ async function postTurnUndead({workflow}) {
 }
 export const channelDivinity = {
     name: 'Channel Divinity',
-    version: '2.0.3',
+    version: '2.1.13',
     rules: '2014',
     notes: 'Use the "actorChannelDivinityCleric" called event (async) to add to the array of activities used as choices.\n\tData available: workflow.',
     roll: [

@@ -44,22 +44,32 @@ async function deferredUse({document, workflow}) {
         else await workflowUtils.completeItemUse(document, token ? [token] : []);
     }
 }
+function isLethal(ditem) {
+    return ditem.isHit && ditem.oldHP > 0 && ditem.oldHP + (ditem.oldTempHP ?? 0) - ditem.totalDamage <= 0;
+}
 function reactionSpent(document) {
     const activity = document.system.activities.get(automationUtils.getGenericConfigValue(document, 'chris-premades', 'preventDeath', 'useActivity'));
     return activity?.activation.type === 'reaction' && actorUtils.hasUsedReaction(document.actor);
 }
-async function selfDamage({document, ditem, targetToken, workflow}) {
-    if (automationUtils.getGenericConfigValue(document, 'chris-premades', 'preventDeath', 'othersOnly') || reactionSpent(document)) return;
+async function selfDamage({document, ditem, macroClass: {identifier, source}, targetToken, workflow}) {
+    if (automationUtils.getGenericConfigValue(document, 'chris-premades', 'preventDeath', 'othersOnly')) return;
+    if (reactionSpent(document)) {
+        if (isLethal(ditem)) Logging.addMacroWarning(source, identifier, `Prevent Death skipped: reaction already used. (item) ${document.uuid} (target) ${targetToken.uuid}`);
+        return;
+    }
     await damage({document, ditem, targetToken, workflow});
 }
-async function nearbyDamage({document, ditem, targetToken, workflow}) {
+async function nearbyDamage({document, ditem, macroClass: {identifier, source}, targetToken, workflow}) {
     if (!targetToken?.actor || targetToken.actor === document.actor) return;
     const config = automationUtils.getGenericConfigValues(document, 'chris-premades', 'preventDeath', ['range', 'alliesOnly']);
     if (!Number(config.range)) return;
     const ownerToken = actorUtils.getFirstToken(document.actor);
     if (!ownerToken || ownerToken.parent !== targetToken.parent || !tokenUtils.isWithinDistance(ownerToken, targetToken, Number(config.range))) return;
     if (config.alliesOnly && tokenUtils.isEnemy(ownerToken, targetToken)) return;
-    if (reactionSpent(document)) return;
+    if (reactionSpent(document)) {
+        if (isLethal(ditem)) Logging.addMacroWarning(source, identifier, `Prevent Death skipped an ally: reaction already used. (item) ${document.uuid} (target) ${targetToken.uuid}`);
+        return;
+    }
     await damage({document, ditem, targetToken, workflow});
 }
 /**
@@ -70,7 +80,7 @@ async function nearbyDamage({document, ditem, targetToken, workflow}) {
  */
 export const preventDeath = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['item'],

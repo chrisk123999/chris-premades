@@ -7,7 +7,7 @@ async function shockingGrasp({document: activity, macroClass: {identifier, sourc
 }
 async function trueStrike({document: activity, macroClass: {identifier, source}, workflow}) {
     if (!workflow.hitTargets.count) return;
-    if (!activity.item.system.uses.value) return;
+    if (!activity.item.system.uses.value) return Logging.addMacroWarning(source, identifier, `"Cantrips" True Strike skipped without item uses. (activity) ${activity.uuid}`);
     if (!workflowUtils.isAttackType(workflow, 'attack')) return;
     if (!combatUtils.isOwnTurn(workflow.token.document)) return;
     const config = automationUtils.getConfigValues(activity.item, Object.keys(cantrips.config));
@@ -50,7 +50,7 @@ export const cantrips = {
     }
 };
 export const cantripsTrueStrike = {
-    version: cantrips.version,
+    version: '2.1.13',
     rules: cantrips.rules,
     roll: [
         {

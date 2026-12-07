@@ -1,4 +1,4 @@
-import {actorUtils, dialogUtils, documentUtils, genericUtils, queryUtils, workflowUtils} from '../../../../proxy.mjs';
+import {actorUtils, dialogUtils, documentUtils, genericUtils, Logging, queryUtils, workflowUtils} from '../../../../proxy.mjs';
 async function heal({ditem, workflow, targetToken}) {
     if (ditem.oldHP != 0 || ditem.newHP <= ditem.oldHP || workflow.token.document.id === targetToken.id) return;
     workflowUtils.negateDamageItemDamage(ditem);
@@ -17,12 +17,12 @@ async function turnStart({document, token, actor}) {
     await documentUtils.update(actor, {'system.attributes.hp.value': Math.floor(actor.system.attributes.hp.max / 2)});
     await workflowUtils.completeActivityUse(document, [token]);
 }
-async function damage({document, ditem, targetToken}) {
-    if (!document.item.system.uses.value) return;
+async function damage({document, ditem, macroClass: {identifier, source}, targetToken}) {
     const actor = document.actor;
     const maxHP = actor.system.attributes.hp.max;
     const hpDamage = ditem.oldHP + ditem.oldTempHP - ditem.totalDamage;
     if (!ditem.isHit || ditem.newHP !== 0 || hpDamage > -maxHP) return;
+    if (!document.item.system.uses.value) return Logging.addMacroWarning(source, identifier, `Hand of Death skipped preventing death with no uses left. (activity) ${document.uuid}, (target) ${targetToken.uuid}`);
     const selection = await dialogUtils.confirmUseItem(document, {userId: queryUtils.firstOwner(document.actor, true)});
     if (!selection) return;
     const targetHP = Math.floor(maxHP / 2);
@@ -88,7 +88,7 @@ export const handOfDeathDeathKnell = {
 };
 export const handOfDeathClingToLife = {
     name: 'Hand of Death: Cling to Life',
-    version: handOfDeath.version,
+    version: '2.1.13',
     rules: handOfDeath.rules,
     combat: [
         {

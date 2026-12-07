@@ -1,8 +1,8 @@
 import {actorUtils, automationUtils, documentUtils, effectUtils, Logging, tokenUtils, workflowUtils} from '../../proxy.mjs';
-async function turnEnd({document: effect, token}) {
+async function turnEnd({document: effect, macroClass: {identifier, source}, token}) {
     const config = automationUtils.getGenericConfigValues(effect, 'chris-premades', 'saveToEndWhenFar', configKeys);
     const originActivity = effectUtils.getOriginActivitySync(effect);
-    if (!originActivity) return;
+    if (!originActivity) return Logging.addMacroWarning(source, identifier, `Save To End When Far skipped: origin activity not found. (effect) ${effect.uuid}`);
     const originToken = actorUtils.getFirstToken(originActivity.actor);
     if (!originToken || tokenUtils.isWithinDistance(originToken, token, Number(config.distance))) return;
     const activity = originActivity.item.system.activities.get(config.rollActivity);
@@ -17,7 +17,7 @@ async function turnEnd({document: effect, token}) {
  */
 export const saveToEndWhenFar = {
     rules: 'all',
-    version: '2.0.4',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['activeeffect'],

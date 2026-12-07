@@ -1,4 +1,4 @@
-import {activityUtils, automationUtils, documentUtils, effectUtils, summonUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+import {activityUtils, automationUtils, documentUtils, effectUtils, Logging, summonUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
 async function created({document, summon}) {
     const activity = document.system.activities.find(activity => activity.type === 'summon');
     const effectData = documentUtils.getBaseEffectData(activity, {
@@ -23,7 +23,7 @@ async function created({document, summon}) {
     const [effect] = await effectUtils.createEffects(summon.owner, [effectData]);
     if (effect) await documentUtils.makeDependent(summon.actor, [effect]);
 }
-async function lifeBond({document: effect, workflow, ditem, targetToken}) {
+async function lifeBond({document: effect, workflow, ditem, macroClass: {identifier, source}, targetToken}) {
     if (workflow.item?.type !== 'spell' || !(workflowUtils.getCastLevel(workflow) > 0)) return;
     const healed = ditem.newHP - ditem.oldHP;
     if (!(healed > 0) || !targetToken.object) return;
@@ -31,7 +31,7 @@ async function lifeBond({document: effect, workflow, ditem, targetToken}) {
     if (!item) return;
     const range = automationUtils.getConfigValue(item, 'lifeBondRange');
     const steedTokens = summonUtils.getSummonsBySource(item).map(steed => steed.token).filter(token => token?.parent === targetToken.parent && tokenUtils.isWithinDistance(targetToken, token, range));
-    if (!steedTokens.length) return;
+    if (!steedTokens.length) return Logging.addMacroWarning(source, identifier, `Find Steed skipped Life Bond with no steed in range. (effect) ${effect.uuid}, (target) ${targetToken.uuid} (range) ${range}`);
     await workflowUtils.applyDamage(steedTokens, healed, 'healing');
 }
 async function feyStep({document, workflow}) {
@@ -54,7 +54,7 @@ export const findSteed = {
 };
 export const findSteedLifeBond = {
     name: 'Find Steed: Life Bond',
-    version: findSteed.version,
+    version: '2.1.13',
     rules: findSteed.rules,
     roll: [
         {pass: 'targetDamageComplete', macro: lifeBond, priority: 250}

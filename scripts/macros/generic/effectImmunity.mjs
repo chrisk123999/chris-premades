@@ -12,7 +12,10 @@ async function grantImmunity(actor, activity) {
     await effectUtils.createEffects(actor, [effectData]);
 }
 async function early({document: activity, workflow}) {
-    const affected = workflow.targets.documents.filter(token => token.actor && isAffected(token.actor, activity.item));
+    const {effect: effectId, skipAffected} = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'effectImmunity', ['effect', 'skipAffected']);
+    const immunityUuid = skipAffected ? undefined : activity.item.effects.get(effectId)?.uuid;
+    const isSkipped = skipAffected ? actor => isAffected(actor, activity.item) : actor => actorUtils.getEffects(actor).some(effect => effect.origin === immunityUuid);
+    const affected = workflow.targets.documents.filter(token => token.actor && isSkipped(token.actor));
     if (affected.length) await workflowUtils.removeTargets(workflow, affected);
 }
 async function late({document: activity, workflow}) {
@@ -26,12 +29,12 @@ async function ended({document: effect}) {
     await grantImmunity(effect.parent, activity);
 }
 /**
- * Skips targets that already have an effect from this item. Targets that succeed on the save gain the chosen immunity
- * effect.
+ * Skips targets that already have an effect from this item, or only the immunity effect with Skip Affected off. Targets
+ * that succeed on the save gain the chosen immunity effect.
  */
 export const effectImmunity = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'conditions',
     generic: true,
     documents: ['activity'],
@@ -54,6 +57,13 @@ export const effectImmunity = {
             category: 'behavior',
             label: 'CAT.Config.Effect',
             hint: 'CHRISPREMADES.Macros.Generic.EffectImmunity.Effect.Hint'
+        },
+        skipAffected: {
+            default: true,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.EffectImmunity.SkipAffected.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.EffectImmunity.SkipAffected.Hint'
         }
     }
 };

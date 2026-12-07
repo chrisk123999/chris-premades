@@ -1,6 +1,6 @@
-import {automationUtils, compendiumUtils, itemUtils} from '../../../../../proxy.mjs';
+import {automationUtils, compendiumUtils, itemUtils, Logging} from '../../../../../proxy.mjs';
 import {abilityConfig, prepareAbility} from './starryForm.mjs';
-async function created({document: item}) {
+async function created({document: item, macroClass: {identifier: macroIdentifier, source}}) {
     const actor = item.actor;
     if (!actor) return;
     const identifiers = String(automationUtils.getConfigValue(item, 'spells') ?? starMap.config.spells.default).split(',').map(identifier => identifier.trim()).filter(Boolean);
@@ -8,7 +8,10 @@ async function created({document: item}) {
     const spells = [];
     for (const identifier of missing) {
         const spellData = await compendiumUtils.getSpell(identifier, {object: true, rules: item.system.source?.rules});
-        if (!spellData) continue;
+        if (!spellData) {
+            Logging.addMacroWarning(source, macroIdentifier, `Star Map skipped a spell not found in compendiums. (item) ${item.uuid} (spell identifier) ${identifier}`, {notify: 'warn'});
+            continue;
+        }
         spellData.system.method = 'spell';
         spellData.system.prepared = 2;
         spellData.system.sourceItem = 'class:' + (automationUtils.getConfigValue(item, 'classIdentifier') ?? starMap.config.classIdentifier.default);
@@ -19,7 +22,7 @@ async function created({document: item}) {
 }
 export const starMap = {
     name: 'Star Map',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: 'all',
     item: [
         {

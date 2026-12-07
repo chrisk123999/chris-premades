@@ -1,15 +1,16 @@
-import {actorUtils, documentUtils, effectUtils, genericUtils, itemUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, workflowUtils} from '../../../../../proxy.mjs';
 function isFirearm(workflow) {
     return workflow.item?.system.type?.value === 'firearm' && workflowUtils.isAttackType(workflow, 'weaponAttack');
 }
-async function regain({document: item, workflow}) {
+async function regain({document: item, macroClass: {identifier, source}, workflow}) {
     if (!isFirearm(workflow) || !workflow.attackRoll || item.system.uses.spent < 1) return;
     const natural = workflow.d20AttackRoll ?? 0;
     const vicious = natural >= 19 && actorUtils.getItemByIdentifier(workflow.actor, 'vicious-intent');
     const dropped = workflow.damageList?.some(entry => entry.oldHP > 0 && !entry.newHP);
     if (natural !== 20 && !dropped && !vicious) return;
     const activity = itemUtils.getActivityByIdentifier(item, 'regain');
-    if (activity) await workflowUtils.completeActivityUse(activity, []);
+    if (!activity) return Logging.addMacroWarning(source, identifier, `Adept Marksman could not regain grit without its regain activity. (item) ${item.uuid} (activity identifier) regain`);
+    await workflowUtils.completeActivityUse(activity, []);
 }
 function criticalRange({workflow}) {
     if (isFirearm(workflow)) workflowUtils.expandAttackCriticalRange(workflow);
@@ -38,7 +39,7 @@ async function bleed({document: effect, token}) {
 }
 export const adeptMarksman = {
     name: 'Adept Marksman',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

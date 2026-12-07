@@ -16,9 +16,9 @@ export async function addItemRecovery(feature, targetIdentifier, recovery) {
     });
     await itemUtils.enchantItem(target, effectData);
 }
-async function added({document}) {
+async function added({document, macroClass}) {
     const {identifier, period, formula} = automationUtils.getGenericConfigValues(document, 'chris-premades', 'itemRecovery', ['identifier', 'period', 'formula']);
-    if (!identifier) return;
+    if (!identifier) return Logging.addMacroWarning(macroClass.source, macroClass.identifier, `Item Recovery skipped: no target item identifier configured. (item) ${document.uuid}`);
     await addItemRecovery(document, identifier, formula ? {period, type: 'formula', formula} : {period, type: 'recoverAll'});
 }
 /**
@@ -26,7 +26,7 @@ async function added({document}) {
  * the recovery changes.
  */
 export const itemRecovery = {
-    version: '2.1.0',
+    version: '2.1.13',
     rules: 'all',
     category: 'uses',
     generic: true,

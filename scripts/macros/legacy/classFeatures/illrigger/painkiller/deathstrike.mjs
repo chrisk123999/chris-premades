@@ -1,11 +1,13 @@
-import {actorUtils, automationUtils, dialogUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, dialogUtils, Logging, workflowUtils} from '../../../../../proxy.mjs';
 import {burnSeals, getSeals} from '../balefulInterdict.mjs';
-async function hit({document: item, workflow}) {
+async function hit({document: item, macroClass: {identifier, source}, workflow}) {
     const target = workflow.hitTargets.documents[0];
-    if (!target || workflow.isCritical || !item.system.uses.value || actorUtils.hasUsedReaction(item.actor)) return;
+    if (!target || workflow.isCritical) return;
     if (!workflowUtils.isAttackType(workflow, 'meleeWeaponAttack')) return;
+    if (!item.system.uses.value || actorUtils.hasUsedReaction(item.actor)) return Logging.addMacroWarning(source, identifier, `Deathstrike skipped with no uses or a spent reaction. (item) ${item.uuid}, (target) ${target.uuid}`);
     const interdict = actorUtils.getItemByIdentifier(item.actor, 'baleful-interdict');
-    if (!interdict || !getSeals(target.actor, interdict).length) return;
+    if (!interdict) return Logging.addMacroWarning(source, identifier, `Deathstrike skipped without a Baleful Interdict item. (item) ${item.uuid}`);
+    if (!getSeals(target.actor, interdict).length) return;
     if (!await dialogUtils.confirmUseItem(item)) return;
     await workflowUtils.completeItemUse(item, [target]);
     workflow.isCritical = true;
@@ -13,7 +15,7 @@ async function hit({document: item, workflow}) {
 }
 export const deathstrike = {
     name: 'Deathstrike',
-    version: '2.1.10',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

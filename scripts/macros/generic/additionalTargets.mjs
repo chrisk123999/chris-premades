@@ -43,7 +43,7 @@ async function extraTarget({document: item, macroClass: {identifier, source}, wo
     } else {
         tokenUtils.findNearby(workflow.token.document, config.range, options).forEach(t => nearby.add(t));
     }
-    if (!nearby.size) return;
+    if (!nearby.size) return Logging.addMacroWarning(source, identifier, `Additional Targets skipped: no creatures within range. (activity) ${workflow.activity.uuid} (range) ${config.range} (from) ${config.rangeFrom}`);
     const selection = (await dialogUtils.selectTargetDialog(
         'CHRISPREMADES.Macros.Generic.AdditionalTargets.AdditionalTargets',
         _loc('CAT.Dialog.UseOn', {document: item.name, target: workflow.item.name}),
@@ -72,7 +72,7 @@ async function extraTarget({document: item, macroClass: {identifier, source}, wo
  */
 export const additionalTargets = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.13',
     category: 'targeting',
     generic: true,
     documents: ['item'],

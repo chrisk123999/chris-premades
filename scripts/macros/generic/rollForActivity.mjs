@@ -2,7 +2,7 @@ import {automationUtils, documentUtils, Logging, workflowUtils} from '../../prox
 function hasUses(activity) {
     return !activity.uses?.max || activity.uses.value > 0;
 }
-async function use({document: activity, workflow}) {
+async function use({document: activity, macroClass: {identifier, source}, workflow}) {
     const total = workflow.utilityRolls?.[0]?.total;
     if (total === undefined) return;
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'rollForActivity', configKeys);
@@ -19,6 +19,7 @@ async function use({document: activity, workflow}) {
         const roll = workflow.utilityRolls[0];
         const numbered = candidates.filter(other => [...other.name.matchAll(/\d+/g)].some(match => Number(match[0]) >= roll.dice.reduce((sum, die) => sum + die.number, 0) && Number(match[0]) <= roll.dice.reduce((sum, die) => sum + die.number * die.faces, 0)));
         if (config.reroll && numbered.some(hasUses)) await workflowUtils.syntheticActivityRoll(activity, targets);
+        else Logging.addMacroWarning(source, identifier, `Roll For Activity skipped: every rolled outcome is out of uses. (activity) ${activity.uuid} (total) ${total}`);
         return;
     }
     for (const outcome of usable) await workflowUtils.syntheticActivityRoll(outcome, targets, {consumeResources: true});
@@ -29,7 +30,7 @@ async function use({document: activity, workflow}) {
  */
 export const rollForActivity = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['activity'],

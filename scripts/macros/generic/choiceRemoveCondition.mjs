@@ -55,16 +55,17 @@ async function chooseConditions(workflow, actor, conditions, {affects, count, ta
     }
     await removeEffects(actor, selected);
 }
-async function reactionRemove(item, actor, reactionConditions) {
-    if (!reactionConditions?.length || actorUtils.hasUsedReaction(actor)) return;
+async function reactionRemove(item, actor, reactionConditions, source, identifier) {
+    if (!reactionConditions?.length) return;
     const effects = actorUtils.getStatusSources(actor, reactionConditions);
     if (!effects?.length) return;
+    if (actorUtils.hasUsedReaction(actor)) return Logging.addMacroWarning(source, identifier, `Choice Remove Condition skipped the reaction removal: reaction already used. (item) ${item.uuid} (actor) ${actor.uuid}`);
     const content = _loc('CHRISPREMADES.Macros.Generic.ChoiceRemoveCondition.ReactionPrompt', {conditions: effects.map(effect => effect.name).join(', ')});
     if (!await dialogUtils.confirm(item.name, content, {userId: queryUtils.firstOwner(actor, true)})) return;
     await actorUtils.setReactionUsed(actor);
     await removeEffects(actor, effects);
 }
-async function remove({workflow, macroClass: {identifier}}) {
+async function remove({workflow, macroClass: {identifier, source}}) {
     if (workflowUtils.getWorkflowProperty(workflow, 'conditionGained')) return;
     const config = automationUtils.getGenericConfigValues(workflow.activity, 'chris-premades', identifier, configKeys);
     const actor = config.affects === 'target' ? workflow.targets.documents[0]?.actor : workflow.actor;
@@ -73,7 +74,7 @@ async function remove({workflow, macroClass: {identifier}}) {
     const minimumRoll = Number(config.minimumRoll) || 0;
     const rollMet = config.affects === 'target' || !minimumRoll || rollUtils.getRollsTotal(workflow.utilityRolls ?? []) >= minimumRoll;
     if (conditions?.length && rollMet) await chooseConditions(workflow, actor, conditions, config);
-    await reactionRemove(workflow.item, actor, config.reactionConditions);
+    await reactionRemove(workflow.item, actor, config.reactionConditions, source, identifier);
 }
 async function rollFeature({document: activity, macroClass: {identifier}}) {
     await rollConditions(activity, getConditions(activity, identifier));
@@ -101,7 +102,7 @@ async function rollConditions(activity, conditions) {
  */
 export const choiceRemoveCondition = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.13',
     category: 'conditions',
     generic: true,
     documents: ['activity'],

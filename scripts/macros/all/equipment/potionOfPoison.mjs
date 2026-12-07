@@ -1,13 +1,13 @@
-import {automationUtils, documentUtils, effectUtils, genericUtils, itemUtils, rollUtils, workflowUtils} from '../../../proxy.mjs';
+import {automationUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, rollUtils, workflowUtils} from '../../../proxy.mjs';
 async function disguise({workflow}) {
     if (workflow.activity.identifier !== 'potion-of-poison') return;
     await workflow.setDamageRolls([await rollUtils.damageRoll('0', workflow.activity, {type: 'healing'})]);
 }
-async function drink({workflow}) {
+async function drink({macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'potion-of-poison') return;
     const token = workflow.targets.documents[0] ?? workflow.tokenDocument;
     const poison = itemUtils.getActivityByIdentifier(workflow.item, 'potion-of-poison-damage');
-    if (!token || !poison) return;
+    if (!token || !poison) return Logging.addMacroWarning(source, identifier, `Potion of Poison exited early with no token or a missing damage activity. (item) ${workflow.item.uuid} (activity identifier) potion-of-poison-damage`);
     const config = automationUtils.getConfigValues(workflow.item, configKeys);
     const itemData = workflow.item.toObject();
     const poisonData = poison.toObject();
@@ -38,7 +38,7 @@ async function turnEnd({document: effect}) {
 }
 export const potionOfPoison = {
     name: 'Potion of Poison',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

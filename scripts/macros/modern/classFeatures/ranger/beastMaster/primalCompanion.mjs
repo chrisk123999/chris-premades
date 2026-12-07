@@ -24,8 +24,9 @@ async function getFeatures(packId, identifiers, options) {
 async function use({document, workflow}) {
     const creatureType = creatureTypes[workflow.activity.identifier];
     if (!creatureType) return;
-    const levels = workflow.actor.classes?.[automationUtils.getConfigValue(document, 'classIdentifier')]?.system.levels;
-    if (!levels) return;
+    const classIdentifier = automationUtils.getConfigValue(document, 'classIdentifier');
+    const levels = workflow.actor.classes?.[classIdentifier]?.system.levels;
+    if (!levels) return Logging.addMacroWarning('chris-premades', 'primal-companion', `Primal Companion exited early, no class levels found. (item) ${document.uuid} (class) ${classIdentifier}`, {notify: 'warn'});
     const prof = workflow.actor.system.attributes.prof;
     const wisdom = workflow.actor.system.abilities.wis.mod;
     const [sourceActor, features, actionItems] = await Promise.all([
@@ -94,7 +95,7 @@ async function fury({document: item, workflow}) {
 }
 export const primalCompanion = {
     name: 'Primal Companion',
-    version: '2.1.12',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}

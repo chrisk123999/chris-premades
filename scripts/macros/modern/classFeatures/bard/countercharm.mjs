@@ -1,8 +1,8 @@
-import {actorUtils, automationUtils, constants, dialogUtils, genericUtils, queryUtils, rollUtils, workflowUtils} from '../../../../proxy.mjs';
-async function reroll({config, document: item, roll, token}) {
+import {actorUtils, automationUtils, constants, dialogUtils, genericUtils, Logging, queryUtils, rollUtils, workflowUtils} from '../../../../proxy.mjs';
+async function reroll({config, document: item, macroClass: {identifier, source}, roll, token}) {
     if (config['chris-premades']?.countercharm) return;
     if (!roll.options.target || roll.isSuccess) return;
-    if (actorUtils.hasUsedReaction(item.parent)) return;
+    if (actorUtils.hasUsedReaction(item.parent)) return Logging.addMacroWarning(source, identifier, `Countercharm skipped with a spent reaction. (item) ${item.uuid}, (target) ${token.uuid}`);
     const conditions = config.cat?.conditions;
     if (!conditions || !conditions.size) return;
     const validConditions = automationUtils.getConfigValue(item, 'conditions');
@@ -17,7 +17,7 @@ async function reroll({config, document: item, roll, token}) {
 }
 export const countercharm = {
     name: 'Countercharm',
-    version: '2.0.2',
+    version: '2.1.13',
     rules: '2024',
     save: [
         {

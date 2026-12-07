@@ -9,7 +9,7 @@ async function attune(item, activity, actor) {
     const maxLevel = Math.min(9, Math.ceil(levels / 2));
     const spellDatas = (await Promise.all(spellIdentifiers.map(async spellIdentifier => {
         const document = await automationUtils.getSourceDocumentByIdentifier(spellIdentifier, 'Spell');
-        if (!document) return;
+        if (!document) return Logging.addMacroWarning('chris-premades', 'natural-attunement', `Natural Attunement skipped a spell missing from the compendiums. (item) ${item.uuid}, (identifier) ${spellIdentifier}`, {notify: 'warn'});
         if (document.system.level > maxLevel) return;
         const data = document.toObject();
         genericUtils.setProperty(data, 'system.method', 'spell');
@@ -72,7 +72,7 @@ export const naturalAttunementEffect = {
 };
 export const naturalAttunement = {
     name: 'Natural Attunement',
-    version: '2.0.0',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

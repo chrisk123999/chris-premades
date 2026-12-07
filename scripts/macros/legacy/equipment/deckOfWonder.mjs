@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, compendiumUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, queryUtils, rollUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, automationUtils, compendiumUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, queryUtils, rollUtils, workflowUtils} from '../../../proxy.mjs';
 import {findItem} from '../../all/equipment/robeOfUsefulItems.mjs';
 const notWondrous = ['light', 'medium', 'heavy', 'natural', 'shield', 'potion', 'scroll', 'poison', 'ammo', 'food', 'ring', 'rod', 'staff', 'wand'];
 const largeDeckOnly = ['chancellor', 'dusk', 'destiny', 'coin', 'vulture', 'mystery', 'isolation', 'justice', 'student'];
@@ -10,7 +10,7 @@ function latestEffect(actor, identifier) {
 }
 async function createCardEffect(workflow, identifier, {value, duration} = {}) {
     const source = sourceEffect(workflow.item, identifier);
-    if (!source) return;
+    if (!source) return Logging.addMacroWarning('chris-premades', 'deck-of-wonder', `Deck of Wonder skipped a card effect missing from the item. (identifier) ${identifier}, (item) ${workflow.item.uuid}`);
     const effectData = source.toObject();
     delete effectData._id;
     effectData.origin = workflow.item.uuid;
@@ -100,7 +100,7 @@ const cardHandlers = {
         const jewelry = workflow.utilityRolls?.[0]?.total === 1;
         const uuid = await findItem(jewelry ? 'jewelry' : 'gemstone', '2014');
         const source = uuid && await fromUuid(uuid);
-        if (!source) return;
+        if (!source) return Logging.addMacroWarning('chris-premades', 'deck-of-wonder', `Deck of Wonder skipped the Coin card because no jewelry or gemstone item was found. (activity) ${workflow.activity.uuid}`);
         const itemData = source.toObject();
         delete itemData._id;
         itemData.system.quantity = jewelry ? 5 : 10;
@@ -151,7 +151,7 @@ const cardHandlers = {
         const selection = await dialogUtils.selectDocumentDialog(workflow.item.name, _loc('CHRISPREMADES.Macros.Legacy.DeckOfWonder.Vulture.Select'), items, {sort: 'alphabetical', combobox: true, userId: queryUtils.gmID()});
         if (!selection) return;
         const lost = sourceEffect(workflow.item, 'deckOfWonderLostItem')?.toObject();
-        if (!lost) return;
+        if (!lost) return Logging.addMacroWarning('chris-premades', 'deck-of-wonder', `Deck of Wonder skipped the Vulture card because the lost item effect is missing from the item. (item) ${workflow.item.uuid}`);
         delete lost._id;
         lost.origin = workflow.item.uuid;
         lost.name = _loc('CHRISPREMADES.Macros.Legacy.DeckOfWonder.Vulture.Lost', {name: selection.name});
@@ -186,7 +186,8 @@ async function isolationEnded({document: effect}) {
 }
 async function justiceReaction(effect, name) {
     const actor = effectUtils.getActor(effect);
-    if (!actor || actorUtils.hasUsedReaction(actor) || actor.statuses.has('incapacitated')) return;
+    if (!actor) return;
+    if (actorUtils.hasUsedReaction(actor) || actor.statuses.has('incapacitated')) return Logging.addMacroWarning('chris-premades', 'deck-of-wonder-justice', `Deck of Wonder skipped Justice because the reaction is spent or the holder is incapacitated. (effect) ${effect.uuid}, (actor) ${actor.uuid}`);
     if (!await dialogUtils.confirm(effect.name, _loc('CHRISPREMADES.Macros.Legacy.DeckOfWonder.Justice', {name}), {userId: queryUtils.firstOwner(actor, true)})) return;
     if (game.combat?.started) await actorUtils.setReactionUsed(actor);
     return true;
@@ -216,7 +217,7 @@ async function vultureEnded({document: effect}) {
 }
 export const deckOfWonder = {
     name: 'Deck of Wonder',
-    version: '2.1.7',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

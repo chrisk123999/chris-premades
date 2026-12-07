@@ -1,4 +1,4 @@
-import {dialogUtils, documentUtils, effectUtils, genericUtils, queryUtils, workflowUtils} from '../../../proxy.mjs';
+import {dialogUtils, documentUtils, effectUtils, genericUtils, Logging, queryUtils, workflowUtils} from '../../../proxy.mjs';
 import {abilityOptions} from './hex.mjs';
 const durations = {3: 60, 4: 600, 5: 28800, 6: 28800, 7: 86400, 8: 86400};
 const curseEffects = {
@@ -8,7 +8,7 @@ const curseEffects = {
     'bestow-curse-turn': 'bestowCurseTurnE',
     'bestow-curse-other': 'bestowCurseOthrE'
 };
-async function use({document: item, workflow}) {
+async function use({document: item, macroClass: {identifier, source}, workflow}) {
     const effectId = curseEffects[workflow.activity.identifier];
     if (!effectId) return;
     if (!workflow.failedSaves.count) return;
@@ -20,7 +20,7 @@ async function use({document: item, workflow}) {
         concentration = undefined;
     } else if (concentration) await documentUtils.update(concentration, {duration});
     const effectData = documentUtils.getEffectData(workflow.activity, effectId, {duration, parentEntity: concentration, activityUuid: workflow.activity.uuid});
-    if (!effectData) return;
+    if (!effectData) return Logging.addMacroWarning(source, identifier, `Bestow Curse exited early with a missing effect. (activity) ${workflow.activity.uuid} (effect id) ${effectId}`);
     if (effectId === 'bestowCurseAbilE') {
         const ability = await dialogUtils.buttonDialog(item.name, 'CHRISPREMADES.Macros.All.BestowCurse.Ability', abilityOptions(), {userId: queryUtils.firstOwner(workflow.actor, true)});
         if (!ability) return;
@@ -38,7 +38,7 @@ function attack({document: effect, workflow}) {
 }
 export const bestowCurse = {
     name: 'Bestow Curse',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}

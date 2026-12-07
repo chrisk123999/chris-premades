@@ -1,10 +1,10 @@
-import {actorUtils, dialogUtils, documentUtils, effectUtils, itemUtils, queryUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, dialogUtils, documentUtils, effectUtils, itemUtils, Logging, queryUtils, workflowUtils} from '../../../../../proxy.mjs';
 import {applyDamageType, rememberCombat} from '../../../../generic/selectDamageType.mjs';
 const damageTypes = ['acid', 'cold', 'fire', 'lightning', 'thunder'];
-async function attune({workflow}) {
+async function attune({macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'use') return;
     const effect = actorUtils.getEffects(workflow.actor).find(other => documentUtils.getIdentifier(other) === 'elementalAttunementEffect');
-    if (!effect) return;
+    if (!effect) return Logging.addMacroWarning(source, identifier, `Elemental Attunement exited early without locating its active effect. (actor) ${workflow.actor.uuid}`);
     const strikes = actorUtils.getItemByIdentifier(workflow.actor, 'unarmed-strike', {multiple: true}) ?? [];
     for (const strike of strikes) {
         const reach = (strike.system.range.reach ?? 5) + 10;
@@ -38,7 +38,7 @@ async function shove({document: effect, workflow}) {
 }
 export const elementalAttunement = {
     name: 'Elemental Attunement',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

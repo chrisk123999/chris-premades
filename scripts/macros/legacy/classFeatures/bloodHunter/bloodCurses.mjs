@@ -1,4 +1,4 @@
-import {activityUtils, actorUtils, combatUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, queryUtils, tokenUtils, workflowUtils} from '../../../../proxy.mjs';
+import {activityUtils, actorUtils, combatUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../../proxy.mjs';
 import {hemocraftModifier} from './crimsonRite.mjs';
 async function chooseCurse(item, userId) {
     const curse = itemUtils.getActivityByIdentifier(item, 'curse');
@@ -7,16 +7,16 @@ async function chooseCurse(item, userId) {
     const selection = await dialogUtils.buttonDialog(item.name, 'CHRISPREMADES.Macros.Legacy.BloodCurses.Amplify', [['CHRISPREMADES.Macros.Legacy.BloodCurses.Normal', 'curse'], ['CHRISPREMADES.Macros.Legacy.BloodCurses.Amplified', 'amplify'], ['CHRISPREMADES.Config.None', false]], {userId});
     return selection ? itemUtils.getActivityByIdentifier(item, selection) : undefined;
 }
-async function fallenPuppet({document: item, workflow}) {
+async function fallenPuppet({document: item, macroClass: {identifier, source}, workflow}) {
     const owner = item.actor;
     const ownerToken = actorUtils.getFirstToken(owner);
-    if (!ownerToken || actorUtils.hasUsedReaction(owner) || actorUtils.hasAntimagic(owner) || !activityUtils.checkCosts(itemUtils.getActivityByIdentifier(item, 'curse'))) return;
     const dropped = (workflow.damageList ?? [])
         .filter(entry => entry.oldHP > 0 && entry.newHP === 0)
         .map(entry => fromUuidSync(entry.tokenUuid ?? entry.targetUuid))
         .filter(token => token?.actor && token.actor !== owner && !actorUtils.hasAntimagic(token.actor))
-        .filter(token => tokenUtils.isWithinDistance(ownerToken, token, 30) && tokenUtils.canSee(ownerToken, token));
+        .filter(token => !ownerToken || (tokenUtils.isWithinDistance(ownerToken, token, 30) && tokenUtils.canSee(ownerToken, token)));
     if (!dropped.length) return;
+    if (!ownerToken || actorUtils.hasUsedReaction(owner) || actorUtils.hasAntimagic(owner) || !activityUtils.checkCosts(itemUtils.getActivityByIdentifier(item, 'curse'))) return Logging.addMacroWarning(source, identifier, `Blood Curse of the Fallen Puppet skipped due to a missing token, spent reaction, antimagic, or no curse uses. (item) ${item.uuid}, (actor) ${owner.uuid}`);
     const userId = queryUtils.firstOwner(owner, true);
     const choice = await dialogUtils.selectTargetDialog(item.name, 'CHRISPREMADES.Macros.Legacy.BloodCurses.FallenPuppet', dropped, {skipDeadAndUnconscious: false, userId});
     const puppet = choice?.result;
@@ -31,12 +31,12 @@ async function fallenPuppet({document: item, workflow}) {
         if (speed) await tokenUtils.displaceToken(puppet, {sourceToken: puppet, range: speed, action: 'walk'});
     }
     const weapons = puppet.actor.items.filter(weapon => weapon.type === 'weapon' && weapon.system.equipped && weapon.system.activities.some(entry => entry.type === 'attack'));
-    if (!weapons.length) return;
+    if (!weapons.length) return Logging.addMacroWarning(source, identifier, `Blood Curse of the Fallen Puppet skipped the attack, puppet has no equipped weapon. (item) ${item.uuid}, (target) ${puppet.uuid}`);
     const weapon = weapons.length === 1 ? weapons[0] : await dialogUtils.selectDocumentDialog(item.name, 'CHRISPREMADES.Macros.Legacy.BloodCurses.SelectWeapon', weapons, {userId});
     if (!weapon) return;
     const range = weapon.system.range.long || weapon.system.range.value || weapon.system.range.reach || 5;
     const targets = tokenUtils.findNearby(puppet, range).filter(token => token !== puppet);
-    if (!targets.length) return;
+    if (!targets.length) return Logging.addMacroWarning(source, identifier, `Blood Curse of the Fallen Puppet skipped the attack with no targets in range. (item) ${item.uuid}, (target) ${puppet.uuid} (weapon) ${weapon.uuid} (range) ${range}`);
     const target = (await dialogUtils.selectTargetDialog(item.name, 'CHRISPREMADES.Macros.Legacy.BloodCurses.SelectTarget', targets, {userId}))?.result;
     if (!target) return;
     let bonusEffect;
@@ -71,7 +71,7 @@ function exposeDamage(ditem, types, amplified) {
         else if (!amplified && entry.active?.type?.resistance && !entry.active?.type?.immunity) workflowUtils.modifyDamageAppliedFlat(ditem, entry.damage - entry.value, {type: entry.type});
     }
 }
-async function exposure({document: item, ditem, targetToken, workflow}) {
+async function exposure({document: item, ditem, macroClass: {identifier, source}, targetToken, workflow}) {
     if (!targetToken?.actor || !ditem?.isHit) return;
     const owner = item.actor;
     const existing = documentUtils.getEffectByIdentifier(targetToken.actor, 'bloodCurseOfExposure', {sourceActor: owner});
@@ -81,11 +81,13 @@ async function exposure({document: item, ditem, targetToken, workflow}) {
         return;
     }
     if (!workflowUtils.isAttackType(workflow, 'attack') && workflow.item?.type !== 'spell') return;
-    if (targetToken.actor === owner || actorUtils.hasUsedReaction(owner) || actorUtils.hasAntimagic(owner) || actorUtils.hasAntimagic(targetToken.actor)) return;
-    const ownerToken = actorUtils.getFirstToken(owner);
-    if (!ownerToken || !tokenUtils.isWithinDistance(ownerToken, targetToken, 30) || !tokenUtils.canSee(ownerToken, targetToken)) return;
+    if (targetToken.actor === owner) return;
     const types = exposureTypes(ditem);
-    if (!types.length || !activityUtils.checkCosts(itemUtils.getActivityByIdentifier(item, 'curse'))) return;
+    if (!types.length) return;
+    const ownerToken = actorUtils.getFirstToken(owner);
+    if (actorUtils.hasUsedReaction(owner) || actorUtils.hasAntimagic(owner) || actorUtils.hasAntimagic(targetToken.actor)) return Logging.addMacroWarning(source, identifier, `Blood Curse of Exposure skipped due to a spent reaction or antimagic. (item) ${item.uuid}, (target) ${targetToken.uuid}`);
+    if (!ownerToken || !tokenUtils.isWithinDistance(ownerToken, targetToken, 30) || !tokenUtils.canSee(ownerToken, targetToken)) return Logging.addMacroWarning(source, identifier, `Blood Curse of Exposure skipped a target out of range or sight. (item) ${item.uuid}, (target) ${targetToken.uuid} (self) ${ownerToken?.uuid} (range) 30`);
+    if (!activityUtils.checkCosts(itemUtils.getActivityByIdentifier(item, 'curse'))) return;
     const activity = await chooseCurse(item, queryUtils.firstOwner(owner, true));
     if (!activity) return;
     if (!await workflowUtils.completeActivityUse(activity, [targetToken])) return;
@@ -148,7 +150,7 @@ async function howl({document: item, workflow}) {
 }
 export const bloodCurseOfTheFallenPuppet = {
     name: 'Blood Curse of the Fallen Puppet',
-    version: '2.1.12',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

@@ -25,11 +25,11 @@ function getSourceItem(document) {
     if (origin?.documentName === 'ActiveEffect') return origin.parent?.documentName === 'Item' ? origin.parent : undefined;
     return origin?.item;
 }
-async function damage({document, workflow}) {
+async function damage({document, macroClass: {identifier, source}, workflow}) {
     if (!workflow.targets.count || (!workflow.activity.hasDamage && !workflow.activity.hasHealing)) return;
     if (!itemUtils.getEquipmentState(document)) return;
     const config = automationUtils.getGenericConfigValues(document, 'chris-premades', 'damageBonusToOneRoll', configKeys);
-    if (!config.bonus.length) return;
+    if (!config.bonus.length) return Logging.addMacroWarning(source, identifier, `Damage Bonus skipped: no bonus formula configured. (document) ${document.uuid}`);
     if (config.excludeSelf && workflow.item && workflow.item.uuid === getSourceItem(document)?.uuid) return;
     if (config.ownTurn && workflow.token && !combatUtils.isOwnTurn(workflow.token.document)) return;
     if (config.requireAdvantage && !workflow.attackRoll?.hasAdvantage) return;
@@ -138,7 +138,7 @@ async function damage({document, workflow}) {
  */
 export const damageBonusToOneRoll = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'damage',
     generic: true,
     documents: ['activeeffect', 'item'],

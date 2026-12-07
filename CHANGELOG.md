@@ -1,5 +1,6 @@
 # 2.1.13 Release:
 ## Update Notes:
+- Improved logging for automation failures.
 - New Circle Cast setting in Game Mechanic Options. Adds the Circle Casting ability to the Generic Actions item.
 - New Prone (both rulesets), Mount (both rulesets), Disarm (2014) and Circle Cast (2024) generic actions.
 - New Exploding Heals homebrew setting.
@@ -7,7 +8,15 @@
 - 2024: Dirge, Doomtide, Songal's Elemental Suffusion and Spellfire Storm. (Circle Casting included)
 ## Automated Misc Features:
 - Jump (both rulesets), Boots of Striding and Springing (both rulesets) and 2014 Second-Story Work.
+## Automated Monster Features:
+- 2014: Cloaker, Dream Eater, Elder Brain, Fragment of Krokulmar, Gibbering Mouther, Gnome Squidling, Goblin, Goblin Boss, Grell, Hobgoblin Captain, Hobgoblin Devastator, Hobgoblin Warlord, Intellect Devourer, Mind Flayer, Night Hag, Nothic, Sprite, Summer Eladrin, Ulitharid and Worg.
+- 2024: Cloaker, Gibbering Mouther, Goblin Boss, Goblin Warrior, Grell, Hobgoblin Captain, Hobgoblin Warlord, Intellect Devourer, Mind Flayer, Night Hag, Sprite and Worg.
+- New Keen Sight and Light Sensitivity generic monster features.
 ## Generic Macros:
+- `engulf`: engulfed creatures ride along with the engulfer. New Escape Activity, rolled by each engulfed creature at the start of its own turn.
+- `effectImmunity`: Skip Affected option.
+- `dieAtZeroHP` works on activities.
+- `reduceMaxHP` also runs from Cast activities.
 - New `grantedAction` generic: an activity offers chosen generic actions, optionally with its own activation type.
 - New `jumpModifier` generic: multiplies, adds to or replaces jump distances, or swaps the ability used.
 - `teleport`: new Leap animation. Animations without teleport support no longer appear in its animation list.

@@ -18,12 +18,12 @@ async function promptChannelDivinities({data: {workflow}}) {
     }
     return choices;
 }
-async function applyTurnUndead({workflow}) {
+async function applyTurnUndead({macroClass: {identifier, source}, workflow}) {
     if (!workflow.failedSaves.count) return;
     const turnedEffect = (await workflow.activity.effects[0]?.getEffect()) ?? workflow.item.effects.contents[0];
-    if (!turnedEffect) return;
+    if (!turnedEffect) return Logging.addMacroWarning(source, identifier, `Turn Undead exited early without locating its turned effect. (activity) ${workflow.activity.uuid}`);
     const casterEffect = workflow.item.effects.contents.find(e => e.id !== turnedEffect.id);
-    if (!casterEffect) return;
+    if (!casterEffect) return Logging.addMacroWarning(source, identifier, `Turn Undead exited early without locating its caster effect. (item) ${workflow.item.uuid}`);
     const sourceData = documentUtils.getEffectData(workflow.activity, casterEffect.id);
     const sourceEffect = (await effectUtils.createEffects(workflow.actor, [sourceData]))?.[0];
     if (!sourceEffect) return;
@@ -122,6 +122,7 @@ export const divineSparkDamage = {
 export const turnUndead = {
     name: 'Turn Undead',
     ...divineSparkDamage,
+    version: '2.1.13',
     roll: [
         turnUndeadLegacy.roll[0],
         {

@@ -1391,7 +1391,11 @@
                     "Effect": {
                         "Hint": "Immunity effect on this item, given to targets that succeed on the save."
                     },
-                    "Name": "Effect Immunity"
+                    "Name": "Effect Immunity",
+                    "SkipAffected": {
+                        "Hint": "Skip targets that already have any effect from this item. Off, only targets with the immunity effect are skipped.",
+                        "Label": "Skip Affected"
+                    }
                 },
                 "Engulf": {
                     "CenterToken": {
@@ -1403,6 +1407,10 @@
                     },
                     "Effect": {
                         "Hint": "Effect on this item copied onto each engulfed target."
+                    },
+                    "EscapeActivity": {
+                        "Hint": "Save rolled by each engulfed creature at the start of its own turn. On a success, it escapes.",
+                        "Label": "Escape Activity"
                     },
                     "Max": {
                         "Hint": "Number of creatures the engulfer can hold. A creature of Max Size fills it alone. 0 has no limit."
@@ -1554,6 +1562,7 @@
                 },
                 "KeenSenses": {
                     "HearingSmell": "Relies on hearing or smell",
+                    "Sight": "Relies on sight",
                     "Smell": "Relies on smell"
                 },
                 "Lifesteal": {
@@ -3584,6 +3593,15 @@
                 "ArcaneAbjuration": {
                     "GrantBanish": "Grant Banish Effect",
                     "BanishCR": "Max Banish CR"
+                },
+                "ArmyArcana": {
+                    "Select": "Which creatures are immune to the spell's damage and succeed on its saving throw?"
+                },
+                "PsychicLink": {
+                    "AlreadyLinked": "The target is already linked.",
+                    "Cap": "The elder brain already has ten psychic links.",
+                    "NotIncapacitated": "The target must be incapacitated.",
+                    "NotLinked": "The target has no psychic link with the elder brain."
                 },
                 "ArcaneWard": {
                     "Protect": "Protect {tokenName} with your arcane ward?",
