@@ -1,10 +1,10 @@
 {
   "type": "Item",
   "folder": "3mA58zTwf3Ph10Cl",
-  "name": "Eladrin",
+  "name": "Human",
   "color": null,
   "sorting": "a",
-  "_id": "P4eQinqkW3Tb6V9B",
+  "_id": "8csB19Z1dxdUAmXj",
   "description": "",
   "flags": {},
   "_stats": {
@@ -12,5 +12,5 @@
     "systemId": "dnd5e",
     "systemVersion": "6.1.2"
   },
-  "_key": "!folders!P4eQinqkW3Tb6V9B"
+  "_key": "!folders!8csB19Z1dxdUAmXj"
 }
