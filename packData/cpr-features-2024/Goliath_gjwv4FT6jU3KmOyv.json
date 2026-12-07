@@ -1,0 +1,16 @@
+{
+  "type": "Item",
+  "folder": "3mA58zTwf3Ph10Cl",
+  "name": "Goliath",
+  "color": null,
+  "sorting": "a",
+  "_id": "gjwv4FT6jU3KmOyv",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_key": "!folders!gjwv4FT6jU3KmOyv"
+}

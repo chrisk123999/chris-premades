@@ -1,0 +1,143 @@
+{
+  "name": "Constructed Resilience",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Constructed Resilience",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "poison",
+            "priority": 1,
+            "phase": "initial",
+            "_id": "O7VIRiwKCfuwyM4w",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.ci.value",
+            "value": "diseased",
+            "type": "add",
+            "priority": 1,
+            "phase": "initial",
+            "_id": "0ipOVGXofNMX3z5k",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.cat.CR.poisoned",
+            "type": "custom",
+            "value": true,
+            "phase": "initial",
+            "_id": "MqYGxYmI2xUBVPaH",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": false,
+      "showIcon": 1,
+      "flags": {
+        "dae": {
+          "transfer": true,
+          "stackable": "noneNameOnly",
+          "disableCondition": "",
+          "expiryMode": "delete",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        }
+      },
+      "description": "",
+      "img": "icons/environment/creatures/golem-stone-purple.webp",
+      "_id": "uqUcAIWwMrg5Hosx",
+      "type": "base",
+      "origin": "Compendium.chris-premades.CPRFeatures2014.Item.BfW9VIV9oO54QVCn",
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!BfW9VIV9oO54QVCn.uqUcAIWwMrg5Hosx"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "constructed-resilience",
+    "source": {
+      "book": "ERftLW",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/environment/creatures/golem-stone-purple.webp",
+  "folder": "mtQpxZjavMlf135v",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "BfW9VIV9oO54QVCn",
+  "_key": "!items!BfW9VIV9oO54QVCn"
+}
