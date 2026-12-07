@@ -12,7 +12,10 @@
 - 2014: Cloaker, Dream Eater, Elder Brain, Fragment of Krokulmar, Gibbering Mouther, Gnome Squidling, Goblin, Goblin Boss, Grell, Hobgoblin Captain, Hobgoblin Devastator, Hobgoblin Warlord, Intellect Devourer, Mind Flayer, Night Hag, Nothic, Sprite, Summer Eladrin, Ulitharid and Worg.
 - 2024: Cloaker, Gibbering Mouther, Goblin Boss, Goblin Warrior, Grell, Hobgoblin Captain, Hobgoblin Warlord, Intellect Devourer, Mind Flayer, Night Hag, Sprite and Worg.
 - New Keen Sight and Light Sensitivity generic monster features.
+## Automated Species Features:
+- 2014: Giff - Astral Spark, Grung - Poisonous Skin, Hadozee - Hadozee Dodge, Harengon - Lucky Footwork, Kobold - Draconic Cry, Lizardfolk - Hungry Jaws and Shifter - Shifting (Beasthide, Wildhunt).
 ## Generic Macros:
+- `rollBonus`: new Blocked Conditions and Blocked at Speed 0 options. A reaction roll activity is not offered once its owner's reaction is used.
 - `engulf`: engulfed creatures ride along with the engulfer. New Escape Activity, rolled by each engulfed creature at the start of its own turn.
 - `effectImmunity`: Skip Affected option.
 - `dieAtZeroHP` works on activities.

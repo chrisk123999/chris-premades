@@ -16,9 +16,13 @@ function inReach(ownerToken, token, settings) {
 }
 function createBonus(document, settings, holder, identifier, roll, {targetActor, targets} = {}) {
     const item = document.documentName === 'Activity' ? document.item : document;
+    const owner = getOwner(document);
+    if (settings.blockedStatuses?.some(status => owner?.statuses.has(status))) return Logging.addMacroWarning('chris-premades', identifier, `Roll Bonus skipped: owner has a blocked condition. (document) ${document.uuid}`);
+    if (settings.blockedAtZeroSpeed && owner && ['burrow', 'climb', 'fly', 'swim', 'walk'].every(type => !owner.system.attributes.movement.speeds[type])) return Logging.addMacroWarning('chris-premades', identifier, `Roll Bonus skipped: owner's speed is 0. (document) ${document.uuid}`);
     for (const id of [settings.rollActivity, settings.failActivity]) {
         const activity = id ? item?.system?.activities?.get(id) : undefined;
         if (activity && !activityUtils.checkCosts(activity)) return Logging.addMacroWarning('chris-premades', identifier, `Roll Bonus skipped: not enough uses or resources. (activity) ${activity.uuid}`);
+        if (activity?.activation.type === 'reaction' && actorUtils.hasUsedReaction(owner)) return Logging.addMacroWarning('chris-premades', identifier, `Roll Bonus skipped: reaction already used. (activity) ${activity.uuid}`);
     }
     const bonus = new D20Bonus(document, {
         phase: settings.phase === 'all' ? Object.values(constants.bonusPhases) : settings.phase,
@@ -246,6 +250,21 @@ genericConfig.includeOwner = {
     category: 'behavior',
     label: 'CHRISPREMADES.Macros.Generic.RollBonus.IncludeOwner.Label',
     hint: 'CHRISPREMADES.Macros.Generic.RollBonus.IncludeOwner.Hint'
+};
+genericConfig.blockedStatuses = {
+    default: [],
+    type: 'select-many',
+    category: 'behavior',
+    label: 'CHRISPREMADES.Macros.Generic.RollBonus.BlockedStatuses.Label',
+    hint: 'CHRISPREMADES.Macros.Generic.RollBonus.BlockedStatuses.Hint',
+    get options() { return constants.statusOptions; }
+};
+genericConfig.blockedAtZeroSpeed = {
+    default: false,
+    type: 'checkbox',
+    category: 'behavior',
+    label: 'CHRISPREMADES.Macros.Generic.RollBonus.BlockedAtZeroSpeed.Label',
+    hint: 'CHRISPREMADES.Macros.Generic.RollBonus.BlockedAtZeroSpeed.Hint'
 };
 const configKeys = [...Object.keys(genericConfig), 'skill', 'tool', 'proficientOnly', 'identifiers', 'attackType', 'enemyRange', 'autoEffect', 'immuneCondition'];
 const base = {

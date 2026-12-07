@@ -2568,6 +2568,14 @@
                     "Name": "Restore Uses"
                 },
                 "RollBonus": {
+                    "BlockedStatuses": {
+                        "Label": "Blocked Conditions",
+                        "Hint": "The bonus isn't offered while the owner has any of these conditions."
+                    },
+                    "BlockedAtZeroSpeed": {
+                        "Label": "Blocked at Speed 0",
+                        "Hint": "The bonus isn't offered while every speed of the owner is 0."
+                    },
                     "Optional": {
                         "Label": "Optional",
                         "Hint": "Prompt before the bonus is added, rather than always adding it."
