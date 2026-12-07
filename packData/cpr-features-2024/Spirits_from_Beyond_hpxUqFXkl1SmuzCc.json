@@ -1,0 +1,2248 @@
+{
+  "name": "Spirits from Beyond",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Spirits from Beyond: Avenger",
+      "img": "icons/magic/unholy/strike-body-explode-disintegrate.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "1FgoxHMbChlQ6tuI",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "turns",
+        "expiry": "sourceEnd",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "identifier": "spiritsFromBeyondAvenger",
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "reflectOnHit"
+              }
+            ]
+          },
+          "genericConfig": {
+            "chris-premades": {
+              "reflectOnHit": {
+                "rollActivity": "irRfcmXViQ9GHeKH",
+                "attackType": "meleeAttack"
+              }
+            }
+          },
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "purple"
+              }
+            }
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!hpxUqFXkl1SmuzCc.1FgoxHMbChlQ6tuI"
+    },
+    {
+      "name": "Spirits from Beyond: Fortune Teller",
+      "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "NdTAXqn5yZOAUAxH",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "key": "flags.midi-qol.advantage.all",
+            "type": "custom",
+            "value": "1"
+          }
+        ],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "turns",
+        "expiry": "sourceStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "identifier": "spiritsFromBeyondFortuneTeller",
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            }
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!hpxUqFXkl1SmuzCc.NdTAXqn5yZOAUAxH"
+    },
+    {
+      "name": "Spirits from Beyond: Wayfarer",
+      "img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "qKiV3tIpxWC2mrZx",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "key": "system.attributes.movement.bonus",
+            "type": "add",
+            "value": "10"
+          }
+        ],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "identifier": "spiritsFromBeyondWayfarer",
+          "specialDuration": [
+            "tempHP"
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!hpxUqFXkl1SmuzCc.qKiV3tIpxWC2mrZx"
+    },
+    {
+      "name": "Spirits from Beyond: Trickster",
+      "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "rWn09pxrPakzICDz",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "turns",
+        "expiry": "sourceStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "charmed"
+      ],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "identifier": "spiritsFromBeyondTrickster"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!hpxUqFXkl1SmuzCc.rWn09pxrPakzICDz"
+    },
+    {
+      "name": "Spirits from Beyond: Shade",
+      "img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "VVCJVUOZVhR9stAh",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "invisible"
+      ],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "identifier": "spiritsFromBeyondShade",
+          "specialDuration": [
+            "turnEnd",
+            "dealtDamage"
+          ],
+          "macros": {
+            "effect": [
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "spirits-from-beyond-shade"
+              }
+            ]
+          }
+        },
+        "dae": {
+          "specialDuration": [
+            "1Attack",
+            "1Spell"
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!hpxUqFXkl1SmuzCc.VVCJVUOZVhR9stAh"
+    },
+    {
+      "name": "Spirits from Beyond: Coward",
+      "img": "icons/magic/control/fear-fright-monster-grin-red-orange.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "pGXQOsqP44CGDt4B",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "key": "system.attributes.movement.multiplier",
+            "type": "multiply",
+            "value": "0.5"
+          }
+        ],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "turns",
+        "expiry": "sourceStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "frightened"
+      ],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "identifier": "spiritsFromBeyondCoward"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!hpxUqFXkl1SmuzCc.pGXQOsqP44CGDt4B"
+    }
+  ],
+  "system": {
+    "activities": {
+      "YJxx8RkOVBv8GMiq": {
+        "_id": "YJxx8RkOVBv8GMiq",
+        "type": "utility",
+        "name": "Controlled Channeling",
+        "img": "icons/creatures/magical/spirit-fear-energy-pink.webp",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:bardic-inspiration",
+              "scaling": {}
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "self"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "type": "self"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "controlled-channeling",
+        "midiProperties": {
+          "identifier": "controlled-channeling",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "2024",
+                  "identifier": "spirits-from-beyond-controlled"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "IK1IJDEkCIdVV3AN": {
+        "_id": "IK1IJDEkCIdVV3AN",
+        "type": "utility",
+        "name": "Unleash",
+        "img": "icons/creatures/magical/spirit-fear-energy-pink.webp",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "special": "",
+          "override": false,
+          "value": "30",
+          "units": "ft"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "1",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "unleash",
+        "midiProperties": {
+          "identifier": "unleash",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "2024",
+                  "identifier": "spirits-from-beyond-unleash"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "eI7lfKPHpdoKsb6f": {
+        "_id": "eI7lfKPHpdoKsb6f",
+        "type": "heal",
+        "name": "Beloved",
+        "img": "icons/magic/life/heart-cross-strong-flame-purple-orange.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "1",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "spirit-1",
+        "midiProperties": {
+          "identifier": "spirit-1",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "spellAnimation"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "spellAnimation": {
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "castBuff"
+                  }
+                }
+              }
+            },
+            "hidden": true
+          }
+        },
+        "healing": {
+          "number": null,
+          "denomination": null,
+          "bonus": "",
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "@scale.bard.inspiration + @abilities.cha.mod"
+          },
+          "scaling": {
+            "mode": "",
+            "number": 1,
+            "formula": ""
+          }
+        }
+      },
+      "GqLDngRonT7WHD8R": {
+        "_id": "GqLDngRonT7WHD8R",
+        "type": "damage",
+        "name": "Sharpshooter",
+        "img": "icons/weapons/ammunition/arrow-head-war-flight.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "1",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "spirit-2",
+        "midiProperties": {
+          "identifier": "spirit-2",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "spellAnimation"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "spellAnimation": {
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "castBeam"
+                  }
+                }
+              }
+            },
+            "hidden": true
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "includeBase": false,
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "force"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "@scale.bard.inspiration + @abilities.cha.mod"
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      },
+      "F1c4gSWZfaFlD3Af": {
+        "_id": "F1c4gSWZfaFlD3Af",
+        "type": "utility",
+        "name": "Avenger",
+        "img": "icons/magic/unholy/strike-body-explode-disintegrate.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "1FgoxHMbChlQ6tuI",
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "1",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "spirit-3",
+        "midiProperties": {
+          "identifier": "spirit-3",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        }
+      },
+      "7nzMO12KIdWSkmTx": {
+        "_id": "7nzMO12KIdWSkmTx",
+        "type": "utility",
+        "name": "Renegade",
+        "img": "icons/magic/movement/trail-streak-impact-blue.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "1",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "spirit-4",
+        "midiProperties": {
+          "identifier": "spirit-4",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "teleport"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "teleport": {
+                  "targets": "targets",
+                  "range": "30",
+                  "requireSight": true
+                }
+              }
+            },
+            "hidden": true
+          }
+        }
+      },
+      "b2gycmPFZijMAdF9": {
+        "_id": "b2gycmPFZijMAdF9",
+        "type": "utility",
+        "name": "Fortune Teller",
+        "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "NdTAXqn5yZOAUAxH",
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "1",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "spirit-5",
+        "midiProperties": {
+          "identifier": "spirit-5",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        }
+      },
+      "58YR3KOTMNGLccTR": {
+        "_id": "58YR3KOTMNGLccTR",
+        "type": "heal",
+        "name": "Wayfarer",
+        "img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "qKiV3tIpxWC2mrZx",
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "1",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "spirit-6",
+        "midiProperties": {
+          "identifier": "spirit-6",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "spellAnimation"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "spellAnimation": {
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "castBuff"
+                  }
+                }
+              }
+            },
+            "hidden": true
+          }
+        },
+        "healing": {
+          "number": null,
+          "denomination": null,
+          "bonus": "",
+          "types": [
+            "temphp"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "@scale.bard.inspiration + @classes.bard.levels"
+          },
+          "scaling": {
+            "mode": "",
+            "number": 1,
+            "formula": ""
+          }
+        }
+      },
+      "81QHvFX7JZuHQGrP": {
+        "_id": "81QHvFX7JZuHQGrP",
+        "type": "save",
+        "name": "Trickster",
+        "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "rWn09pxrPakzICDz",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "onSave": false
+          }
+        ],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "1",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "spirit-7",
+        "midiProperties": {
+          "identifier": "spirit-7",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "spellAnimation"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "spellAnimation": {
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "castBeam"
+                  }
+                }
+              }
+            },
+            "hidden": true
+          }
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "critical": {
+            "allow": false
+          },
+          "includeBase": false,
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "psychic"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "2d@scale.bard.inspiration.faces"
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      },
+      "4tC0DzR9UB9MExOU": {
+        "_id": "4tC0DzR9UB9MExOU",
+        "type": "utility",
+        "name": "Shade",
+        "img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "VVCJVUOZVhR9stAh",
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "1",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "spirit-8",
+        "midiProperties": {
+          "identifier": "spirit-8",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        }
+      },
+      "TbyYOBkzSjFkrdHv": {
+        "_id": "TbyYOBkzSjFkrdHv",
+        "type": "save",
+        "name": "Arsonist",
+        "img": "icons/magic/fire/explosion-fireball-medium-orange.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "1",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "spirit-9",
+        "midiProperties": {
+          "identifier": "spirit-9",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "spellAnimation"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "spellAnimation": {
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "castBurst"
+                  }
+                }
+              }
+            },
+            "hidden": true
+          }
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "critical": {
+            "allow": false
+          },
+          "includeBase": false,
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "fire"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "4d@scale.bard.inspiration.faces"
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      },
+      "kTiPlYmHW598lejH": {
+        "_id": "kTiPlYmHW598lejH",
+        "type": "save",
+        "name": "Coward",
+        "img": "icons/magic/control/fear-fright-monster-grin-red-orange.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "pGXQOsqP44CGDt4B",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "onSave": false
+          }
+        ],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "spirit-10",
+        "midiProperties": {
+          "identifier": "spirit-10",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "spellAnimation"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "spellAnimation": {
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "castBurst"
+                  }
+                }
+              }
+            },
+            "hidden": true
+          }
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "parts": []
+        }
+      },
+      "0nSUEu1mJZL4FlmV": {
+        "_id": "0nSUEu1mJZL4FlmV",
+        "type": "save",
+        "name": "Brute",
+        "img": "icons/magic/sonic/explosion-shock-wave-teal.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "spirit-11",
+        "midiProperties": {
+          "identifier": "spirit-11",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "proneOnFail"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "spellAnimation"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "spellAnimation": {
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "castBurst"
+                  }
+                }
+              }
+            },
+            "hidden": true
+          }
+        },
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "critical": {
+            "allow": false
+          },
+          "includeBase": false,
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "thunder"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "3d@scale.bard.inspiration.faces"
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      },
+      "KxLJxD0rKQchf7C3": {
+        "_id": "KxLJxD0rKQchf7C3",
+        "type": "heal",
+        "name": "Priest",
+        "img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "1",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "spirit-12",
+        "midiProperties": {
+          "identifier": "spirit-12",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "choiceRemoveCondition"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "spellAnimation"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "choiceRemoveCondition": {
+                  "conditions": [
+                    "blinded",
+                    "charmed",
+                    "deafened",
+                    "paralyzed",
+                    "poisoned",
+                    "stunned"
+                  ],
+                  "affects": "target",
+                  "autoSingle": true,
+                  "requireCondition": false
+                },
+                "spellAnimation": {
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "castBuff"
+                  }
+                }
+              }
+            },
+            "hidden": true
+          }
+        },
+        "healing": {
+          "number": null,
+          "denomination": null,
+          "bonus": "",
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": true,
+            "formula": "2d@scale.bard.inspiration.faces"
+          },
+          "scaling": {
+            "mode": "",
+            "number": 1,
+            "formula": ""
+          }
+        }
+      },
+      "irRfcmXViQ9GHeKH": {
+        "_id": "irRfcmXViQ9GHeKH",
+        "type": "damage",
+        "name": "Avenger: Damage",
+        "img": "icons/magic/unholy/strike-body-explode-disintegrate.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "1",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "avenger-damage",
+        "midiProperties": {
+          "identifier": "avenger-damage",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "spellAnimation"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "spellAnimation": {
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "castBeam"
+                  }
+                }
+              }
+            },
+            "hidden": true
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "includeBase": false,
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "force"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "@scale.bard.inspiration"
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      },
+      "V1nNA8WkCovDci0M": {
+        "_id": "V1nNA8WkCovDci0M",
+        "type": "save",
+        "name": "Shade: Burst",
+        "img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "special": "",
+          "override": false,
+          "units": "any"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "stationary": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "special": "",
+            "count": "",
+            "type": "creature"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "identifier": "shade-burst",
+        "midiProperties": {
+          "identifier": "shade-burst",
+          "autoTargetType": "any",
+          "autoTargetAction": "default"
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": true,
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "spellAnimation"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "spellAnimation": {
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "castBurst"
+                  }
+                }
+              }
+            },
+            "hidden": true
+          }
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "includeBase": false,
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "necrotic"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "2d@scale.bard.inspiration.faces"
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "spirits-from-beyond",
+    "source": {
+      "book": "RtHW",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13"
+      },
+      "macros": {
+        "called": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "spirits-from-beyond"
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/creatures/magical/spirit-fear-energy-pink.webp",
+  "folder": "If6DgvNKgF9bPSPU",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "hpxUqFXkl1SmuzCc",
+  "_key": "!items!hpxUqFXkl1SmuzCc"
+}

@@ -1,0 +1,428 @@
+{
+  "name": "Lantern, Hooded",
+  "type": "equipment",
+  "img": "icons/sundries/lights/lantern-steel.webp",
+  "folder": "7oCfRMcgCyAkhSWB",
+  "_id": "FwqzpD221miaTh2H",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "price": {
+      "value": 5,
+      "denomination": "gp"
+    },
+    "source": {
+      "book": "SRD 5.2",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 2,
+      "units": "lb"
+    },
+    "rarity": "",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "cover": null,
+    "crewed": false,
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "armor": {
+      "value": null,
+      "magicalBonus": null,
+      "dex": null
+    },
+    "hp": {
+      "value": null,
+      "max": null,
+      "dt": null,
+      "conditions": ""
+    },
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "properties": [],
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "proficient": null,
+    "identifier": "lantern-hooded",
+    "activities": {
+      "04aYv4B4ZMHcPWt9": {
+        "_id": "04aYv4B4ZMHcPWt9",
+        "sort": 0,
+        "name": "Light",
+        "img": "",
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "self",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "type": "utility",
+        "identifier": "light",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "midiProperties": {
+          "identifier": "light"
+        }
+      },
+      "ExFNfg14EaiN68Yu": {
+        "_id": "ExFNfg14EaiN68Yu",
+        "sort": 1,
+        "name": "Extinguish",
+        "img": "",
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "self",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "type": "utility",
+        "identifier": "extinguish",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "midiProperties": {
+          "identifier": "extinguish"
+        }
+      },
+      "Yo8S3tVNdPSI1dbt": {
+        "_id": "Yo8S3tVNdPSI1dbt",
+        "sort": 2,
+        "name": "Lower/Raise Hood",
+        "img": "",
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "self",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "type": "utility",
+        "identifier": "hood",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "midiProperties": {
+          "identifier": "hood"
+        }
+      }
+    }
+  },
+  "effects": [
+    {
+      "_id": "CSNYiXkMZgELaGjN",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "description": "",
+      "origin": null,
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "lightSource",
+          "macros": {
+            "effect": [
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "light-source-effect"
+              }
+            ],
+            "move": [
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "light-source-effect"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Lantern, Hooded",
+      "img": "icons/sundries/lights/lantern-steel.webp",
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "upgrade",
+            "value": "30",
+            "phase": "final",
+            "priority": 20
+          },
+          {
+            "key": "token.light.dim",
+            "type": "upgrade",
+            "value": "60",
+            "phase": "final",
+            "priority": 20
+          },
+          {
+            "key": "token.light.color",
+            "type": "override",
+            "value": "#f8c377",
+            "phase": "final",
+            "priority": 20
+          },
+          {
+            "key": "token.light.alpha",
+            "type": "override",
+            "value": "0.4",
+            "phase": "final",
+            "priority": 20
+          },
+          {
+            "key": "token.light.animation.type",
+            "type": "override",
+            "value": "torch",
+            "phase": "final",
+            "priority": 20
+          },
+          {
+            "key": "token.light.animation.speed",
+            "type": "override",
+            "value": "2",
+            "phase": "final",
+            "priority": 20
+          },
+          {
+            "key": "token.light.animation.intensity",
+            "type": "override",
+            "value": "2",
+            "phase": "final",
+            "priority": 20
+          }
+        ],
+        "magical": false
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!FwqzpD221miaTh2H.CSNYiXkMZgELaGjN"
+    },
+    {
+      "_id": "l8wKDD2Q6OGQ02Eq",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "description": "",
+      "origin": null,
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "lightSourceHood"
+        }
+      },
+      "name": "Lantern, Hooded: Hood Lowered",
+      "img": "icons/sundries/lights/lantern-steel.webp",
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "override",
+            "value": "0",
+            "phase": "final",
+            "priority": 30
+          },
+          {
+            "key": "token.light.dim",
+            "type": "override",
+            "value": "5",
+            "phase": "final",
+            "priority": 30
+          }
+        ],
+        "magical": false
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!FwqzpD221miaTh2H.l8wKDD2Q6OGQ02Eq"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "lantern-hooded"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_key": "!items!FwqzpD221miaTh2H"
+}

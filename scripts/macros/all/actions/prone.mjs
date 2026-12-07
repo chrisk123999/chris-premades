@@ -21,6 +21,10 @@ async function check({activity, actor}) {
         genericUtils.notify('CHRISPREMADES.Macros.All.Prone.NotProne', {type: 'info'});
         return true;
     }
+    if (actorUtils.getStatusSources(actor, ['prone'])?.some(effect => effect.flags['chris-premades']?.cannotStand)) {
+        genericUtils.notify('CHRISPREMADES.Macros.All.Prone.CannotStand', {type: 'warn'});
+        return true;
+    }
     if (actorUtils.getSpeed(actor, 'max') > 0) return;
     genericUtils.notify('CHRISPREMADES.Macros.All.Prone.NoSpeed', {type: 'warn'});
     return true;

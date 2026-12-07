@@ -29,7 +29,7 @@ async function move(token, positions) {
                     .duration(1500)
                     .fadeOut(0)
                     .filter('ColorMatrix', {saturate: -0.25, brightness: 0.65})
-                    .scale(token.texture.scaleX * 0.9)
+                    .scale(0.9)
                     .filter('ColorMatrix', {brightness: -1})
                     .filter('Blur', {blurX: 5, blurY: 10})
                     .opacity(0.6)
@@ -54,14 +54,12 @@ async function move(token, positions) {
                     .moveTowards(positions[e], {rotate: false, ease: 'easeOutCirc'})
                     .duration(1500)
                     .fadeOut(0)
-                    .scale(token.texture.scaleX)
                     .animateProperty('sprite', 'position.y', {from: 0, to: -0.25, duration: 300, gridUnits: true, ease: 'linear'})
                     .animateProperty('sprite', 'position.y', {from: 0, to: 0.25, duration: 500, gridUnits: true, delay: 300, ease: 'linear'})
                     .animateProperty('sprite', 'rotation', {from: 0, to: 360, duration: 600, ease: 'easeOutCirc'})
                     .waitUntilFinished(-300)
                 .effect()
                     .copySprite(token)
-                    .scale(token.texture.scaleX)
                     .atLocation(positions[e])
                     .duration(500)
                     .opacity(1)
@@ -69,7 +67,6 @@ async function move(token, positions) {
                 .effect()
                     .delay(200)
                     .copySprite(token)
-                    .scale(token.texture.scaleX)
                     .atLocation(positions[e])
                     .fadeOut(500, {ease:'easeOutQuad'})
                     .duration(1000)
@@ -109,12 +106,10 @@ async function move(token, positions) {
                     .duration(400)
                     .fadeIn(400, {ease: 'easeOutCirc'})
                     .fadeOut(0)
-                    .scale(token.texture.scaleX)
                     .waitUntilFinished(-300)
                 .effect()
                     .delay(200)
                     .copySprite(token)
-                    .scale(token.texture.scaleX)
                     .atLocation(positions[e])
                     .fadeOut(500, {ease: 'easeOutQuad'})
                     .duration(1000)
@@ -153,11 +148,10 @@ async function move(token, positions) {
                     .fadeIn(400, {ease:'easeOutCirc'})
                     .fadeOut(0)
                     .filter('ColorMatrix', {saturate: -0.25, brightness: 0.65})
-                    .scale(token.texture.scaleX)
                     .waitUntilFinished(-300)
                 .play();
             /* eslint-enable indent */
-        } 
+        }
     }
 }
 export const cunningActionDisengage = {

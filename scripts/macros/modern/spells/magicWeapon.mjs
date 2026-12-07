@@ -1,5 +1,5 @@
 import {documentUtils} from '../../../proxy.mjs';
-async function recast({workflow}) {
+export async function recast({workflow}) {
     const enchantments = workflow.item.system.activities.getByType('enchant').flatMap(activity => activity.appliedEnchantments);
     await Promise.all(enchantments.map(enchantment => documentUtils.deleteDocument(enchantment)));
 }

@@ -86,11 +86,17 @@ export {tandemFootwork as 'tandem-footwork'} from './modern/classFeatures/bard/d
 export {beguilingMagic as 'beguiling-magic'} from './modern/classFeatures/bard/glamour/beguilingMagic.mjs';
 export {unbreakableMajesty as 'unbreakable-majesty'} from './modern/classFeatures/bard/glamour/unbreakableMajesty.mjs';
 
+/*            Spirits            */
+export {channeler} from './modern/classFeatures/bard/spirits/channeler.mjs';
+export {empoweredChanneling as 'empowered-channeling'} from './modern/classFeatures/bard/spirits/empoweredChanneling.mjs';
+export {mysticalConnection as 'mystical-connection', spiritsFromBeyond as 'spirits-from-beyond', spiritsFromBeyondControlled as 'spirits-from-beyond-controlled', spiritsFromBeyondShade as 'spirits-from-beyond-shade', spiritsFromBeyondUnleash as 'spirits-from-beyond-unleash'} from './modern/classFeatures/bard/spirits/spiritsFromBeyond.mjs';
+
 /*********************************/
 /*            Cleric             */
 /*********************************/
 export {channelDivinity as 'channel-divinity|class:cleric', divineSparkDamage, turnUndead} from './modern/classFeatures/cleric/channelDivinity.mjs';
 export {divineIntervention as 'divine-intervention'} from './modern/classFeatures/cleric/divineIntervention.mjs';
+export {divineOrder as 'divine-order', primalOrder as 'primal-order'} from './modern/classFeatures/cleric/divineOrder.mjs';
 export {divineStrike as 'divine-strike'} from './modern/classFeatures/cleric/divineStrike.mjs';
 export {greaterDivineIntervention as 'greater-divine-intervention', greaterDivineInterventionRest as 'greater-divine-intervention-rest'} from './modern/classFeatures/cleric/greaterDivineIntervention.mjs';
 export {improvedPotentSpellcasting as 'improved-blessed-strikes'} from './modern/classFeatures/cleric/improvedPotentSpellcasting.mjs';
@@ -179,6 +185,9 @@ export {combo, comboEffect} from './modern/classFeatures/monk/warriorOfTheStreet
 /*********************************/
 /*            Paladin            */
 /*********************************/
+
+/*           Devotion            */
+export {sacredWeapon as 'sacred-weapon'} from './modern/classFeatures/paladin/devotion/sacredWeapon.mjs';
 
 /*         Noble Genies          */
 export {auraOfElementalShielding as 'aura-of-elemental-shielding'} from './modern/classFeatures/paladin/nobleGenies/auraOfElementalShielding.mjs';
@@ -284,11 +293,14 @@ export {fullBlooded as 'full-blooded'} from './modern/classFeatures/wizard/sangr
 /*             FEATS             */
 /*===============================*/
 export {alert} from './modern/feats/alert.mjs';
+export {charger} from './modern/feats/charger.mjs';
 export {charmTwister as 'charm-twister', oldBlessing, twistedHexCharm as 'twisted-hex-charm'} from './modern/feats/charmTwister.mjs';
 export {fateGambler as 'fate-gambler'} from './modern/feats/fateGambler.mjs';
 export {iFoughtILived as 'i-fought-i-lived'} from './modern/feats/iFoughtILived.mjs';
 export {iHidFromTheTerror as 'i-hid-from-the-terror'} from './modern/feats/iHidFromTheTerror.mjs';
 export {iOpenedTheGate as 'i-opened-the-gate'} from './modern/feats/iOpenedTheGate.mjs';
+export {inspiringLeader as 'inspiring-leader'} from './modern/feats/inspiringLeader.mjs';
+export {lucky} from './modern/feats/lucky.mjs';
 export {protectionMoved} from './modern/feats/protection.mjs';
 export {sangromanticInitiate as 'sangromantic-initiate'} from './modern/feats/sangromanticInitiate.mjs';
 export {tirelessReveler as 'tireless-reveler'} from './modern/feats/tirelessReveler.mjs';
@@ -334,6 +346,9 @@ export {restorativeRest as 'restorative-rest'} from './modern/speciesFeatures/gr
 export {entanglingVines as 'entangling-vines'} from './modern/speciesFeatures/mandrake/entanglingVines.mjs';
 export {rootMagic as 'root-magic'} from './modern/speciesFeatures/mandrake/rootMagic.mjs';
 
+/*           Warforged           */
+export {sentrysRest as 'sentrys-rest'} from './modern/speciesFeatures/warforged/sentrysRest.mjs';
+
 /*            Wulven             */
 export {naturalAttackClaws as 'natural-attack-claws'} from './modern/speciesFeatures/wulven/naturalAttack.mjs';
 export {packHunter as 'pack-hunter'} from './modern/speciesFeatures/wulven/packHunter.mjs';
@@ -343,9 +358,13 @@ export {packHunter as 'pack-hunter'} from './modern/speciesFeatures/wulven/packH
 /*===============================*/
 export {deckOfIllusions2024 as 'deck-of-illusions'} from './all/equipment/deckOfIllusions.mjs';
 export {teleportModern as teleport} from './all/spells/teleport.mjs';
+export {ballBearings as 'ball-bearings', caltrops} from './modern/equipment/caltrops.mjs';
 export {forceGauntlet as 'force-gauntlet'} from './modern/equipment/forceGauntlet.mjs';
+export {manacles} from './modern/equipment/manacles.mjs';
+export {oil, oilCovered as 'oil-covered'} from './modern/equipment/oil.mjs';
 export {manifoldTool as 'manifold-tool'} from './modern/equipment/manifoldTool.mjs';
 export {orbOfDamara as 'orb-of-damara', orbOfDamaraImmunity as 'orb-of-damara-immunity'} from './modern/equipment/orbOfDamara.mjs';
+export {repeatingShot as 'repeating-shot-shortbow'} from './modern/equipment/repeatingShot.mjs';
 export {wrapsOfUnarmedPower as 'wraps-of-unarmed-power-1', wrapsOfUnarmedPower as 'wraps-of-unarmed-power-2', wrapsOfUnarmedPower as 'wraps-of-unarmed-power-3'} from './modern/equipment/wrapsOfUnarmedPower.mjs';
 export {healer} from './modern/feats/healer.mjs';
 export {alterSelf as 'alter-self'} from './modern/spells/alterSelf.mjs';
@@ -363,6 +382,7 @@ export {dirge} from './modern/spells/dirge.mjs';
 export {doomtide} from './modern/spells/doomtide.mjs';
 export {findSteed as 'find-steed', findSteedLifeBond as 'find-steed-life-bond', otherworldlySteedFeyStep as 'otherworldly-steed-fey-step'} from './modern/spells/findSteed.mjs';
 export {forestGuard as 'forest-guard'} from './modern/spells/forestGuard.mjs';
+export {goodberry} from './modern/spells/goodberry.mjs';
 export {guidance} from './modern/spells/guidance.mjs';
 export {hungerOfHadar as 'hunger-of-hadar'} from './modern/spells/hungerOfHadar.mjs';
 export {huntersMark as 'hunters-mark', huntersMarkAttack as 'hunters-mark-attack'} from './modern/spells/huntersMark.mjs';
@@ -371,14 +391,19 @@ export {magicWeapon as 'magic-weapon'} from './modern/spells/magicWeapon.mjs';
 export {powerWordKill as 'power-word-kill'} from './modern/spells/powerWordKill.mjs';
 export {rayOfEnfeeblement as 'ray-of-enfeeblement'} from './modern/spells/rayOfEnfeeblement.mjs';
 export {resistance, resistanceEffect as 'resistance-effect'} from './modern/spells/resistance.mjs';
+export {sacredFlame as 'sacred-flame'} from './modern/spells/sacredFlame.mjs';
 export {sanctumOfTheShepherd as 'sanctum-of-the-shepherd', sanctumOfTheShepherdMarker as 'sanctum-of-the-shepherd-marker'} from './modern/spells/sanctumOfTheShepherd.mjs';
+export {shatter} from './modern/spells/shatter.mjs';
+export {shillelagh, shillelaghEnchantment as 'shillelagh-enchantment'} from './modern/spells/shillelagh.mjs';
 export {shockingGrasp as 'shocking-grasp'} from './modern/spells/shockingGrasp.mjs';
 export {songalsElementalSuffusion as 'songals-elemental-suffusion', songalsElementalSuffusionTurn as 'songals-elemental-suffusion-turn'} from './modern/spells/songalsElementalSuffusion.mjs';
 export {spellfireFlare as 'spellfire-flare'} from './modern/spells/spellfireFlare.mjs';
 export {spellfireStorm as 'spellfire-storm'} from './modern/spells/spellfireStorm.mjs';
+export {spareTheDying as 'spare-the-dying'} from './modern/spells/spareTheDying.mjs';
 export {sproutFoliage as 'sprout-foliage'} from './modern/spells/sproutFoliage.mjs';
 export {steelWindStrike as 'steel-wind-strike'} from './modern/spells/steelWindStrike.mjs';
 export {summerWinds as 'summer-winds'} from './modern/spells/summerWinds.mjs';
 export {timeStop as 'time-stop', timeStopEffect as 'time-stop-effect'} from './modern/spells/timeStop.mjs';
+export {wardaway, wardawayEffect as 'wardaway-effect'} from './modern/spells/wardaway.mjs';
 export {wiltingSmite as 'wilting-smite'} from './modern/spells/wiltingSmite.mjs';
 export {wish, wishImmunity as 'wish-immunity', wishStress as 'wish-stress'} from './modern/spells/wish.mjs';

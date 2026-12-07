@@ -198,7 +198,16 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.1.13"
+      },
+      "macros": {
+        "rest": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "wild-companion"
+          }
+        ]
       }
     }
   },

@@ -17,7 +17,6 @@ async function create(effect, token, config) {
         .effect()
             .copySprite(token)
             .atLocation(token)
-            .scale(token.texture.scaleX)
             .tint('#6b6b6b')
             .fadeIn(1000)
             .duration(3000)
