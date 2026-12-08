@@ -1,3 +1,15 @@
+# 2.2.0 Release:
+## Update Notes:
+- New Attack and Magic generic actions (2024).
+## Automated Class Features:
+- 2014 Wizard: School of Conjuration: Durable Summons.
+## Automated Species Features:
+- 2014 Pallid Elf: Incisive Sense.
+- 2014 Kalashtar: Mental Discipline.
+## Generic Macros:
+- `summonModifier`: new Temporary Hit Points and Spell Schools options.
+## Automation Improvements:
+- Steady Aim spends its use when you move on your turn again, without a chat card, and recovers it at the start of your turn. It is no longer blocked after moving, so a Gamemaster can refund the use.
 # 2.1.13 Release:
 ## Update Notes:
 - Improved logging for automation failures.

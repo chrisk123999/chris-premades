@@ -1,0 +1,78 @@
+{
+  "_id": "L2imb2DKNKBMuci3",
+  "name": "Durable Summons",
+  "type": "feat",
+  "img": "icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp",
+  "folder": "CBXGvPXXTUUCkafx",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "book": "",
+      "page": "",
+      "custom": "",
+      "license": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "identifier": "durable-summons",
+    "activities": {},
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "",
+    "properties": [],
+    "prerequisites": {
+      "level": null,
+      "repeatable": false
+    },
+    "enchant": {},
+    "advancement": [],
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      },
+      "macros": {
+        "summon": [
+          {
+            "source": "chris-premades",
+            "identifier": "summonModifier",
+            "rules": "all"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "summonModifier": {
+            "sourceItemTypes": [
+              "spell"
+            ],
+            "spellSchools": [
+              "con"
+            ],
+            "tempHp": 30
+          }
+        }
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!L2imb2DKNKBMuci3"
+}

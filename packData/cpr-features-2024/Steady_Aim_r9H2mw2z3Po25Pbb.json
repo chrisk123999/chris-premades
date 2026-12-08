@@ -347,11 +347,18 @@
     },
     "cat": {
       "automation": {
-        "version": "2.1.9",
+        "version": "2.2.0",
         "source": "chris-premades"
       },
       "macros": {
         "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "steady-aim"
+          }
+        ],
+        "move": [
           {
             "source": "chris-premades",
             "rules": "2024",
