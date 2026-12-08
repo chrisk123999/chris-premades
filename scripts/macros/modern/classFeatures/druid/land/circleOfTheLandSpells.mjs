@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, compendiumUtils, dialogUtils, documentUtils, genericUtils, queryUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, compendiumUtils, dialogUtils, documentUtils, genericUtils, Logging, queryUtils} from '../../../../../proxy.mjs';
 function getConfig(actor, key) {
     const item = actorUtils.getItemByIdentifier(actor, 'circle-of-the-land-spells');
     return (item && automationUtils.getConfigValue(item, key)) ?? circleOfTheLandSpells.config[key].default;
@@ -55,7 +55,7 @@ async function grantSpells(landItem, classLevel) {
 async function swapLand(item) {
     const actor = item.actor;
     const {choice, sources} = await getLandSources(item);
-    if (!sources.length) return;
+    if (!sources.length) return Logging.addMacroWarning('chris-premades', 'circle-of-the-land-spells', `Circle of the Land Spells skipped, no land items were found. (item) ${item.uuid} (lands) ${getLandIdentifiers(actor).join(', ')}`, {notify: 'warn'});
     const current = getLandItem(actor);
     const buttons = sources.map(source => [source.name, source.uuid]);
     const selection = await dialogUtils.buttonDialog(item.name, 'CHRISPREMADES.Macros.Modern.CircleOfTheLandSpells.Choose', buttons, {displayAsRows: true, userId: queryUtils.firstOwner(actor, true)});
@@ -86,7 +86,7 @@ async function longRest({document: item}) {
 }
 export const circleOfTheLandSpells = {
     name: 'Circle of the Land Spells',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

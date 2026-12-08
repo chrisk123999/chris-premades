@@ -1,9 +1,9 @@
-import {actorUtils, automationUtils, dialogUtils, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
-async function attacked({document: item, workflow, sourceToken}) {
+import {actorUtils, automationUtils, dialogUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+async function attacked({document: item, macroClass: {identifier, source}, workflow, sourceToken}) {
     if (!sourceToken || !workflow.targets.count) return;
     if (!workflowUtils.isAttackType(workflow, 'attack')) return;
     const actor = sourceToken.actor;
-    if (!actor || actorUtils.hasUsedReaction(actor)) return;
+    if (!actor || actorUtils.hasUsedReaction(actor)) return Logging.addMacroWarning(source, identifier, `Shadowy Dodge skipped with a spent reaction. (item) ${item.uuid}, (attacker) ${workflow.tokenDocument.uuid}`);
     if (!await dialogUtils.confirm(item.name, _loc('CHRISPREMADES.Macros.Modern.ShadowyDodge.Use', {item: item.name}), {userId: queryUtils.firstOwner(actor, true)})) return;
     await actorUtils.setReactionUsed(actor);
     workflow.tracker.disadvantage.add('shadowy-dodge', item.name);
@@ -16,7 +16,7 @@ async function late({document: item, workflow, sourceToken}) {
 }
 export const shadowyDodge = {
     name: 'Shadowy Dodge',
-    version: '2.0.0',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {
@@ -43,7 +43,7 @@ export const shadowyDodge = {
                 identifier: 'mistyStep'
             },
             type: 'selectAnimation',
-            inputs: ['token', 'options'],
+            inputs: ['token', 'options', 'teleport'],
             label: 'CHRISPREMADES.Config.Animation',
             category: 'animations'
         }

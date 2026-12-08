@@ -1,10 +1,10 @@
-import {automationUtils, constants, dialogUtils, queryUtils, workflowUtils} from '../../proxy.mjs';
+import {automationUtils, constants, dialogUtils, Logging, queryUtils, workflowUtils} from '../../proxy.mjs';
 const pending = new Set();
-async function use({document, effect}) {
+async function use({document, effect, macroClass: {identifier, source}}) {
     const config = automationUtils.getGenericConfigValues(document, 'chris-premades', 'useOnDeath', configKeys);
     if (!config.statuses.some(status => effect.statuses.has(status))) return;
     if (document.system.equipped === false || pending.has(document.uuid)) return;
-    if (document.system.uses?.max && !document.system.uses.value) return;
+    if (document.system.uses?.max && !document.system.uses.value) return Logging.addMacroWarning(source, identifier, `Use On Death skipped: no uses remaining. (item) ${document.uuid}`);
     pending.add(document.uuid);
     try {
         if (config.confirm && !await dialogUtils.confirmUseItem(document, {userId: queryUtils.firstOwner(document.actor, true)})) return;
@@ -19,7 +19,7 @@ async function use({document, effect}) {
  */
 export const useOnDeath = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.13',
     category: 'uses',
     generic: true,
     documents: ['item'],

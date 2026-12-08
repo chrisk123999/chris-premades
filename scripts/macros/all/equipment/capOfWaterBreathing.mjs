@@ -5,7 +5,7 @@ async function unequipped({document: item}) {
 }
 export const capOfWaterBreathing = {
     name: 'Cap of Water Breathing',
-    version: '2.1.8',
+    version: '2.1.13',
     rules: 'all',
     item: [
         {

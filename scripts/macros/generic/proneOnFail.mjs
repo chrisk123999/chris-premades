@@ -12,13 +12,13 @@ async function skipProne({document: activity, workflow}) {
 async function macroConditions({workflow}) {
     workflowUtils.addMacroConditions(workflow, 'prone');
 }
-async function fail({document: activity, workflow}) {
+async function fail({document: activity, macroClass: {identifier, source}, workflow}) {
     const maxSize = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'proneOnFail', 'maxSize');
     const limit = maxSize ? CONFIG.DND5E.actorSizes[maxSize]?.numerical : undefined;
     const failed = workflow.failedSaves.documents.filter(token => !workflow.activity?.attack || workflow.hitTargets.has(token));
     await Promise.all(failed.map(async token => {
         if (!token.actor) return;
-        if (limit !== undefined && actorUtils.getSize(token.actor) > limit) return;
+        if (limit !== undefined && actorUtils.getSize(token.actor) > limit) return Logging.addMacroWarning(source, identifier, `Prone On Fail skipped a target larger than the size limit. (activity) ${activity.uuid} (target) ${token.uuid} (maxSize) ${maxSize}`);
         await actorUtils.applyConditions(token.actor, ['prone']);
     }));
 }
@@ -28,7 +28,7 @@ async function fail({document: activity, workflow}) {
  */
 export const proneOnFail = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'conditions',
     generic: true,
     documents: ['activity'],

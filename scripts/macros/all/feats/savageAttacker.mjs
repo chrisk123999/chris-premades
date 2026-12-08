@@ -1,7 +1,12 @@
 import {dialogUtils, documentUtils, itemUtils, Logging, workflowUtils} from '../../../proxy.mjs';
 function canUse(item, workflow) {
-    if (!item.system.uses.value || !workflow.token || !workflow.hitTargets.count) return false;
-    return workflowUtils.isAttackType(workflow, documentUtils.getRules(item) === '2014' ? 'meleeWeaponAttack' : 'weaponAttack');
+    if (!workflow.token || !workflow.hitTargets.count) return false;
+    if (!workflowUtils.isAttackType(workflow, documentUtils.getRules(item) === '2014' ? 'meleeWeaponAttack' : 'weaponAttack')) return false;
+    if (!item.system.uses.value) {
+        Logging.addMacroWarning('chris-premades', 'savage-attacker', `Savage Attacker skipped without item uses. (item) ${item.uuid}`);
+        return false;
+    }
+    return true;
 }
 function count({document: item, workflow}) {
     if (!canUse(item, workflow)) return;
@@ -26,7 +31,7 @@ async function damage({document: item, workflow}) {
 }
 export const savageAttacker = {
     name: 'Savage Attacker',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

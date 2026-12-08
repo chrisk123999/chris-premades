@@ -7,10 +7,13 @@ async function select(token, range, {dark = false, displayHint = true, spendMove
     const offset = {x: token.object.w / 2, y: token.object.h / 2};
     while (range > 0) {
         const point = await crosshairUtils.aimCrosshair({token, maxRange: range, centerpoint});
-        if (!point || point.cancelled) break;
+        const spent = tokenUtils.measureMovement(token, [{x: centerpoint.x - offset.x, y: centerpoint.y - offset.y}, point]);
+        if (point.cancelled && !spent) break;
+        if (point.cancelled && spent > range) continue;
         positions.push(point);
+        if (!point.cancelled) break;
         if (spendMovement) {
-            range -= tokenUtils.measureMovement(token, [{x: centerpoint.x - offset.x, y: centerpoint.y - offset.y}, point]);
+            range -= spent;
             centerpoint = token.getCenterPoint(point);
         }
         /* eslint-disable indent */
@@ -24,7 +27,6 @@ async function select(token, range, {dark = false, displayHint = true, spendMove
                 .locally()
                 .loopProperty('alphaFilter', 'alpha', {from: 1, to: 0.75, duration: 1500, pingPong: true})
                 .filter('ColorMatrix', {saturate: -1, brightness: 0.5})
-                .scale(token.texture.scaleX)
                 .fadeIn(250)
                 .fadeOut(500)
                 .waitUntilFinished(-500)

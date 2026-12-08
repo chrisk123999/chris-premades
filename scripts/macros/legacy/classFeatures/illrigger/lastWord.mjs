@@ -1,9 +1,9 @@
-import {activityUtils, actorUtils, dialogUtils, itemUtils, queryUtils, tokenUtils, workflowUtils} from '../../../../proxy.mjs';
-async function dropped({document: item, ditem, targetToken}) {
+import {activityUtils, actorUtils, dialogUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../../proxy.mjs';
+async function dropped({document: item, ditem, macroClass: {identifier, source}, targetToken}) {
     if (ditem.newHP !== 0 || ditem.oldHP === 0) return;
     const seals = actorUtils.getItemByIdentifier(item.actor, 'baleful-interdict');
     const activity = itemUtils.getActivityByIdentifier(item, 'explode');
-    if (!seals?.system.uses.value || !activity || !activityUtils.checkCosts(activity)) return;
+    if (!seals?.system.uses.value || !activity || !activityUtils.checkCosts(activity)) return Logging.addMacroWarning(source, identifier, `Last Word skipped with no seals, explode activity or remaining uses. (item) ${item.uuid}, (target) ${targetToken.uuid}`);
     const enemies = tokenUtils.findNearby(targetToken, activityUtils.getRange(activity), {disposition: 'enemy'}).filter(token => token.actor);
     if (!enemies.length) return;
     const max = Math.min(dnd5e.utils.simplifyBonus(activity.consumption.scaling.max, activity.getRollData({deterministic: true})) || 1, seals.system.uses.value);
@@ -17,7 +17,7 @@ async function dropped({document: item, ditem, targetToken}) {
 }
 export const interdictBoonLastWord = {
     name: 'Interdict Boons: Last Word',
-    version: '2.1.10',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

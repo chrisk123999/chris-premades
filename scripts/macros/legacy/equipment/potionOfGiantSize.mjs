@@ -1,16 +1,16 @@
-import {automationUtils, constants, documentUtils, effectUtils, rollUtils} from '../../../proxy.mjs';
+import {automationUtils, constants, documentUtils, effectUtils, Logging, rollUtils} from '../../../proxy.mjs';
 async function drink({workflow}) {
     const actor = (workflow.targets.documents[0] ?? workflow.tokenDocument)?.actor ?? workflow.actor;
     const config = automationUtils.getConfigValues(workflow.item, configKeys);
     await effectUtils.createItemEffect(actor, workflow.item, 'giantSizeEffect1', {config, changeValues: {'system.abilities.str.value': String(config.strength), 'system.traits.size': config.size}});
 }
-async function created({document: effect}) {
+async function created({document: effect, macroClass: {identifier, source}}) {
     const actor = effectUtils.getActor(effect);
     if (!actor) return;
     const sizes = Object.keys(CONFIG.DND5E.actorSizes);
     if (sizes.indexOf(actor._source.system.traits.size) > sizes.indexOf('med')) {
         await documentUtils.deleteDocument(effect);
-        return;
+        return Logging.addMacroWarning(source, identifier, `Potion of Giant Size skipped a creature larger than Medium and removed its effect. (effect) ${effect.uuid}, (actor) ${actor.uuid}`);
     }
     const hp = actor.system.attributes.hp;
     const changes = effect.toObject().system.changes;
@@ -39,7 +39,7 @@ async function deleted({document: effect}) {
 }
 export const potionOfGiantSize = {
     name: 'Potion of Giant Size',
-    version: '2.1.5',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

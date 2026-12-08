@@ -1,4 +1,4 @@
-import {automationUtils, constants, documentUtils, effectUtils, workflowUtils} from '../../proxy.mjs';
+import {automationUtils, constants, documentUtils, effectUtils, Logging, workflowUtils} from '../../proxy.mjs';
 import {attackTypeConfig} from './damageBonusToOneRoll.mjs';
 function matches(config, workflow) {
     if (config.itemTypes.length && !config.itemTypes.includes(workflow.item.type)) return false;
@@ -14,6 +14,7 @@ async function apply(effect, workflow, config) {
     if (config.mode !== 'double') workflowUtils.setWorkflowProperty(workflow, 'maximizeDamage', true);
     const activity = config.rollActivity ? effectUtils.getOriginActivitySync(effect)?.item?.system.activities.get(config.rollActivity) : undefined;
     if (activity) await workflowUtils.completeActivityUse(activity, []);
+    else if (config.rollActivity) Logging.addMacroWarning('chris-premades', 'modifyNextDamage', `Modify Next Damage skipped the roll activity: activity not found. (effect) ${effect.uuid} (activityId) ${config.rollActivity}`);
     if (config.consume) await documentUtils.deleteDocument(effect);
 }
 async function damage({document: effect, workflow}) {
@@ -41,7 +42,7 @@ async function finished({document: effect, workflow}) {
  */
 export const modifyNextDamage = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.13',
     category: 'damage',
     generic: true,
     documents: ['activeeffect'],

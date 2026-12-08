@@ -6,13 +6,13 @@ async function makeMiss({document: effect, hitData, macroClass: {identifier, sou
     if (!origin) return Logging.addMacroWarning(source, identifier, `Unbreakable Majesty exited early without locating the origin item. (effect) ${effect.uuid}`);
     const save = itemUtils.getActivityByIdentifier(origin.item, 'majesty-save');
     if (!save) return Logging.addMacroWarning(source, identifier, `Unbreakable Majesty exited early without locating its save activity (item) ${origin.item.uuid}`);
-    if (!save.uses.value) return;
+    if (!save.uses.value) return Logging.addMacroWarning(source, identifier, `Unbreakable Majesty skipped without activity uses. (activity) ${save.uuid}, (attacker) ${workflow.token.document.uuid}`);
     const result = await workflowUtils.syntheticActivityRoll(save, [workflow.token.document]);
     if (result.failedSaves.count) workflowUtils.changeHit(workflow, hitData, false, {document: origin.item});
 }
 export const unbreakableMajesty = {
     name: 'Unbreakable Majesty',
-    version: '2.1.7',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

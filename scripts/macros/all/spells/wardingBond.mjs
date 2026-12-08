@@ -30,11 +30,11 @@ async function dismiss({workflow}) {
     if (!effects.length) return Logging.addMacroWarning('chris-premades', 'warding-bond', 'No active Warding Bond to dismiss.');
     await documentUtils.deleteEmbeddedDocuments(workflow.actor, 'ActiveEffect', effects.map(effect => effect.id));
 }
-async function damaged({document: effect, ditem}) {
+async function damaged({document: effect, ditem, macroClass: {identifier, source}}) {
     const damage = Math.floor(ditem.totalDamage ?? 0);
     if (damage <= 0) return;
     const casterToken = fromUuidSync(getBondData(effect).tokens[0], {strict: false});
-    if (!casterToken?.actor) return;
+    if (!casterToken?.actor) return Logging.addMacroWarning(source, identifier, `Warding Bond skipped shared damage without a caster token. (effect) ${effect.uuid}`);
     const item = effectUtils.getOriginActivitySync(effect)?.item;
     const activity = item ? itemUtils.getActivityByIdentifier(item, 'damage') : undefined;
     if (!activity) return Logging.addMacroWarning('chris-premades', 'warding-bond', 'Damage activity missing from item.', {notify: 'warn'});
@@ -56,7 +56,7 @@ async function removed({document: effect}) {
 }
 export const wardingBond = {
     name: 'Warding Bond',
-    version: '2.1.3',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

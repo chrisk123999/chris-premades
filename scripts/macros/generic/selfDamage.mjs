@@ -1,8 +1,8 @@
-import {automationUtils, documentUtils, rollUtils} from '../../proxy.mjs';
-async function use({document: activity, workflow}) {
+import {automationUtils, documentUtils, Logging, rollUtils} from '../../proxy.mjs';
+async function use({document: activity, macroClass: {identifier, source}, workflow}) {
     if (!workflow.token) return;
     const formula = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'selfDamage', 'formula');
-    if (!formula) return;
+    if (!formula) return Logging.addMacroWarning(source, identifier, `Self Damage skipped: no formula configured. (activity) ${activity.uuid}`);
     const {roll} = await rollUtils.rollDice(formula, {document: activity, workflow, message: true, flavor: activity.name, speaker: ChatMessage.implementation.getSpeaker({token: workflow.token.document})});
     const hp = workflow.actor.system.attributes.hp;
     await documentUtils.update(workflow.actor, {'system.attributes.hp.value': Math.max(0, hp.value - roll.total)});
@@ -13,7 +13,7 @@ async function use({document: activity, workflow}) {
  */
 export const selfDamage = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.13',
     category: 'damage',
     generic: true,
     documents: ['activity'],

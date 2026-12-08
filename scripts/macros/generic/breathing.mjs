@@ -21,7 +21,7 @@ async function sync({document}) {
  */
 export const breathing = {
     rules: 'all',
-    version: '2.1.8',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['activeeffect', 'item'],
@@ -33,6 +33,11 @@ export const breathing = {
         },
         {
             pass: 'deleted',
+            macro: sync,
+            priority: 50
+        },
+        {
+            pass: 'updated',
             macro: sync,
             priority: 50
         }

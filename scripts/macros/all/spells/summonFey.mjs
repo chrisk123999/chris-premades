@@ -1,10 +1,10 @@
 import {cpr} from '../../../module.mjs';
-import {activityUtils, actorUtils, automationUtils, dialogUtils, documentUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
-async function feyStep({document, workflow}) {
+import {activityUtils, actorUtils, automationUtils, dialogUtils, documentUtils, Logging, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+async function feyStep({document, macroClass: {identifier: macroIdentifier, source}, workflow}) {
     const {animation, options} = automationUtils.getResolvedAnimation(document, 'animation');
     await tokenUtils.teleportToken(workflow.token.document, {range: activityUtils.getRange(workflow.activity), animation, options});
     const moodItem = actorUtils.getItemByIdentifiers(workflow.actor, ['summon-fey-fuming', 'summon-fey-mirthful', 'summon-fey-tricksy-legacy', 'summon-fey-tricksy-modern']);
-    if (!moodItem) return;
+    if (!moodItem) return Logging.addMacroWarning(source, macroIdentifier, `Summon Fey skipped the mood effect with no mood feature on the summon. (actor) ${workflow.actor.uuid}`);
     const identifier = documentUtils.getIdentifier(moodItem);
     if (identifier === 'summon-fey-fuming') {
         await workflowUtils.completeItemUse(moodItem);
@@ -36,7 +36,7 @@ export const summonFey = {
 };
 export const summonFeyFeyStep = {
     name: 'Fey Step',
-    version: '2.0.0',
+    version: '2.1.12',
     rules: summonFey.rules,
     roll: [
         {pass: 'itemRollFinished', macro: feyStep, priority: 50}
@@ -45,7 +45,7 @@ export const summonFeyFeyStep = {
         animation: {
             default: {source: 'chris-premades', identifier: 'mistyStep'},
             type: 'selectAnimation',
-            inputs: ['token', 'options'],
+            inputs: ['token', 'options', 'teleport'],
             label: 'CHRISPREMADES.Config.Animation',
             category: 'animations'
         }

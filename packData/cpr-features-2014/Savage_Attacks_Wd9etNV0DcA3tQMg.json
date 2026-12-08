@@ -1,0 +1,123 @@
+{
+  "name": "Savage Attacks",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Savage Attacks",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "flags.dnd5e.meleeCriticalDamageDice",
+            "value": 1,
+            "type": "add",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "KeUB5RDy2XQCQ0k9",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": false,
+      "showIcon": 1,
+      "flags": {
+        "dae": {
+          "transfer": true,
+          "stackable": "noneNameOnly",
+          "disableCondition": "",
+          "expiryMode": "delete",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        }
+      },
+      "description": "",
+      "img": "icons/skills/melee/strike-axe-blood-red.webp",
+      "_id": "CdzTDsvi72vlrLHX",
+      "type": "base",
+      "origin": "Compendium.chris-premades.CPRFeatures2014.Item.Wd9etNV0DcA3tQMg",
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!Wd9etNV0DcA3tQMg.CdzTDsvi72vlrLHX"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "savage-attacks",
+    "source": {
+      "book": "SRD 5.1",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/skills/melee/strike-axe-blood-red.webp",
+  "folder": "raceHalfOrcFold0",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "Wd9etNV0DcA3tQMg",
+  "_key": "!items!Wd9etNV0DcA3tQMg"
+}

@@ -57,13 +57,13 @@ async function useMarked(document, workflow, identifier) {
 async function useCareful({document, workflow}) {
     await useMarked(document, workflow, 'careful-spell-effect');
 }
-async function earlyCareful({document: effect, workflow}) {
+async function earlyCareful({document: effect, macroClass: {identifier, source}, workflow}) {
     if (!workflow.targets.count) return;
     const max = getCharismaMax(workflow.actor);
     const originItem = (await effectUtils.getOriginActivity(effect))?.item;
     let targets = getTargets(workflow);
     if (!originItem || !automationUtils.getConfigValue(originItem, 'allowEnemies')) targets = targets.filter(target => target.disposition === workflow.token.document.disposition);
-    if (!targets.length) return;
+    if (!targets.length) return Logging.addMacroWarning(source, identifier, `Metamagic: Careful Spell skipped because no allied targets remained (allowEnemies is off). (activity) ${workflow.activity.uuid}, (effect) ${effect.uuid}`);
     const preselected = targets.reduce((obj, t) => (obj[t.id] = obj.count++ < max, obj), {count: 0});
     const selection = await dialogUtils.selectTargetDialog(effect.name, _loc('CHRISPREMADES.Macros.Legacy.Metamagic.CarefulWhich', {max}), targets, {
         skipDeadAndUnconscious: false,
@@ -173,7 +173,7 @@ function getTargetCount(spell, level) {
 function isTwinnable(spell, level = spell.system.level) {
     return getTargetCount(spell, level) === 1 && !spell.system.target.template.count;
 }
-async function useTwinned({document, workflow}) {
+async function useTwinned({document, macroClass: {identifier, source}, workflow}) {
     const available = getAvailablePoints(workflow.actor);
     const spells = getValidSpells(workflow.actor, spell => isTwinnable(spell) && Math.max(1, spell.system.level) <= available && spell.system.source.rules === '2014');
     if (!spells.length) {
@@ -193,7 +193,8 @@ async function useTwinned({document, workflow}) {
     }
     const targets = getTargets(workflow);
     const firstWorkflow = await workflowUtils.syntheticItemDataRoll(modifiedSpellData(selection, {'flags.cat.macros.roll': macros}), workflow.actor, targets.slice(0, 1), {options: {configureDialog: true}, dialog: {configure: true}});
-    if (!targets[1] || firstWorkflow?.aborted) return;
+    if (firstWorkflow?.aborted) return;
+    if (!targets[1]) return Logging.addMacroWarning(source, identifier, `Metamagic: Twinned Spell skipped the second attack because only one target was selected. (spell) ${selection.uuid}, (actor) ${workflow.actor.uuid}`);
     await workflowUtils.syntheticItemRoll(selection, [targets[1]], {
         config: {concentration: {begin: false}},
         atLevel: workflowUtils.getCastLevel(firstWorkflow),
@@ -236,7 +237,7 @@ export const carefulSpell = {
 };
 export const carefulSpellEffect = {
     name: 'Metamagic: Careful Spell: Effect',
-    version: carefulSpell.version,
+    version: '2.1.13',
     rules: carefulSpell.rules,
     roll: [
         {pass: 'actorPreambleComplete', macro: earlyCareful, priority: 50}
@@ -325,7 +326,7 @@ export const transmutedSpell = {
 };
 export const twinnedSpell = {
     name: 'Metamagic: Twinned Spell',
-    version: carefulSpell.version,
+    version: '2.1.13',
     rules: carefulSpell.rules,
     roll: [
         {pass: 'activityRollFinished', macro: useTwinned, priority: 50}

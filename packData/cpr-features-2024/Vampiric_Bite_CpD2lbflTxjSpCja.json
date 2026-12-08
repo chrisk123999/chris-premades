@@ -569,7 +569,7 @@
       "disabled": false,
       "duration": {
         "value": 1,
-        "units": "minute",
+        "units": "minutes",
         "expiry": null,
         "expired": false
       },
@@ -583,14 +583,14 @@
           {
             "key": "system.rolls.attack.bonus",
             "type": "add",
-            "value": "0",
+            "value": 0,
             "phase": "final",
             "priority": 20
           },
           {
             "key": "system.rolls.ability.check.bonus",
             "type": "add",
-            "value": "0",
+            "value": 0,
             "phase": "final",
             "priority": 20
           }
@@ -604,7 +604,17 @@
             "isCheck",
             "isSkill",
             "isInitiative"
-          ]
+          ],
+          "enableCondition": "",
+          "disableCondition": "",
+          "applicationMode": "default",
+          "expiryMode": "delete",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false
         },
         "core": {
           "overlay": false
@@ -617,10 +627,11 @@
         }
       },
       "_stats": {
-        "coreVersion": "14.369",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
         "systemVersion": "6.0.6"
       },
+      "sort": 0,
       "_key": "!items.effects!CpD2lbflTxjSpCja.OC4r7YpvCMohj7du"
     }
   ],
@@ -629,13 +640,13 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.4"
+        "version": "2.1.13"
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
-            "rules": "2024",
+            "rules": "all",
             "identifier": "vampiric-bite"
           }
         ]
@@ -644,7 +655,7 @@
   },
   "_id": "CpD2lbflTxjSpCja",
   "_stats": {
-    "coreVersion": "14.369",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.0.6"
   },

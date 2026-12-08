@@ -1,6 +1,6 @@
 import {actorUtils, compendiumUtils, documentUtils, effectUtils, itemUtils, Logging, workflowUtils} from '../../../../../proxy.mjs';
 import {cpr} from '../../../../../module.mjs';
-async function use({workflow}) {
+async function use({macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier === 'revert') {
         const effect = actorUtils.getEffectByIdentifier(workflow.actor, 'hybridTransformation');
         if (effect) await documentUtils.deleteDocument(effect);
@@ -8,7 +8,7 @@ async function use({workflow}) {
     }
     if (workflow.activity.identifier !== 'transform') return;
     const effect = actorUtils.getEffectByIdentifier(workflow.actor, 'hybridTransformation');
-    if (!effect) return;
+    if (!effect) return Logging.addMacroWarning(source, identifier, `Hybrid Transformation exited early without its transformation effect. (activity) ${workflow.activity.uuid}, (actor) ${workflow.actor.uuid}`);
     const heavy = workflow.actor.system.attributes.ac.equippedArmor?.system.type.value === 'heavy';
     const effectData = {system: {changes: effect.toObject().system.changes.filter(change => !heavy || change.key !== 'system.attributes.ac.bonus')}};
     effectUtils.pushImageChanges(effectData, workflow.item);
@@ -45,7 +45,7 @@ function voracious({document: effect, workflow}) {
 }
 export const hybridTransformation = {
     name: 'Hybrid Transformation',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: '2014',
     get config() {
         return effectUtils.getImageConfig();

@@ -238,6 +238,9 @@
         },
         "chris-premades": {
           "environment": "underwater"
+        },
+        "dae": {
+          "stackable": "noneName"
         }
       },
       "system": {
@@ -264,7 +267,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.1.13"
       },
       "macros": {
         "item": [

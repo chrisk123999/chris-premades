@@ -1,5 +1,5 @@
-import {actorUtils, dialogUtils, documentUtils, effectUtils, genericUtils, queryUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
-async function attacked({workflow}) {
+import {actorUtils, dialogUtils, documentUtils, effectUtils, genericUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+async function attacked({macroClass: {identifier, source}, workflow}) {
     if (workflow.targets.count !== 1) return;
     if (!workflowUtils.isAttackType(workflow, 'attack')) return;
     const target = workflow.targets.tokens[0]?.document;
@@ -33,7 +33,7 @@ async function attacked({workflow}) {
         }
         const protectedData = protection.effects.find(e => documentUtils.getIdentifier(e) === 'protectionProtected')?.toObject();
         const protectorData = protection.effects.find(e => documentUtils.getIdentifier(e) === 'protectionProtector')?.toObject();
-        if (!protectedData || !protectorData) return;
+        if (!protectedData || !protectorData) return Logging.addMacroWarning(source, identifier, `Protection exited early with missing effects on the item. (item) ${protection.uuid}`);
         genericUtils.setProperty(protectorData, 'flags.chris-premades.protection.protected', target.uuid);
         genericUtils.setProperty(protectedData, 'flags.chris-premades.protection.protector', t.uuid);
         const protectorEffect = (await effectUtils.createEffects(t.actor, [protectorData]))?.[0];
@@ -48,7 +48,7 @@ async function attacked({workflow}) {
 export const protection = {
     name: 'Protection',
     rules: 'all',
-    version: '2.1.10',
+    version: '2.1.13',
     roll: [
         {
             pass: 'sceneAttackRollConfig',

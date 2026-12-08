@@ -1,5 +1,5 @@
-import {actorUtils, dialogUtils, documentUtils, effectUtils, queryUtils, workflowUtils} from '../../../../../proxy.mjs';
-async function use({workflow}) {
+import {actorUtils, dialogUtils, documentUtils, effectUtils, Logging, queryUtils, workflowUtils} from '../../../../../proxy.mjs';
+async function use({macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'use') return;
     const target = workflow.targets.documents[0]?.actor;
     if (!target || actorUtils.getEffects(target).some(effect => documentUtils.getIdentifier(effect) === 'debilitatingBarrageImmune')) {
@@ -14,7 +14,7 @@ async function use({workflow}) {
     }
     const barrage = workflow.item.effects.find(effect => documentUtils.getIdentifier(effect) === 'debilitatingBarrageEffect');
     const immune = workflow.item.effects.find(effect => documentUtils.getIdentifier(effect) === 'debilitatingBarrageImmune');
-    if (!barrage || !immune) return;
+    if (!barrage || !immune) return Logging.addMacroWarning(source, identifier, `Debilitating Barrage exited early without its barrage or immunity effect. (item) ${workflow.item.uuid}`);
     const resistant = actorUtils.checkTrait(target, 'dr', type);
     const barrageData = documentUtils.getEffectData(workflow.activity, barrage.id);
     barrageData.system.changes = [{key: resistant ? 'system.traits.dr.value' : 'system.traits.dv.value', type: 'add', value: resistant ? '-' + type : type, priority: 20}];
@@ -33,7 +33,7 @@ async function turnEnd({document: effect}) {
 }
 export const debilitatingBarrage = {
     name: 'Debilitating Barrage',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

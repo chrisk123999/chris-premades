@@ -15,22 +15,22 @@
       "name": "Chris",
       "url": "https://github.com/chrisk123999",
       "discord": "chrisk123999",
-      "ko-fi": "chrisk123999"
+      "flags": {
+        "cat": {
+          "kofi": "https://ko-fi.com/chrisk123999",
+          "patreon": "https://www.patreon.com/cw/automatedcraftedcreations"
+        }
+      }
     },
     {
       "name": "Autumn",
       "url": "https://github.com/Autumn225",
-      "discord": "autumn225"
-    },
-    {
-      "name": "Michael",
-      "url": "https://github.com/roth-michael",
-      "discord": "hi25114"
-    },
-    {
-      "name": "SagaTympana",
-      "url": "https://github.com/SagaTympana",
-      "discord": "sagatympana"
+      "discord": "autumn225",
+      "flags": {
+        "cat": {
+          "kofi": "https://ko-fi.com/autumn225"
+        }
+      }
     },
     {
       "name": "Bacon",
@@ -38,9 +38,30 @@
       "discord": "bacon-nugget"
     },
     {
+      "name": "Michael",
+      "url": "https://github.com/roth-michael",
+      "discord": "hi25114",
+      "flags": {
+        "cat": {
+          "kofi": "https://ko-fi.com/hi25114"
+        }
+      }
+    },
+    {
+      "name": "SagaTympana",
+      "url": "https://github.com/SagaTympana",
+      "discord": "sagatympana"
+    },
+    {
       "name": "Tyler",
       "url": "https://github.com/Sayshal",
-      "discord": "sayshal"
+      "discord": "sayshal",
+      "flags": {
+        "cat": {
+          "kofi": "https://ko-fi.com/sayshal",
+          "patreon": "https://www.patreon.com/3deathsaves"
+        }
+      }
     }
   ],
   "esmodules": [
@@ -64,7 +85,7 @@
         "type": "system",
         "compatibility": {
           "minimum": "6.1.0",
-          "verified": "6.1.1",
+          "verified": "6.1.2",
           "maximum": "6.999"
         }
       }
@@ -74,21 +95,21 @@
         "id": "midi-qol",
         "type": "module",
         "compatibility": {
-          "minimum": "14.7.0"
+          "minimum": "14.7.2"
         }
       },
       {
         "id": "dae",
         "type": "module",
         "compatibility": {
-          "minimum": "14.6.10"
+          "minimum": "14.6.11"
         }
       },
       {
         "id": "cat",
         "type": "module",
         "compatibility": {
-          "minimum": "0.1.10"
+          "minimum": "0.1.13"
         }
       }
     ]

@@ -1,9 +1,9 @@
-import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils} from '../../../../../proxy.mjs';
-async function use({document, workflow}) {
+import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, Logging} from '../../../../../proxy.mjs';
+async function use({document, macroClass: {identifier, source}, workflow}) {
     if (!workflow.failedSaves.count) return;
     const conditions = automationUtils.getConfigValue(document, 'conditions');
     const options = constants.statusOptions.filter(option => conditions.includes(option.value));
-    if (!options.length) return;
+    if (!options.length) return Logging.addMacroWarning(source, identifier, `Fey Presence skipped applying conditions because none are configured. (item) ${document.uuid}, (activity) ${workflow.activity.uuid}`, {notify: 'warn'});
     let selection = options[0].value;
     if (options.length > 1) {
         selection = await dialogUtils.buttonDialog(document.name, _loc('CHRISPREMADES.Macros.Legacy.FeyPresence.Select'), options.map(option => [option.label, option.value, {image: option.image}]));
@@ -23,7 +23,7 @@ async function use({document, workflow}) {
 }
 export const feyPresence = {
     name: 'Fey Presence',
-    version: '2.0.0',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}

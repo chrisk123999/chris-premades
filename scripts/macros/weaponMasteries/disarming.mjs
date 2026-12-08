@@ -1,17 +1,18 @@
-import {actorUtils, dialogUtils, documentUtils, itemUtils, rollUtils} from '../../proxy.mjs';
-function attackBonus(actor) {
+import {actorUtils, dialogUtils, documentUtils, itemUtils, Logging, rollUtils} from '../../proxy.mjs';
+export function attackBonus(actor) {
     const bonuses = actorUtils.getEquippedWeapons(actor).flatMap(weapon => weapon.system.activities.getByType('attack')).map(activity => Number(activity.labels.toHit)).filter(Number.isFinite);
     if (bonuses.length) return Math.max(...bonuses);
     return actor.system.attributes.prof + Math.max(actor.system.abilities.str.mod, actor.system.abilities.dex.mod);
 }
-async function opposedRoll(actor, bonus, label) {
+export async function opposedRoll(actor, bonus, label) {
     const {roll} = await rollUtils.rollDice('1d20 + ' + bonus, {document: actor, message: true, flavor: label, speaker: ChatMessage.implementation.getSpeaker({actor}), manual: true});
     return roll;
 }
 async function hit({workflow, hit}) {
     const target = hit[0];
-    const weapons = target ? actorUtils.getEquippedWeapons(target.actor) : [];
-    if (!weapons.length) return;
+    if (!target) return;
+    const weapons = actorUtils.getEquippedWeapons(target.actor);
+    if (!weapons.length) return Logging.addMacroWarning('chris-premades', 'disarming', `Disarming skipped: the target has no equipped weapon. (item) ${workflow.item.uuid} (target) ${target.uuid}`);
     const label = itemUtils.getMasteryLabel('disarming');
     if (!await actorUtils.confirmBonusAction(workflow.actor, label, _loc('CHRISPREMADES.WeaponMasteries.Disarming.Prompt', {target: target.name}))) return;
     const ownRoll = await opposedRoll(workflow.actor, Number(workflow.activity.labels.toHit) || 0, label);

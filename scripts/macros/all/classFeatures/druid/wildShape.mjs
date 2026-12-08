@@ -58,11 +58,10 @@ async function learnForm({identifier, workflow}) {
 }
 async function preWildShape({actor, config, document: activity, token}) {
     if (config.midiOptions['chris-premades']?.wildShape) return;
-    if (activity.item.system.uses.max && !activity.item.system.uses.value) return;
     const options = await getConfigs(activity.item);
     if (!options) return true;
     const rules = documentUtils.getRules(activity.item);
-    const forms = (await Promise.all(activity.profiles.map(async p => ({actor: await fromUuid(p.uuid), id: p._id})))).filter(Boolean);
+    const forms = (await Promise.all(activity.profiles.map(async p => ({actor: await fromUuid(p.uuid), id: p._id})))).filter(p => p.actor);
     const additional = await automationUtils.calledEvent('wildShapeForms', actor, {canOverlap: true, multiResult: true, data: {
         ...options,
         activity,
@@ -189,7 +188,6 @@ async function postWildShape({identifier, workflow}) {
     const effect = await effectUtils.createEffects(newActor, [effectData], {vae: [{type: 'use', name: revertFeature.name, itemIdentifier: 'wild-shape-revert'}]});
     if (!effect || !effect[0]) return;
     const itemData = keepItems.map(i => i instanceof Item.implementation ? i.toObject() : i);
-    genericUtils.setProperty(revertFeature, 'flags.dnd5e.dependentOn', effect[0].uuid);
     itemData.push(revertFeature);
     await documentUtils.createEmbeddedDocuments(newActor, 'Item', itemData, {keepId: true});
     const revert = actorUtils.getItemByIdentifier(newActor, 'wild-shape-revert');

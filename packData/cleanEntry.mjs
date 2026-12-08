@@ -7,7 +7,8 @@ const foreignFlags = [
     'infusions',
     'scene-packer',
     'spell-class-filter-for-5e',
-    'tidy5e-sheet'
+    'tidy5e-sheet',
+    'species'
 ];
 const worldReference = /^(Scene|Actor|Compendium\.world)\./;
 const volatileDuration = ['startTime', 'startRound', 'startTurn'];

@@ -1,0 +1,411 @@
+{
+  "name": "Torch",
+  "type": "consumable",
+  "img": "icons/sundries/lights/torch-brown-lit.webp",
+  "folder": "7oCfRMcgCyAkhSWB",
+  "_id": "wd6erEA38OwOjbco",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "price": {
+      "value": 1,
+      "denomination": "cp"
+    },
+    "source": {
+      "book": "SRD 5.2",
+      "page": "",
+      "license": "CC-BY-4.0",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 1,
+      "units": "lb"
+    },
+    "rarity": "",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "damage": {
+      "base": {
+        "number": null,
+        "denomination": null,
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "replace": false
+    },
+    "type": {
+      "value": "trinket",
+      "subtype": ""
+    },
+    "magicalBonus": null,
+    "properties": [],
+    "identifier": "torch",
+    "activities": {
+      "mK21MrCvnVTcgFYO": {
+        "_id": "mK21MrCvnVTcgFYO",
+        "sort": 0,
+        "name": "Light",
+        "img": "",
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "self",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "type": "utility",
+        "identifier": "light",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "midiProperties": {
+          "identifier": "light"
+        }
+      },
+      "ex365kfQNnPJLmIq": {
+        "_id": "ex365kfQNnPJLmIq",
+        "sort": 1,
+        "name": "Extinguish",
+        "img": "",
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "self",
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "type": "utility",
+        "identifier": "extinguish",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "midiProperties": {
+          "identifier": "extinguish"
+        }
+      },
+      "k28GL44oH2sSdiWl": {
+        "_id": "k28GL44oH2sSdiWl",
+        "sort": 2,
+        "name": "Attack",
+        "img": "",
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "ft",
+          "value": "5",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "type": "attack",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "attack": {
+          "ability": "str",
+          "bonus": "@attributes.prof",
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "melee",
+            "classification": "weapon"
+          }
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "includeBase": true,
+          "parts": [
+            {
+              "custom": {
+                "enabled": true,
+                "formula": "1"
+              },
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "fire"
+              ],
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        },
+        "identifier": "attack",
+        "midiProperties": {
+          "identifier": "attack"
+        }
+      }
+    }
+  },
+  "effects": [
+    {
+      "_id": "xbd57QaJkaJYUQyd",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "description": "",
+      "origin": null,
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "lightSource",
+          "macros": {
+            "effect": [
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "light-source-effect"
+              }
+            ],
+            "move": [
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "light-source-effect"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Torch",
+      "img": "icons/sundries/lights/torch-brown-lit.webp",
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "upgrade",
+            "value": "20",
+            "phase": "final",
+            "priority": 20
+          },
+          {
+            "key": "token.light.dim",
+            "type": "upgrade",
+            "value": "40",
+            "phase": "final",
+            "priority": 20
+          },
+          {
+            "key": "token.light.color",
+            "type": "override",
+            "value": "#f8c377",
+            "phase": "final",
+            "priority": 20
+          },
+          {
+            "key": "token.light.alpha",
+            "type": "override",
+            "value": "0.4",
+            "phase": "final",
+            "priority": 20
+          },
+          {
+            "key": "token.light.animation.type",
+            "type": "override",
+            "value": "torch",
+            "phase": "final",
+            "priority": 20
+          },
+          {
+            "key": "token.light.animation.speed",
+            "type": "override",
+            "value": "2",
+            "phase": "final",
+            "priority": 20
+          },
+          {
+            "key": "token.light.animation.intensity",
+            "type": "override",
+            "value": "2",
+            "phase": "final",
+            "priority": 20
+          }
+        ],
+        "magical": false
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!wd6erEA38OwOjbco.xbd57QaJkaJYUQyd"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "torch"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_key": "!items!wd6erEA38OwOjbco"
+}

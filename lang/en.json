@@ -45,8 +45,15 @@
                 }
             },
             "AirSummon": "Air Summon",
+            "AlchemistsFire": "Alchemist's Fire",
             "Berserk": "Berserk",
             "BoomingBlade": "Booming Blade",
+            "BurningOil": {
+                "Name": "Burning Oil",
+                "Color": {
+                    "Hint": "Color of the flames over a lit pool of oil."
+                }
+            },
             "CastBeam": "Beam Spell",
             "CastBuff": "Buff Spell",
             "CastBurst": "Burst Spell",
@@ -71,7 +78,14 @@
             "DivineStrike": "Divine Strike",
             "DragonDetected": "Dragon Detected",
             "EarthSummon": "Earth Summon",
+            "EladrinFeyStep": "Eladrin Fey Step",
             "EldritchBlast": "Eldritch Blast",
+            "Entangle": {
+                "Name": "Entangle",
+                "Color": {
+                    "Hint": "Color of the cast and the plants."
+                }
+            },
             "EyesOfNight": "Eyes of Night",
             "FiendSummon": "Fiend Summon",
             "FireSummon": "Fire Summon",
@@ -80,6 +94,13 @@
             "GreenFlameBlade": "Green-Flame Blade",
             "Guidance": "Guidance",
             "Hide": "Hide",
+            "HideousLaughter": {
+                "Name": "Tasha's Hideous Laughter",
+                "Wobble": {
+                    "Hint": "Rock the target's token while it laughs."
+                }
+            },
+            "Leap": "Leap",
             "MagicMissile": "Magic Missile",
             "MistyStep": "Misty Step",
             "MoonFrenzy": "Moon Frenzy",
@@ -89,6 +110,12 @@
                 "Default": "Rage",
                 "Lightning": "Lightning",
                 "Saiyan": "Saiyan"
+            },
+            "SacredFlame": {
+                "Name": "Sacred Flame",
+                "Color": {
+                    "Hint": "Color of the flame."
+                }
             },
             "ScorchingRay": "Scorching Ray",
             "SelectLocations": {
@@ -108,6 +135,12 @@
             },
             "ShadowSummon": "Shadow Summon",
             "ShapeChange": "Shape Change",
+            "Shatter": {
+                "Name": "Shatter",
+                "Color": {
+                    "Hint": "Color of the burst."
+                }
+            },
             "ShockingGrasp": "Shocking Grasp",
             "Smite": "Smite",
             "SmokeSummon": "Smoke Summon",
@@ -195,6 +228,7 @@
             "StepOfTheWind": "Step of the Wind",
             "TollTheDead": "Toll the Dead",
             "TrueStrike": "True Strike",
+            "ViciousMockery": "Vicious Mockery",
             "WaterSummon": "Water Summon",
             "CastArea": "Area Spell",
             "ArmorOfAgathys": "Armor of Agathys",
@@ -326,6 +360,8 @@
             "Banishment": "Banishment",
             "CallLightning": "Call Lightning",
             "Cloudkill": "Cloudkill",
+            "Doomtide": "Doomtide",
+            "SpellfireStorm": "Spellfire Storm",
             "FarStep": "Far Step",
             "FarStepBorder": "Far Step: Border",
             "FireShield": "Fire Shield",
@@ -719,8 +755,25 @@
                 "GrinningSinner": {
                     "Jinx": "Sinner's Jinx"
                 },
+                "Mount": {
+                    "AlreadyMounted": "You are already mounted.",
+                    "NotMounted": "You aren't mounted.",
+                    "NoSpeed": "You have no speed to mount or dismount.",
+                    "TooSmall": "{mount} must be at least one size larger than you.",
+                    "Occupied": "{mount} already has a rider.",
+                    "Mounted": "Mounted: {mount}",
+                    "Ridden": "Ridden by {rider}",
+                    "Dismounted": "Dismounted",
+                    "LandOnFeet": "{mount} falls prone. Use your reaction to dismount and land on your feet?"
+                },
                 "Piercer": {
                     "Reroll": "Reroll which damage die?"
+                },
+                "Prone": {
+                    "CannotStand": "Something keeps you from standing up.",
+                    "NoSpeed": "You can't stand up with a speed of 0.",
+                    "NotProne": "You aren't prone.",
+                    "StoodUp": "Stood Up"
                 },
                 "SavageAttacker": {
                     "Use": "Use {name}? (Weapon Damage: {total}; Average Damage: {average})"
@@ -760,6 +813,9 @@
                     "ChaliceRange": "Healing Chalice Range",
                     "ArcherRange": "Luminous Arrow Range",
                     "SwapLevel": "Form Swap Level"
+                },
+                "SteadyAim": {
+                    "Moved": "You've already moved this turn."
                 },
                 "SteelDefender": {
                     "RepairTarget": "Repair can only target the defender itself or a Construct or object it can see."
@@ -895,7 +951,7 @@
                     "Choose": "Choose a familiar.",
                     "CreatureType": {
                         "Label": "Familiar Creature Type",
-                        "Hint": "Always summon this creature type instead of prompting. Wild Companion always summons a fey."
+                        "Hint": "Always summon this creature type instead of prompting."
                     },
                     "Folder": "Familiar Actor Folder",
                     "NoActors": "No actors were found in the {folder} folder.",
@@ -1259,6 +1315,13 @@
                     "CR": "Maximum CR Formula",
                     "AC": "Armor Class Formula",
                     "TempHP": "Temporary Hit Points Formula"
+                },
+                "VampiricBite": {
+                    "Bloodied": "Bloodied Advantage",
+                    "BloodiedHint": "Gain attack advantage with this weapon while bloodied.",
+                    "Drain": "Drain",
+                    "Empower": "Your bite dealt {damage} damage. Empower yourself?",
+                    "Strengthen": "Strengthen"
                 }
             },
             "Generic": {
@@ -1371,7 +1434,11 @@
                     "Effect": {
                         "Hint": "Immunity effect on this item, given to targets that succeed on the save."
                     },
-                    "Name": "Effect Immunity"
+                    "Name": "Effect Immunity",
+                    "SkipAffected": {
+                        "Hint": "Skip targets that already have any effect from this item. Off, only targets with the immunity effect are skipped.",
+                        "Label": "Skip Affected"
+                    }
                 },
                 "Engulf": {
                     "CenterToken": {
@@ -1383,6 +1450,10 @@
                     },
                     "Effect": {
                         "Hint": "Effect on this item copied onto each engulfed target."
+                    },
+                    "EscapeActivity": {
+                        "Hint": "Save rolled by each engulfed creature at the start of its own turn. On a success, it escapes.",
+                        "Label": "Escape Activity"
                     },
                     "Max": {
                         "Hint": "Number of creatures the engulfer can hold. A creature of Max Size fills it alone. 0 has no limit."
@@ -1488,11 +1559,53 @@
                     },
                     "Name": "Gaze"
                 },
+                "GrantedAction": {
+                    "Name": "Granted Action",
+                    "Actions": {
+                        "Label": "Actions",
+                        "Hint": "Generic actions this activity offers. One action is used without a prompt."
+                    },
+                    "ActivationType": {
+                        "Label": "Activation Type",
+                        "Hint": "Activation the chosen action uses. None uses this activity's activation."
+                    }
+                },
                 "GrappleOnHit": {
                     "Name": "Grapple on Hit"
                 },
+                "JumpModifier": {
+                    "Name": "Jump Modifier",
+                    "Ability": {
+                        "Label": "Ability",
+                        "Hint": "Ability that sets the jump distance instead of Strength."
+                    },
+                    "Bonus": {
+                        "Label": "Bonus",
+                        "Hint": "Feet added to the jump distance."
+                    },
+                    "Distance": {
+                        "Label": "Distance",
+                        "Hint": "Feet the jump covers, replacing its normal distance. 0 keeps the normal distance."
+                    },
+                    "JumpTypes": {
+                        "Label": "Jump Types",
+                        "Hint": "Jumps the modifier applies to. None selected applies to every jump."
+                    },
+                    "LongJump": "Long Jump",
+                    "Multiplier": {
+                        "Label": "Multiplier",
+                        "Hint": "Number the jump distance is multiplied by."
+                    },
+                    "OncePerTurn": {
+                        "Label": "Once Per Turn",
+                        "Hint": "In combat, the modifier applies to one jump on each of the creature's turns."
+                    },
+                    "RunningHighJump": "Running High Jump",
+                    "StandingHighJump": "Standing High Jump"
+                },
                 "KeenSenses": {
                     "HearingSmell": "Relies on hearing or smell",
+                    "Sight": "Relies on sight",
                     "Smell": "Relies on smell"
                 },
                 "Lifesteal": {
@@ -1567,6 +1680,10 @@
                     }
                 },
                 "RerollSaveOnDamage": {
+                    "Advantage": {
+                        "Hint": "The repeat save is rolled with advantage.",
+                        "Label": "Advantage"
+                    },
                     "ExcludeSource": {
                         "Hint": "Damage from the creature that applied the effect doesn't allow a new save.",
                         "Label": "Exclude Source"
@@ -1869,6 +1986,12 @@
                     "NoTargetConditions": "The target has no removable conditions.",
                     "NoConditions": "You have no removable conditions."
                 },
+                "ChooseAutomationVariant": {
+                    "Failed": "Choose Automation Variant could not find automations for any variants of {name}. (identifiers) {identifiers}",
+                    "Identifiers": "Identifiers for each item variant.",
+                    "Name": "Choose Automation Variant",
+                    "Prompt": "Choose a variant of {feature}."
+                },
                 "Common": {
                     "Costs": "Use Activity Costs",
                     "Phase": {
@@ -2101,6 +2224,16 @@
                         "Hint": "The grapple fails against a target more than one size larger than the grappler."
                     }
                 },
+                "HitDice": {
+                    "Bonus": "Add terms to the formula.",
+                    "Maxmimize": "Replace the die term with the value of its highest face.",
+                    "Minimum": "Change the minimum possible result. A setting less than 0 retains the DND default. The highest value is used when many macros set a minimum.",
+                    "Modifier": "Dice modifiers attached to the base hit die, such as `r1<3`. Write multiple modifiers together: `min2r1adv`",
+                    "Multiplier": "Add a multiplier to the end of the formula. This stacks with multipliers from other sources. A setting less than 0 is ignored.",
+                    "Name": "Hit Dice Formula",
+                    "SingleUse": "Single Use",
+                    "SingleUseHint": "An active effect holding this macro will be deleted once used."
+                },
                 "ItemRecovery": {
                     "Period": {
                         "Label": "Recovery Period",
@@ -2281,6 +2414,13 @@
                         "Label": "Speed Fraction",
                         "Hint": "Share of each target's walking speed it can move. 0.5 is half its speed."
                     },
+                    "Distance": {
+                        "Hint": "Fixed distance in feet each target can move. Above 0 it replaces Speed Fraction."
+                    },
+                    "Self": {
+                        "Label": "Move User",
+                        "Hint": "The activity's user moves instead of its targets."
+                    },
                     "Name": "Move Targets"
                 },
                 "LanguageChoice": {
@@ -2308,7 +2448,7 @@
                     "Prompt": "Choose a proficiency for {name}.",
                     "Traits": {
                         "Label": "Choices",
-                        "Hint": "Offer skills, tools, saving throws, or any mix."
+                        "Hint": "Offer skills, tools, saving throws, weapons, or any mix."
                     },
                     "Name": "Proficiency Choice",
                     "Effect": {
@@ -2316,8 +2456,9 @@
                     },
                     "Limit": {
                         "Label": "Limit Choices",
-                        "Hint": "Only offer these saving throws, skills or tools. Empty offers every choice of the selected kinds."
-                    }
+                        "Hint": "Only offer these saving throws, skills, weapons or tools. Empty offers every choice of the selected kinds."
+                    },
+                    "Count": "The number of proficiencies that may be chosen, minimum 1."
                 },
                 "PushOnFail": {
                     "Choose": {
@@ -2484,6 +2625,14 @@
                     "Name": "Restore Uses"
                 },
                 "RollBonus": {
+                    "BlockedStatuses": {
+                        "Label": "Blocked Conditions",
+                        "Hint": "The bonus isn't offered while the owner has any of these conditions."
+                    },
+                    "BlockedAtZeroSpeed": {
+                        "Label": "Blocked at Speed 0",
+                        "Hint": "The bonus isn't offered while every speed of the owner is 0."
+                    },
                     "Optional": {
                         "Label": "Optional",
                         "Hint": "Prompt before the bonus is added, rather than always adding it."
@@ -2547,6 +2696,10 @@
                     },
                     "Distance": {
                         "Hint": "The save is offered only when the creature ends its turn farther than this from the effect's source."
+                    },
+                    "WhileGrappling": {
+                        "Label": "Skip While Grappling",
+                        "Hint": "No save is offered while the creature still grapples the effect's source."
                     }
                 },
                 "SelectDamageType": {
@@ -3393,6 +3546,13 @@
                 }
             },
             "Legacy": {
+                "Disarm": {
+                    "Dropped": "{target} drops {item}.",
+                    "Failed": "{target} keeps hold.",
+                    "NothingHeld": "{target} isn't holding a weapon or shield.",
+                    "Weapon": "Which weapon do you attack with?",
+                    "Which": "Which item do you knock away?"
+                },
                 "WayOfShadow": {
                     "LightCheck": "Check Light Level"
                 },
@@ -3437,6 +3597,15 @@
                     "None": "Do Nothing",
                     "Prompt": "{name} entered the spectral flame. Use your reaction?",
                     "ExcludedSizes": "Excluded Sizes"
+                },
+                "ChangeSeason": {
+                    "Autumn": "Autumn",
+                    "Chat": "Changed season: <b>{previous} → {season}</b>",
+                    "Item": "Item Icon",
+                    "Prompt": "Which season?",
+                    "Spring": "Spring",
+                    "Summer": "Summer",
+                    "Winter": "Winter"
                 },
                 "CombatMasteryLies": {
                     "Select": "Choose the melee weapon type that uses Charisma."
@@ -3500,6 +3669,15 @@
                 "ArcaneAbjuration": {
                     "GrantBanish": "Grant Banish Effect",
                     "BanishCR": "Max Banish CR"
+                },
+                "ArmyArcana": {
+                    "Select": "Which creatures are immune to the spell's damage and succeed on its saving throw?"
+                },
+                "PsychicLink": {
+                    "AlreadyLinked": "The target is already linked.",
+                    "Cap": "The elder brain already has ten psychic links.",
+                    "NotIncapacitated": "The target must be incapacitated.",
+                    "NotLinked": "The target has no psychic link with the elder brain."
                 },
                 "ArcaneWard": {
                     "Protect": "Protect {tokenName} with your arcane ward?",
@@ -3585,6 +3763,10 @@
                     "Select": "What level spell slot do you want to regain?",
                     "SlotRegained": "Spell slot (level {slotLevel}) regained!"
                 },
+                "FeyStep": {
+                    "Additional": "Grant Additional Effects",
+                    "NoSeason": "{actor} has no season. Use the Eladrin Season feature to select one."
+                },
                 "FeyPresence": {
                     "Select": "Choose a condition to apply."
                 },
@@ -3643,6 +3825,7 @@
                 "HarnessDivinePower": {
                     "Prompt": "Choose {maxAmount} slots to recover."
                 },
+                "HealingMachine": "Don't prompt for hit dice when allies use Mending.",
                 "HexbladesCurse": {
                     "CriticalThreshold": "Critical Threshold",
                     "Transfer": "Move your curse to another creature?",
@@ -3737,6 +3920,7 @@
                 "IronGaol": {
                     "Native": "Is {target} native to Hell?"
                 },
+                "LabyrinthineRecall": "{name}:<br>This check is to navigate or track.",
                 "LastWord": {
                     "No": "No",
                     "Prompt": "Use {itemName}?",
@@ -4135,8 +4319,59 @@
                 }
             },
             "Modern": {
+                "Charger": {
+                    "Push": "Push {target} away?",
+                    "Distance": {
+                        "Hint": "Minimum straight-line distance moved toward the target."
+                    },
+                    "PushDistance": {
+                        "Label": "Push Distance",
+                        "Hint": "Farthest push offered."
+                    },
+                    "SizeLimit": {
+                        "Hint": "Sizes larger than you a target can be and still be pushed."
+                    }
+                },
+                "CircleCast": {
+                    "NoSpells": "You have no spell that can be cast as a Circle spell.",
+                    "NoOptions": "No Circle casting option applies to this spell.",
+                    "SelectSpell": "Choose the spell to cast as a Circle spell.",
+                    "SelectOption": "Choose a Circle casting option.",
+                    "Dimension": "Which dimension of the Line grows?",
+                    "Length": "Length",
+                    "Width": "Width",
+                    "NoCircle": "There is no Circle spell to contribute to.",
+                    "NotSpellcaster": "Only a creature with Spellcasting or Pact Magic can contribute.",
+                    "SelectSlot": "Choose a spell slot to expend.",
+                    "NoSlots": "You have no spell slot to expend for this Circle spell.",
+                    "NoParticipants": "A Circle spell needs at least one secondary caster.",
+                    "OutOfRange": "A target is out of range of {spell}.",
+                    "Supplanted": "{spell}: the consumed Material component costs {cost} GP.",
+                    "Distributed": "{name} (Distributed)",
+                    "PlaceSafeguard": "Place the safe zone's 5-foot Cubes. Right-click to stop.",
+                    "SafeZone": "{spell}: Safe Zone",
+                    "Options": {
+                        "Augment": "Augment",
+                        "Circle": "Circle Spell",
+                        "Distribute": "Distribute",
+                        "Expand": "Expand",
+                        "Prolong": "Prolong",
+                        "Safeguard": "Safeguard",
+                        "Supplant": "Supplant"
+                    },
+                    "MinCasters": "{spell} needs at least {count} secondary casters as a Circle spell."
+                },
+                "ClimbersKit": {
+                    "Distance": {
+                        "Hint": "Farthest a creature can move from its anchor point."
+                    },
+                    "Limit": "{name} can't move farther from the anchor point."
+                },
                 "DigDeep": {
                     "TooExhausted": "You can't gain more Exhaustion this way."
+                },
+                "DivineOrder": {
+                    "Choose": "Choose an order."
                 },
                 "ElementalAttunement": {
                     "Move": "Push or pull the target up to 10 feet?",
@@ -4150,12 +4385,76 @@
                 "Fisticuffs": {
                     "Armored": "Fisticuffs needs Light or no armor and no Shield."
                 },
+                "Goodberry": {
+                    "Count": {
+                        "Label": "Berries"
+                    },
+                    "Hours": {
+                        "Label": "Duration (Hours)"
+                    }
+                },
                 "Groundwork": {
                     "Inescapable": "Spend 1 Moxie to give the target disadvantage on the saving throw?"
+                },
+                "InspiringLeader": {
+                    "Select": "Choose up to {maxAmount} allies who witness the performance.",
+                    "MaxTargets": {
+                        "Hint": "Most creatures that gain temporary hit points."
+                    },
+                    "RestType": {
+                        "Label": "Rest Prompt",
+                        "Hint": "Rest that offers the performance.",
+                        "Any": "Short or Long Rest",
+                        "Short": "Short Rest Only",
+                        "Long": "Long Rest Only",
+                        "None": "Never"
+                    }
                 },
                 "LandsAid": {
                     "Select": "Choose a creature to regain hit points.",
                     "Damage": "Choose the creatures that must save against the damage."
+                },
+                "LightSource": {
+                    "AlreadyLit": "{item} is already lit.",
+                    "AutoFace": {
+                        "Label": "Face Movement Direction",
+                        "Hint": "Turns the token toward its movement while lit."
+                    },
+                    "NotLit": "The light isn't lit.",
+                    "NoFuel": "{item} has no fuel.",
+                    "Fuel": {
+                        "Hint": "Comma-separated identifiers of the items spent to light it. Empty burns the item itself."
+                    },
+                    "BurnTime": {
+                        "Hint": "Total burn time in seconds. 0 burns until put out."
+                    }
+                },
+                "Lucky": {
+                    "Advantage": "Spend a Luck Point for Advantage? ({uses} left)",
+                    "Disadvantage": "{attacker} is attacking you. Spend a Luck Point to impose Disadvantage? ({uses} left)",
+                    "RollTypes": {
+                        "Label": "Prompt On",
+                        "Hint": "Rolls that offer a Luck Point.",
+                        "Attack": "Your Attack Rolls",
+                        "Attacked": "Attacks Against You",
+                        "Check": "Ability Checks",
+                        "Save": "Saving Throws",
+                        "Skill": "Skill Checks",
+                        "Tool": "Tool Checks"
+                    }
+                },
+                "Manacles": {
+                    "BindDC": "Bind DC",
+                    "Burst": "Manacles: Burst",
+                    "BurstDC": "Burst DC",
+                    "Escape": "Manacles: Escape",
+                    "EscapeDC": "Escape DC",
+                    "Fixed": "Are the manacles on {target} attached to a chain or hook fixed in place?",
+                    "Invalid": "The target must be Grappled, Incapacitated or Restrained, and a size the manacles can bind.",
+                    "Sizes": {
+                        "Label": "Sizes",
+                        "Hint": "Creature sizes the manacles can bind. Empty allows any size."
+                    }
                 },
                 "MeatShield": {
                     "Redirect": "Redirect the attack to a creature you are grappling?"
@@ -4163,6 +4462,18 @@
                 "MoxieFueledFists": {
                     "AutoApply": "Always Deal Force Damage",
                     "Force": "Deal force damage with this attack?"
+                },
+                "Oil": {
+                    "Bonus": {
+                        "Hint": "Extra Fire damage an oiled creature takes from its next Fire damage."
+                    },
+                    "BurnAnimation": "Burning Pool Animation",
+                    "BurnRounds": {
+                        "Hint": "Rounds a lit pool burns."
+                    },
+                    "Empty": "{item} has no flasks left.",
+                    "NoPool": "There is no unlit pool of oil from this item on the scene.",
+                    "ThrowAnimation": "Throw Animation"
                 },
                 "PerfectWeapon": {
                     "Convert": "Change the weapon's damage to {type}?",
@@ -4172,9 +4483,60 @@
                 "RunesOfWar": {
                     "NotWielding": "You must be wielding your Ghaal'Shaarat."
                 },
+                "SacredFlame": {
+                    "MaxCover": {
+                        "Hint": "Highest cover the spell ignores."
+                    }
+                },
+                "SentrysRest": {
+                    "Spells": {
+                        "Hint": "Spells that can't affect this creature."
+                    }
+                },
                 "ShakeItOff": {
                     "Conditions": "Conditions",
                     "Select": "Choose a condition to shake off."
+                },
+                "Shatter": {
+                    "CreatureTypes": {
+                        "Hint": "Creature types that have Disadvantage on the save."
+                    }
+                },
+                "Shillelagh": {
+                    "InvalidWeapon": "Shillelagh only works on a Club or Quarterstaff.",
+                    "Weapons": {
+                        "Hint": "Weapons the spell can imbue."
+                    }
+                },
+                "SongalsElementalSuffusion": {
+                    "Damage": "Choose the Elemental Pulse damage type.",
+                    "Resistance": "Choose a damage type to resist.",
+                    "Select": "Choose the creatures the Elemental Pulse affects."
+                },
+                "SpellfireStorm": {
+                    "Dissipated": "{spell} dissipates in the Spellfire Storm.",
+                    "LightColor": {
+                        "Label": "Light Color",
+                        "Hint": "Hex color of the light that fills the storm. Leave empty for uncolored light."
+                    }
+                },
+                "SpiritsFromBeyond": {
+                    "Channel": "Channel a spirit from beyond?",
+                    "Creatures": "Choose the creatures within 30 feet of the target that {spirit} affects.",
+                    "Die": {
+                        "Hint": "Die rolled to pick a spirit."
+                    },
+                    "NoReaction": "The target has already used its Reaction.",
+                    "NoSpirits": "You have no channeled spirits to unleash.",
+                    "Prompt": {
+                        "Label": "Prompt To Channel",
+                        "Hint": "Ask before channeling a spirit when you give Bardic Inspiration."
+                    },
+                    "Select": "Choose a spirit to channel.",
+                    "Unleash": "Choose a channeled spirit to unleash.",
+                    "Range": {
+                        "Hint": "Range around the target for spirits that affect nearby creatures."
+                    }
                 },
                 "Vampire": {
                     "FangedBite": {
@@ -4188,6 +4550,11 @@
                     },
                     "Stage": "Transformation Stage",
                     "StageHint": "Adds to the Fanged Bite save DC. 0 uses the highest Stage boon or flaw the actor has."
+                },
+                "Wardaway": {
+                    "CreatureTypes": {
+                        "Hint": "Creature types that automatically succeed on the save."
+                    }
                 },
                 "WrathOfTheSea": {
                     "Ally": "An Ally",
@@ -4617,11 +4984,6 @@
                     "PotionOfHealing": "Potion of Healing",
                     "Select": "Which liquid do you decant?"
                 },
-                "VampiricBite": {
-                    "Drain": "Drain",
-                    "Empower": "Your bite dealt {damage} damage. Empower yourself?",
-                    "Strengthen": "Strengthen"
-                },
                 "WickerRising": {
                     "Ask": "Ask Each Effigy",
                     "HitPointCost": {
@@ -4725,9 +5087,17 @@
                 "PlayerLinked": "Player Owned Linked Only",
                 "Player": "All Player Owned and Controlled"
             },
+            "CircleCast": {
+                "Name": "Circle Cast",
+                "Hint": "Include Circle Cast from Heroes of Faerûn with the added actions."
+            },
             "CriticalCompendium": {
                 "Hint": "Item compendium used by Critical And Fumble Mode for critical hits.",
                 "Name": "Critical Compendium"
+            },
+            "ExplodingHeals": {
+                "Name": "Exploding Heals",
+                "Hint": "When enabled, healing dice explode: each die that rolls its maximum is rolled again and added."
             },
             "CriticalFumbleMode": {
                 "Hint": "Critical hits and fumbled attack rolls also roll an item from the chosen compendiums.",
@@ -4776,6 +5146,11 @@
                 "Name": "Game Mechanic Options",
                 "Label": "Game Mechanics",
                 "Hint": "Settings for game mechanics."
+            },
+            "Integration": {
+                "Name": "Integration Options",
+                "Label": "Integrations",
+                "Hint": "Settings for module integrations."
             },
             "Homebrew": {
                 "Name": "Homebrew Options",

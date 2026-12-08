@@ -1,0 +1,102 @@
+{
+  "name": "Labyrinthine Recall",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "labyrinthine-recall",
+    "source": {
+      "book": "MotM",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "genericConfig": {
+        "chris-premades": {
+          "contextAdvantage": {
+            "check": [],
+            "save": [],
+            "skill": [
+              "sur"
+            ],
+            "tool": [],
+            "statuses": [],
+            "label": "CHRISPREMADES.Macros.Legacy.LabyrinthineRecall",
+            "rollActivity": ""
+          }
+        }
+      },
+      "macros": {
+        "check": [
+          {
+            "source": "chris-premades",
+            "identifier": "contextAdvantage",
+            "rules": "all"
+          }
+        ],
+        "skill": [
+          {
+            "source": "chris-premades",
+            "identifier": "contextAdvantage",
+            "rules": "all"
+          }
+        ],
+        "save": [
+          {
+            "source": "chris-premades",
+            "identifier": "contextAdvantage",
+            "rules": "all"
+          }
+        ],
+        "tool": [
+          {
+            "source": "chris-premades",
+            "identifier": "contextAdvantage",
+            "rules": "all"
+          }
+        ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/environment/settlement/fence-stone-brick.webp",
+  "folder": "igXqygMUp18tvkKB",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "pZDBDH6Qp3oGOFbb",
+  "_key": "!items!pZDBDH6Qp3oGOFbb"
+}

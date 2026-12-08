@@ -13,7 +13,7 @@ function getRegionCenter(region) {
 export async function prepareMovableRegion(region, item, moveIdentifier) {
     await documentUtils.update(region, {name: item.name});
     const move = itemUtils.getActivityByIdentifier(item, moveIdentifier);
-    if (!move) return;
+    if (!move) return Logging.addMacroWarning('chris-premades', 'moveRegion', `Move Region skipped: move activity not found. (item) ${item.uuid} (identifier) ${moveIdentifier}`);
     const unhideEffect = await itemUtils.unhideActivities(item, [move.id], {ids: true, favorite: true});
     if (unhideEffect) await documentUtils.makeDependent(region, [unhideEffect]);
 }

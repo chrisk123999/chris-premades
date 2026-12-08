@@ -1,0 +1,16 @@
+{
+  "type": "Item",
+  "folder": "3mA58zTwf3Ph10Cl",
+  "name": "Human",
+  "color": null,
+  "sorting": "a",
+  "_id": "8csB19Z1dxdUAmXj",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_key": "!folders!8csB19Z1dxdUAmXj"
+}

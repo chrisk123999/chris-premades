@@ -4,7 +4,7 @@ async function weave({document, workflow}) {
     if (workflow.activity.identifier !== 'weave-wicker-tokens') return;
     await cprUtils.deleteCharms(workflow.actor, 'wickerToken');
     const quantity = rollUtils.rollDiceSync(automationUtils.getConfigValue(document, 'quantity'), {document}).total;
-    if (quantity < 1) return;
+    if (quantity < 1) return Logging.addMacroWarning('chris-premades', 'wicker-token', `Wicker Token exited early, the quantity formula resolved below 1. (item) ${document.uuid} (quantity) ${quantity}`);
     const itemData = await compendiumUtils.getDocumentByIdentifier(cpr.packs.misc.automationItems, 'wicker-token-charm', {object: true, translate: 'CHRISPREMADES.Macros.Modern.WickerToken.Token'});
     if (!itemData) return Logging.addMacroWarning('chris-premades', 'wicker-token', 'Wicker Token missing from the automation items compendium.', {notify: 'warn'});
     const druidToken = workflow.token?.document;
@@ -38,7 +38,7 @@ async function touch({activity, actor, token, config}) {
 }
 export const wickerToken = {
     name: 'Wicker Token',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

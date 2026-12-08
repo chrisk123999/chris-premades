@@ -1,4 +1,4 @@
-import {automationUtils, documentUtils, effectUtils, rollUtils} from '../../../proxy.mjs';
+import {automationUtils, documentUtils, effectUtils, Logging, rollUtils} from '../../../proxy.mjs';
 function getStanchDC(actor) {
     const dcs = actor.effects.filter(effect => effect.active).flatMap(effect => {
         const raw = effect.flags['midi-qol']?.stanch ?? effect.system.changes?.find(change => change.key === 'flags.midi-qol.stanch')?.value;
@@ -10,11 +10,11 @@ function getStanchDC(actor) {
     });
     return dcs.length ? Math.min(...dcs) : undefined;
 }
-async function use({document: item, workflow}) {
+async function use({document: item, macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'stabilize') return;
     const token = workflow.targets.documents[0];
     const actor = token?.actor;
-    if (!actor || actor.statuses.has('dead')) return;
+    if (!actor || actor.statuses.has('dead')) return Logging.addMacroWarning(source, identifier, `Stabilize skipped with no living target. (activity) ${workflow.activity.uuid} (target) ${token?.uuid}`);
     if (actor.system.attributes.hp.value > 0) {
         const dc = getStanchDC(actor);
         if (dc === undefined) return;
@@ -27,19 +27,24 @@ async function use({document: item, workflow}) {
         const [roll] = await workflow.actor.rollSkill({skill: 'med', target: 10}) ?? [];
         if (!roll || roll.total < 10) return;
     }
+    await stabilizeActor(actor, item, workflow.actor);
+}
+export async function stabilizeActor(actor, item, roller) {
     await documentUtils.update(actor, {'system.attributes.death.success': 0, 'system.attributes.death.failure': 0});
-    const {roll} = await rollUtils.rollDice('1d4', {document: workflow.actor, message: true, flavor: _loc('CHRISPREMADES.Macros.All.Stabilize.WakeUp'), mode: 'blind'});
+    const {roll} = await rollUtils.rollDice('1d4', {document: roller, message: true, flavor: _loc('CHRISPREMADES.Macros.All.Stabilize.WakeUp'), mode: 'blind'});
+    const status = CONFIG.statusEffects.find(entry => entry.id === 'stable');
     await effectUtils.createEffects(actor, [{
-        name: _loc(CONFIG.statusEffects.find(status => status.id === 'stable')?.name ?? 'EFFECT.DND5E.StatusStable'),
+        _id: status?._id,
+        name: _loc(status?.name ?? 'EFFECT.DND5E.StatusStable'),
         img: 'systems/dnd5e/icons/svg/statuses/stable.svg',
         origin: item.uuid,
-        statuses: ['stable'],
+        statuses: ['stable', ...(status?.statuses ?? [])],
         duration: {value: roll.total * 3600, units: 'seconds'},
         flags: {
             dae: {specialDuration: ['isHealed', 'isDamaged']},
             cat: {identifier: 'stabilized', macros: {effect: [{source: 'chris-premades', rules: 'all', identifier: 'stabilized'}], roll: [{source: 'chris-premades', rules: 'all', identifier: 'stabilized'}]}}
         }
-    }]);
+    }], {effectOptions: {keepId: true}});
 }
 async function damaged({document: effect, ditem}) {
     if (ditem.totalDamage > 0) await documentUtils.deleteDocument(effect);
@@ -51,7 +56,7 @@ async function wake({document: effect}) {
 }
 export const stabilize = {
     name: 'Stabilize',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

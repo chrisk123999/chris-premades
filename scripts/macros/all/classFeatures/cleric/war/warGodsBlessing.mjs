@@ -1,7 +1,7 @@
 import {activityUtils, actorUtils, automationUtils, constants, D20Bonus, documentUtils, Logging, tokenUtils} from '../../../../../proxy.mjs';
 async function attackBonus({document: activity, macroClass: {identifier, source}, workflow}) {
     if (workflow.actor.uuid === activity.actor.uuid) return;
-    if (actorUtils.hasUsedReaction(activity.actor)) return;
+    if (actorUtils.hasUsedReaction(activity.actor)) return Logging.addMacroWarning(source, identifier, `Guided Strike exited early with a spent reaction. (activity) ${activity.uuid}`);
     if (!activityUtils.checkCosts(activity))
         return Logging.addMacroWarning(source, identifier, `Guided Strike exited early without channel divinity uses. (activity) ${activity.uuid}`);
     if (!workflow.token)
@@ -22,7 +22,7 @@ async function attackBonus({document: activity, macroClass: {identifier, source}
 }
 export const warGodsBlessing = {
     name: 'War God\'s Blessing',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

@@ -1,5 +1,5 @@
-import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
-async function reroll({actor, config, dialog, document: item, message, roll, macroClass: {identifier}, checkId, saveId, skillId, toolId}, nearby = false) {
+import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, Logging, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+async function reroll({actor, config, dialog, document: item, message, roll, macroClass: {identifier, source}, checkId, saveId, skillId, toolId}, nearby = false) {
     const settings = automationUtils.getGenericConfigValues(item, 'chris-premades', identifier, configKeys);
     if (nearby !== !!settings.distance) return;
     if (settings.failedOnly && (roll.isSuccess || !Number.isNumeric(roll.options.target))) return;
@@ -9,9 +9,9 @@ async function reroll({actor, config, dialog, document: item, message, roll, mac
     if (settings.ability?.length && !settings.ability.includes(config.ability)) return;
     if (settings.skill?.length && !settings.skill.includes(config.skill)) return;
     if (settings.tool?.length && !settings.tool.includes(config.tool)) return;
-    if (nearby && !activity) return;
+    if (nearby && !activity) return Logging.addMacroWarning(source, identifier, `Reroll With Bonus skipped: no roll activity configured for nearby use. (item) ${item.uuid}`);
     if (activity && (settings.consume || nearby)) {
-        if (!activityUtils.checkCosts(activity)) return;
+        if (!activityUtils.checkCosts(activity)) return Logging.addMacroWarning(source, identifier, `Reroll With Bonus skipped: not enough uses or resources. (activity) ${activity.uuid}`);
         const userId = queryUtils.firstOwner(item.actor, true);
         if (!await (nearby ? dialogUtils.confirmUseForRollTotal(item, actor.name, roll.total, {userId}) : dialogUtils.confirmUseRollTotal(item, roll.total, {userId}))) return;
     }
@@ -126,7 +126,7 @@ async function nearbyReroll(data) {
 }
 const base = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.13',
     category: 'behavior',
     generic: true,
     documents: ['item'],

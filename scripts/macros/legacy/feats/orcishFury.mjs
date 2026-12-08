@@ -15,19 +15,20 @@ function weaponRange(weapon) {
     const melee = ['simpleM', 'martialM'].includes(weapon.system.type?.value);
     return Math.max(melee ? (reach || 5) : 0, !melee || thrown ? (long || value || 0) : 0);
 }
-async function endure({document: item, data: {item: trigger, workflow}}) {
+async function endure({document: item, data: {item: trigger, workflow}, macroClass: {identifier, source}}) {
     const actor = item.actor;
-    if (!automationUtils.getConfigValue(item, 'triggerIdentifiers').includes(documentUtils.getIdentifier(trigger)) || actorUtils.hasUsedReaction(actor)) return;
+    if (!automationUtils.getConfigValue(item, 'triggerIdentifiers').includes(documentUtils.getIdentifier(trigger))) return;
+    if (actorUtils.hasUsedReaction(actor)) return Logging.addMacroWarning(source, identifier, `Orcish Fury skipped the reaction attack because the reaction is spent. (item) ${item.uuid}`);
     const token = actorUtils.getFirstToken(actor);
     const weapons = actor.items.filter(weapon => weapon.type === 'weapon' && itemUtils.getEquipmentState(weapon) && weapon.system.activities.some(activity => activity.type === 'attack'))
         .map(weapon => ({weapon, range: weaponRange(weapon)}));
-    if (!token || !weapons.length) return;
+    if (!token || !weapons.length) return Logging.addMacroWarning(source, identifier, `Orcish Fury skipped the reaction attack with no placed token or no equipped weapon. (item) ${item.uuid}`);
     const maxRange = Math.max(...weapons.map(entry => entry.range));
     const nearby = tokenUtils.findNearby(token, maxRange).filter(other => other.actor && other.disposition !== token.disposition);
     const attacker = workflow?.token?.document;
     const inRange = other => tokenUtils.getDistance(token, other) <= maxRange;
     const victims = Array.from(new Set([attacker && inRange(attacker) ? attacker : undefined, ...nearby].filter(other => other && other !== token)));
-    if (!victims.length) return;
+    if (!victims.length) return Logging.addMacroWarning(source, identifier, `Orcish Fury skipped the reaction attack with no enemy in weapon range. (item) ${item.uuid}, (self) ${token.uuid} (range) ${maxRange}`);
     const userId = queryUtils.firstOwner(actor, true);
     if (!await dialogUtils.confirm(item.name, 'CHRISPREMADES.Macros.Legacy.OrcishFury.Attack', {userId})) return;
     const victim = victims.length > 1 ? (await dialogUtils.selectTargetDialog(item.name, 'CHRISPREMADES.Macros.Legacy.OrcishFury.Target', victims, {userId}))?.result : victims[0];
@@ -41,7 +42,7 @@ async function endure({document: item, data: {item: trigger, workflow}}) {
 }
 export const orcishFury = {
     name: 'Orcish Fury: Extra Damage',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

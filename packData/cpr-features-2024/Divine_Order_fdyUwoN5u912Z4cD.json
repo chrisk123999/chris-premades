@@ -1,0 +1,361 @@
+{
+  "name": "Divine Order",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Protector",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.weaponProf.value",
+            "value": "mar",
+            "type": "add",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "Dz9d8KrqJd4YTRwr",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.armorProf.value",
+            "value": "hvy",
+            "type": "add",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "SPdMwAi1waVJJe1e",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ]
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": true,
+      "showIcon": 1,
+      "flags": {
+        "cat": {
+          "identifier": "protector"
+        }
+      },
+      "description": "",
+      "img": "icons/equipment/shield/heater-steel-sword-yellow-black.webp",
+      "_id": "E9dmTWvOWXx1kVHT",
+      "type": "base",
+      "origin": null,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!fdyUwoN5u912Z4cD.E9dmTWvOWXx1kVHT"
+    },
+    {
+      "name": "Thaumaturge",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.scale.cleric.cantrips-known.value",
+            "value": 1,
+            "type": "add",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "7QM4xbWUt6wlNaxi",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.skills.arc.bonuses.check",
+            "value": "max(1, @abilities.wis.mod)",
+            "type": "add",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "kw9VfNhRHDrUCDyh",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.skills.rel.bonuses.check",
+            "value": "max(1, @abilities.wis.mod)",
+            "type": "add",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "I4v3uO1AsYwx9D0c",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ]
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": true,
+      "showIcon": 1,
+      "flags": {
+        "cat": {
+          "identifier": "thaumaturge"
+        }
+      },
+      "description": "",
+      "img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
+      "_id": "8OK9f4yBsbJ3WB7H",
+      "type": "base",
+      "origin": null,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!fdyUwoN5u912Z4cD.8OK9f4yBsbJ3WB7H"
+    }
+  ],
+  "system": {
+    "activities": {
+      "oxSU3BrCPC9b3oZh": {
+        "_id": "oxSU3BrCPC9b3oZh",
+        "type": "utility",
+        "name": "Choose Order",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "special": "",
+          "override": false,
+          "units": "inst",
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "value": "",
+          "special": "",
+          "override": false,
+          "units": "self"
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "useConditionText": "",
+        "midiProperties": {
+          "identifier": "choose",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "flags": {},
+        "behaviors": [],
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true,
+        "identifier": "choose"
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "divine-order",
+    "source": {
+      "book": "PHB 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 1,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Cleric",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "divine-order"
+          }
+        ],
+        "item": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "divine-order"
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
+  "folder": "zpnSU81c3nPjSzE1",
+  "_id": "fdyUwoN5u912Z4cD",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!fdyUwoN5u912Z4cD"
+}

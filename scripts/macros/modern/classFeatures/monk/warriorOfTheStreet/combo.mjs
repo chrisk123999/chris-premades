@@ -1,4 +1,4 @@
-import {activityUtils, actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {activityUtils, actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, workflowUtils} from '../../../../../proxy.mjs';
 const configKeys = ['startBonus', 'bonusStep', 'maxBonus'];
 function isUnarmedStrike(item) {
     return documentUtils.getIdentifier(item) === 'unarmed-strike' || item?.system.type?.value === 'unarmed';
@@ -19,7 +19,7 @@ function playAnimation(item, workflow, bonus) {
 async function begin(item, workflow, startBonus) {
     const activity = itemUtils.getActivityByIdentifier(item, 'begin-combo');
     const sourceEffect = documentUtils.getEffectByIdentifier(item, 'combo');
-    if (!activity || !sourceEffect || !activityUtils.checkCosts(activity)) return;
+    if (!activity || !sourceEffect || !activityUtils.checkCosts(activity)) return Logging.addMacroWarning('chris-premades', 'combo', `Combo skipped without its activity, effect or uses. (item) ${item.uuid}`);
     if (!await dialogUtils.confirmUseItem(item)) return;
     if (!await workflowUtils.completeActivityUse(activity)) return;
     const effectData = documentUtils.getEffectData(item, sourceEffect.id);
@@ -70,7 +70,7 @@ async function damaged({document: effect, ditem}) {
 }
 export const combo = {
     name: 'Combo',
-    version: '2.1.4',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

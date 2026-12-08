@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, itemUtils, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 const translations = 'CHRISPREMADES.Macros.All.StarryForm.';
 const forms = ['archer', 'chalice', 'dragon'];
 function getForm(effect) {
@@ -22,27 +22,27 @@ function spentSpellSlot(workflow) {
     const deltas = (workflow.chatCard ?? game.messages.get(workflow.itemCardId))?.system?.deltas;
     return deltas?.actor?.some(delta => delta.keyPath?.startsWith('system.spells.') && delta.delta < 0);
 }
-async function chalice({document: effect, workflow}) {
+async function chalice({document: effect, macroClass: {identifier, source}, workflow}) {
     if (getForm(effect) !== 'chalice' || workflow.item.type !== 'spell' || !workflow.item.system.level || !spentSpellSlot(workflow)) return;
     if (!workflow.damageList?.some(entry => entry.newHP > entry.oldHP)) return;
     const item = effectUtils.getOriginActivitySync(effect)?.item;
     const activity = item ? itemUtils.getActivityByIdentifier(item, 'healing-chalice') : undefined;
     const token = actorUtils.getFirstToken(workflow.actor);
-    if (!activity || !token) return;
+    if (!activity || !token) return Logging.addMacroWarning(source, identifier, `Starry Form chalice exited early without its activity or a placed token. (effect) ${effect.uuid} (item) ${item?.uuid}`);
     const disposition = automationUtils.getConfigValue(item, 'chaliceAnyCreature') ? 'all' : 'ally';
     const range = automationUtils.getConfigValue(item, 'chaliceRange') ?? starryForm.config.chaliceRange.default;
     const candidates = [token, ...tokenUtils.findNearby(token, range, {disposition})];
     const target = candidates.length > 1 ? (await dialogUtils.selectTargetDialog(item.name, translations + 'Chalice', candidates, {skipDeadAndUnconscious: false, coverToken: token, userId: queryUtils.firstOwner(workflow.actor, true)}))?.result : candidates[0];
     if (target) await workflowUtils.completeActivityUse(activity, [target], {consumeResources: false});
 }
-async function archer({workflow}) {
+async function archer({macroClass: {identifier, source}, workflow}) {
     if (workflow.activity?.identifier !== 'archer' || !workflow.token) return;
     const arrow = itemUtils.getActivityByIdentifier(workflow.item, 'luminous-arrow');
-    if (!arrow) return;
     const token = workflow.token.document;
     const range = automationUtils.getConfigValue(workflow.item, 'archerRange') ?? starryForm.config.archerRange.default;
+    if (!arrow) return Logging.addMacroWarning(source, identifier, `Starry Form archer exited early with a missing activity. (item) ${workflow.item.uuid} (activity identifier) luminous-arrow`);
     const targets = tokenUtils.findNearby(token, range, {disposition: 'all'}).filter(target => tokenUtils.canSee(token, target));
-    if (!targets.length) return;
+    if (!targets.length) return Logging.addMacroWarning(source, identifier, `Starry Form archer skipped with no visible targets in range. (activity) ${arrow.uuid} (token) ${token.uuid} (range) ${range}`);
     const selection = await dialogUtils.selectTargetDialog(arrow.name, translations + 'Arrow', targets, {userId: queryUtils.firstOwner(workflow.actor, true), buttons: 'okCancel'});
     const target = selection?.result;
     if (!target) return;
@@ -73,7 +73,7 @@ async function turnStart({document: effect, token}) {
 }
 export const starryForm = {
     name: 'Starry Form',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

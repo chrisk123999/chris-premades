@@ -537,7 +537,7 @@
       }
     },
     "uses": {
-      "spent": 1,
+      "spent": null,
       "max": "1",
       "recovery": [
         {

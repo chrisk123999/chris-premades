@@ -1,5 +1,5 @@
 import {documentUtils, effectUtils, Logging, tokenUtils} from '../../../../../proxy.mjs';
-async function use({document, workflow}) {
+async function use({document, macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'dread-lord') return;
     const sourceEffect = documentUtils.getEffectByIdentifier(document, 'dreadLord');
     if (!sourceEffect) return Logging.addMacroWarning('chris-premades', 'dread-lord', 'Dread Lord effect missing from item.', {notify: 'warn'});
@@ -7,7 +7,7 @@ async function use({document, workflow}) {
     effectUtils.pushImageChanges(effectData, document);
     const effect = (await effectUtils.createEffects(workflow.actor, [effectData]))?.[0];
     const fearEffect = documentUtils.getEffectByIdentifier(document, 'dreadLordFear');
-    if (!effect || !fearEffect) return;
+    if (!effect || !fearEffect) return Logging.addMacroWarning(source, identifier, `Dread Lord skipped the fear aura without its fear effect. (activity) ${workflow.activity.uuid}`);
     const fearEffectData = documentUtils.getEffectData(workflow.activity, fearEffect.id, {activityUuid: workflow.activity.uuid});
     await effectUtils.createEffects(workflow.actor, [fearEffectData], {parentEntity: effect});
 }
@@ -18,7 +18,7 @@ async function attacked({document, sourceToken, workflow}) {
 }
 export const dreadLord = {
     name: 'Dread Lord',
-    version: '2.0.4',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

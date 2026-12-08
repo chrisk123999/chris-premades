@@ -1,0 +1,141 @@
+{
+  "name": "Gnome Cunning",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Gnome Cunning",
+      "img": "icons/commodities/gems/gem-rough-spiral-teal.webp",
+      "system": {
+        "magical": false,
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [
+          {
+            "key": "flags.midi-qol.magicResistance.cha",
+            "type": "override",
+            "value": true,
+            "phase": "initial",
+            "_id": "c0z5c5l5kTxrhiZO",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.midi-qol.magicResistance.int",
+            "type": "override",
+            "value": true,
+            "phase": "initial",
+            "_id": "mnpTLbpgM9TwBu9W",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.midi-qol.magicResistance.wis",
+            "type": "override",
+            "value": true,
+            "phase": "initial",
+            "_id": "2meYKR26WTlkcz2R",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "conditions": "{}",
+        "rider": {
+          "statuses": []
+        }
+      },
+      "type": "base",
+      "_id": "LxTjLevekWJutJnZ",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "expiryMode": "delete",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!0ahXihd3dhu4sRLy.LxTjLevekWJutJnZ"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "gnome-cunning",
+    "source": {
+      "book": "SRD 5.1",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/commodities/gems/gem-rough-spiral-teal.webp",
+  "folder": "NP23i17dGpJhai0c",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "0ahXihd3dhu4sRLy",
+  "_key": "!items!0ahXihd3dhu4sRLy"
+}

@@ -1,8 +1,9 @@
-import {actorUtils, automationUtils, constants, documentUtils, effectUtils, genericUtils, rollUtils} from '../../proxy.mjs';
-async function use({document: activity, workflow}) {
+import {actorUtils, automationUtils, constants, documentUtils, effectUtils, genericUtils, Logging, rollUtils} from '../../proxy.mjs';
+async function use({document: activity, macroClass: {identifier, source}, workflow}) {
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'abilityDrain', Object.keys(abilityDrain.genericConfig));
     const targets = (workflow.activity.hasAttack ? workflow.hitTargets : workflow.targets).documents.filter(token => token.actor && (!workflow.activity.save || workflow.failedSaves.has(token)));
-    if (!targets.length || !config.formula) return;
+    if (!targets.length) return;
+    if (!config.formula) return Logging.addMacroWarning(source, identifier, `Ability Drain skipped: no drain formula configured. (activity) ${activity.uuid}`, {notify: 'warn'});
     for (const token of targets) {
         const {roll} = await rollUtils.rollDice(config.formula, {document: activity, message: true, flavor: activity.item.name});
         const ability = token.actor.system.abilities[config.ability];
@@ -32,7 +33,7 @@ async function use({document: activity, workflow}) {
  */
 export const abilityDrain = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['activity'],

@@ -1,9 +1,9 @@
 import {cpr} from '../../../module.mjs';
-import {actorUtils, automationUtils, compendiumUtils, dialogUtils, documentUtils, genericUtils} from '../../../proxy.mjs';
-async function use({document, workflow}) {
+import {actorUtils, automationUtils, compendiumUtils, dialogUtils, documentUtils, genericUtils, Logging} from '../../../proxy.mjs';
+async function use({document, macroClass: {identifier, source}, workflow}) {
     const features = cpr.sangromancyFeatures.map(identifier => actorUtils.getItemByIdentifier(workflow.actor, identifier)).filter(item => item?.system?.uses?.value);
     const hd = workflow.actor.system.attributes.hd.value;
-    if (!hd && !features.length) return;
+    if (!hd && !features.length) return Logging.addMacroWarning(source, identifier, `Crimson Lash exited early with no Hit Dice or sangromancy uses to spend. (item) ${document.uuid}, (actor) ${workflow.actor.uuid}`);
     const selection = (await dialogUtils.selectHitDie(workflow.actor, workflow.item.name, '', {additionalItems: features}) || []).find(i => i.amount);
     if (!selection?.amount) return;
     let diceSize;
@@ -30,7 +30,7 @@ async function use({document, workflow}) {
 }
 export const crimsonLash = {
     name: 'Crimson Lash',
-    version: '2.1.3',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

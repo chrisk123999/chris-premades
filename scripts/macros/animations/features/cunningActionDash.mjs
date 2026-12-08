@@ -80,12 +80,10 @@ async function move(token, positions) {
                     .fadeIn(400, {ease: 'easeOutCirc'})
                     .fadeOut(0)
                     .filter('ColorMatrix', {saturate: -0.25, brightness: 0.65})
-                    .scale(token.texture.scaleX)
                     .waitUntilFinished(-300)
                 .effect()
                     .delay(200)
                     .copySprite(token)
-                    .scale(token.texture.scaleX)
                     .atLocation(positions[e])
                     .fadeOut(500, {ease: 'easeOutQuad'})
                     .duration(1000)
@@ -177,12 +175,10 @@ async function move(token, positions) {
                     .fadeIn(400, {ease: 'easeOutCirc'})
                     .fadeOut(0)
                     .filter('ColorMatrix', {saturate: -0.25, brightness: 0.65})
-                    .scale(token.texture.scaleX)
                     .waitUntilFinished(-300)
                 .effect()
                     .delay(200)
                     .copySprite(token)
-                    .scale(token.texture.scaleX)
                     .atLocation(positions[e])
                     .fadeOut(500, {ease: 'easeOutQuad'})
                     .duration(1000)
@@ -272,11 +268,10 @@ async function move(token, positions) {
                     .fadeIn(400, {ease: 'easeOutCirc'})
                     .fadeOut(0)
                     .filter('ColorMatrix', {saturate: -0.25, brightness: 0.65})
-                    .scale(token.texture.scaleX)
                     .waitUntilFinished(-300)
                 .play();
             /* eslint-enable indent */
-        } 
+        }
     }
 }
 export const cunningActionDash = {

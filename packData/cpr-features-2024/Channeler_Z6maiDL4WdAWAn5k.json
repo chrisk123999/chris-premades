@@ -1,0 +1,73 @@
+{
+  "name": "Channeler",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "channeler",
+    "source": {
+      "book": "RtHW",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "channeler"
+          }
+        ],
+        "item": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "channeler"
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/magic/death/skull-flames-white-blue.webp",
+  "folder": "If6DgvNKgF9bPSPU",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "Z6maiDL4WdAWAn5k",
+  "_key": "!items!Z6maiDL4WdAWAn5k"
+}

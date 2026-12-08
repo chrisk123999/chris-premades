@@ -1,0 +1,104 @@
+{
+  "name": "Construct Resilience",
+  "type": "feat",
+  "effects": [
+    {
+      "img": "icons/magic/defensive/shield-barrier-flaming-diamond-acid.webp",
+      "name": "Construct Resilience",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "poison",
+            "phase": "initial",
+            "priority": 20
+          },
+          {
+            "key": "flags.cat.CR.poisoned",
+            "type": "override",
+            "value": "1",
+            "phase": "initial",
+            "priority": 20
+          }
+        ],
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": false,
+      "showIcon": 1,
+      "flags": {},
+      "_id": "a0uylqQE9oDNormX",
+      "type": "base",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "description": "",
+      "origin": null,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!0HxkWi0XOyFPxpUp.a0uylqQE9oDNormX"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "construct-resilience",
+    "source": {
+      "book": "EFotA",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13"
+      }
+    }
+  },
+  "img": "icons/magic/defensive/shield-barrier-flaming-diamond-acid.webp",
+  "folder": "BHp5ZPILwbkKtBCk",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "0HxkWi0XOyFPxpUp",
+  "_key": "!items!0HxkWi0XOyFPxpUp"
+}

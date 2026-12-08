@@ -1,16 +1,16 @@
-import {activityUtils, actorUtils, dialogUtils, documentUtils, effectUtils, itemUtils, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {activityUtils, actorUtils, dialogUtils, documentUtils, effectUtils, itemUtils, Logging, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 function isWarding(item) {
     if (!itemUtils.getEquipmentState(item)) return false;
     if (item.type === 'weapon') return CONFIG.DND5E.weaponTypeMap[item.system.type.value] === 'melee';
     return item.type === 'equipment' && item.system.type.value === 'shield';
 }
-async function ward({document: item, workflow}) {
+async function ward({document: item, macroClass: {identifier, source}, workflow}) {
     if (!workflow.hitTargets.count || !workflowUtils.isAttackType(workflow, 'attack')) return;
     const actor = item.actor;
     const token = actorUtils.getFirstToken(actor);
-    if (!token || actorUtils.hasUsedReaction(actor) || actor.statuses.has('incapacitated')) return;
+    if (!token || actorUtils.hasUsedReaction(actor) || actor.statuses.has('incapacitated')) return Logging.addMacroWarning(source, identifier, `Warding Maneuver skipped, no placed token, a spent reaction or incapacitated. (item) ${item.uuid}, (actor) ${actor.uuid}`);
     const activity = item.system.activities.contents[0];
-    if (!activity || !activityUtils.checkCosts(activity) || !actor.items.some(isWarding)) return;
+    if (!activity || !activityUtils.checkCosts(activity) || !actor.items.some(isWarding)) return Logging.addMacroWarning(source, identifier, `Warding Maneuver skipped without activity uses or an equipped shield or melee weapon. (item) ${item.uuid}`);
     const target = workflow.hitTargets.documents.find(other => other === token || (other.actor && !tokenUtils.isEnemy(token, other) && tokenUtils.isWithinDistance(token, other, 5) && tokenUtils.canSee(token, other)));
     if (!target) return;
     const userId = queryUtils.firstOwner(actor, true);
@@ -40,7 +40,7 @@ async function ward({document: item, workflow}) {
 }
 export const wardingManeuver = {
     name: 'Maneuvers: Warding Maneuver',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {

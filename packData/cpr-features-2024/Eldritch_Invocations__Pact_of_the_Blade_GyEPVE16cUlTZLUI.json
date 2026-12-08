@@ -418,7 +418,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.1.13",
+        "aliases": [
+          "eldritch-invocations-pact-of-the-blade"
+        ]
       },
       "macros": {
         "roll": [

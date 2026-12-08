@@ -25,11 +25,11 @@ const commandActivity = 'primal-companion-command';
 async function getFeatures(packId, identifiers, options) {
     return await Promise.all(identifiers.map(identifier => compendiumUtils.getDocumentByIdentifier(packId, identifier, {object: true, ...options})));
 }
-async function use({document, workflow}) {
+async function use({document, macroClass: {identifier, source}, workflow}) {
     const creatureType = creatureTypes[workflow.activity.identifier];
     if (!creatureType) return;
     const levels = workflow.actor.classes?.[automationUtils.getConfigValue(document, 'classIdentifier')]?.system.levels;
-    if (!levels) return;
+    if (!levels) return Logging.addMacroWarning(source, identifier, `Primal Companion exited early without levels in the configured class. (activity) ${workflow.activity.uuid} (class) ${automationUtils.getConfigValue(document, 'classIdentifier')}`, {notify: 'warn'});
     const prof = workflow.actor.system.attributes.prof;
     const flatAttack = prof + workflow.actor.system.abilities.wis.mod;
     const [sourceActor, features, actionItems] = await Promise.all([
@@ -87,7 +87,7 @@ export const summonConfig = (creatureType, animation, image = '') => ({
 });
 export const primalCompanion = {
     name: 'Primal Companion',
-    version: '2.1.12',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}

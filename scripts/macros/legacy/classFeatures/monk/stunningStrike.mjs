@@ -1,5 +1,5 @@
-import {actorUtils, dialogUtils, workflowUtils} from '../../../../proxy.mjs';
-async function stun({document: activity, workflow}) {
+import {actorUtils, dialogUtils, Logging, workflowUtils} from '../../../../proxy.mjs';
+async function stun({document: activity, macroClass: {identifier, source}, workflow}) {
     if (!workflow.hitTargets.count) return;
     if (!workflowUtils.isAttackType(workflow, 'meleeWeaponAttack')) return;
     const valid = workflow.hitTargets.documents.filter(t => {
@@ -9,13 +9,13 @@ async function stun({document: activity, workflow}) {
     });
     if (!valid.length) return;
     const ki = actorUtils.getItemByIdentifier(activity.actor, 'ki', {type: 'feat'});
-    if (!ki?.system.uses.value) return;
+    if (!ki?.system.uses.value) return Logging.addMacroWarning(source, identifier, `Stunning Strike skipped with no remaining ki. (activity) ${activity.uuid}`);
     if (!await dialogUtils.confirmUseItem(activity.item)) return;
     await workflowUtils.syntheticActivityRoll(activity, valid);
 }
 export const stunningStrike = {
     name: 'Stunning Strike',
-    version: '2.0.4',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

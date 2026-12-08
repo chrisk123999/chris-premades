@@ -74,7 +74,7 @@ export const alliesOfSource = {
         }
     ]
 };
-function notDesignated({source, target, sourceToken, targetToken, descriptor}) {
+export function notDesignated({source, target, sourceToken, targetToken, descriptor}) {
     const designated = source.flags['chris-premades']?.auraDesignated?.[descriptor.id];
     if (!designated) return tokenUtils.isEnemy(sourceToken, targetToken);
     return !designated.includes(target.uuid);

@@ -55,7 +55,7 @@ async function incomingRider({document: effect, workflow}) {
     if (!config.incoming || !workflowUtils.isAttackType(workflow, config.attackType || 'attack') || !isAttacked(effect, workflow)) return;
     await documentUtils.deleteDocument(effect);
 }
-async function rider({document: effect, workflow}) {
+async function rider({document: effect, macroClass: {identifier, source}, workflow}) {
     const config = automationUtils.getGenericConfigValues(effect, 'chris-premades', 'nextHitRider', configKeys);
     if (config.incoming || !weaponMatches(config, workflow)) return;
     const targetUuids = getHitTargetUuids(effect, workflow, config);
@@ -65,6 +65,7 @@ async function rider({document: effect, workflow}) {
     }
     const {item, concentration, scaling} = getSpell(effect);
     const activity = config.rollActivity ? item?.system.activities.get(config.rollActivity) : undefined;
+    if (config.rollActivity && !activity) Logging.addMacroWarning(source, identifier, `Next Hit Rider skipped the rider: roll activity not found on the origin item. (effect) ${effect.uuid} (activityId) ${config.rollActivity}`);
     const hitTokens = targetUuids.map(uuid => fromUuidSync(uuid, {strict: false})).filter(Boolean);
     const targets = withNearby(hitTokens.filter(token => token.actor), config.riderNearbyRange).filter(token => !isAntimagicBlocked(effect, token));
     playRiderAnimation(effect, 'nextHitRider', hitTokens, workflow.token?.document);
@@ -92,7 +93,7 @@ async function rider({document: effect, workflow}) {
  */
 export const nextHitRider = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'damage',
     generic: true,
     documents: ['activeeffect'],

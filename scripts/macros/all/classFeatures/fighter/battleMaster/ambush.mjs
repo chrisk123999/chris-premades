@@ -1,8 +1,9 @@
-import {activityUtils, dialogUtils, documentUtils, effectUtils, workflowUtils} from '../../../../../proxy.mjs';
-async function initiative({document: item, actor}) {
+import {activityUtils, dialogUtils, documentUtils, effectUtils, Logging, workflowUtils} from '../../../../../proxy.mjs';
+async function initiative({document: item, actor, macroClass: {identifier, source}}) {
     const activity = item.system.activities.contents[0];
     const die = actor.flags['chris-premades']?.superiorityDie;
-    if (!activity || !die || actor.statuses.has('incapacitated') || !activityUtils.checkCosts(activity)) return;
+    if (actor.statuses.has('incapacitated')) return;
+    if (!activity || !die || !activityUtils.checkCosts(activity)) return Logging.addMacroWarning(source, identifier, `Ambush skipped without a superiority die or uses. (item) ${item.uuid} (die) ${die}`);
     if (!await dialogUtils.confirmUseItem(item)) return;
     await workflowUtils.completeActivityUse(activity, [], {fast: true});
     const effectData = documentUtils.getBaseEffectData(activity, {
@@ -17,7 +18,7 @@ async function initiative({document: item, actor}) {
 }
 export const ambush = {
     name: 'Maneuvers: Ambush',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     combat: [
         {

@@ -12,6 +12,7 @@
 export {genericActionsLegacy as 'generic-actions'} from './all/actions/genericActions.mjs';
 export {holdBreathLegacy as 'hold-breath', suffocationOutOfAirLegacy as suffocationOutOfAir} from './all/actions/holdBreath.mjs';
 export {underwaterLegacy as underwater} from './all/actions/underwater.mjs';
+export {disarm} from './legacy/actions/disarm.mjs';
 
 /*===============================*/
 /*        CLASS FEATURES         */
@@ -196,10 +197,10 @@ export {piercingShot as 'piercing-shot-trick-shot', violentShot as 'violent-shot
 
 /*          Rune Knight          */
 export {cloudRune as 'cloud-rune'} from './legacy/classFeatures/fighter/runeKnight/cloudRune.mjs';
+export {fireRune as 'fire-rune'} from './legacy/classFeatures/fighter/runeKnight/fireRune.mjs';
 export {giantsMight as 'giants-might'} from './legacy/classFeatures/fighter/runeKnight/giantsMight.mjs';
 export {runicShield as 'runic-shield'} from './legacy/classFeatures/fighter/runeKnight/runicShield.mjs';
 export {stormRune as 'storm-rune'} from './legacy/classFeatures/fighter/runeKnight/stormRune.mjs';
-export {fireRune as 'fire-rune'} from './legacy/classFeatures/fighter/runeKnight/fireRune.mjs';
 
 /*            Samurai            */
 export {rapidStrike as 'rapid-strike'} from './legacy/classFeatures/fighter/samurai/rapidStrike.mjs';
@@ -248,8 +249,8 @@ export {draconicStrike as 'draconic-strike'} from './legacy/classFeatures/monk/a
 /*          Cobalt Soul          */
 export {debilitatingBarrage as 'debilitating-barrage', debilitatingBarrageEffect} from './legacy/classFeatures/monk/cobaltSoul/debilitatingBarrage.mjs';
 export {extractAspects as 'extract-aspects'} from './legacy/classFeatures/monk/cobaltSoul/extractAspects.mjs';
-export {shadowStep as 'shadow-step', cloakOfShadows as 'cloak-of-shadows', cloakOfShadowsEffect as 'cloak-of-shadows-effect'} from './legacy/classFeatures/monk/wayOfShadow/shadowLight.mjs';
 export {mindOfMercury as 'mind-of-mercury'} from './legacy/classFeatures/monk/cobaltSoul/mindOfMercury.mjs';
+export {cloakOfShadows as 'cloak-of-shadows', cloakOfShadowsEffect as 'cloak-of-shadows-effect', shadowStep as 'shadow-step'} from './legacy/classFeatures/monk/wayOfShadow/shadowLight.mjs';
 
 /*            Shadow             */
 export {opportunist} from './legacy/classFeatures/monk/wayOfShadow/opportunist.mjs';
@@ -448,12 +449,37 @@ export {remarkableRecovery as 'remarkable-recovery-regain-hit-points'} from './l
 export {sharpshooter} from './legacy/feats/sharpshooter.mjs';
 
 /*===============================*/
+/*       SPECIES FEATURES        */
+/*===============================*/
+
+/*           Autognome           */
+export {healingMachine as 'healing-machine'} from './legacy/speciesFeatures/autognome/healingMachine.mjs';
+
+/*           Dragonborn          */
+export * from './legacy/speciesFeatures/dragonborn/breathWeapon.mjs';
+export {draconblood} from './legacy/speciesFeatures/dragonborn/draconblood.mjs';
+
+/*             Eladrin           */
+export {eladrinSeason as 'eladrin-season'} from './legacy/speciesFeatures/eladrin/eladrinSeason.mjs';
+export {feyStep as 'fey-step|race:eladrin'} from './legacy/speciesFeatures/eladrin/feyStep.mjs';
+
+/*             Grung             */
+export {poisonousSkin as 'poisonous-skin'} from './legacy/speciesFeatures/grung/poisonousSkin.mjs';
+
+/*           Lizardfolk          */
+export {hungryJaws as 'hungry-jaws'} from './legacy/speciesFeatures/lizardfolk/hungryJaws.mjs';
+
+/*===============================*/
 /*            SPELLS             */
 /*===============================*/
 export {deckOfIllusions2014 as 'deck-of-illusions'} from './all/equipment/deckOfIllusions.mjs';
 export {teleport} from './all/spells/teleport.mjs';
 export {mastersAmulet as 'masters-amulet'} from './legacy/equipment/mastersAmulet.mjs';
+export {psychicLink as 'psychic-link|elder-brain', breakConcentrationPsychicLink as 'break-concentration|elder-brain', psychicPulse as 'psychic-pulse|elder-brain', severPsychicLink as 'sever-psychic-link|elder-brain'} from './legacy/monsters/aberration/elderBrain/psychicLink.mjs';
+export {devourIntellect as 'devour-intellect|intellect-devourer'} from './legacy/monsters/aberration/intellectDevourer/devourIntellect.mjs';
+export {psionicRevitalization as 'psionic-revitalization|fragment-of-krokulmar'} from './legacy/monsters/aberration/fragmentOfKrokulmar/psionicRevitalization.mjs';
 export {shieldGuardianBound as 'bound|shield-guardian'} from './legacy/monsters/construct/shieldGuardian/bound.mjs';
+export {armyArcana as 'army-arcana|hobgoblin-devastator'} from './legacy/monsters/fey/hobgoblinDevastator/armyArcana.mjs';
 export {absorbElements as 'absorb-elements'} from './legacy/spells/absorbElements.mjs';
 export {animateObjects as 'animate-objects'} from './legacy/spells/animateObjects.mjs';
 export {antagonize} from './legacy/spells/antagonize.mjs';

@@ -15,12 +15,12 @@ async function avert(activity, token, config) {
     genericUtils.setProperty(effectData, 'flags.cat.genericConfig.chris-premades.attackDisadvantage.against', 'source');
     await effectUtils.createEffects(token.actor, [effectData]);
 }
-async function turnStart({document: item, token}) {
+async function turnStart({document: item, macroClass: {identifier, source}, token}) {
     const owner = actorUtils.getFirstToken(item.actor);
     const target = token?.actor;
     if (!owner || !target || owner === token || owner.parent !== token.parent) return;
     if (['incapacitated', 'blinded'].some(status => item.actor.statuses.has(status)) || ['blinded', 'petrified', 'unconscious'].some(status => target.statuses.has(status))) return;
-    if (!tokenUtils.canSee(owner, token) || !tokenUtils.canSee(token, owner)) return;
+    if (!tokenUtils.canSee(owner, token) || !tokenUtils.canSee(token, owner)) return Logging.addMacroWarning(source, identifier, `Gaze skipped a creature that cannot see or be seen by the source. (item) ${item.uuid} (source) ${owner.uuid} (target) ${token.uuid}`);
     const activity = item.system.activities.find(activity => activity.type === 'save');
     if (!activity) {
         Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(item), 'Gaze needs a save activity.');
@@ -53,7 +53,7 @@ function averted({document: effect, workflow}) {
  */
 export const gaze = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'mechanics',
     generic: true,
     documents: ['item'],

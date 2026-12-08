@@ -1,15 +1,15 @@
-import {actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, itemUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, itemUtils, Logging, workflowUtils} from '../../../../../proxy.mjs';
 function getAttunedTerrain(actor) {
     return actorUtils.getEffectByIdentifier(actor, 'natural-attunement')?.flags['chris-premades']?.naturalAttunement;
 }
-async function onCast({document: item, workflow}) {
+async function onCast({document: item, macroClass: {identifier, source}, workflow}) {
     if (workflow.item.type !== 'spell') return;
     if (workflowUtils.getWorkflowProperty(workflow, 'thrumOfTheLand')) return;
     const isLeyline = !!workflow.item.flags['chris-premades']?.naturalAttunement;
     const levels = (itemUtils.getAdvancementSourceItem(item) ?? workflow.actor.classes.wizard)?.system?.levels ?? 0;
     const isHighLevel = levels >= 14 && (workflowUtils.getCastLevel(workflow) ?? 0) >= 6;
     if (!isLeyline && !isHighLevel) return;
-    if (!isLeyline && !item.system.uses.value) return;
+    if (!isLeyline && !item.system.uses.value) return Logging.addMacroWarning(source, identifier, `Thrum of the Land skipped because it has no uses left. (item) ${item.uuid}, (spell) ${workflow.item.uuid}`);
     const activity = workflow.activity;
     const attackBonus = automationUtils.getConfigValue(item, 'attackBonus') ?? 2;
     const dcBonus = automationUtils.getConfigValue(item, 'dcBonus') ?? 1;
@@ -52,7 +52,7 @@ async function concentration({workflow}) {
 }
 export const thrumOfTheLand = {
     name: 'Thrum of the Land',
-    version: '2.0.0',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

@@ -1,5 +1,5 @@
-import {actorUtils, dialogUtils, documentUtils, effectUtils, queryUtils, rollUtils, tokenUtils} from '../../../../../proxy.mjs';
-async function command({workflow}) {
+import {actorUtils, dialogUtils, documentUtils, effectUtils, Logging, queryUtils, rollUtils, tokenUtils} from '../../../../../proxy.mjs';
+async function command({macroClass: {identifier, source}, workflow}) {
     const activity = workflow.activity;
     const token = workflow.token?.document;
     if (!token) return;
@@ -10,10 +10,11 @@ async function command({workflow}) {
             if (actorUtils.hasUsedReaction(other.actor)) return false;
             return !other.object || !token.object || tokenUtils.canSee(other, token);
         });
-        if (!allies.length) return;
+        if (!allies.length) return Logging.addMacroWarning(source, identifier, `Commander's Strike skipped with no eligible allies. (activity) ${activity.uuid} (token) ${token.uuid}`);
         ally = allies.length > 1 ? (await dialogUtils.selectTargetDialog(activity.item.name, 'CHRISPREMADES.Macros.Legacy.Maneuvers.CommanderSelect', allies))?.result : allies[0];
     }
-    if (!ally?.actor || actorUtils.hasUsedReaction(ally.actor)) return;
+    if (!ally?.actor) return;
+    if (actorUtils.hasUsedReaction(ally.actor)) return Logging.addMacroWarning(source, identifier, `Commander's Strike skipped an ally with a spent reaction. (activity) ${activity.uuid} (ally) ${ally.uuid}`);
     if (!await dialogUtils.confirm(activity.item.name, 'CHRISPREMADES.Macros.Legacy.Maneuvers.CommanderConfirm', {userId: queryUtils.firstOwner(ally.actor, true)})) return;
     const amount = String(rollUtils.getRollsTotal(workflow.utilityRolls ?? []));
     const effectData = documentUtils.getBaseEffectData(activity, {
@@ -29,7 +30,7 @@ async function command({workflow}) {
 }
 export const commandersStrike = {
     name: 'Maneuvers: Commander\'s Strike',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

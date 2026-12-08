@@ -18,8 +18,8 @@ async function early({document, config, dialog}) {
     genericUtils.setProperty(config, 'consume.resources', false);
     await workflowUtils.completeActivityUse(spendActivity, []);
 }
-async function use({document, workflow}) {
-    if (!workflow.token) return;
+async function use({document, macroClass: {identifier, source}, workflow}) {
+    if (!workflow.token) return Logging.addMacroWarning(source, identifier, `Warping Implosion skipped the pull and teleport because the caster has no placed token. (activity) ${workflow.activity.uuid}, (actor) ${workflow.actor.uuid}`);
     const sourceToken = workflow.token.document;
     const pulled = workflow.failedSaves.tokens.map(target => target.document)
         .map(targetToken => ({targetToken, distance: tokenUtils.getDistance(sourceToken, targetToken)}))
@@ -34,7 +34,7 @@ async function use({document, workflow}) {
 }
 export const warpingImplosion = {
     name: 'Warping Implosion',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {pass: 'activityPreTargeting', macro: early, priority: 50},
@@ -47,7 +47,7 @@ export const warpingImplosion = {
                 identifier: 'mistyStep'
             },
             type: 'selectAnimation',
-            inputs: ['token', 'options'],
+            inputs: ['token', 'options', 'teleport'],
             label: 'CHRISPREMADES.Config.Animation',
             category: 'animations'
         }

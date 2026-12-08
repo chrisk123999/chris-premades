@@ -1,6 +1,6 @@
-import {actorUtils, automationUtils, crosshairUtils, distanceUtils, documentUtils, genericUtils, itemUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, automationUtils, crosshairUtils, distanceUtils, documentUtils, genericUtils, itemUtils, Logging, workflowUtils} from '../../../proxy.mjs';
 const maxCubes = 10;
-function isValidCube(cubes, cube, slack) {
+export function isValidCube(cubes, cube, slack) {
     if (!cubes.length) return true;
     let touching = false;
     for (const other of cubes) {
@@ -34,8 +34,8 @@ async function placeCubes(workflow) {
     }
     return cubes;
 }
-async function early({document: item, workflow}) {
-    if (!workflow.token) return;
+async function early({document: item, macroClass: {identifier, source}, workflow}) {
+    if (!workflow.token) return Logging.addMacroWarning(source, identifier, `Fire Storm skipped cube placement with no placed token. (activity) ${workflow.activity.uuid}`);
     const cubes = await placeCubes(workflow);
     if (!cubes.length) {
         workflow.aborted = true;
@@ -67,7 +67,7 @@ async function late({workflow}) {
 }
 export const fireStorm = {
     name: 'Fire Storm',
-    version: '2.1.4',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {pass: 'itemPreambleComplete', macro: early, priority: 50},

@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, combatUtils, constants, dialogUtils, documentUtils, genericUtils, itemUtils, tokenUtils, workflowUtils, DamageBonus} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, combatUtils, constants, dialogUtils, documentUtils, genericUtils, itemUtils, Logging, tokenUtils, workflowUtils, DamageBonus} from '../../../../../proxy.mjs';
 async function early({document, activity, config}) {
     if (config.midiOptions?.workflowOptions?.['chris-premades']?.createThrall) return;
     if (documentUtils.getIdentifier(activity.item) !== automationUtils.getConfigValue(document, 'spellIdentifier')) return;
@@ -28,7 +28,7 @@ function addThrallBonuses(summonData, actor, sourceActor) {
     const classIdentifier = automationUtils.getConfigValue(feature, 'classIdentifier');
     const ability = automationUtils.getConfigValue(feature, 'ability');
     const levels = actor.classes[classIdentifier]?.system.levels;
-    if (!levels) return;
+    if (!levels) return Logging.addMacroWarning('chris-premades', 'create-thrall', `Create Thrall skipped thrall bonuses, no class levels found. (item) ${feature.uuid} (class) ${classIdentifier}`, {notify: 'warn'});
     const mod = actor.system.abilities[ability]?.mod ?? 0;
     const damageType = automationUtils.getConfigValue(feature, 'damageType');
     genericUtils.setProperty(summonData, 'system.attributes.hp.temp', levels + mod);
@@ -75,7 +75,7 @@ async function hexBonus({document, workflow, token}) {
 }
 export const createThrall = {
     name: 'Create Thrall',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: '2024',
     roll: [
         {pass: 'actorPreTargeting', macro: early, priority: 50}

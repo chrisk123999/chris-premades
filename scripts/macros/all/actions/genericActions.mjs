@@ -1,5 +1,5 @@
 import {cpr} from '../../../module.mjs';
-import {actorUtils, automationUtils, compendiumUtils, dialogUtils, documentUtils, genericUtils, itemUtils, workflowUtils} from '../../../proxy.mjs';
+import {actorUtils, automationUtils, compendiumUtils, dialogUtils, documentUtils, genericUtils, itemUtils, Logging, workflowUtils} from '../../../proxy.mjs';
 import {influence} from '../../modern/actions/influence.mjs';
 import {holdBreathLegacy, holdBreathModern} from './holdBreath.mjs';
 import {knockOut} from './knockOut.mjs';
@@ -17,52 +17,56 @@ const ruleKeys = {
     'hold-breath': 'suffocating',
     underwater: 'underwatercombat'
 };
-function getActionsIndex(rules) {
+export function getActionsIndex(rules) {
     const pack = game.packs.get(rules === 'legacy' ? cpr.packs.legacy.misc : cpr.packs.modern.misc);
     const folder = pack?.folders.getName('Actions');
     return folder ? pack.index.filter(entry => entry.folder === folder.id) : [];
 }
 function getActions(rules) {
-    const healingSurge = game.settings.get('chris-premades', 'healingSurge');
-    return getActionsIndex(rules).filter(entry => healingSurge || entry.system.identifier !== 'healing-surge');
+    const hidden = [['healingSurge', 'healing-surge'], ['circleCast', 'circle-cast']].filter(([setting]) => !game.settings.get('chris-premades', setting)).map(([, identifier]) => identifier);
+    return getActionsIndex(rules).filter(entry => !hidden.includes(entry.system.identifier));
 }
-function getItemRules(item) {
+export function getItemRules(item) {
     return documentUtils.getRules(item) === '2014' ? 'legacy' : 'modern';
 }
-async function use({document: item, workflow}) {
-    if (workflow.activity?.midiProperties?.identifier === 'release') return;
-    const offered = automationUtils.getConfigValue(item, 'actions');
-    const actions = getActions(getItemRules(item)).filter(entry => !offered?.length || offered.includes(entry.system.identifier)).map(entry => {
+async function use({document: item, activity, actor}) {
+    if (documentUtils.getIdentifier(activity) === 'release') return;
+    await rollGenericAction(actor, item, {actions: automationUtils.getConfigValue(item, 'actions'), rules: getItemRules(item)});
+    return true;
+}
+export async function rollGenericAction(actor, source, {actions: offered, rules, activationType} = {}) {
+    const actions = getActions(rules).filter(entry => !offered?.length || offered.includes(entry.system.identifier)).map(entry => {
         const reference = CONFIG.DND5E.rules[ruleKeys[entry.system.identifier] ?? entry.system.identifier.replaceAll('-', '')];
         return reference ? {...entry, reference} : entry;
     });
-    if (!actions.length) return;
-    const selection = await dialogUtils.selectDocumentDialog(item.name, 'CHRISPREMADES.Macros.All.GenericActions.Select', actions, {sort: 'alphabetical', displayReference: true});
+    if (!actions.length) return Logging.addMacroWarning('chris-premades', 'generic-actions', `Generic Actions skipped with no available actions. (rules) ${rules} (offered) ${offered?.join(', ')}`, {notify: 'warn'});
+    const selection = actions.length === 1 ? await fromUuid(actions[0].uuid) : await dialogUtils.selectDocumentDialog(source.name, 'CHRISPREMADES.Macros.All.GenericActions.Select', actions, {sort: 'alphabetical', displayReference: true});
     if (!selection) return;
     const isHealingSurge = documentUtils.getIdentifier(selection) === 'healing-surge';
     if (isHealingSurge) {
-        const ownItem = actorUtils.getItemByIdentifier(workflow.actor, 'healing-surge');
-        if (ownItem ? !ownItem.system.uses.value : item.flags['chris-premades']?.healingSurgeUsed) {
+        const ownItem = actorUtils.getItemByIdentifier(actor, 'healing-surge');
+        if (ownItem ? !ownItem.system.uses.value : source.flags['chris-premades']?.healingSurgeUsed) {
             genericUtils.notify('CHRISPREMADES.Macros.All.GenericActions.HealingSurgeUsed', {type: 'warn'});
             return;
         }
-        if (ownItem) {
-            await workflowUtils.syntheticItemRoll(ownItem, [], {userId: game.user.id});
-            return;
-        }
+        if (ownItem) return await workflowUtils.syntheticItemRoll(ownItem, [], {userId: game.user.id});
     }
     const itemData = selection.toObject();
-    const config = {...itemData.flags.cat?.config, ...item.flags.cat?.config};
+    const config = {...itemData.flags.cat?.config, ...source.flags.cat?.config};
     genericUtils.setProperty(itemData, 'flags.cat.config', config);
-    const hideDC = automationUtils.getConfigValue(item, 'hideDC');
+    const hideDC = automationUtils.getConfigValue(source, 'hideDC');
     if (hideDC !== undefined) Object.values(itemData.system.activities).forEach(activity => {
         const hide = activity.flags?.cat?.genericConfig?.['chris-premades']?.hide;
         if (hide) hide.dc = hideDC;
     });
-    itemData.effects.forEach(effect => genericUtils.setProperty(effect, 'flags.cat.config', {...effect.flags?.cat?.config, ...item.flags.cat?.config}));
-    Object.values(itemData.system.activities).forEach(activity => activity.consumption.targets = activity.consumption.targets.filter(target => target.type !== 'itemUses' || target.target));
-    const actionWorkflow = await workflowUtils.syntheticItemDataRoll(itemData, workflow.actor, [], {userId: game.user.id});
-    if (isHealingSurge && actionWorkflow) await documentUtils.setFlag(item, 'chris-premades', 'healingSurgeUsed', true);
+    itemData.effects.forEach(effect => genericUtils.setProperty(effect, 'flags.cat.config', {...effect.flags?.cat?.config, ...source.flags.cat?.config}));
+    Object.values(itemData.system.activities).forEach(activity => {
+        activity.consumption.targets = activity.consumption.targets.filter(target => target.type !== 'itemUses' || target.target);
+        if (activationType && activity.activation?.type !== 'special') activity.activation = {...activity.activation, type: activationType, value: 1};
+    });
+    const actionWorkflow = await workflowUtils.syntheticItemDataRoll(itemData, actor, [], {userId: game.user.id});
+    if (isHealingSurge && actionWorkflow) await documentUtils.setFlag(source, 'chris-premades', 'healingSurgeUsed', true);
+    return actionWorkflow;
 }
 async function rest({document: item}) {
     if (item.flags['chris-premades']?.healingSurgeUsed) await documentUtils.setFlag(item, 'chris-premades', 'healingSurgeUsed', false);
@@ -117,7 +121,8 @@ async function addActions(token) {
     if (game.settings.get('chris-premades', 'genericActionsItem')) {
         if (actorUtils.getItemByIdentifier(actor, 'generic-actions')) return;
         const itemData = await compendiumUtils.getDocumentByIdentifier(misc, 'generic-actions', {object: true});
-        itemDatas = itemData ? [itemData] : [];
+        if (!itemData) return Logging.addMacroWarning('chris-premades', 'generic-actions', `Generic Actions skipped adding actions, none found in the pack. (pack) ${misc} (actor) ${actor.uuid}`, {notify: 'warn'});
+        itemDatas = [itemData];
     } else {
         const actions = getActions(rules).filter(entry => !actorUtils.getItemByIdentifier(actor, entry.system.identifier));
         itemDatas = (await Promise.all(actions.map(entry => fromUuid(entry.uuid)))).map(document => document.toObject());
@@ -131,11 +136,11 @@ export const genericActionsHooks = {
 };
 export const genericActions = {
     name: 'Generic Actions',
-    version: '2.1.9',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {
-            pass: 'itemRollFinished',
+            pass: 'itemPreTargeting',
             macro: use,
             priority: 50
         }

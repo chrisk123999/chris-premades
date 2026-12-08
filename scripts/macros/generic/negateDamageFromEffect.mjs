@@ -1,7 +1,7 @@
-import {actorUtils, automationUtils, documentUtils, workflowUtils} from '../../proxy.mjs';
-async function damage({document, workflow, ditem, targetToken}) {
+import {actorUtils, automationUtils, documentUtils, Logging, workflowUtils} from '../../proxy.mjs';
+async function damage({document, macroClass: {identifier, source}, workflow, ditem, targetToken}) {
     const identifiers = automationUtils.getGenericConfigValue(document, 'chris-premades', 'negateDamageFromEffect', 'identifiers');
-    if (!identifiers.length) return;
+    if (!identifiers.length) return Logging.addMacroWarning(source, identifier, `Negate Damage From Effect skipped: no effect identifiers configured. (document) ${document.uuid}`);
     if (!actorUtils.getEffects(targetToken.actor).some(effect => identifiers.includes(documentUtils.getIdentifier(effect)))) return;
     workflowUtils.negateDamageItemDamage(ditem);
 }
@@ -10,7 +10,7 @@ async function damage({document, workflow, ditem, targetToken}) {
  */
 export const negateDamageFromEffect = {
     rules: 'all',
-    version: '1.6.1',
+    version: '2.1.13',
     category: 'damage',
     generic: true,
     documents: ['item'],

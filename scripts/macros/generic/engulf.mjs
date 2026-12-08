@@ -34,7 +34,7 @@ async function applyFailedDamage(workflow, target) {
         if (value > 0) await workflowUtils.applyDamage([target], value, roll.options.type);
     }
 }
-async function early({document: activity, token, workflow}) {
+async function early({document: activity, macroClass: {identifier, source}, token, workflow}) {
     if (!token || workflow.activity.hasAttack) return;
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'engulf', configKeys);
     const sourceEffect = getSourceEffect(activity, 'engulf');
@@ -46,9 +46,11 @@ async function early({document: activity, token, workflow}) {
         room.take(target);
         return false;
     });
-    if (excluded.length) await workflowUtils.removeTargets(workflow, excluded);
+    if (!excluded.length) return;
+    await workflowUtils.removeTargets(workflow, excluded);
+    return Logging.addMacroWarning(source, identifier, `Engulf removed targets that are too large or exceed capacity. (activity) ${activity.uuid} (targets) ${excluded.map(t => t.uuid).join(', ')} (max) ${config.max} (maxSize) ${config.maxSize}`);
 }
-async function use({document: activity, token, workflow}) {
+async function use({document: activity, macroClass: {identifier, source}, token, workflow}) {
     if (!token) return;
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'engulf', configKeys);
     const sourceEffect = getSourceEffect(activity, 'engulf');
@@ -56,7 +58,11 @@ async function use({document: activity, token, workflow}) {
     const room = getRoom(token, sourceEffect, config);
     const base = workflow.activity.hasAttack ? workflow.hitTargets : workflow.targets;
     for (const target of base.documents) {
-        if (!target.actor || target === token || getEffect(target, sourceEffect) || !room.fits(target)) continue;
+        if (!target.actor || target === token || getEffect(target, sourceEffect)) continue;
+        if (!room.fits(target)) {
+            Logging.addMacroWarning(source, identifier, `Engulf skipped a target that is too large or exceeds capacity. (activity) ${activity.uuid} (target) ${target.uuid}`);
+            continue;
+        }
         let saved = config.checkSaves && workflow.saveActivity && !workflow.failedSaves.has(target);
         if (saved && config.moveOut && !await moveOut(target, token)) {
             saved = false;
@@ -71,38 +77,58 @@ async function use({document: activity, token, workflow}) {
         }
         if (target.sort <= token.sort) await documentUtils.update(target, {sort: token.sort + 1});
         const effectData = documentUtils.getEffectData(activity, sourceEffect.id);
-        genericUtils.setProperty(effectData, 'flags.cat.follow.leader', token.uuid);
+        genericUtils.setProperty(effectData, 'flags.cat.follow', {leader: token.uuid, mode: 'ride'});
         await effectUtils.createEffects(target.actor, [effectData]);
     }
 }
-async function turnStart({document: activity, token}) {
+async function turnStart({document: activity, macroClass: {identifier, source}, token}) {
     if (!token) return;
     const id = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'engulf', 'turnStartActivity');
-    const turnActivity = id ? activity.item.system.activities.get(id) : undefined;
-    const sourceEffect = turnActivity ? getSourceEffect(activity, 'engulf') : undefined;
+    if (!id) return;
+    const turnActivity = activity.item.system.activities.get(id);
+    if (!turnActivity) return Logging.addMacroWarning(source, identifier, `Engulf skipped the turn-start activity: activity not found. (activity) ${activity.uuid} (activityId) ${id}`);
+    const sourceEffect = getSourceEffect(activity, 'engulf');
     if (!sourceEffect) return;
     const targets = getEngulfed(token, sourceEffect);
     if (targets.length) await workflowUtils.syntheticActivityRoll(turnActivity, targets);
+}
+async function release(target, effect, engulfer, move) {
+    await documentUtils.deleteDocument(effect);
+    if (move) await moveOut(target, engulfer);
+}
+async function escapeTurnStart({document: activity, macroClass: {identifier, source}, token, combatant}) {
+    const target = combatant?.token;
+    if (!token || !target?.actor || target === token) return;
+    const id = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'engulf', 'escapeActivity');
+    if (!id) return;
+    const escapeActivity = activity.item.system.activities.get(id);
+    if (!escapeActivity) return Logging.addMacroWarning(source, identifier, `Engulf skipped the escape activity: activity not found. (activity) ${activity.uuid} (activityId) ${id}`);
+    const sourceEffect = getSourceEffect(activity, 'engulf');
+    if (!sourceEffect) return;
+    const effect = getEffect(target, sourceEffect);
+    if (!effect) return;
+    const workflow = await workflowUtils.syntheticActivityRoll(escapeActivity, [target]);
+    if (!workflow || workflow.failedSaves.has(target)) return;
+    await release(target, effect, token, automationUtils.getGenericConfigValue(activity, 'chris-premades', 'engulf', 'moveOut'));
 }
 async function escape({document: activity, workflow}) {
     const sourceEffect = getSourceEffect(activity, 'engulfEscape');
     const engulfer = workflow.token?.document;
     if (!sourceEffect || !engulfer) return;
+    const move = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'engulfEscape', 'moveOut');
     for (const target of workflow.targets.documents) {
         const effect = getEffect(target, sourceEffect);
-        if (!effect || workflow.failedSaves.has(target)) continue;
-        await documentUtils.deleteDocument(effect);
-        if (automationUtils.getGenericConfigValue(activity, 'chris-premades', 'engulfEscape', 'moveOut')) await moveOut(target, engulfer);
+        if (effect && !workflow.failedSaves.has(target)) await release(target, effect, engulfer, move);
     }
 }
 /**
  * Engulfs each target the activity hits, or each target when it has no attack, by copying the chosen effect onto it.
  * Targets that don't fit are skipped. Engulfed tokens move with the engulfer, and the Turn Start Activity rolls against
- * them at the start of its turn.
+ * them at the start of its turn. Each engulfed creature rolls the Escape Activity at the start of its own turn.
  */
 export const engulf = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.13',
     category: 'conditions',
     generic: true,
     documents: ['activity'],
@@ -122,6 +148,11 @@ export const engulf = {
         {
             pass: 'actorTurnStart',
             macro: turnStart,
+            priority: 50
+        },
+        {
+            pass: 'actorEveryTurn',
+            macro: escapeTurnStart,
             priority: 50
         }
     ],
@@ -168,6 +199,13 @@ export const engulf = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.Engulf.TurnStartActivity.Label',
             hint: 'CHRISPREMADES.Macros.Generic.Engulf.TurnStartActivity.Hint'
+        },
+        escapeActivity: {
+            default: '',
+            type: 'selectActivity',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.Engulf.EscapeActivity.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.Engulf.EscapeActivity.Hint'
         },
         moveOut: {
             default: true,

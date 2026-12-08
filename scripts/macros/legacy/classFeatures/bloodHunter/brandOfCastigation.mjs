@@ -1,10 +1,10 @@
-import {actorUtils, documentUtils, effectUtils, itemUtils, tokenUtils, workflowUtils} from '../../../../proxy.mjs';
-async function retaliate({document: effect, workflow}) {
+import {actorUtils, documentUtils, effectUtils, itemUtils, Logging, tokenUtils, workflowUtils} from '../../../../proxy.mjs';
+async function retaliate({document: effect, macroClass: {identifier, source}, workflow}) {
     if (!workflow.token) return;
     const item = effectUtils.getOriginActivitySync(effect)?.item;
     const brander = item?.actor;
     const branderToken = brander ? actorUtils.getFirstToken(brander) : undefined;
-    if (!branderToken) return;
+    if (!branderToken) return Logging.addMacroWarning(source, identifier, `Brand of Castigation skipped without a placed brander token. (effect) ${effect.uuid}, (brander) ${brander?.uuid}`);
     const damaged = (workflow.damageList ?? []).filter(entry => (entry.totalDamage ?? entry.hpDamage ?? 0) > 0).map(entry => fromUuidSync(entry.tokenUuid ?? entry.targetUuid)).filter(Boolean);
     const triggers = damaged.some(token => token.actor === brander || (tokenUtils.isWithinDistance(branderToken, token, 5) && tokenUtils.canSee(branderToken, token)));
     if (!triggers) return;
@@ -37,7 +37,7 @@ async function strip({document: brand, effect}) {
 }
 export const brandOfCastigationBranded = {
     name: 'Brand of Castigation: Branded',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

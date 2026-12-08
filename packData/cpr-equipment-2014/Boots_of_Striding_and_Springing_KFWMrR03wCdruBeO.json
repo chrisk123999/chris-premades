@@ -1,0 +1,144 @@
+{
+  "_id": "KFWMrR03wCdruBeO",
+  "name": "Boots of Striding and Springing",
+  "type": "equipment",
+  "img": "icons/equipment/feet/boots-collared-leather-brown.webp",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "book": "",
+      "page": "",
+      "license": "",
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 1,
+      "units": "lb"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "attunement": "required",
+    "equipped": false,
+    "rarity": "uncommon",
+    "identified": true,
+    "cover": null,
+    "crewed": false,
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "armor": {
+      "value": 0,
+      "dex": 0,
+      "magicalBonus": null
+    },
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "proficient": null,
+    "type": {
+      "value": "clothing",
+      "baseItem": ""
+    },
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "properties": [
+      "mgc"
+    ],
+    "activities": {},
+    "attuned": false,
+    "identifier": "boots-of-striding-and-springing"
+  },
+  "effects": [
+    {
+      "origin": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "disabled": false,
+      "_id": "sKd4h342jhcTClz1",
+      "tint": "#ffffff",
+      "transfer": true,
+      "flags": {
+        "cat": {
+          "macros": {
+            "called": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "jumpModifier"
+              }
+            ]
+          },
+          "genericConfig": {
+            "chris-premades": {
+              "jumpModifier": {
+                "multiplier": 3
+              }
+            }
+          }
+        }
+      },
+      "name": "Boots of Striding and Springing",
+      "description": "",
+      "statuses": [],
+      "img": "icons/equipment/feet/boots-collared-rounded-brown.webp",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.movement.walk",
+            "value": 30,
+            "priority": null,
+            "type": "upgrade"
+          }
+        ]
+      },
+      "sort": 0,
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!KFWMrR03wCdruBeO.sKd4h342jhcTClz1"
+    }
+  ],
+  "folder": "nvwKBMSV2OHzwAOe",
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!KFWMrR03wCdruBeO"
+}

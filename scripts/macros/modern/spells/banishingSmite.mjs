@@ -1,12 +1,15 @@
-import {automationUtils, documentUtils, effectUtils, itemUtils, workflowUtils} from '../../../proxy.mjs';
-async function banish({document, actor, data}) {
+import {automationUtils, documentUtils, effectUtils, itemUtils, Logging, workflowUtils} from '../../../proxy.mjs';
+async function banish({document, actor, data, macroClass: {identifier, source}}) {
     if (data.activity?.item !== document || data.activity.identifier !== 'banishing-smite-rider') return;
     const activity = itemUtils.getActivityByIdentifier(document, 'banish');
-    if (!activity) return;
+    if (!activity) return Logging.addMacroWarning(source, identifier, `Banishing Smite exited early because the banish activity is missing. (item) ${document.uuid}`);
     const maxHp = automationUtils.getConfigValue(document, 'hp');
     const targets = data.targets.filter(token => token.actor && token.actor.system.attributes.hp.value <= maxHp);
     const endSpell = () => effectUtils.endConcentration(actor, document);
-    if (!targets.length) return await endSpell();
+    if (!targets.length) {
+        Logging.addMacroWarning(source, identifier, `Banishing Smite ended concentration because no target was at or below the HP threshold. (item) ${document.uuid} (hp) ${maxHp}`);
+        return await endSpell();
+    }
     await workflowUtils.syntheticActivityRoll(activity, targets, {consumeResources: false, spellSlot: false, config: {concentration: {begin: false}}});
     const banished = targets.filter(token => documentUtils.getEffectByIdentifier(token.actor, 'banished', {sourceActor: actor}));
     if (!banished.length) return await endSpell();
@@ -17,7 +20,7 @@ async function banish({document, actor, data}) {
 }
 export const banishingSmite = {
     name: 'Banishing Smite',
-    version: '2.1.12',
+    version: '2.1.13',
     rules: '2024',
     called: [
         {

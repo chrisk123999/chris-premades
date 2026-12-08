@@ -108,7 +108,23 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.0"
+        "version": "2.1.13"
+      },
+      "macros": {
+        "called": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "jumpModifier"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "jumpModifier": {
+            "ability": "dex"
+          }
+        }
       }
     }
   },

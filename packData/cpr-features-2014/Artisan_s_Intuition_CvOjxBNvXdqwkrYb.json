@@ -1,0 +1,129 @@
+{
+  "name": "Artisan's Intuition",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "artisans-intuition",
+    "source": {
+      "book": "ERftLW",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "genericConfig": {
+        "chris-premades": {
+          "skillBonus": {
+            "bonus": "1d4",
+            "phase": "preResult",
+            "ability": [],
+            "optional": false,
+            "rollActivity": "",
+            "rollItem": false,
+            "useActivityCosts": false,
+            "failActivity": "",
+            "consumeSuccessOnly": false,
+            "range": 0,
+            "disposition": "enemy",
+            "includeOwner": false,
+            "skill": [
+              "arc"
+            ],
+            "proficientOnly": false
+          },
+          "toolBonus": {
+            "bonus": "1d4",
+            "phase": "preResult",
+            "ability": [],
+            "optional": false,
+            "rollActivity": "",
+            "rollItem": false,
+            "useActivityCosts": false,
+            "failActivity": "",
+            "consumeSuccessOnly": false,
+            "range": 0,
+            "disposition": "enemy",
+            "includeOwner": false,
+            "tool": [
+              "alchemist",
+              "brewer",
+              "calligrapher",
+              "carpenter",
+              "cartographer",
+              "cobbler",
+              "cook",
+              "glassblower",
+              "jeweler",
+              "leatherworker",
+              "mason",
+              "painter",
+              "potter",
+              "smith",
+              "tinker",
+              "weaver",
+              "woodcarver"
+            ],
+            "proficientOnly": false
+          }
+        }
+      },
+      "macros": {
+        "skill": [
+          {
+            "source": "chris-premades",
+            "identifier": "skillBonus",
+            "rules": "all"
+          }
+        ],
+        "tool": [
+          {
+            "source": "chris-premades",
+            "identifier": "toolBonus",
+            "rules": "all"
+          }
+        ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/tools/hand/hammer-and-nail.webp",
+  "folder": "8csB19Z1dxdUAmXj",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "CvOjxBNvXdqwkrYb",
+  "_key": "!items!CvOjxBNvXdqwkrYb"
+}

@@ -1,14 +1,14 @@
-import {actorUtils, automationUtils, constants, dialogUtils, queryUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
-async function redirect({document: item, workflow, sourceToken, token: attackerToken}) {
+import {actorUtils, automationUtils, constants, dialogUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+async function redirect({document: item, macroClass: {identifier, source}, workflow, sourceToken, token: attackerToken}) {
     if (!attackerToken || !sourceToken.object || !workflowUtils.isAttackType(workflow, 'attack')) return;
-    if (actorUtils.hasUsedReaction(sourceToken.actor)) return;
+    if (actorUtils.hasUsedReaction(sourceToken.actor)) return Logging.addMacroWarning(source, identifier, `Redirect Attack skipped: reaction already used. (item) ${item.uuid} (target) ${sourceToken.uuid}`);
     const config = automationUtils.getGenericConfigValues(item, 'chris-premades', 'redirectAttack', configKeys);
     if (config.requireCover && !tokenUtils.checkCover(attackerToken, sourceToken, {activity: workflow.activity})) return;
     const candidates = tokenUtils.findNearby(sourceToken, config.range, {disposition: config.disposition}).filter(t => {
         if (t.id === attackerToken.id || !t.actor) return false;
         return !config.sizes.length || config.sizes.includes(actorUtils.getSize(t.actor, true));
     });
-    if (!candidates.length) return;
+    if (!candidates.length) return Logging.addMacroWarning(source, identifier, `Redirect Attack skipped: no valid creature within range. (item) ${item.uuid} (target) ${sourceToken.uuid} (range) ${config.range}`);
     const newTarget = (await dialogUtils.selectTargetDialog(
         item.name,
         _loc('CHRISPREMADES.Macros.Generic.RedirectAttack.Select', {item: item.name, attack: workflow.item.name}),
@@ -29,7 +29,7 @@ async function redirect({document: item, workflow, sourceToken, token: attackerT
  */
 export const redirectAttack = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.13',
     category: 'targeting',
     generic: true,
     documents: ['item'],

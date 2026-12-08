@@ -17,6 +17,8 @@ export {help, helpAlly} from './all/actions/help.mjs';
 export {suffocationHoldingBreath} from './all/actions/holdBreath.mjs';
 export {jump, longJump} from './all/actions/jump.mjs';
 export {knockOut as 'knock-out', knockOutPrompt as 'knock-out-prompt', knockOutEffect} from './all/actions/knockOut.mjs';
+export {mount, mounted, ridden} from './all/actions/mount.mjs';
+export {prone} from './all/actions/prone.mjs';
 export {readyItem as ready, readySpell as 'ready-spell', readySpellHeld as 'ready-spell-held', readySpellRelease as 'ready-spell-release'} from './all/actions/readySpell.mjs';
 export {stabilize, stabilized} from './all/actions/stabilize.mjs';
 export {underwater} from './all/actions/underwater.mjs';
@@ -124,8 +126,7 @@ export {baitAndSwitch as 'maneuvers-bait-and-switch'} from './all/classFeatures/
 export {commandersStrike as 'maneuvers-commanders-strike'} from './all/classFeatures/fighter/battleMaster/commandersStrike.mjs';
 export {maneuveringAttack as 'maneuvers-maneuvering-attack'} from './all/classFeatures/fighter/battleMaster/maneuveringAttack.mjs';
 export {brace as 'maneuvers-brace', riposte as 'maneuvers-riposte'} from './all/classFeatures/fighter/battleMaster/riposte.mjs';
-export {superiorityDice as 'superiority-dice'} from './all/classFeatures/fighter/battleMaster/superiorityDice.mjs';
-export {superiorityDice as 'combat-superiority'} from './all/classFeatures/fighter/battleMaster/superiorityDice.mjs';
+export {superiorityDice as 'combat-superiority', superiorityDice as 'superiority-dice'} from './all/classFeatures/fighter/battleMaster/superiorityDice.mjs';
 export {sweepingAttack as 'maneuvers-sweeping-attack'} from './all/classFeatures/fighter/battleMaster/sweepingAttack.mjs';
 
 /*********************************/
@@ -173,6 +174,7 @@ export {arcaneGrimoire as 'arcane-grimoire-1', arcaneGrimoire as 'arcane-grimoir
 export {blackrazor as 'blackrazor', blackrazorDevoured as 'blackrazor-devoured'} from './all/equipment/blackrazor.mjs';
 export {capOfWaterBreathing as 'cap-of-water-breathing'} from './all/equipment/capOfWaterBreathing.mjs';
 export {charlatansDie as 'charlatans-die'} from './all/equipment/charlatansDie.mjs';
+export {climbersKit as 'climbers-kit', climbersKitAnchored as 'climbers-kit-anchored'} from './all/equipment/climbersKit.mjs';
 export {
     dancingSword as 'dancing-greatsword',
     dancingSword as 'dancing-longsword',
@@ -184,6 +186,7 @@ export {
 export {grinningSinner as 'grinning-sinner'} from './all/equipment/grinningSinner.mjs';
 export {javelinOfLightning as 'javelin-of-lightning'} from './all/equipment/javelinOfLightning.mjs';
 export {lanternOfRevealing as 'lantern-of-revealing'} from './all/equipment/lanternOfRevealing.mjs';
+export {lightSource as 'lamp', lightSource as 'lantern-hooded', lightSourceBullseye as 'lantern-bullseye', lightSourceBullseye as 'bullseye-lantern', lightSource as 'hooded-lantern', lightSourceEffect as 'light-source-effect', lightSourceSelf as 'candle', lightSourceSelf as torch} from './all/equipment/lightSource.mjs';
 export {meatHookshot as 'meat-hookshot'} from './all/equipment/meatHookshot.mjs';
 export {mindSharpener as 'mind-sharpener'} from './all/equipment/mindSharpener.mjs';
 export {mysteryKey as 'mystery-key'} from './all/equipment/mysteryKey.mjs';
@@ -223,10 +226,14 @@ export {unarmedFighting} from './all/fightingStyles/unarmedFighting.mjs';
 /*       SPECIES FEATURES        */
 /*===============================*/
 
-/*********************************/
 /*           Plasmoid            */
-/*********************************/
 export {amorphous} from './all/speciesFeatures/plasmoid/amorphous.mjs';
+
+/*            Dhampir            */
+export {vampiricBite as 'vampiric-bite'} from './all/speciesFeatures/dhampir/vampiricBite.mjs';
+
+/*            Shifter            */
+export {shiftingRevert as 'shifting-revert'} from './all/speciesFeatures/shifter/shifting.mjs';
 
 /*===============================*/
 /*            SPELLS             */
@@ -249,7 +256,7 @@ export {deathWard as 'death-ward'} from './all/spells/deathWard.mjs';
 export {disintegrate} from './all/spells/disintegrate.mjs';
 export {dragonsBreath as 'dragons-breath'} from './all/spells/dragonsBreath.mjs';
 export {enlargeReduce as 'enlarge-reduce', enlargeReduceEffect as 'enlarge-reduce-effect'} from './all/spells/enlargeReduce.mjs';
-export {findFamiliar as 'find-familiar', findFamiliarPocket as 'find-familiar-pocket'} from './all/spells/findFamiliar.mjs';
+export {findFamiliar as 'find-familiar', findFamiliarPocket as 'find-familiar-pocket', wildCompanion as 'wild-companion'} from './all/spells/findFamiliar.mjs';
 export {fireShield as 'fire-shield'} from './all/spells/fireShield.mjs';
 export {fireStorm as 'fire-storm'} from './all/spells/fireStorm.mjs';
 export {fogCloud as 'fog-cloud'} from './all/spells/fogCloud.mjs';
@@ -273,7 +280,7 @@ export {sleetStorm as 'sleet-storm'} from './all/spells/sleetStorm.mjs';
 export {spiritualWeapon as 'spiritual-weapon'} from './all/spells/spiritualWeapon.mjs';
 export {summonCelestialMace as 'summon-celestial-mace'} from './all/spells/summonCelestial.mjs';
 export {summonDraconicSpirit as 'summon-draconic-spirit'} from './all/spells/summonDraconicSpirit.mjs';
-export {summonFeyFeyStep as 'fey-step', summonFey as 'summon-fey'} from './all/spells/summonFey.mjs';
+export {summonFeyFeyStep as 'fey-step|spell:summon-fey', summonFey as 'summon-fey'} from './all/spells/summonFey.mjs';
 export {summonFiend as 'summon-fiend'} from './all/spells/summonFiend.mjs';
 export {summonUndeadRottingClaw as 'summon-undead-rotting-claw'} from './all/spells/summonUndead.mjs';
 export {tollTheDead as 'toll-the-dead'} from './all/spells/tollTheDead.mjs';

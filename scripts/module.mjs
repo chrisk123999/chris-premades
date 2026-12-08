@@ -2,7 +2,9 @@ import constants from './constants.mjs';
 import {spotlightOmnisearch} from './integrations/spotlightOmnisearch.mjs';
 import {all, generic, legacy, modern} from './macros.mjs';
 import {genericActionsHooks} from './macros/all/actions/genericActions.mjs';
+import {mountHooks} from './macros/all/actions/mount.mjs';
 import {critFumbleHooks} from './macros/all/homebrew/critFumble.mjs';
+import {explodingHealsHooks} from './macros/all/homebrew/explodingHeals.mjs';
 import * as animations from './macros/animations.mjs';
 import {healingImmunityHooks} from './macros/generic/effectTriggers.mjs';
 import {environmentHooks} from './macros/generic/environment.mjs';
@@ -11,31 +13,41 @@ import {selectDamageTypeHooks} from './macros/generic/selectDamageType.mjs';
 import {crimsonRiteHooks} from './macros/legacy/classFeatures/bloodHunter/crimsonRite.mjs';
 import {bg3Hooks} from './macros/legacy/homebrew/bg3WeaponActions.mjs';
 import {dmgCleaveHooks} from './macros/legacy/homebrew/dmgCleave.mjs';
+import {circleCastHooks} from './macros/modern/actions/circleCast.mjs';
 import {alertHooks} from './macros/modern/feats/alert.mjs';
+import {dirgeHooks} from './macros/modern/spells/dirge.mjs';
 import * as weaponMasteries from './macros/weaponMasteries.mjs';
 import {api, constants as catConstants} from './proxy.mjs';
-import {registerSettings} from './settings.mjs';
+import {registerSettings, registerTroubleshooterChecks} from './settings.mjs';
 
 export {default as cprUtils} from './utils.mjs';
 export {constants as cpr};
 
 Hooks.once('catInit', () => {
     registerSettings();
+    registerTroubleshooterChecks();
     registerFirearms();
     Hooks.on(catConstants.workflowHookNames.rollFinished, dmgCleaveHooks.rollFinished);
     Hooks.on(catConstants.workflowHookNames.attackRollComplete, critFumbleHooks.attackRollComplete);
+    Hooks.on(catConstants.workflowHookNames.damageRollComplete, explodingHealsHooks.damageRollComplete);
     if (game.settings.get('chris-premades', 'spotlightOmnisearchSummons') && game.modules.get('spotlight-omnisearch')?.active) Hooks.on('spotlightOmnisearch.indexBuilt', spotlightOmnisearch.registerSearchTerms);
 });
 Hooks.on('createToken', genericActionsHooks.createToken);
 Hooks.on('createActiveEffect', genericActionsHooks.createActiveEffect);
+Hooks.on('createActiveEffect', mountHooks.createActiveEffect);
+Hooks.on('preCreateRegion', circleCastHooks.preCreateRegion);
+Hooks.on('preDeleteActiveEffect', circleCastHooks.preDeleteActiveEffect);
+Hooks.on('deleteActiveEffect', circleCastHooks.deleteActiveEffect);
 Hooks.on('createToken', environmentHooks.createToken);
 Hooks.on('dnd5e.preRollDamageV2', selectDamageTypeHooks.preRollDamage);
 Hooks.on('updateCombatant', alertHooks.updateCombatant);
 Hooks.on('updateItem', bg3Hooks.equipped);
 Hooks.on('dnd5e.restCompleted', bg3Hooks.rest);
 Hooks.on('dnd5e.preRestCompleted', healingImmunityHooks.preRestCompleted);
+Hooks.on('dnd5e.preRestCompleted', dirgeHooks.preRestCompleted);
 Hooks.on('dnd5e.canEnchant', crimsonRiteHooks.canEnchant);
 Hooks.once('setup', () => {
+    if (CONFIG.statusEffects.stable) CONFIG.statusEffects.stable.statuses = ['unconscious', 'incapacitated'];
     const validKeys = [...catConstants.triggerTypes, 'rules', 'generic', 'genericConfig', 'documents', 'category'];
     Object.entries(animations).forEach(([identifier, value]) => api.registerAnimation({
         ...value,

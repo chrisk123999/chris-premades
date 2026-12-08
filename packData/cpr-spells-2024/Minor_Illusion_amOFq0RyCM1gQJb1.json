@@ -1,0 +1,460 @@
+{
+  "name": "Minor Illusion",
+  "type": "spell",
+  "img": "icons/sundries/gaming/playing-cards.webp",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "book": "PHB 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "condition": "",
+      "value": null
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute",
+      "expiry": null
+    },
+    "target": {
+      "affects": {
+        "choice": false,
+        "count": "1",
+        "type": "space",
+        "special": ""
+      },
+      "template": {
+        "units": "ft",
+        "contiguous": false,
+        "type": "",
+        "stationary": false
+      }
+    },
+    "range": {
+      "units": "ft",
+      "special": "",
+      "value": "30"
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "level": 0,
+    "school": "ill",
+    "properties": [
+      "somatic",
+      "material"
+    ],
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "activities": {
+      "XkQLfFVopYW3SasN": {
+        "type": "summon",
+        "_id": "XkQLfFVopYW3SasN",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "range": {
+          "override": false,
+          "units": "self"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "bonuses": {
+          "ac": "",
+          "hd": "",
+          "hp": "",
+          "attackDamage": "",
+          "saveDamage": "",
+          "healing": ""
+        },
+        "creatureSizes": [
+          "tiny",
+          "sm",
+          "med"
+        ],
+        "creatureTypes": [],
+        "match": {
+          "attacks": false,
+          "proficiency": false,
+          "saves": false,
+          "disposition": false
+        },
+        "profiles": [
+          {
+            "count": "",
+            "name": "Image",
+            "_id": "iejTwtaafo5eqgL6",
+            "uuid": "Compendium.dnd5e.actors24.Actor.phbiluObject0000",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "types": []
+          },
+          {
+            "count": "",
+            "name": "Sound",
+            "_id": "1t27XwigNUFlbvb1",
+            "uuid": "Compendium.dnd5e.actors24.Actor.phbiluSensory000",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "types": []
+          },
+          {
+            "count": "",
+            "name": "Campfire",
+            "_id": "izpgTfTCwbbG0cy4",
+            "uuid": "Compendium.dnd5e.actors24.Actor.phbiluObject0000",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "types": []
+          },
+          {
+            "count": "",
+            "name": "Brazier",
+            "_id": "ozxwgfM7V8OxrPYC",
+            "uuid": "Compendium.dnd5e.actors24.Actor.phbiluObject0000",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "types": []
+          },
+          {
+            "count": "",
+            "name": "Butterflies",
+            "_id": "TGBl3rSCBZZ0p1S6",
+            "uuid": "Compendium.dnd5e.actors24.Actor.phbiluObject0000",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "types": []
+          },
+          {
+            "count": "",
+            "name": "Fireflies",
+            "_id": "vhqTtK4BVFub3ojY",
+            "uuid": "Compendium.dnd5e.actors24.Actor.phbiluObject0000",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "types": []
+          },
+          {
+            "count": "",
+            "name": "Bats",
+            "_id": "gVaaZB5srYdFtd5X",
+            "uuid": "Compendium.dnd5e.actors24.Actor.phbiluObject0000",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "types": []
+          },
+          {
+            "count": "",
+            "name": "Spooky Skull",
+            "_id": "naFBeYTbViabQXBJ",
+            "uuid": "Compendium.dnd5e.actors24.Actor.phbiluObject0000",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "types": []
+          },
+          {
+            "count": "",
+            "name": "Music",
+            "_id": "PS85tHq1YI29bMWX",
+            "uuid": "Compendium.dnd5e.actors24.Actor.phbiluSensory000",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "types": []
+          }
+        ],
+        "summon": {
+          "prompt": true,
+          "mode": ""
+        },
+        "name": "Create Illusion",
+        "img": "",
+        "behaviors": [],
+        "effects": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "identifier": "summon"
+      },
+      "FTWjXbzpiLNqiIMp": {
+        "type": "check",
+        "name": "Study",
+        "sort": 0,
+        "activation": {
+          "type": "",
+          "override": true,
+          "condition": "Study Action taken by other creature"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "any",
+          "override": true,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "check": {
+          "associated": [
+            "inv"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          },
+          "ability": "",
+          "visible": true,
+          "bonus": ""
+        },
+        "_id": "FTWjXbzpiLNqiIMp",
+        "img": "systems/dnd5e/icons/svg/action/study.svg",
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "identifier": "study"
+      }
+    },
+    "identifier": "minor-illusion",
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [],
+  "folder": "REb9WDPmbn6kA7fP",
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13"
+      },
+      "macros": {
+        "summon": [
+          {
+            "source": "cat",
+            "rules": "all",
+            "identifier": "summon"
+          }
+        ]
+      },
+      "genericConfig": {
+        "cat": {
+          "summon": {
+            "activityId": "XkQLfFVopYW3SasN",
+            "replaceExisting": true,
+            "range": 30,
+            "summons": [
+              {
+                "profile": "iejTwtaafo5eqgL6",
+                "name": "Illusory Object",
+                "initiative": "none",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "defaultSummon"
+                },
+                "tokenImg": "icons/magic/control/hypnosis-mesmerism-swirl.webp"
+              },
+              {
+                "profile": "1t27XwigNUFlbvb1",
+                "name": "Illusory Sound",
+                "initiative": "none",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "defaultSummon"
+                },
+                "tokenImg": "icons/magic/sonic/explosion-shock-sound-wave.webp"
+              },
+              {
+                "profile": "izpgTfTCwbbG0cy4",
+                "name": "Illusory Campfire",
+                "initiative": "none",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "defaultSummon"
+                },
+                "tokenImg": "jb2a.campfire.01.orange"
+              },
+              {
+                "profile": "ozxwgfM7V8OxrPYC",
+                "name": "Illusory Brazier",
+                "initiative": "none",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "defaultSummon"
+                },
+                "tokenImg": "jb2a.braziers.orange.bordered.01.05x05ft"
+              },
+              {
+                "profile": "TGBl3rSCBZZ0p1S6",
+                "name": "Illusory Butterflies",
+                "initiative": "none",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "defaultSummon"
+                },
+                "tokenImg": "jb2a.butterflies.few.orange"
+              },
+              {
+                "profile": "vhqTtK4BVFub3ojY",
+                "name": "Illusory Fireflies",
+                "initiative": "none",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "defaultSummon"
+                },
+                "tokenImg": "jb2a.fireflies.few.01.green"
+              },
+              {
+                "profile": "gVaaZB5srYdFtd5X",
+                "name": "Illusory Bats",
+                "initiative": "none",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "defaultSummon"
+                },
+                "tokenImg": "jb2a.bats.loop.01.red"
+              },
+              {
+                "profile": "naFBeYTbViabQXBJ",
+                "name": "Illusory Spooky Skull",
+                "initiative": "none",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "defaultSummon"
+                },
+                "tokenImg": "jb2a.markers.skull.purple.01"
+              },
+              {
+                "profile": "PS85tHq1YI29bMWX",
+                "name": "Illusory Music",
+                "initiative": "none",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "defaultSummon"
+                },
+                "tokenImg": "jb2a.markers.music_note.blue.01"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "_id": "amOFq0RyCM1gQJb1",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_key": "!items!amOFq0RyCM1gQJb1"
+}

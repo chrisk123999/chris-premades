@@ -1,0 +1,133 @@
+{
+  "name": "Telepathic Insight",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Telepathic Insight",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.advantage.save.cha",
+            "value": true,
+            "type": "override",
+            "priority": 8,
+            "phase": "initial",
+            "_id": "R8OI2jOIPMHf0BDi",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.advantage.save.wis",
+            "value": true,
+            "type": "override",
+            "priority": 8,
+            "phase": "initial",
+            "_id": "tfrhrCZxN8P1gzTj",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": false,
+      "showIcon": 1,
+      "flags": {
+        "dae": {
+          "transfer": true,
+          "stackable": "noneNameOnly",
+          "disableCondition": "",
+          "expiryMode": "delete",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        }
+      },
+      "description": "",
+      "img": "icons/magic/air/air-burst-spiral-teal-green.webp",
+      "_id": "mZSkb2M7J8gtOkDs",
+      "type": "base",
+      "origin": null,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!B0cGh5EETGk0gsVZ.mZSkb2M7J8gtOkDs"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "telepathic-insight",
+    "source": {
+      "book": "AI",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/magic/air/air-burst-spiral-teal-green.webp",
+  "folder": "QUZrrxjyS8ufzGt0",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "B0cGh5EETGk0gsVZ",
+  "_key": "!items!B0cGh5EETGk0gsVZ"
+}

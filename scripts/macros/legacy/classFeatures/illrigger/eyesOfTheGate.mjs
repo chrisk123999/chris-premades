@@ -1,4 +1,4 @@
-import {activityUtils, actorUtils, documentUtils, effectUtils, genericUtils, itemUtils, tokenUtils, workflowUtils} from '../../../../proxy.mjs';
+import {activityUtils, actorUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, tokenUtils, workflowUtils} from '../../../../proxy.mjs';
 const translations = 'CHRISPREMADES.Macros.Legacy.EyesOfTheGate.';
 const eyesIdentifier = 'interdict-boons-eyes-of-the-gate';
 const perceiveIdentifier = 'eyesOfTheGatePerceiving';
@@ -58,7 +58,7 @@ async function bind(item, workflow) {
     const target = workflow.failedSaves.documents[0];
     if (!target?.actor) return;
     const bond = actorUtils.getEffects(target.actor).find(effect => effectUtils.getOriginActivitySync(effect)?.uuid === workflow.activity.uuid);
-    if (!bond) return;
+    if (!bond) return Logging.addMacroWarning('chris-premades', 'eyes-of-the-gate', `Eyes of the Gate skipped binding without locating the bond effect on the target. (activity) ${workflow.activity.uuid}, (target) ${target.uuid}`);
     const previous = getBond(item.actor);
     await documentUtils.setFlag(item, 'chris-premades', 'eyesOfTheGate.bond', bond.uuid);
     if (previous && previous !== bond) await documentUtils.deleteDocument(previous);
@@ -88,7 +88,8 @@ async function sealThroughBond(item, workflow) {
     const target = workflow.targets.documents[0];
     const baleful = actorUtils.getItemByIdentifier(item.actor, 'baleful-interdict');
     const place = baleful && itemUtils.getActivityByIdentifier(baleful, 'place');
-    if (!target || !place) return;
+    if (!target) return;
+    if (!place) return Logging.addMacroWarning('chris-premades', 'eyes-of-the-gate', `Eyes of the Gate exited early without a Baleful Interdict place activity. (item) ${item.uuid}`);
     if (!throughBond(item.actor, target, activityUtils.getRange(place))) return genericUtils.notify(translations + 'OutOfRange', {type: 'info'});
     await rollThroughBond(place, [target]);
 }
@@ -114,7 +115,7 @@ async function breakBond({document: item, workflow}) {
 }
 export const eyesOfTheGate = {
     name: 'Interdict Boons: Eyes of the Gate',
-    version: '2.1.10',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

@@ -28,7 +28,7 @@ async function defensiveField({workflow}) {
 }
 async function flight({workflow}) {
     const effect = actorUtils.getEffects(workflow.actor).find(effect => effectUtils.getOriginActivitySync(effect)?.uuid === workflow.activity.uuid);
-    if (!effect) return;
+    if (!effect) return Logging.addMacroWarning('chris-premades', 'armor-model', `Armor Model exited early without locating its flight effect. (activity) ${workflow.activity.uuid}`);
     const speed = String(2 * (workflow.actor.system.attributes.movement.walk ?? 0));
     await documentUtils.update(effect, {'system.changes': effect.system.changes.map(change => ({...change, value: speed}))});
 }
@@ -65,7 +65,7 @@ async function refreshWeapon({actor, item: changed}) {
     const weapon = data?.weapon ? actorUtils.getItemByIdentifier(actor, data.weapon) : undefined;
     if (!weapon) return;
     const source = await compendiumUtils.getDocumentByIdentifier(cpr.packs.misc.automationItems, data.weapon, {object: true});
-    if (!source) return;
+    if (!source) return Logging.addMacroWarning('chris-premades', 'armor-model', `Armor Model skipped a weapon refresh, weapon missing from pack. (pack) ${cpr.packs.misc.automationItems} (identifier) ${data.weapon}`, {notify: 'warn'});
     const perfected = data.perfected && actorUtils.getItemByIdentifier(actor, 'perfected-armor') ? data.perfected : {};
     await documentUtils.update(weapon, {
         'system.magicalBonus': actorUtils.getItemByIdentifier(actor, 'improved-armorer') ? '1' : '',
@@ -99,7 +99,7 @@ async function pull({document: item, token}) {
 }
 export const armorModel = {
     name: 'Armor Model',
-    version: '2.1.11',
+    version: '2.1.13',
     rules: 'all',
     roll: [
         {

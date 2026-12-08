@@ -53,7 +53,7 @@ export async function burnSeals(item, target, count, {multiplier = 1, userId} = 
     await offerBoons(item, 'interdictSealBurned', {target, count: seals.length, damageType, damageTotal: burnWorkflow?.damageTotal ?? 0, workflow: burnWorkflow});
     return burnWorkflow;
 }
-async function burn({document: effect, workflow}) {
+async function burn({document: effect, macroClass: {identifier, source}, workflow}) {
     const target = actorUtils.getFirstToken(effect.parent);
     if (!target || documentUtils.getIdentifier(workflow.item) === 'baleful-interdict') return;
     if (!workflow.damageList?.some(ditem => ditem.actorUuid === effect.parent.uuid && ditem.totalDamage > 0)) return;
@@ -63,7 +63,10 @@ async function burn({document: effect, workflow}) {
         const ownerToken = actorUtils.getFirstToken(item.actor);
         const bondToken = getBondToken(item.actor);
         const origin = [ownerToken, bondToken].find(token => token && token.parent === target.parent && tokenUtils.isWithinDistance(token, target, getRange(item)) && tokenUtils.canSee(token, target));
-        if (!origin) continue;
+        if (!origin) {
+            Logging.addMacroWarning(source, identifier, `Baleful Interdict skipped burning seals with no token in range or sight of the sealed target. (item) ${item.uuid}, (target) ${target.uuid} (range) ${getRange(item)}`);
+            continue;
+        }
         if (origin === bondToken && origin !== ownerToken) await markAware(item.actor);
         const seals = getSeals(effect.parent, item);
         const userId = queryUtils.firstOwner(item.actor, true);
@@ -72,12 +75,13 @@ async function burn({document: effect, workflow}) {
         await burnSeals(item, target, Number(count), {userId});
     }
 }
-async function placeOnHit({document: item, workflow}) {
+async function placeOnHit({document: item, macroClass: {identifier, source}, workflow}) {
     if (!workflow.hitTargets.count || !workflow.token || !workflowUtils.isAttackType(workflow, 'weaponAttack')) return;
     if (getSeals(workflow.hitTargets.documents[0].actor, item).length) await offerBoons(item, 'interdictHit', {target: workflow.hitTargets.documents[0], workflow});
-    if (!combatUtils.isOwnTurn(workflow.token.document) || isPlaced(workflow.token.document, item) || !item.system.uses.value) return;
+    if (!combatUtils.isOwnTurn(workflow.token.document) || isPlaced(workflow.token.document, item)) return;
     const target = workflow.hitTargets.documents[0];
-    if (!tokenUtils.isWithinDistance(workflow.token.document, target, getRange(item))) return;
+    if (!item.system.uses.value) return Logging.addMacroWarning(source, identifier, `Baleful Interdict skipped placing a seal on hit with no uses left. (item) ${item.uuid}, (target) ${target.uuid}`);
+    if (!tokenUtils.isWithinDistance(workflow.token.document, target, getRange(item))) return Logging.addMacroWarning(source, identifier, `Baleful Interdict skipped placing a seal on a target out of range. (item) ${item.uuid}, (target) ${target.uuid} (range) ${getRange(item)}`);
     if (!await dialogUtils.confirm(item.name, _loc(translations + 'PlacePrompt', {target: target.name}))) return;
     const activity = itemUtils.getActivityByIdentifier(item, 'place-hit');
     if (activity) await workflowUtils.completeActivityUse(activity, [target]);
@@ -116,7 +120,7 @@ async function move({document: item, workflow}) {
 }
 export const balefulInterdict = {
     name: 'Baleful Interdict',
-    version: '2.1.10',
+    version: '2.1.13',
     rules: '2014',
     roll: [
         {

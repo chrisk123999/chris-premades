@@ -18,10 +18,10 @@ export async function recoverSlots(workflow, formula, maxSlotLevel) {
     }
     await Promise.all(selection.map(slot => actorUtils.recoverSpellSlots(actor, slot.key, {amount: slot.amount})));
 }
-async function use({document: activity, workflow}) {
+async function use({document: activity, macroClass: {identifier, source}, workflow}) {
     if (workflow.activity?.uuid !== activity.uuid) return;
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'spellSlotRecovery', configKeys);
-    if (!config.formula) return;
+    if (!config.formula) return Logging.addMacroWarning(source, identifier, `Spell Slot Recovery skipped: no formula configured. (activity) ${activity.uuid}`);
     await recoverSlots(workflow, config.formula, config.maxSlotLevel);
 }
 /**
@@ -30,7 +30,7 @@ async function use({document: activity, workflow}) {
  */
 export const spellSlotRecovery = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.13',
     category: 'utility',
     generic: true,
     documents: ['activity'],
