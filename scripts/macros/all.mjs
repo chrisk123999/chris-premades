@@ -230,6 +230,9 @@ export {amorphous} from './all/speciesFeatures/plasmoid/amorphous.mjs';
 /*            Dhampir            */
 export {vampiricBite as 'vampiric-bite'} from './all/speciesFeatures/dhampir/vampiricBite.mjs';
 
+/*            Shifter            */
+export {shiftingRevert as 'shifting-revert'} from './all/speciesFeatures/shifter/shifting.mjs';
+
 /*===============================*/
 /*            SPELLS             */
 /*===============================*/

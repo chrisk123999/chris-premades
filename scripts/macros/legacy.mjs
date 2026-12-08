@@ -463,6 +463,12 @@ export {draconblood} from './legacy/speciesFeatures/dragonborn/draconblood.mjs';
 export {eladrinSeason as 'eladrin-season'} from './legacy/speciesFeatures/eladrin/eladrinSeason.mjs';
 export {feyStep as 'fey-step|race:eladrin'} from './legacy/speciesFeatures/eladrin/feyStep.mjs';
 
+/*             Grung             */
+export {poisonousSkin as 'poisonous-skin'} from './legacy/speciesFeatures/grung/poisonousSkin.mjs';
+
+/*           Lizardfolk          */
+export {hungryJaws as 'hungry-jaws'} from './legacy/speciesFeatures/lizardfolk/hungryJaws.mjs';
+
 /*===============================*/
 /*            SPELLS             */
 /*===============================*/

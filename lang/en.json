@@ -2373,6 +2373,13 @@
                         "Label": "Speed Fraction",
                         "Hint": "Share of each target's walking speed it can move. 0.5 is half its speed."
                     },
+                    "Distance": {
+                        "Hint": "Fixed distance in feet each target can move. Above 0 it replaces Speed Fraction."
+                    },
+                    "Self": {
+                        "Label": "Move User",
+                        "Hint": "The activity's user moves instead of its targets."
+                    },
                     "Name": "Move Targets"
                 },
                 "LanguageChoice": {
@@ -2577,6 +2584,14 @@
                     "Name": "Restore Uses"
                 },
                 "RollBonus": {
+                    "BlockedStatuses": {
+                        "Label": "Blocked Conditions",
+                        "Hint": "The bonus isn't offered while the owner has any of these conditions."
+                    },
+                    "BlockedAtZeroSpeed": {
+                        "Label": "Blocked at Speed 0",
+                        "Hint": "The bonus isn't offered while every speed of the owner is 0."
+                    },
                     "Optional": {
                         "Label": "Optional",
                         "Hint": "Prompt before the bonus is added, rather than always adding it."
@@ -2640,6 +2655,10 @@
                     },
                     "Distance": {
                         "Hint": "The save is offered only when the creature ends its turn farther than this from the effect's source."
+                    },
+                    "WhileGrappling": {
+                        "Label": "Skip While Grappling",
+                        "Hint": "No save is offered while the creature still grapples the effect's source."
                     }
                 },
                 "SelectDamageType": {
