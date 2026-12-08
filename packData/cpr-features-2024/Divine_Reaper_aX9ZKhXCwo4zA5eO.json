@@ -583,7 +583,7 @@
       }
     },
     "uses": {
-      "spent": 1,
+      "spent": null,
       "max": "1",
       "recovery": [
         {
@@ -646,7 +646,7 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.0"
       },
       "config": {
         "spellSlot": "6"
@@ -656,9 +656,9 @@
   "img": "icons/magic/death/weapon-scythe-rune-green.webp",
   "folder": "i467HEv4nmrXltj5",
   "_stats": {
-    "coreVersion": "14.369",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.0.6"
+    "systemVersion": "6.1.2"
   },
   "_id": "aX9ZKhXCwo4zA5eO",
   "_key": "!items!aX9ZKhXCwo4zA5eO"

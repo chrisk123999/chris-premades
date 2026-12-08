@@ -2232,7 +2232,7 @@
                     "Multiplier": "Add a multiplier to the end of the formula. This stacks with multipliers from other sources. A setting less than 0 is ignored.",
                     "Name": "Hit Dice Formula",
                     "SingleUse": "Single Use",
-                    "SingleUseHint": "An active effect holding this macro will be deleted once used."
+                    "SingleUseHint": "An active effect holding this macro will be deleted when the next hit die is rolled."
                 },
                 "ItemRecovery": {
                     "Period": {
@@ -2571,6 +2571,12 @@
                     "DamageTypes": {
                         "Hint": "Only damage of these types counts. Ignored when Reduce By Roll is set."
                     }
+                },
+                "RemoveDDBIExtras": {
+                    "Cautious": "Cautious",
+                    "CautiousHint": "Skip deleting any matching items that do not have `flags.ddbimporter`.",
+                    "Identifiers": "Find and delete items with these identifiers when this item is created, munched, or catkitted.",
+                    "Name": "Remove DDBI Extras"
                 },
                 "RerollWithBonus": {
                     "Consume": {

@@ -135,6 +135,7 @@ export {useOnEvent} from './generic/useOnEvent.mjs';
 /*============================*/
 export {actionDismissal} from './generic/actionDismissal.mjs';
 export {chooseAutomationVariant} from './generic/chooseAutomationVariant.mjs';
+export {removeDDBIExtras} from './generic/removeDDBIExtras.mjs';
 export {removeRegion} from './generic/removeRegion.mjs';
 export {skillAbility} from './generic/skillAbility.mjs';
 export {uniqueEffect} from './generic/uniqueEffect.mjs';
