@@ -10,13 +10,25 @@ const sourceUrl = process.env.SOURCE_URL ?? 'https://github.com/chrisk123999/chr
 const lang = JSON.parse(readFileSync(join(root, 'lang/en.json'), 'utf8'));
 const catLangPath = process.env.CAT_LANG ?? join(root, '../covens-automation-toolkit/lang/en.json');
 Object.assign(lang, existsSync(catLangPath) ? JSON.parse(readFileSync(catLangPath, 'utf8')) : {});
+const systemLangPath = process.env.SYSTEM_LANG ?? join(root, '../dnd5e/lang/en.json');
+const systemLang = existsSync(systemLangPath) ? JSON.parse(readFileSync(systemLangPath, 'utf8')) : {};
 const barrelPath = join(root, 'scripts/macros/generic.mjs');
 const generics = await import(pathToFileURL(barrelPath).href);
 
-/** Resolve a dotted lang key, or return undefined. */
+/** Resolve key parts against a lang object whose keys may be nested, dotted, or both. */
+function resolve(node, parts) {
+    if (!parts.length) return typeof node === 'string' ? node : undefined;
+    if (!node || typeof node !== 'object') return;
+    for (let i = parts.length; i > 0; i--) {
+        const found = resolve(node[parts.slice(0, i).join('.')], parts.slice(i));
+        if (found !== undefined) return found;
+    }
+}
+/** Resolve a dotted lang key from CPR, CAT or the system, or return undefined. */
 function loc(key) {
     if (typeof key !== 'string') return;
-    return key.split('.').reduce((node, part) => node?.[part], lang) ?? undefined;
+    const parts = key.split('.');
+    return resolve(lang, parts) ?? resolve(systemLang, parts);
 }
 function humanize(identifier) {
     return identifier.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^./, c => c.toUpperCase());

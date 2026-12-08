@@ -36,9 +36,15 @@ jobs:
       - name: Fetch CAT labels
         run: curl -sfL https://raw.githubusercontent.com/chrisk123999/covens-automation-toolkit/main/lang/en.json -o "$RUNNER_TEMP/cat-en.json"
 
+      - name: Fetch system labels
+        run: |
+          VERSION=$(jq -r '.relationships.systems[] | select(.id == "dnd5e") | .compatibility.verified' module-template.json)
+          curl -sfL "https://raw.githubusercontent.com/foundryvtt/dnd5e/release-$VERSION/lang/en.json" -o "$RUNNER_TEMP/system-en.json"
+
       - name: Generate generic pages
         env:
           CAT_LANG: ${{ runner.temp }}/cat-en.json
+          SYSTEM_LANG: ${{ runner.temp }}/system-en.json
         run: node --import ./docs/generics/foundry-stub.mjs docs/generics/generics.mjs wiki
 
       - name: Fail if hand-written pages changed
