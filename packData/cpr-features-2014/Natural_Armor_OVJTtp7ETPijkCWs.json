@@ -1,0 +1,74 @@
+{
+  "name": "Natural Armor",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "natural-armor",
+    "source": {
+      "book": "GGtR",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "alternateAttributes": {
+        "ACFormula": [
+          {
+            "value": "12 + @abilities.con.mod",
+            "restrictions": {
+              "Armor": {
+                "value": [
+                  "unarmored"
+                ],
+                "invert": false,
+                "requireAll": false
+              }
+            }
+          }
+        ]
+      },
+      "automation": {
+        "sourceType": "race:loxodon",
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/commodities/biological/shell-ridged-green.webp",
+  "folder": "ULtmtECZD62vWWvi",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "OVJTtp7ETPijkCWs",
+  "_key": "!items!OVJTtp7ETPijkCWs"
+}

@@ -99,6 +99,7 @@ export {attackDisadvantage} from './generic/attackDisadvantage.mjs';
 export {contestedCheck} from './generic/contestedCheck.mjs';
 export {contextAdvantage} from './generic/contextAdvantage.mjs';
 export {heroicInspiration} from './generic/heroicInspiration.mjs';
+export {hitDice} from './generic/hitDice.mjs';
 export {checkModifier, saveModifier, skillModifier, toolModifier} from './generic/rollModifier.mjs';
 export {sunlightSensitivity} from './generic/sunlightSensitivity.mjs';
 
@@ -133,6 +134,7 @@ export {useOnEvent} from './generic/useOnEvent.mjs';
 /*          UTILITY           */
 /*============================*/
 export {actionDismissal} from './generic/actionDismissal.mjs';
+export {chooseAutomationVariant} from './generic/chooseAutomationVariant.mjs';
 export {removeRegion} from './generic/removeRegion.mjs';
 export {skillAbility} from './generic/skillAbility.mjs';
 export {uniqueEffect} from './generic/uniqueEffect.mjs';

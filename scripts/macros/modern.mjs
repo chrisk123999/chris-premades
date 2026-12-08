@@ -332,8 +332,12 @@ export {handOfDeath as 'hand-of-death', handOfDeathClingToLife, handOfDeathDeath
 /*       SPECIES FEATURES        */
 /*===============================*/
 
-/*            Dhampir            */
-export {vampiricBite as 'vampiric-bite'} from './modern/speciesFeatures/dhampir/vampiricBite.mjs';
+/*           Dragonborn          */
+export * from './modern/speciesFeatures/dragonborn/breathWeapon.mjs';
+
+/*             Goliath           */
+export {hillsTumble as 'hills-tumble'} from './modern/speciesFeatures/goliath/hillsTumble.mjs';
+export {stormsThunder as 'storms-thunder'} from './modern/speciesFeatures/goliath/stormsThunder.mjs';
 
 /*  Grim Hollow Heritage Traits  */
 export {etherealFade as 'ethereal-fade', etherealFadeEnd} from './modern/speciesFeatures/grimHollowHeritageTraits/etherealFade.mjs';

@@ -1,0 +1,85 @@
+{
+  "name": "Giant Ancestry Chooser",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "@prof",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ],
+      "spent": 0
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "giant-ancestry",
+    "source": {
+      "book": "PHB 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": "lineage"
+    }
+  },
+  "flags": {
+    "cat": {
+      "genericConfig": {
+        "chris-premades": {
+          "chooseAutomationVariant": {
+            "identifiers": [
+              "clouds-jaunt",
+              "fires-burn",
+              "frosts-chill",
+              "hills-tumble",
+              "stones-endurance",
+              "storms-thunder"
+            ]
+          }
+        }
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "chris-premades",
+            "identifier": "chooseAutomationVariant",
+            "rules": "all"
+          }
+        ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/environment/wilderness/altar-hidden.webp",
+  "folder": "gjwv4FT6jU3KmOyv",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "Os6rKHP1J8nzp9Kq",
+  "_key": "!items!Os6rKHP1J8nzp9Kq"
+}

@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, dialogUtils, rollUtils, summonUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, rollUtils, summonUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
 async function filterTargets({document, workflow}) {
     if (document.item && workflow.activity.uuid !== document.uuid) return;
     if (!workflow.targets.count) return;
@@ -49,8 +49,9 @@ async function filterTargets({document, workflow}) {
             type = 'multiple';
             break;
     }
+    const title = document.item && activityUtils.hasDefaultName(document) ? document.item.name : document.name;
     if (type === 'multiple') preselected = Object.fromEntries(candidates.map((t, i) => [t.id, i < maxAmount]));
-    const selection = await dialogUtils.selectTargetDialog((document.item ?? document).name, prompt, candidates, {preselected, type, maxAmount, skipDeadAndUnconscious: false});
+    const selection = await dialogUtils.selectTargetDialog(title, prompt, candidates, {preselected, type, maxAmount, skipDeadAndUnconscious: false});
     if (!selection?.result) return workflow.aborted = true;
     if (type === 'one') {
         await workflowUtils.updateTargets(workflow, [selection.result]);

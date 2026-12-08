@@ -5,6 +5,7 @@ async function turnEnd({document: effect, macroClass: {identifier, source}, toke
     if (!originActivity) return Logging.addMacroWarning(source, identifier, `Save To End When Far skipped: origin activity not found. (effect) ${effect.uuid}`);
     const originToken = actorUtils.getFirstToken(originActivity.actor);
     if (!originToken || tokenUtils.isWithinDistance(originToken, token, Number(config.distance))) return;
+    if (config.whileGrappling && tokenUtils.getGrappled(token).includes(originToken)) return;
     const activity = originActivity.item.system.activities.get(config.rollActivity);
     if (!activity) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(effect), 'Save activity not found.', {notify: 'warn'});
     const workflow = await workflowUtils.syntheticActivityRoll(activity, [token]);
@@ -35,6 +36,13 @@ export const saveToEndWhenFar = {
             category: 'behavior',
             label: 'CHRISPREMADES.Config.Distance',
             hint: 'CHRISPREMADES.Macros.Generic.SaveToEndWhenFar.Distance.Hint'
+        },
+        whileGrappling: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.SaveToEndWhenFar.WhileGrappling.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.SaveToEndWhenFar.WhileGrappling.Hint'
         },
         rollActivity: {
             default: '',

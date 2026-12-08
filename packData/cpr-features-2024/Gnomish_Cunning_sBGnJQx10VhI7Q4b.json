@@ -1,0 +1,143 @@
+{
+  "name": "Gnomish Cunning",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Gnomish Cunning",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.advantage.save.cha",
+            "value": true,
+            "type": "override",
+            "priority": 8,
+            "phase": "initial",
+            "_id": "GTH9mSITOd5zTYvT",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.advantage.save.int",
+            "value": true,
+            "type": "override",
+            "priority": 8,
+            "phase": "initial",
+            "_id": "TCehlpUzcgPszdtO",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.advantage.save.wis",
+            "type": "override",
+            "value": true,
+            "phase": "initial",
+            "_id": "oHuJcFcgpnPuJlko",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": false,
+      "showIcon": 1,
+      "flags": {
+        "dae": {
+          "transfer": true,
+          "stackable": "noneNameOnly",
+          "disableCondition": "",
+          "expiryMode": "default",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        }
+      },
+      "description": "",
+      "img": "icons/commodities/gems/gem-rough-spiral-teal.webp",
+      "_id": "xJ7HBlQpm0gfFSfQ",
+      "type": "base",
+      "origin": null,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!sBGnJQx10VhI7Q4b.xJ7HBlQpm0gfFSfQ"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "gnomish-cunning",
+    "source": {
+      "book": "PHB 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/commodities/gems/gem-rough-spiral-teal.webp",
+  "folder": "y8VzQxBf9OuBYBsp",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "sBGnJQx10VhI7Q4b",
+  "_key": "!items!sBGnJQx10VhI7Q4b"
+}

@@ -1,0 +1,89 @@
+{
+  "name": "Deductive Intuition",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "deductive-intuition",
+    "source": {
+      "book": "ERftLW",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "genericConfig": {
+        "chris-premades": {
+          "skillBonus": {
+            "bonus": "1d4",
+            "phase": "preResult",
+            "ability": [],
+            "optional": false,
+            "rollActivity": "",
+            "rollItem": false,
+            "useActivityCosts": false,
+            "failActivity": "",
+            "consumeSuccessOnly": false,
+            "range": 0,
+            "disposition": "enemy",
+            "includeOwner": false,
+            "skill": [
+              "inv",
+              "ins"
+            ],
+            "proficientOnly": false
+          }
+        }
+      },
+      "macros": {
+        "skill": [
+          {
+            "source": "chris-premades",
+            "identifier": "skillBonus",
+            "rules": "all"
+          }
+        ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/magic/symbols/runes-triangle-blue.webp",
+  "folder": "eWF8KbtjVaeqynCg",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "5LyEj96uejtsp1Pe",
+  "_key": "!items!5LyEj96uejtsp1Pe"
+}

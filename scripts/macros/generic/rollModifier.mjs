@@ -1,7 +1,7 @@
 import {automationUtils, constants} from '../../proxy.mjs';
-async function roll({document: item, config, macroClass: {identifier}, roll}) {
+async function roll({document: item, config, macroClass: {identifier, source}, roll}) {
     if (!roll.d20) return;
-    const {ability, modifier, skill, tool} = automationUtils.getGenericConfigValues(item, 'chris-premades', identifier, ['ability', 'modifier', 'skill', 'tool']);
+    const {ability, modifier, skill, tool} = automationUtils.getGenericConfigValues(item, source, identifier, ['ability', 'modifier', 'skill', 'tool']);
     if (!modifier?.length) return;
     if (ability?.length && !ability.includes(roll.data.abilityId ?? config.ability)) return;
     if (skill?.length && !skill.includes(config.skill)) return;

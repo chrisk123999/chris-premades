@@ -1,0 +1,131 @@
+{
+  "name": "Dual Mind",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Dual Mind",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.advantage.save.cha",
+            "value": true,
+            "type": "override",
+            "priority": 8,
+            "phase": "initial",
+            "_id": "Xi7dkhQfPBHpLIx9",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.advantage.save.wis",
+            "value": true,
+            "type": "override",
+            "priority": 8,
+            "phase": "initial",
+            "_id": "r5tC2132Esl2E0Ey",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": false,
+      "showIcon": 1,
+      "flags": {
+        "dae": {
+          "transfer": true,
+          "stackable": "noneNameOnly",
+          "disableCondition": "",
+          "expiryMode": "default",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        }
+      },
+      "description": "",
+      "img": "icons/magic/symbols/runes-star-blue.webp",
+      "_id": "e7sA3zt5hw2nbKnY",
+      "type": "base",
+      "origin": null,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!Wt3QyDHqjj6szXBl.e7sA3zt5hw2nbKnY"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "dual-mind",
+    "source": {
+      "book": "EFotA",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/magic/symbols/runes-star-blue.webp",
+  "folder": "Sqlc6aZIyXeJj9Eu",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "Wt3QyDHqjj6szXBl",
+  "_key": "!items!Wt3QyDHqjj6szXBl"
+}

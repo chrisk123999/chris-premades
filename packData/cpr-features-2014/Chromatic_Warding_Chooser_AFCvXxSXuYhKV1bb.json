@@ -1,0 +1,84 @@
+{
+  "name": "Chromatic Warding Chooser",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ],
+      "spent": 0
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "chromatic-warding",
+    "source": {
+      "book": "FToD",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "chooseAutomationVariant": {
+            "identifiers": [
+              "chromatic-warding-acid",
+              "chromatic-warding-lightning",
+              "chromatic-warding-poison",
+              "chromatic-warding-fire",
+              "chromatic-warding-cold"
+            ]
+          }
+        }
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "chris-premades",
+            "identifier": "chooseAutomationVariant",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/magic/symbols/rune-sigil-horned-blue.webp",
+  "folder": "5Y1QnoLRwwgFUS68",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_id": "AFCvXxSXuYhKV1bb",
+  "_key": "!items!AFCvXxSXuYhKV1bb"
+}

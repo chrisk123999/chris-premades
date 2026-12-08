@@ -13,7 +13,8 @@
 ## Automated Feats:
 - 2024: Charger, Inspiring Leader and Lucky.
 ## Automated Species Features:
-- 2024: Construct Resilience and Sentry's Rest (Warforged).
+- 2014: Aasimar, Astral Elf, Autognome, Bugbear, Dhampir, Dragonborn, Dwarf, Eladrin, Elf, Fairy, Firbolg, Giff, Githyanki, Githzerai, Gnome, Goliath, Grung, Hadozee, Half-Elf, Halfling, Half-Orc, Harengon, Human, Kalashtar, Kobold, Lizardfolk, Loxodon, Minotaur, Shifter, Verdan and Warforged.
+- 2024: Aasimar, Dragonborn, Dwarf, Gnome, Goliath, Halfling, Kalashtar Shifter and Warforged.
 ## Automated Spells:
 - 2024: Dirge, Doomtide, Entangle, Goodberry, Lesser Restoration, Minor Illusion, Protection from Poison, Sacred Flame, Shatter, Shillelagh, Songal's Elemental Suffusion, Spare the Dying, Spellfire Storm, Starry Wisp, Tasha's Hideous Laughter, Unseen Servant, Vicious Mockery and Wardaway. (Circle Casting included)
 ## Automated Equipment:
@@ -26,10 +27,13 @@
 - 2024: Cloaker, Gibbering Mouther, Goblin Boss, Goblin Warrior, Grell, Hobgoblin Captain, Hobgoblin Warlord, Intellect Devourer, Mind Flayer, Night Hag, Sprite and Worg.
 - New Keen Sight and Light Sensitivity generic monster features.
 ## Generic Macros:
+- `rollBonus`: new Blocked Conditions and Blocked at Speed 0 options. A reaction roll activity is not offered once its owner's reaction is used.
 - `engulf`: engulfed creatures ride along with the engulfer. New Escape Activity, rolled by each engulfed creature at the start of its own turn.
 - `effectImmunity`: Skip Affected option.
 - `dieAtZeroHP` works on activities.
 - `reduceMaxHP` also runs from Cast activities.
+- New `chooseAutomationVariant` generic: offers different versions of an automation in a dialog prompt when content modules provide every version under the same identifier.
+- New `hitDice` generic: modify the hit dice formula with minimums, bonuses, roll modifiers, multipliers, or maximize the roll.
 - New `grantedAction` generic: an activity offers chosen generic actions, optionally with its own activation type.
 - New `jumpModifier` generic: multiplies, adds to or replaces jump distances, or swaps the ability used.
 - `rerollSaveOnDamage`: Advantage option.

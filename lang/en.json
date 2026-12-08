@@ -78,6 +78,7 @@
             "DivineStrike": "Divine Strike",
             "DragonDetected": "Dragon Detected",
             "EarthSummon": "Earth Summon",
+            "EladrinFeyStep": "Eladrin Fey Step",
             "EldritchBlast": "Eldritch Blast",
             "Entangle": {
                 "Name": "Entangle",
@@ -1314,6 +1315,13 @@
                     "CR": "Maximum CR Formula",
                     "AC": "Armor Class Formula",
                     "TempHP": "Temporary Hit Points Formula"
+                },
+                "VampiricBite": {
+                    "Bloodied": "Bloodied Advantage",
+                    "BloodiedHint": "Gain attack advantage with this weapon while bloodied.",
+                    "Drain": "Drain",
+                    "Empower": "Your bite dealt {damage} damage. Empower yourself?",
+                    "Strengthen": "Strengthen"
                 }
             },
             "Generic": {
@@ -1978,6 +1986,12 @@
                     "NoTargetConditions": "The target has no removable conditions.",
                     "NoConditions": "You have no removable conditions."
                 },
+                "ChooseAutomationVariant": {
+                    "Failed": "Choose Automation Variant could not find automations for any variants of {name}. (identifiers) {identifiers}",
+                    "Identifiers": "Identifiers for each item variant.",
+                    "Name": "Choose Automation Variant",
+                    "Prompt": "Choose a variant of {feature}."
+                },
                 "Common": {
                     "Costs": "Use Activity Costs",
                     "Phase": {
@@ -2210,6 +2224,16 @@
                         "Hint": "The grapple fails against a target more than one size larger than the grappler."
                     }
                 },
+                "HitDice": {
+                    "Bonus": "Add terms to the formula.",
+                    "Maxmimize": "Replace the die term with the value of its highest face.",
+                    "Minimum": "Change the minimum possible result. A setting less than 0 retains the DND default. The highest value is used when many macros set a minimum.",
+                    "Modifier": "Dice modifiers attached to the base hit die, such as `r1<3`. Write multiple modifiers together: `min2r1adv`",
+                    "Multiplier": "Add a multiplier to the end of the formula. This stacks with multipliers from other sources. A setting less than 0 is ignored.",
+                    "Name": "Hit Dice Formula",
+                    "SingleUse": "Single Use",
+                    "SingleUseHint": "An active effect holding this macro will be deleted once used."
+                },
                 "ItemRecovery": {
                     "Period": {
                         "Label": "Recovery Period",
@@ -2390,6 +2414,13 @@
                         "Label": "Speed Fraction",
                         "Hint": "Share of each target's walking speed it can move. 0.5 is half its speed."
                     },
+                    "Distance": {
+                        "Hint": "Fixed distance in feet each target can move. Above 0 it replaces Speed Fraction."
+                    },
+                    "Self": {
+                        "Label": "Move User",
+                        "Hint": "The activity's user moves instead of its targets."
+                    },
                     "Name": "Move Targets"
                 },
                 "LanguageChoice": {
@@ -2417,7 +2448,7 @@
                     "Prompt": "Choose a proficiency for {name}.",
                     "Traits": {
                         "Label": "Choices",
-                        "Hint": "Offer skills, tools, saving throws, or any mix."
+                        "Hint": "Offer skills, tools, saving throws, weapons, or any mix."
                     },
                     "Name": "Proficiency Choice",
                     "Effect": {
@@ -2425,8 +2456,9 @@
                     },
                     "Limit": {
                         "Label": "Limit Choices",
-                        "Hint": "Only offer these saving throws, skills or tools. Empty offers every choice of the selected kinds."
-                    }
+                        "Hint": "Only offer these saving throws, skills, weapons or tools. Empty offers every choice of the selected kinds."
+                    },
+                    "Count": "The number of proficiencies that may be chosen, minimum 1."
                 },
                 "PushOnFail": {
                     "Choose": {
@@ -2593,6 +2625,14 @@
                     "Name": "Restore Uses"
                 },
                 "RollBonus": {
+                    "BlockedStatuses": {
+                        "Label": "Blocked Conditions",
+                        "Hint": "The bonus isn't offered while the owner has any of these conditions."
+                    },
+                    "BlockedAtZeroSpeed": {
+                        "Label": "Blocked at Speed 0",
+                        "Hint": "The bonus isn't offered while every speed of the owner is 0."
+                    },
                     "Optional": {
                         "Label": "Optional",
                         "Hint": "Prompt before the bonus is added, rather than always adding it."
@@ -2656,6 +2696,10 @@
                     },
                     "Distance": {
                         "Hint": "The save is offered only when the creature ends its turn farther than this from the effect's source."
+                    },
+                    "WhileGrappling": {
+                        "Label": "Skip While Grappling",
+                        "Hint": "No save is offered while the creature still grapples the effect's source."
                     }
                 },
                 "SelectDamageType": {
@@ -3554,6 +3598,15 @@
                     "Prompt": "{name} entered the spectral flame. Use your reaction?",
                     "ExcludedSizes": "Excluded Sizes"
                 },
+                "ChangeSeason": {
+                    "Autumn": "Autumn",
+                    "Chat": "Changed season: <b>{previous} → {season}</b>",
+                    "Item": "Item Icon",
+                    "Prompt": "Which season?",
+                    "Spring": "Spring",
+                    "Summer": "Summer",
+                    "Winter": "Winter"
+                },
                 "CombatMasteryLies": {
                     "Select": "Choose the melee weapon type that uses Charisma."
                 },
@@ -3710,6 +3763,10 @@
                     "Select": "What level spell slot do you want to regain?",
                     "SlotRegained": "Spell slot (level {slotLevel}) regained!"
                 },
+                "FeyStep": {
+                    "Additional": "Grant Additional Effects",
+                    "NoSeason": "{actor} has no season. Use the Eladrin Season feature to select one."
+                },
                 "FeyPresence": {
                     "Select": "Choose a condition to apply."
                 },
@@ -3768,6 +3825,7 @@
                 "HarnessDivinePower": {
                     "Prompt": "Choose {maxAmount} slots to recover."
                 },
+                "HealingMachine": "Don't prompt for hit dice when allies use Mending.",
                 "HexbladesCurse": {
                     "CriticalThreshold": "Critical Threshold",
                     "Transfer": "Move your curse to another creature?",
@@ -3862,6 +3920,7 @@
                 "IronGaol": {
                     "Native": "Is {target} native to Hell?"
                 },
+                "LabyrinthineRecall": "{name}:<br>This check is to navigate or track.",
                 "LastWord": {
                     "No": "No",
                     "Prompt": "Use {itemName}?",
@@ -4924,11 +4983,6 @@
                     "Missing": "The selected liquid could not be found in any item compendium.",
                     "PotionOfHealing": "Potion of Healing",
                     "Select": "Which liquid do you decant?"
-                },
-                "VampiricBite": {
-                    "Drain": "Drain",
-                    "Empower": "Your bite dealt {damage} damage. Empower yourself?",
-                    "Strengthen": "Strengthen"
                 },
                 "WickerRising": {
                     "Ask": "Ask Each Effigy",

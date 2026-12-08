@@ -1,0 +1,16 @@
+{
+  "type": "Item",
+  "folder": "3mA58zTwf3Ph10Cl",
+  "name": "Dwarf",
+  "color": null,
+  "sorting": "a",
+  "_id": "O0J51Aeor7iAz7HC",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_key": "!folders!O0J51Aeor7iAz7HC"
+}

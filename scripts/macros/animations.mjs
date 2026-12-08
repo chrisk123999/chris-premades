@@ -18,6 +18,7 @@ export {cunningActionDash} from './animations/features/cunningActionDash.mjs';
 export {cunningActionDisengage} from './animations/features/cunningActionDisengage.mjs';
 export {divineStrike} from './animations/features/divineStrike.mjs';
 export {dragonDetected} from './animations/features/dragonDetected.mjs';
+export {eladrinFeyStep} from './animations/features/eladrinFeyStep.mjs';
 export {elementalStrike} from './animations/features/elementalStrike.mjs';
 export {entanglingVines} from './animations/features/entanglingVines.mjs';
 export {eyesOfNight} from './animations/features/eyesOfNight.mjs';
