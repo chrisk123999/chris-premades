@@ -4,6 +4,7 @@
 - New Circle Cast setting in Game Mechanic Options. Adds the Circle Casting ability to the Generic Actions item.
 - New Prone (both rulesets), Mount (both rulesets), Disarm (2014) and Circle Cast (2024) generic actions.
 - New Exploding Heals homebrew setting.
+- New Integration Options settings menu. The Spotlight Omnisearch: Summons setting moved there from Game Mechanic Options.
 ## Automated Class Features:
 - 2024 Bard: College of Spirits.
 - 2024 Cleric: Divine Order.

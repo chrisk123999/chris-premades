@@ -5093,6 +5093,11 @@
                 "Label": "Game Mechanics",
                 "Hint": "Settings for game mechanics."
             },
+            "Integration": {
+                "Name": "Integration Options",
+                "Label": "Integrations",
+                "Hint": "Settings for module integrations."
+            },
             "Homebrew": {
                 "Name": "Homebrew Options",
                 "Label": "Homebrew",

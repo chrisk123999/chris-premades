@@ -58,7 +58,7 @@ const settings = {
     },
     criticalCompendium: {type: String, default: '', choices: itemPackChoices},
     fumbleCompendium: {type: String, default: '', choices: itemPackChoices},
-    spotlightOmnisearchSummons: {menu: 'mechanics', type: Boolean, default: false, requiresReload: true},
+    spotlightOmnisearchSummons: {menu: 'integration', type: Boolean, default: false, requiresReload: true},
     bg3WeaponActionUses: {type: Number, default: 1},
     ...Object.fromEntries(Object.entries(actions).map(([key, action]) => ['bg3-' + key, {
         type: Array,
@@ -87,6 +87,18 @@ export function registerSettings() {
         type: class extends applications.SettingsMenuBase {
             constructor() {
                 super('mechanics', {namespace: 'chris-premades', langPrefix: 'CHRISPREMADES'});
+            }
+        }
+    });
+    game.settings.registerMenu('chris-premades', 'integration', {
+        name: 'CHRISPREMADES.Settings.Integration.Name',
+        label: 'CHRISPREMADES.Settings.Integration.Label',
+        hint: 'CHRISPREMADES.Settings.Integration.Hint',
+        icon: 'fas fa-puzzle-piece',
+        restricted: true,
+        type: class extends applications.SettingsMenuBase {
+            constructor() {
+                super('integration', {namespace: 'chris-premades', langPrefix: 'CHRISPREMADES'});
             }
         }
     });
