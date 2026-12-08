@@ -10,8 +10,10 @@
 /*============================*/
 /*          FEATURES          */
 /*============================*/
+export {alchemistsFire} from './animations/features/alchemistsFire.mjs';
 export {berserk} from './animations/features/berserk.mjs';
 export {bewitchedEffigySummon} from './animations/features/bewitchedEffigy.mjs';
+export {burningOil} from './animations/features/burningOil.mjs';
 export {cunningActionDash} from './animations/features/cunningActionDash.mjs';
 export {cunningActionDisengage} from './animations/features/cunningActionDisengage.mjs';
 export {divineStrike} from './animations/features/divineStrike.mjs';
@@ -83,6 +85,7 @@ export {dustDevil, dustDevilBlueGrey, dustDevilBlueWhite, dustDevilContact, dust
 export {earthTremor} from './animations/spells/earthTremor.mjs';
 export {eldritchBlast} from './animations/spells/eldritchBlast.mjs';
 export {enlargeReduce} from './animations/spells/enlargeReduce.mjs';
+export {entangle} from './animations/spells/entangle.mjs';
 export {faerieFire} from './animations/spells/faerieFire.mjs';
 export {farStep, farStepBorder} from './animations/spells/farStep.mjs';
 export {fireShield} from './animations/spells/fireShield.mjs';
@@ -101,6 +104,7 @@ export {hailOfThorns} from './animations/spells/hailOfThorns.mjs';
 export {healingSpiritSummon} from './animations/spells/healingSpirit.mjs';
 export {heatMetal} from './animations/spells/heatMetal.mjs';
 export {hex} from './animations/spells/hex.mjs';
+export {hideousLaughter} from './animations/spells/hideousLaughter.mjs';
 export {huntersMark} from './animations/spells/huntersMark.mjs';
 export {iceKnife} from './animations/spells/iceKnife.mjs';
 export {iceStorm} from './animations/spells/iceStorm.mjs';
@@ -110,9 +114,11 @@ export {mirrorImage} from './animations/spells/mirrorImage.mjs';
 export {moonbeam} from './animations/spells/moonbeam.mjs';
 export {prismaticWall} from './animations/spells/prismaticWall.mjs';
 export {rimesBindingIce} from './animations/spells/rimesBindingIce.mjs';
+export {sacredFlame} from './animations/spells/sacredFlame.mjs';
 export {sanctuary} from './animations/spells/sanctuary.mjs';
 export {scorchingRay} from './animations/spells/scorchingRay.mjs';
 export {shadowBlade} from './animations/spells/shadowBlade.mjs';
+export {shatter} from './animations/spells/shatter.mjs';
 export {sleetStorm} from './animations/spells/sleetStorm.mjs';
 export {spellfireFlare} from './animations/spells/spellfireFlare.mjs';
 export {spellfireStorm} from './animations/spells/spellfireStorm.mjs';
@@ -127,6 +133,7 @@ export {teleportSpell} from './animations/spells/teleport.mjs';
 export {thunderStep} from './animations/spells/thunderStep.mjs';
 export {tidalWave} from './animations/spells/tidalWave.mjs';
 export {trueStrike} from './animations/spells/trueStrike.mjs';
+export {viciousMockery} from './animations/spells/viciousMockery.mjs';
 export {vortexWarp} from './animations/spells/vortexWarp.mjs';
 export {wallOfFire} from './animations/spells/wallOfFire.mjs';
 export {wardingBond} from './animations/spells/wardingBond.mjs';

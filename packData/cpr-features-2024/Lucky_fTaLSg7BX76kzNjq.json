@@ -1,0 +1,99 @@
+{
+  "name": "Lucky",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "@prof",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "lucky",
+    "source": {
+      "book": "PHB 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "feat",
+      "subtype": "origin"
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.13"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "lucky"
+          }
+        ],
+        "check": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "lucky"
+          }
+        ],
+        "save": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "lucky"
+          }
+        ],
+        "skill": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "lucky"
+          }
+        ],
+        "tool": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "lucky"
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/equipment/neck/necklace-charm-clover.webp",
+  "folder": "M3jqOSOgp6TElvqU",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "fTaLSg7BX76kzNjq",
+  "_key": "!items!fTaLSg7BX76kzNjq"
+}

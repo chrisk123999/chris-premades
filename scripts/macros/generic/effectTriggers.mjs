@@ -94,7 +94,7 @@ async function damaged({document: effect, macroClass: {identifier, source}, work
     if (!actor || !workflow.damageList?.some(ditem => ditem.actorUuid === actor.uuid && (ditem.hpDamage > 0 || ditem.tempDamage > 0))) return;
     const activity = await effectUtils.getOriginActivity(effect);
     if (!activity?.save) return Logging.addMacroWarning(source, identifier, `Reroll Save On Damage skipped: origin activity not found or has no save. (effect) ${effect.uuid}`);
-    const config = automationUtils.getGenericConfigValues(effect, 'chris-premades', 'rerollSaveOnDamage', ['excludeSource', 'saveDC']);
+    const config = automationUtils.getGenericConfigValues(effect, 'chris-premades', 'rerollSaveOnDamage', ['excludeSource', 'saveDC', 'advantage']);
     if (config.excludeSource && workflow.actor?.uuid === activity.actor?.uuid) return;
     const token = sourceToken ?? actorUtils.getFirstToken(actor);
     if (!token) return;
@@ -110,7 +110,9 @@ async function damaged({document: effect, macroClass: {identifier, source}, work
     activityData.target.prompt = false;
     activityData.target.override = true;
     if (config.saveDC) activityData.save.dc = {calculation: '', formula: String(config.saveDC)};
-    const saveWorkflow = await workflowUtils.syntheticActivityDataRoll(activityData, activity.item, [token], {consumeResources: false});
+    const options = {};
+    if (config.advantage) workflowUtils.grantRollModifier(options, 'adv', token.id, 'reroll-save-on-damage', effect.name);
+    const saveWorkflow = await workflowUtils.syntheticActivityDataRoll(activityData, activity.item, [token], {consumeResources: false, options});
     if (!saveWorkflow || saveWorkflow.failedSaves.count) return;
     await documentUtils.deleteDocument(effect);
 }
@@ -328,7 +330,7 @@ export const timeTrigger = {
 };
 /**
  * Whenever the effect's owner takes damage, it repeats the save of the activity that applied the effect, ending the
- * effect on a success.
+ * effect on a success. With Advantage on, the repeat save is rolled with advantage.
  */
 export const rerollSaveOnDamage = {
     rules: 'all',
@@ -357,6 +359,13 @@ export const rerollSaveOnDamage = {
             category: 'behavior',
             label: 'CHRISPREMADES.Config.SaveDC',
             hint: 'CHRISPREMADES.Macros.Generic.RerollSaveOnDamage.SaveDC.Hint'
+        },
+        advantage: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.RerollSaveOnDamage.Advantage.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.RerollSaveOnDamage.Advantage.Hint'
         }
     }
 };

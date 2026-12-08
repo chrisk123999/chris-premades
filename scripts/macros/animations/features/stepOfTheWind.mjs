@@ -66,7 +66,6 @@ async function move(token, positions) {
                     .fadeIn(400, {ease: 'easeInCirc'})
                     .fadeOut(400)
                     .opacity(0.5)
-                    .scale(token.texture.scaleX)
                     .filter('Blur', {blurX: 10, blurY: 5})
                     .spriteOffset({x: -0.05}, {gridUnits: true})
                     .zIndex(0.1)
@@ -79,12 +78,10 @@ async function move(token, positions) {
                     .duration(400)
                     .fadeIn(400, {ease: 'easeInCirc'})
                     .fadeOut(0)
-                    .scale(token.texture.scaleX)
                     .waitUntilFinished(-300)
                 .effect()
                     .delay(200)
                     .copySprite(token)
-                    .scale(token.texture.scaleX)
                     .atLocation(positions[e])
                     .fadeOut(500, {ease: 'easeOutQuad'})
                     .duration(1000)
@@ -161,12 +158,10 @@ async function move(token, positions) {
                     .duration(400)
                     .fadeIn(400, {ease: 'easeInCirc'})
                     .fadeOut(0)
-                    .scale(token.texture.scaleX)
                     .waitUntilFinished(-300)
                 .effect()
                     .delay(200)
                     .copySprite(token)
-                    .scale(token.texture.scaleX)
                     .atLocation(positions[e])
                     .fadeOut(500, {ease: 'easeOutQuad'})
                     .duration(1000)
@@ -241,11 +236,10 @@ async function move(token, positions) {
                     .duration(400)
                     .fadeIn(400, {ease: 'easeInCirc'})
                     .fadeOut(0)
-                    .scale(token.texture.scaleX)
                     .waitUntilFinished(-300)
                 .play();
             /* eslint-enable indent */
-        } 
+        }
     }
 }
 export const stepOfTheWind = {

@@ -1,15 +1,14 @@
 import {regionUtils} from '../../../proxy.mjs';
-import {addCast, casts, getPalette, partOption} from '../generic/spellParts.mjs';
-async function play(sourceToken, region, {cast = true, opacity = 0.8} = {}) {
-    if (!region) return;
+import {addCast, casts, getPalette, partOption, persistName} from '../generic/spellParts.mjs';
+export async function playVines(sourceToken, region, {prefix, loop, castFile, opacity}) {
     const area = regionUtils.getArea(region);
     const sequence = new Sequence();
-    if (cast && sourceToken) addCast(sequence, sourceToken, area, {file: getPalette(casts, 'green'), wait: -750});
+    if (castFile && sourceToken) addCast(sequence, sourceToken, area, {file: castFile, wait: -750});
     /* eslint-disable indent */
     sequence
         .effect()
-            .name('spikeGrowth ' + region.uuid)
-            .file('jb2a.entangle.brown')
+            .name(persistName(prefix, region))
+            .file(loop)
             .attachTo(region)
             .mask(region)
             .size(area.radius * 2)
@@ -22,6 +21,10 @@ async function play(sourceToken, region, {cast = true, opacity = 0.8} = {}) {
             .tieToDocuments(region);
     /* eslint-enable indent */
     await sequence.play();
+}
+async function play(sourceToken, region, {cast = true, opacity = 0.8} = {}) {
+    if (!region) return;
+    await playVines(sourceToken, region, {prefix: 'spikeGrowth', loop: 'jb2a.entangle.brown', castFile: cast && getPalette(casts, 'green'), opacity});
 }
 export const spikeGrowth = {
     name: 'CHRISPREMADES.Animations.SpikeGrowth.Name',

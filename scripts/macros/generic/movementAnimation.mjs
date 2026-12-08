@@ -20,8 +20,13 @@ async function use({document, workflow}) {
             effect = (await effectUtils.createEffects(workflow.actor, [effectData]))?.[0];
         }
     }
-    await moveAnimation.macros?.move(workflow.token.document, positions);
-    if (effect) await documentUtils.deleteDocument(effect);
+    const token = workflow.token.document;
+    const alpha = token.alpha;
+    try {
+        await moveAnimation.macros?.move(token, positions);
+    } finally {
+        await Promise.all([token.alpha !== alpha && documentUtils.update(token, {alpha}), effect && documentUtils.deleteDocument(effect)]);
+    }
 }
 /**
  * After the activity is used, prompts for locations within range and moves the user's token through them. Range is the
@@ -29,7 +34,7 @@ async function use({document, workflow}) {
  */
 export const movementAnimation = {
     rules: 'all',
-    version: '2.1.0',
+    version: '2.1.13',
     category: 'movement',
     generic: true,
     documents: ['activity'],

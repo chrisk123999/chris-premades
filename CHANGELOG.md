@@ -4,8 +4,21 @@
 - New Circle Cast setting in Game Mechanic Options. Adds the Circle Casting ability to the Generic Actions item.
 - New Prone (both rulesets), Mount (both rulesets), Disarm (2014) and Circle Cast (2024) generic actions.
 - New Exploding Heals homebrew setting.
+- New Integration Options settings menu. The Spotlight Omnisearch: Summons setting moved there from Game Mechanic Options.
+## Automated Class Features:
+- 2024 Bard: College of Spirits.
+- 2024 Cleric: Divine Order.
+- 2024 Druid: Primal Order.
+- 2024 Paladin: Oath of Devotion: Sacred Weapon.
+## Automated Feats:
+- 2024: Charger, Inspiring Leader and Lucky.
+## Automated Species Features:
+- 2024: Construct Resilience and Sentry's Rest (Warforged).
 ## Automated Spells:
-- 2024: Dirge, Doomtide, Songal's Elemental Suffusion and Spellfire Storm. (Circle Casting included)
+- 2024: Dirge, Doomtide, Entangle, Goodberry, Lesser Restoration, Minor Illusion, Protection from Poison, Sacred Flame, Shatter, Shillelagh, Songal's Elemental Suffusion, Spare the Dying, Spellfire Storm, Starry Wisp, Tasha's Hideous Laughter, Unseen Servant, Vicious Mockery and Wardaway. (Circle Casting included)
+## Automated Equipment:
+- 2014: Candle, Climber's Kit, Lamp, Lantern (Bullseye and Hooded) and Torch.
+- 2024: Adventurer's Ring, Alchemist's Fire, Ball Bearings, Caltrops, Candle, Climber's Kit, Holy Water, Lamp, Lantern (Bullseye and Hooded), Manacles, Oil, Repeating Shot Shortbow, Torch and Winged Boots.
 ## Automated Misc Features:
 - Jump (both rulesets), Boots of Striding and Springing (both rulesets) and 2014 Second-Story Work.
 ## Automated Monster Features:
@@ -22,11 +35,21 @@
 - `reduceMaxHP` also runs from Cast activities.
 - New `grantedAction` generic: an activity offers chosen generic actions, optionally with its own activation type.
 - New `jumpModifier` generic: multiplies, adds to or replaces jump distances, or swaps the ability used.
+- `rerollSaveOnDamage`: Advantage option.
 - `teleport`: new Leap animation. Animations without teleport support no longer appear in its animation list.
 ## Automation Improvements:
 - 2024 Pact of the Blade is recognized under the Eldritch Invocations: Pact of the Blade identifier.
 - Using a generic action no longer posts an extra Generic Actions chat card, and cancelling its selection spends nothing.
 - 2024 Second-Story Work uses Dexterity for jump distance.
+- The Stand Up generic action refuses while an effect keeps the creature prone.
+- The Fall action respects an anchored Climber's Kit.
+- Steady Aim no longer spends itself when you move. Using it after moving this turn is blocked instead.
+- Animations that copy a token no longer double its size on scaled tokens: Dash, Disengage, Step of the Wind, Hide, location picking, melee weapon attacks and Steel Wind Strike.
+- Dash and Disengage animations always restore the token's opacity, so a failed animation no longer leaves it invisible.
+- Location picking for Dash and Disengage matches its instructions again: right click adds a waypoint and left click finishes.
+- A Wild Companion familiar is dismissed when the Druid finishes a long rest.
+- Using the Cap of Water Breathing again turns its bubble off, and Holding Breath starts or stops to match.
+- Wild Companion has its own options: it summons a Fey by default, and a familiar folder with one actor summons that actor without a prompt.
 
 # 2.1.12 Pre-Release:
 ## Update Notes:
