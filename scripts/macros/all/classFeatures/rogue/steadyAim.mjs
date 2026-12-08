@@ -1,10 +1,7 @@
-import {actorUtils, combatUtils, documentUtils, effectUtils, genericUtils, Logging, tokenUtils} from '../../../../proxy.mjs';
-async function check({workflow}) {
-    const token = workflow.token?.document;
-    if (!token?.inCombat || !combatUtils.isOwnTurn(token) || !tokenUtils.movementSpent(token)) return;
-    genericUtils.notify('CHRISPREMADES.Macros.All.SteadyAim.Moved', {type: 'warn'});
-    workflow.aborted = true;
-    return true;
+import {actorUtils, combatUtils, documentUtils, effectUtils, Logging} from '../../../../proxy.mjs';
+async function moved({document, token}) {
+    if (!token.inCombat || !combatUtils.isOwnTurn(token) || !document.system.uses.value) return;
+    await documentUtils.update(document, {'system.uses.spent': document.system.uses.max});
 }
 async function use({document, workflow}) {
     if (actorUtils.getItemByIdentifier(workflow.actor, 'infiltration-expertise')) return;
@@ -15,17 +12,19 @@ async function use({document, workflow}) {
 }
 export const steadyAim = {
     name: 'Steady Aim',
-    version: '2.1.13',
+    version: '2.2.0',
     rules: 'all',
     roll: [
         {
-            pass: 'itemPreItemRoll',
-            macro: check,
-            priority: 50
-        },
-        {
             pass: 'itemRollFinished',
             macro: use,
+            priority: 50
+        }
+    ],
+    move: [
+        {
+            pass: 'actorMoved',
+            macro: moved,
             priority: 50
         }
     ]

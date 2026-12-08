@@ -13,7 +13,9 @@ export {genericActionsModern as 'generic-actions'} from './all/actions/genericAc
 export {holdBreathModern as 'hold-breath', suffocationOutOfAir} from './all/actions/holdBreath.mjs';
 export {underwaterModern as underwater} from './all/actions/underwater.mjs';
 export {circleCast, circleCastComplete, circleCastEffect, circleCastJoin, circleCastRegion, circleCastSafeguard} from './modern/actions/circleCast.mjs';
+export {attack} from './modern/actions/attack.mjs';
 export {influence} from './modern/actions/influence.mjs';
+export {magic} from './modern/actions/magic.mjs';
 
 /*===============================*/
 /*        CLASS FEATURES         */

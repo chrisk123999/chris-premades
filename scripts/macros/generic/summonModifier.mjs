@@ -18,8 +18,9 @@ function resolveOwnerFormulas(itemData, rollData) {
 }
 async function preCreate({document, actor, summon, updates}) {
     const config = automationUtils.getGenericConfigValues(document, 'chris-premades', 'summonModifier', configKeys);
-    if (!config.effect && !config.magicalWeapons && !config.items.length && !config.hpPerHitDie) return;
+    if (!config.effect && !config.magicalWeapons && !config.items.length && !config.hpPerHitDie && !config.tempHp) return;
     if (config.sourceItemTypes.length && !config.sourceItemTypes.includes(sourceItemType(summon.sourceItem))) return;
+    if (config.spellSchools.length && !config.spellSchools.includes(summon.sourceItem?.system.school)) return;
     if (config.sourceIdentifiers.length) {
         const source = summon.sourceDocument;
         if (!source || !config.sourceIdentifiers.includes(documentUtils.getIdentifier(source.item ?? source))) return;
@@ -53,6 +54,7 @@ async function preCreate({document, actor, summon, updates}) {
             genericUtils.setProperty(updates, 'system.attributes.hp.value', max);
         }
     }
+    if (config.tempHp) genericUtils.setProperty(updates, 'system.attributes.hp.temp', Math.max(genericUtils.getProperty(updates, 'system.attributes.hp.temp') ?? 0, config.tempHp));
     if (!config.magicalWeapons) return;
     updates.items ??= sourceActor.items.map(item => item.toObject());
     updates.items.forEach(itemData => {
@@ -69,7 +71,7 @@ async function preCreate({document, actor, summon, updates}) {
  */
 export const summonModifier = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.2.0',
     category: 'summons',
     generic: true,
     documents: ['item'],
@@ -95,6 +97,14 @@ export const summonModifier = {
             label: 'CHRISPREMADES.Macros.Generic.SummonModifier.SourceItemTypes.Label',
             hint: 'CHRISPREMADES.Macros.Generic.SummonModifier.SourceItemTypes.Hint',
             get options() { return constants.usableItemTypes; }
+        },
+        spellSchools: {
+            default: [],
+            type: 'select-many',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.SummonModifier.SpellSchools.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.SummonModifier.SpellSchools.Hint',
+            get options() { return constants.spellSchoolOptions; }
         },
         creatureTypes: {
             default: [],
@@ -131,6 +141,13 @@ export const summonModifier = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.SummonModifier.HpPerHitDie.Label',
             hint: 'CHRISPREMADES.Macros.Generic.SummonModifier.HpPerHitDie.Hint'
+        },
+        tempHp: {
+            default: 0,
+            type: 'number',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.SummonModifier.TempHp.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.SummonModifier.TempHp.Hint'
         },
         magicalWeapons: {
             default: false,

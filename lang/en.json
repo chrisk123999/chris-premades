@@ -814,9 +814,6 @@
                     "ArcherRange": "Luminous Arrow Range",
                     "SwapLevel": "Form Swap Level"
                 },
-                "SteadyAim": {
-                    "Moved": "You've already moved this turn."
-                },
                 "SteelDefender": {
                     "RepairTarget": "Repair can only target the defender itself or a Construct or object it can see."
                 },
@@ -2798,6 +2795,14 @@
                         "Hint": "Prompt the owner before the summon is modified.",
                         "Prompt": "Apply {document} to {summon}?"
                     },
+                    "TempHp": {
+                        "Label": "Temporary Hit Points",
+                        "Hint": "Temporary hit points the summon starts with."
+                    },
+                    "SpellSchools": {
+                        "Label": "Spell Schools",
+                        "Hint": "Only modify summons created by spells of these schools. Leave empty for any school."
+                    },
                     "HpPerHitDie": {
                         "Label": "Hit Points per Hit Die",
                         "Hint": "Hit points added to the summon's maximum for each of its hit dice."
@@ -4586,6 +4591,14 @@
                 },
                 "SupremeSneak": {
                     "TurnEnd": "Are you behind Three-Quarters Cover or Total Cover? If not, you stop hiding."
+                },
+                "Attack": {
+                    "SelectWeapon": "Attack with which weapon?"
+                },
+                "Magic": {
+                    "SelectSpell": "Cast which spell?",
+                    "SelectRitual": "Cast which spell as a ritual?",
+                    "SelectItem": "Use which magic item?"
                 },
                 "Influence": {
                     "Attitude": "What is the creature's attitude?",

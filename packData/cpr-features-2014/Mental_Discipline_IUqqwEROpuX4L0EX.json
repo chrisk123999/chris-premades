@@ -1,0 +1,123 @@
+{
+  "name": "Mental Discipline",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Mental Discipline",
+      "img": "icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp",
+      "system": {
+        "magical": false,
+        "origin": {
+          "item": "Compendium.chris-premades.CPRFeatures2014.Item.IUqqwEROpuX4L0EX",
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "psychic",
+            "phase": "initial",
+            "_id": "91N4uh4UDg7ecEKW",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": 20
+          }
+        ],
+        "conditions": "{}",
+        "rider": {
+          "statuses": []
+        }
+      },
+      "type": "base",
+      "_id": "2yjqtos4KYss1e7W",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": "Compendium.chris-premades.CPRFeatures2014.Item.IUqqwEROpuX4L0EX",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "expiryMode": "delete",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!IUqqwEROpuX4L0EX.2yjqtos4KYss1e7W"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "mental-discipline",
+    "source": {
+      "book": "ERftLW",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0",
+        "sourceType": "race:kalashtar"
+      }
+    }
+  },
+  "img": "icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp",
+  "folder": "1z2HjrOqg3PLXs9c",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "IUqqwEROpuX4L0EX",
+  "_key": "!items!IUqqwEROpuX4L0EX"
+}

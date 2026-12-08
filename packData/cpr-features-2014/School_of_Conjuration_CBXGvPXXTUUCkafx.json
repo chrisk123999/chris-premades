@@ -1,0 +1,16 @@
+{
+  "type": "Item",
+  "folder": "joG9Natgk02teu09",
+  "name": "School of Conjuration",
+  "color": null,
+  "sorting": "a",
+  "_id": "CBXGvPXXTUUCkafx",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_key": "!folders!CBXGvPXXTUUCkafx"
+}
