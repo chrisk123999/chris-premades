@@ -2230,6 +2230,7 @@
                     "Minimum": "Change the minimum possible result. A setting less than 0 retains the DND default. The highest value is used when many macros set a minimum.",
                     "Modifier": "Dice modifiers attached to the base hit die, such as `r1<3`. Write multiple modifiers together: `min2r1adv`",
                     "Multiplier": "Add a multiplier to the end of the formula. This stacks with multipliers from other sources. A setting less than 0 is ignored.",
+                    "Name": "Hit Dice Formula",
                     "SingleUse": "Single Use",
                     "SingleUseHint": "An active effect holding this macro will be deleted once used."
                 },
