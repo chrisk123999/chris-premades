@@ -8,7 +8,7 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.abilities.save",
+            "key": "system.rolls.ability.save.bonus",
             "value": "@attributes.attunement.value",
             "type": "add",
             "priority": 18,
@@ -280,21 +280,10 @@
     }
   },
   "flags": {
-    "dae": {
-      "alwaysActive": false,
-      "activeEquipped": false
-    },
-    "midi-qol": {
-      "removeAttackDamageButtons": "default",
-      "forceCEOff": true
-    },
-    "midiProperties": {
-      "confirmTargets": "default"
-    },
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.2.0"
       }
     }
   },

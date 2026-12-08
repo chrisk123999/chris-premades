@@ -20,7 +20,7 @@ async function jinx({document: item, workflow}) {
         origin: item.uuid,
         identifier: 'grinningSinnerJinx',
         duration: {value: 1, units: 'minutes'},
-        changes: ['abilities.check', 'abilities.save', 'mwak.attack', 'rwak.attack', 'msak.attack', 'rsak.attack'].map(key => ({key: 'system.bonuses.' + key, ...penalty}))
+        changes: ['ability.check', 'ability.save', 'attack.mwak', 'attack.rwak', 'attack.msak', 'attack.rsak'].map(key => ({key: 'system.rolls.' + key + 'bonus', ...penalty}))
     });
     const [effect] = await effectUtils.createEffects(target.actor, [effectData]);
     if (effect) await documentUtils.setFlag(workflow.actor, 'chris-premades', 'grinningSinnerJinx', effect.uuid);

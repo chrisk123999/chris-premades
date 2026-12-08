@@ -223,7 +223,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.0"
       },
       "macros": {
         "item": [
@@ -272,7 +272,7 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.rwak.damage",
+            "key": "system.rolls.damage.rwak.bonus",
             "type": "add",
             "value": "@flags.chris-premades.superiorityDie",
             "phase": "initial",

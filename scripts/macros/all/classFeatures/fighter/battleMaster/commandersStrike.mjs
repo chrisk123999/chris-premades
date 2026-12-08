@@ -23,7 +23,7 @@ async function command({macroClass: {identifier, source}, workflow}) {
         origin: activity.uuid,
         duration: {value: 1, units: 'turns'},
         specialDuration: ['1Attack'],
-        changes: ['mwak', 'rwak'].map(type => ({key: 'system.bonuses.' + type + '.damage', type: 'add', value: amount, phase: 'initial', priority: 20}))
+        changes: ['mwak', 'rwak'].map(type => ({key: 'system.rolls.damage' + type + '.bonus', type: 'add', value: amount, phase: 'initial', priority: 20}))
     });
     await effectUtils.createEffects(ally.actor, [effectData]);
     await actorUtils.setReactionUsed(ally.actor);

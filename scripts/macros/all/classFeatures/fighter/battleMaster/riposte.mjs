@@ -16,7 +16,7 @@ async function strike({macroClass: {identifier, source}, workflow}) {
         origin: activity.uuid,
         duration: {value: 1, units: 'turns'},
         specialDuration: ['1Attack'],
-        changes: [{key: 'system.bonuses.mwak.damage', type: 'add', value: amount, phase: 'initial', priority: 20}]
+        changes: [{key: 'system.rolls.damage.mwak.bonus', type: 'add', value: amount, phase: 'initial', priority: 20}]
     });
     const [effect] = await effectUtils.createEffects(actor, [effectData]) ?? [];
     await workflowUtils.completeActivityUse(weapon.system.activities.getByType('attack').find(attack => attack.actionType === 'mwak'), [target], {userId});

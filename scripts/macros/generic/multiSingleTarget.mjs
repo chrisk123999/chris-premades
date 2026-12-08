@@ -67,7 +67,7 @@ async function use({document, workflow}) {
                 continue;
             }
             let reacted = false;
-            const reactionItems = actorUtils.getCastableSpells(targetDoc.actor, {identifiers: reactionItemIdentifiers});
+            const reactionItems = reactionItemIdentifiers.length ? actorUtils.getCastableSpells(targetDoc.actor, {identifiers: reactionItemIdentifiers}) : [];
             let reactionEffect = reactionEffectIdentifiers.find(identifier => actorUtils.getEffectByIdentifier(targetDoc.actor, identifier));
             if (reactionEffect) {
                 reacted = true;

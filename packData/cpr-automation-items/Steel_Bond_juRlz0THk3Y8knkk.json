@@ -56,13 +56,13 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.abilities.check",
+            "key": "system.rolls.ability.check.bonus",
             "value": "@prof",
             "type": "add",
             "priority": 20
           },
           {
-            "key": "system.bonuses.abilities.save",
+            "key": "system.rolls.ability.save.bonus",
             "value": "@prof",
             "type": "add",
             "priority": 20
@@ -94,7 +94,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.0"
       }
     }
   },

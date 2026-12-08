@@ -42,7 +42,7 @@ async function fallenPuppet({document: item, macroClass: {identifier, source}, w
     let bonusEffect;
     if (amplified) {
         const bonus = String(hemocraftModifier(owner));
-        const changes = ['mwak', 'rwak', 'msak', 'rsak'].map(key => ({key: 'system.bonuses.' + key + '.attack', type: 'add', value: bonus, priority: 20}));
+        const changes = ['mwak', 'rwak', 'msak', 'rsak'].map(key => ({key: 'system.rolls.attack.' + key + '.bonus', type: 'add', value: bonus, priority: 20}));
         const effectData = {name: item.name, img: item.img, system: {changes}, flags: {dae: {specialDuration: ['1Attack']}}};
         [bonusEffect] = await effectUtils.createEffects(puppet.actor, [effectData]);
     }

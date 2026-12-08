@@ -215,35 +215,35 @@
             "phase": "initial",
             "priority": 20,
             "type": "add",
-            "key": "system.bonuses.mwak.attack",
+            "key": "system.rolls.attack.mwak.bonus",
             "value": "+1d4"
           },
           {
             "phase": "initial",
             "priority": 20,
             "type": "add",
-            "key": "system.bonuses.rwak.attack",
+            "key": "system.rolls.attack.rwak.bonus",
             "value": "+1d4"
           },
           {
             "phase": "initial",
             "priority": 20,
             "type": "add",
-            "key": "system.bonuses.msak.attack",
+            "key": "system.rolls.attack.msak.bonus",
             "value": "+1d4"
           },
           {
             "phase": "initial",
             "priority": 20,
             "type": "add",
-            "key": "system.bonuses.rsak.attack",
+            "key": "system.rolls.attack.rsak.bonus",
             "value": "+1d4"
           },
           {
             "phase": "initial",
             "priority": 20,
             "type": "add",
-            "key": "system.bonuses.abilities.save",
+            "key": "system.rolls.ability.save.bonus",
             "value": "+1d4"
           }
         ],
@@ -344,7 +344,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
+        "version": "2.2.0",
         "monsterIdentifier": "hobgoblin-captain"
       }
     }

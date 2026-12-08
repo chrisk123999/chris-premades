@@ -57,7 +57,7 @@ function offer(trigger) {
 }
 export const interdictBoon = {
     name: 'Interdict Boon',
-    version: '2.1.13',
+    version: '2.2.20',
     rules: '2014',
     called: [
         {

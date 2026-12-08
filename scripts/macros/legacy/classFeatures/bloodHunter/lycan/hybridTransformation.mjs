@@ -45,7 +45,7 @@ function voracious({document: effect, workflow}) {
 }
 export const hybridTransformation = {
     name: 'Hybrid Transformation',
-    version: '2.1.13',
+    version: '2.2.0',
     rules: '2014',
     get config() {
         return effectUtils.getImageConfig();
