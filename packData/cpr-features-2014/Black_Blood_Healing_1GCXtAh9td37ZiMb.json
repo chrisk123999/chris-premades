@@ -1,0 +1,79 @@
+{
+  "name": "Black Blood Healing",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "black-blood-healing",
+    "source": {
+      "book": "AI",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "genericConfig": {
+        "chris-premades": {
+          "hitDice": {
+            "prompt": false,
+            "modifier": "r1<3",
+            "bonus": "",
+            "minimum": -1,
+            "maximize": false,
+            "multiplier": -1,
+            "singleUse": false
+          }
+        }
+      },
+      "macros": {
+        "hitDie": [
+          {
+            "source": "chris-premades",
+            "identifier": "hitDice",
+            "rules": "all"
+          }
+        ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.12"
+      }
+    }
+  },
+  "img": "icons/magic/water/orb-water-bubbles.webp",
+  "folder": "QUZrrxjyS8ufzGt0",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "1GCXtAh9td37ZiMb",
+  "_key": "!items!1GCXtAh9td37ZiMb"
+}

@@ -320,9 +320,6 @@ export {handOfDeath as 'hand-of-death', handOfDeathClingToLife, handOfDeathDeath
 /*       SPECIES FEATURES        */
 /*===============================*/
 
-/*            Dhampir            */
-export {vampiricBite as 'vampiric-bite'} from './modern/speciesFeatures/dhampir/vampiricBite.mjs';
-
 /*           Dragonborn          */
 export * from './modern/speciesFeatures/dragonborn/breathWeapon.mjs';
 

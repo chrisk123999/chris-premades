@@ -1,4 +1,10 @@
 import {actorUtils, activityUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, itemUtils, Logging, workflowUtils} from '../../../../proxy.mjs';
+async function advantage({document: item, macroClass: {identifier}, workflow}) {
+    if (workflow.activity.identifier !== 'bite') return;
+    if (!actorUtils.isBloodied(workflow.actor)) return;
+    if (!automationUtils.getConfigValue(item, 'advantage')) return;
+    workflow.tracker.advantage.add(identifier, `${workflow.item.name}: ${_loc('CHRISPREMADES.Macros.Generic.Berserk.Bloodied.Label')}`);
+}
 async function empower({document: item, macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'bite') return;
     if (!workflow.token) return;
@@ -11,11 +17,11 @@ async function empower({document: item, macroClass: {identifier, source}, workfl
     const dealt = Math.floor(entry?.calculatedDamages?.reduce((total, damage) => total + (damageTypes.has(damage.type) ? damage.value : 0), 0) ?? 0);
     if (dealt <= 0) return;
     const buttons = [
-        ['CHRISPREMADES.Macros.Modern.VampiricBite.Drain', 'drain'],
-        ['CHRISPREMADES.Macros.Modern.VampiricBite.Strengthen', 'strengthen'],
+        ['CHRISPREMADES.Macros.All.VampiricBite.Drain', 'drain'],
+        ['CHRISPREMADES.Macros.All.VampiricBite.Strengthen', 'strengthen'],
         ['COMMON.No', false]
     ];
-    const selection = await dialogUtils.buttonDialog(item.name, _loc('CHRISPREMADES.Macros.Modern.VampiricBite.Empower', {damage: dealt}), buttons);
+    const selection = await dialogUtils.buttonDialog(item.name, _loc('CHRISPREMADES.Macros.All.VampiricBite.Empower', {damage: dealt}), buttons);
     if (!selection) return;
     const activity = itemUtils.getActivityByIdentifier(item, selection);
     if (!activity) return Logging.addMacroWarning(source, identifier, `Vampiric Bite exited early because the ${selection} activity is missing. (item) ${item.uuid}`);
@@ -34,8 +40,13 @@ async function empower({document: item, macroClass: {identifier, source}, workfl
 export const vampiricBite = {
     name: 'Vampiric Bite',
     version: '2.1.13',
-    rules: '2024',
+    rules: 'all',
     roll: [
+        {
+            pass: 'itemAttackRollConfig',
+            macro: advantage,
+            priority: 150
+        },
         {
             pass: 'itemRollFinished',
             macro: empower,
@@ -43,6 +54,13 @@ export const vampiricBite = {
         }
     ],
     config: {
+        advantage: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.All.VampiricBite.Bloodied',
+            hint: 'CHRISPREMADES.Macros.All.VampiricBite.BloodiedHint'
+        },
         ignoredCreatureTypes: {
             default: ['construct', 'undead'],
             type: 'select-many',

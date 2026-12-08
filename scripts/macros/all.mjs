@@ -224,10 +224,11 @@ export {unarmedFighting} from './all/fightingStyles/unarmedFighting.mjs';
 /*       SPECIES FEATURES        */
 /*===============================*/
 
-/*********************************/
 /*           Plasmoid            */
-/*********************************/
 export {amorphous} from './all/speciesFeatures/plasmoid/amorphous.mjs';
+
+/*            Dhampir            */
+export {vampiricBite as 'vampiric-bite'} from './all/speciesFeatures/dhampir/vampiricBite.mjs';
 
 /*===============================*/
 /*            SPELLS             */

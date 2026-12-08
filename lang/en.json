@@ -1279,6 +1279,13 @@
                     "CR": "Maximum CR Formula",
                     "AC": "Armor Class Formula",
                     "TempHP": "Temporary Hit Points Formula"
+                },
+                "VampiricBite": {
+                    "Bloodied": "Bloodied Advantage",
+                    "BloodiedHint": "Gain attack advantage with this weapon while bloodied.",
+                    "Drain": "Drain",
+                    "Empower": "Your bite dealt {damage} damage. Empower yourself?",
+                    "Strengthen": "Strengthen"
                 }
             },
             "Generic": {
@@ -2176,6 +2183,15 @@
                     "CheckSize": {
                         "Hint": "The grapple fails against a target more than one size larger than the grappler."
                     }
+                },
+                "HitDice": {
+                    "Bonus": "Add terms to the formula.",
+                    "Maxmimize": "Replace the die term with the value of its highest face.",
+                    "Minimum": "Change the minimum possible result. A setting less than 0 retains the DND default. The highest value is used when many macros set a minimum.",
+                    "Modifier": "Dice modifiers attached to the base hit die, such as `r1<3`. Write multiple modifiers together: `min2r1adv`",
+                    "Multiplier": "Add a multiplier to the end of the formula. This stacks with multipliers from other sources. A setting less than 0 is ignored.",
+                    "SingleUse": "Single Use",
+                    "SingleUseHint": "An active effect holding this macro will be deleted once used."
                 },
                 "ItemRecovery": {
                     "Period": {
@@ -3844,6 +3860,7 @@
                 "IronGaol": {
                     "Native": "Is {target} native to Hell?"
                 },
+                "LabyrinthineRecall": "{name}:<br>This check is to navigate or track.",
                 "LastWord": {
                     "No": "No",
                     "Prompt": "Use {itemName}?",
@@ -4764,11 +4781,6 @@
                     "Missing": "The selected liquid could not be found in any item compendium.",
                     "PotionOfHealing": "Potion of Healing",
                     "Select": "Which liquid do you decant?"
-                },
-                "VampiricBite": {
-                    "Drain": "Drain",
-                    "Empower": "Your bite dealt {damage} damage. Empower yourself?",
-                    "Strengthen": "Strengthen"
                 },
                 "WickerRising": {
                     "Ask": "Ask Each Effigy",
