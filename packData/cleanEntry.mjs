@@ -1,4 +1,3 @@
-import chalk from 'chalk';
 const foreignFlags = [
     'autoanimations',
     'ddbimporter',
@@ -42,47 +41,78 @@ function cleanFlags(document) {
         if (contents && typeof contents === 'object' && !Object.keys(contents).length) delete document.flags[scope];
     });
 }
-function makeWarning(...rows) {
-    return () => console.log(chalk.yellow('WARNING'), rows.join('\n  '));
-}
 function verifyConsumption(activity, item, pack) {
     const warnings = [];
     if (!activity.consumption.targets.length) return warnings;
     for (const consumption of activity.consumption.targets) {
         if (!consumption.target || consumption.type !== 'itemUses') continue;
         if (['consumable', 'equipment', 'feat'].some(t => consumption.target.startsWith(t))) continue;
-        warnings.push(makeWarning(
+        warnings.push([
             'Broken item consumption!',
             `${item.name} > ${activity.name || activity.type}`,
             `Pack: ${pack} | Item: ${item._id} | Activity: ${activity._id}`
-        ));
+        ]);
     }
     return warnings;
 }
-function verifyAutomationInfo(item, pack) {
+function verifyAutomationInfo(entry, pack) {
     const missing = [];
-    item.flags.cat ??= {};
-    item.flags.cat.automation ??= {};
-    if (!item.flags.cat.automation.source) {
-        item.flags.cat.automation.source = 'chris-premades';
+    entry.flags.cat ??= {};
+    entry.flags.cat.automation ??= {};
+    if (!entry.flags.cat.automation.source) {
+        entry.flags.cat.automation.source = 'chris-premades';
         missing.push('Source (Auto Fix)');
     }
-    if (!item.flags.cat.automation.version || item.flags.cat.automation.version === '0')
+    if (!entry.flags.cat.automation.version || entry.flags.cat.automation.version === '0')
         missing.push('Version');
     if (!missing.length) return;
-    return makeWarning(
+    return [
         'Missing automation info!',
-        `${item.name} > ${missing.join(', ')}`,
-        `Pack: ${pack} | Item: ${item._id}`
-    );
+        `${entry.name} > ${missing.join(', ')}`,
+        `Pack: ${pack} | ID: ${entry._id}`
+    ];
+}
+function getType(entry) {
+    if (entry._key?.startsWith('!items!')) return 'item';
+    if (entry._key?.startsWith('!actors!')) return 'actor';
+    if (entry._key?.startsWith('!folders!')) return 'folder';
+}
+function makeKey(data, pack) {
+    const identifier = data.system?.identifier || data.flags.cat?.identifier;
+    const monsterIdentifier = data.flags.cat?.automation?.monsterIdentifier;
+    const sourceType = data.flags.cat?.automation?.sourceType;
+    const rules = data.system?.source.rules;
+    const key = `${rules}|${identifier}|${sourceType}|${monsterIdentifier}`;
+    return {key, identifier, rules, pack, name: data.name, _id: data._id};
+}
+function getHash(entry) {
+    const copy = structuredClone(entry);
+    delete copy._stats;
+    (copy.effects ?? []).forEach(e => {
+        delete e._stats;
+        e.system.changes.forEach(c => {
+            if (typeof c.value !== 'string') return;
+            const num = Number(c.value);
+            if (Number.isFinite(num)) c.value = num;
+        });
+    });
+
+    let hash = 0;
+    const str = JSON.stringify(copy);
+    for (let i = 0, len = str.length; i < len; i++) {
+        const char = str.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash |= 0;
+    }
+    return hash;
 }
 /**
  * Strip world state and foreign module data that should not ship in a compendium.
  * @param {object} entry A document's source data, mutated in place.
  * @returns {void}
  */
-export function cleanEntry(entry, pack) {
-    const warnings = [];
+function cleanEntry(entry, {pack, warnings, duplicates, versions} = {}) {
+    const type = getType(entry);
     cleanStats(entry);
     delete entry.sort;
     delete entry.ownership;
@@ -97,7 +127,7 @@ export function cleanEntry(entry, pack) {
     if (entry.system?.preparation && entry.system.method !== undefined) delete entry.system.preparation;
     if (entry.system?.materials?.value) entry.system.materials.value = '';
     Object.values(entry.system?.activities ?? {}).forEach(activity => {
-        warnings.push(...verifyConsumption(activity, entry, pack));
+        warnings?.push(...verifyConsumption(activity, entry, pack));
         cleanFlags(activity);
     });
     (entry.effects ?? []).forEach(effect => {
@@ -113,16 +143,32 @@ export function cleanEntry(entry, pack) {
         volatileDuration.forEach(key => delete effect.duration?.[key]);
     });
     (entry.items ?? []).forEach(item => cleanEntry(item));
-    if (entry.system?.activities) {
-        if (badID.has(entry.system.identifier)) warnings.push(makeWarning(
+    if (warnings && type === 'item') {
+        if (badID.has(entry.system.identifier)) warnings.push([
             `Item has a default identifier!`,
             `${entry.name} > ${entry.system.identifier}`,
-            `Pack: ${pack} | Item: ${entry._id}`
-        ));
-        if (pack !== 'cpr-automation-items') {
-            const missingInfo = verifyAutomationInfo(entry, pack);
-            if (missingInfo) warnings.push(missingInfo);
-        }
+            `Pack: ${pack} | ID: ${entry._id}`
+        ]);
     }
-    return warnings;
+    if (!pack || pack === 'cpr-automation-items') return;
+    if (!['item', 'actor'].includes(type)) return;
+    const keyData = makeKey(entry, pack);
+    const list = duplicates.get(keyData.key) ?? [];
+    list.push(keyData);
+    duplicates.set(keyData.key, list);
+    if (['cpr-summons-2014', 'cpr-summons-2024'].includes(pack)) return;
+    const missingInfo = verifyAutomationInfo(entry, pack);
+    if (missingInfo) warnings.push(missingInfo);
+    const newHash = getHash(entry);
+    const {version, hash} = versions.get(`${keyData.rules}|${entry._id}`) ?? {};
+    const newVersion = entry.flags.cat?.automation?.version;
+    if (version && version === newVersion && hash !== undefined && hash !== newHash) warnings.push([
+        `An automation may have been changed without a version bump.`,
+        `${entry.name} > ${keyData.identifier} (Version ${version})`,
+        `Pack: ${pack} | ID: ${entry._id}`
+    ]);
 }
+export {
+    getHash,
+    cleanEntry
+};

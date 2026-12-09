@@ -102,7 +102,6 @@ function infoFetcherCallback(_document, defaultInfo) {
     if (macro || allMacro) return {
         monsterIdentifier: macro?.monsterIdentifier ?? allMacro?.monsterIdentifier,
         scales: getScale(macro, rules) ?? getScale(allMacro, 'all'),
-        version: macro?.version ?? allMacro?.version,
         config: macro?.config ?? allMacro?.config,
         notes: macro?.notes ?? allMacro?.notes
     };
