@@ -44,21 +44,21 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11",
+        "version": "2.2.0",
         "sourceType": "class:druid"
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "damageBonusToOneRoll",
+            "identifier": "damageBonus",
             "rules": "all"
           }
         ]
       },
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "bonus": "@abilities.wis.mod",
             "itemType": [
               "spell"

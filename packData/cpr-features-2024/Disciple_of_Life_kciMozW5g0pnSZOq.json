@@ -58,20 +58,20 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "damageBonusToOneRoll",
+            "identifier": "damageBonus",
             "rules": "all"
           }
         ]
       },
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "bonus": "2 + @workflow.castData.castLevel",
             "bonusDamageType": [],
             "applyTo": "healing",

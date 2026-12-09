@@ -8,6 +8,7 @@
 - 2014 Kalashtar: Mental Discipline.
 ## Generic Macros:
 - `summonModifier`: new Temporary Hit Points and Spell Schools options.
+- `damageBonusToOneRoll` is renamed `damageBonus`. Its options are grouped into Damage, Rolls, Targeting and Uses sections. Items still using the old name keep working.
 ## Automation Improvements:
 - Steady Aim spends its use when you move on your turn again, without a chat card, and recovers it at the start of your turn. It is no longer blocked after moving, so a Gamemaster can refund the use.
 # 2.1.13 Release:

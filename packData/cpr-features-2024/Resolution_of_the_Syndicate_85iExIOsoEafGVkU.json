@@ -306,13 +306,13 @@
               {
                 "source": "chris-premades",
                 "rules": "all",
-                "identifier": "damageBonusToOneRoll"
+                "identifier": "damageBonus"
               }
             ]
           },
           "genericConfig": {
             "chris-premades": {
-              "damageBonusToOneRoll": {
+              "damageBonus": {
                 "bonus": "(1 + min(1, floor(@details.level / 9)) + 2 * min(1, floor(@details.level / 16)))d4"
               }
             }
@@ -403,7 +403,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.8"
+        "version": "2.2.0"
       }
     }
   },

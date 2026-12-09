@@ -199,7 +199,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.8"
+        "version": "2.2.0"
       },
       "macros": {
         "combat": [
@@ -368,7 +368,7 @@
           },
           "genericConfig": {
             "chris-premades": {
-              "damageBonusToOneRoll": {
+              "damageBonus": {
                 "bonus": "1d8",
                 "attackType": "weaponAttack",
                 "oncePerTurn": true,
@@ -381,7 +381,7 @@
               {
                 "source": "chris-premades",
                 "rules": "all",
-                "identifier": "damageBonusToOneRoll"
+                "identifier": "damageBonus"
               }
             ]
           }

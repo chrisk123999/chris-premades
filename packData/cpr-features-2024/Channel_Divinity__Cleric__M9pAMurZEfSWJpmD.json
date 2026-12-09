@@ -4,7 +4,10 @@
   "effects": [
     {
       "name": "Turned",
-      "statuses": [],
+      "statuses": [
+        "frightened",
+        "incapacitated"
+      ],
       "system": {
         "changes": [],
         "magical": true
@@ -46,10 +49,6 @@
           }
         },
         "cat": {
-          "conditions": [
-            "frightened",
-            "incapacitated"
-          ],
           "specialDuration": [
             "damagedByAlly",
             "damagedByEnemy"
@@ -913,7 +912,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.2.0",
         "sourceType": "class:cleric",
         "aliases": [
           "channel-divinity-cleric"

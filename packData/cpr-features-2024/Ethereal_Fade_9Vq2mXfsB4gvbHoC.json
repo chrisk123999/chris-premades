@@ -406,7 +406,9 @@
       },
       "description": "",
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "ethereal"
+      ],
       "showIcon": 1,
       "folder": null,
       "sort": 0,
@@ -434,9 +436,6 @@
           "overlay": false
         },
         "cat": {
-          "conditions": [
-            "ethereal"
-          ],
           "genericConfig": {
             "chris-premades": {
               "unhideActivities": {
@@ -473,7 +472,7 @@
       "macros": {},
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.0"
       }
     }
   },

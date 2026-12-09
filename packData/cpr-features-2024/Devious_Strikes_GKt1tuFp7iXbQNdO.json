@@ -90,7 +90,9 @@
       },
       "description": "",
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "unconscious"
+      ],
       "sort": 0,
       "flags": {
         "dnd5e": {
@@ -117,9 +119,6 @@
         "cat": {
           "specialDuration": [
             "damaged"
-          ],
-          "conditions": [
-            "unconscious"
           ]
         }
       },
@@ -151,7 +150,9 @@
       },
       "description": "",
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "blinded"
+      ],
       "sort": 0,
       "flags": {
         "dnd5e": {
@@ -178,9 +179,6 @@
         "cat": {
           "specialDuration": [
             "turnEnd"
-          ],
-          "conditions": [
-            "blinded"
           ]
         }
       },
@@ -701,7 +699,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.0"
+        "version": "2.2.0"
       }
     }
   },

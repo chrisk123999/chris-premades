@@ -77,11 +77,11 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.0"
       },
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "bonus": "@scale.fey-wanderer.dreadful-strikes",
             "bonusDamageType": [
               "psychic"
@@ -97,7 +97,7 @@
           {
             "source": "chris-premades",
             "rules": "all",
-            "identifier": "damageBonusToOneRoll"
+            "identifier": "damageBonus"
           }
         ]
       }

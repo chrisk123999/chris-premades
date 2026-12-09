@@ -1,5 +1,5 @@
 import {activityUtils, actorUtils, automationUtils, constants, D20Bonus, dataUtils, dialogUtils, documentUtils, Logging, tokenUtils, workflowUtils} from '../../proxy.mjs';
-import {attackTypeConfig, identifiersConfig} from './damageBonusToOneRoll.mjs';
+import {attackTypeConfig, identifiersConfig} from './rollFilter.mjs';
 const keyOf = (identifier, document) => identifier + '.' + document.id;
 const getOwner = document => document.actor ?? (document.parent?.documentName === 'Actor' ? document.parent : document.parent?.actor);
 const getRange = settings => Number(settings.enemyRange) || Number(settings.range) || 0;

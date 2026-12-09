@@ -202,7 +202,14 @@
     "cat": {
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "removeDDBIExtras": {
+            "identifiers": [
+              "blessed-strikes",
+              "improved-blessed-strikes"
+            ],
+            "type": "feat"
+          },
+          "damageBonus": {
             "attackType": "weaponAttack",
             "bonus": "@scale.cleric.divine-strike",
             "bonusDamageType": [
@@ -218,13 +225,6 @@
             "spellLevel": [],
             "spellSchool": [],
             "useActivityCosts": true
-          },
-          "removeDDBIExtras": {
-            "identifiers": [
-              "blessed-strikes",
-              "improved-blessed-strikes"
-            ],
-            "type": "feat"
           }
         }
       },
@@ -232,7 +232,7 @@
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "damageBonusToOneRoll",
+            "identifier": "damageBonus",
             "rules": "all"
           }
         ],

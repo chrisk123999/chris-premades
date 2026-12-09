@@ -32,7 +32,9 @@
       },
       "description": "",
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "poisoned"
+      ],
       "sort": 0,
       "flags": {
         "dnd5e": {
@@ -55,11 +57,6 @@
         },
         "core": {
           "overlay": false
-        },
-        "cat": {
-          "conditions": [
-            "poisoned"
-          ]
         }
       },
       "showIcon": 1,
@@ -653,7 +650,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.0"
+        "version": "2.2.0"
       }
     }
   },

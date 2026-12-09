@@ -33,7 +33,9 @@
       },
       "description": "",
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "restrained"
+      ],
       "sort": 0,
       "flags": {
         "dnd5e": {
@@ -55,11 +57,6 @@
         },
         "core": {
           "overlay": false
-        },
-        "cat": {
-          "conditions": [
-            "restrained"
-          ]
         }
       },
       "showIcon": 1,
@@ -281,7 +278,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [

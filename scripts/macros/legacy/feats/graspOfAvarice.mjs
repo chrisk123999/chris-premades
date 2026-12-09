@@ -1,6 +1,6 @@
 import {workflowUtils} from '../../../proxy.mjs';
 async function heal({document: item, workflow}) {
-    const used = workflowUtils.getWorkflowProperty(workflow, 'damageBonusToOneRoll')?.[item.uuid];
+    const used = workflowUtils.getWorkflowProperty(workflow, 'damageBonus')?.[item.uuid];
     if (!used || !workflow.token) return;
     const target = fromUuidSync(used.targets[0]);
     const entry = workflow.damageList?.find(entry => entry.actorUuid === target?.actor?.uuid);
@@ -10,7 +10,7 @@ async function heal({document: item, workflow}) {
 }
 export const graspOfAvarice = {
     name: 'Baleful Scion: Grasp of Avarice',
-    version: '2.1.9',
+    version: '2.2.0',
     rules: '2014',
     roll: [
         {

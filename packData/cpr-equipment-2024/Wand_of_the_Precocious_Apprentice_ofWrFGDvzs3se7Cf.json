@@ -199,20 +199,20 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "all",
-            "identifier": "damageBonusToOneRoll"
+            "identifier": "damageBonus"
           }
         ]
       },
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "bonus": "1d4",
             "spellLevel": [
               "0"

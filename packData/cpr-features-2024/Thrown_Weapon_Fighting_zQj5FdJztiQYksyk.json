@@ -58,7 +58,7 @@
     "cat": {
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "attackType": "rangedWeaponAttack",
             "bonus": "2",
             "bonusDamageType": [],
@@ -82,14 +82,14 @@
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "damageBonusToOneRoll",
+            "identifier": "damageBonus",
             "rules": "all"
           }
         ]
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.3"
+        "version": "2.2.0"
       }
     }
   },

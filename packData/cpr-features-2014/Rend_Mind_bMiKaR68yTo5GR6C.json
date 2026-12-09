@@ -363,7 +363,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.0"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [
@@ -404,10 +404,7 @@
           "overlay": false
         },
         "cat": {
-          "identifier": "rendMind",
-          "conditions": [
-            "stunned"
-          ]
+          "identifier": "rendMind"
         }
       },
       "img": "icons/magic/unholy/strike-beam-blood-large-red-blue.webp",
@@ -430,7 +427,9 @@
       "description": "",
       "tint": "#ffffff",
       "transfer": false,
-      "statuses": [],
+      "statuses": [
+        "stunned"
+      ],
       "sort": 0,
       "showIcon": 1,
       "folder": null,

@@ -30,7 +30,7 @@ async function huntDamage({document: effect, macroClass: {identifier, source}, w
     if (!formula) return Logging.addMacroWarning(source, identifier, `Call of the Hunt exited early with a missing damage bonus formula. (effect) ${effect.uuid}`);
     return new DamageBonus(effect, {actor: effect.parent, formula})
         .withScalingHints(({bonus}) => {
-            const label = _loc('CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.OncePerTurn.Label');
+            const label = _loc('CHRISPREMADES.Macros.Generic.DamageBonus.OncePerTurn.Label');
             bonus.scalingHints = [{label, id: label}];
         })
         .withOnUse(async ({bonus, workflow}) => {
@@ -41,7 +41,7 @@ async function huntDamage({document: effect, macroClass: {identifier, source}, w
 }
 export const callTheHunt = {
     name: 'Call the Hunt',
-    version: '2.1.8',
+    version: '2.2.0',
     rules: '2014',
     called: [
         {

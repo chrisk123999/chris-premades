@@ -32,7 +32,9 @@
       },
       "description": "",
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "stunned"
+      ],
       "sort": 0,
       "flags": {
         "dnd5e": {
@@ -57,10 +59,7 @@
           "overlay": false
         },
         "cat": {
-          "identifier": "rendMind",
-          "conditions": [
-            "stunned"
-          ]
+          "identifier": "rendMind"
         }
       },
       "showIcon": 1,
@@ -408,7 +407,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.0"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [

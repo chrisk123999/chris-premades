@@ -1,5 +1,5 @@
 import {automationUtils, constants, documentUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
-import {identifiersConfig} from './damageBonusToOneRoll.mjs';
+import {identifiersConfig} from './rollFilter.mjs';
 async function attack({document, macroClass: {identifier}, workflow}) {
     if (!workflow.token || !workflow.targets.count) return;
     const {attackType, identifiers} = automationUtils.getGenericConfigValues(document, 'chris-premades', 'grappleAttackAdvantage', ['attackType', 'identifiers']);

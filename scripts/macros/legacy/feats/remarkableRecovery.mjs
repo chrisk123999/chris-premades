@@ -1,6 +1,6 @@
 import {itemUtils, Logging, workflowUtils} from '../../../proxy.mjs';
 function isValidSource(item) {
-    if (item.type === 'spell') return true;
+    if (itemUtils.isSpell(item)) return true;
     if (item.type === 'consumable') return item.system.type?.value === 'potion';
     return item.type === 'feat' && item.system.type?.value === 'class';
 }
@@ -13,7 +13,7 @@ async function healed({document: item, workflow, sourceToken}) {
 }
 export const remarkableRecovery = {
     name: 'Remarkable Recovery: Regain Hit Points',
-    version: '2.1.9',
+    version: '2.2.0',
     rules: '2014',
     roll: [
         {

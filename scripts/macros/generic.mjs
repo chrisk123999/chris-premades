@@ -31,7 +31,7 @@ export {proneOnHit} from './generic/proneOnHit.mjs';
 /*============================*/
 export {attackRider} from './generic/attackRider.mjs';
 export {bladeSpell} from './generic/bladeSpell.mjs';
-export {damageBonusToOneRoll} from './generic/damageBonusToOneRoll.mjs';
+export {damageBonus, damageBonusToOneRoll} from './generic/damageBonus.mjs';
 export {modifyNextDamage} from './generic/modifyNextDamage.mjs';
 export {negateDamageFromEffect} from './generic/negateDamageFromEffect.mjs';
 export {nextHitRider} from './generic/nextHitRider.mjs';

@@ -39,21 +39,21 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "2.1.8",
+        "version": "2.2.0",
         "source": "chris-premades"
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "damageBonusToOneRoll",
+            "identifier": "damageBonus",
             "rules": "all"
           }
         ]
       },
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "bonus": "@abilities.int.mod",
             "itemType": [
               "spell"

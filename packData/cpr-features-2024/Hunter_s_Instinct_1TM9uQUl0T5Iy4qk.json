@@ -201,7 +201,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.4"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [
@@ -213,7 +213,7 @@
           {
             "source": "chris-premades",
             "rules": "all",
-            "identifier": "damageBonusToOneRoll"
+            "identifier": "damageBonus"
           }
         ]
       },
@@ -226,7 +226,7 @@
             "rollActivity": "leAk6uqz9LjNvQgs",
             "useActivityCosts": true
           },
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "bonus": "1d8",
             "attackType": "weaponAttack",
             "rollActivity": "leAk6uqz9LjNvQgs",

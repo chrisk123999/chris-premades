@@ -1,6 +1,6 @@
 import {actorUtils, automationUtils, constants, DamageBonus, documentUtils, effectUtils, Logging, workflowUtils} from '../../proxy.mjs';
 import {playRiderAnimation, riderNearbyRangeConfig, withNearby} from './attackRider.mjs';
-import {attackTypeConfig} from './damageBonusToOneRoll.mjs';
+import {attackTypeConfig} from './rollFilter.mjs';
 function getSpell(effect) {
     const item = effectUtils.getOriginActivitySync(effect)?.item;
     if (!item) return {};

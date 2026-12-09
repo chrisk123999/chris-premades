@@ -2052,6 +2052,17 @@
                     "TriggerActivities": {
                         "Hint": "Activities on the effect's origin item rolled against the effect's owner.",
                         "Label": "Trigger Activities"
+                    },
+                    "SourceClasses": {
+                        "Label": "Spell Classes",
+                        "Hint": "Only trigger for spells from these comma-separated class identifiers."
+                    },
+                    "FirstCast": {
+                        "Label": "First Spell Cast Only",
+                        "Hint": "Skip sustained rolls of a spell, such as over-time damage or uses that spend no spell slot. Only the initial cast gets the bonus."
+                    },
+                    "WeaponTypes": {
+                        "Hint": "Only trigger for weapons of these types."
                     }
                 },
                 "ContestedCheck": {
@@ -2077,7 +2088,7 @@
                         "Hint": "Roll the contest with advantage when every target is this size or smaller."
                     }
                 },
-                "DamageBonusToOneRoll": {
+                "DamageBonus": {
                     "AllyNearTarget": {
                         "Hint": "When above 0, only targets within this many feet of an ally of the attacker that isn't incapacitated get the bonus.",
                         "Label": "Ally Near Target"
@@ -2110,10 +2121,6 @@
                         "Label": "Exclude Own Item",
                         "Hint": "Do not offer this bonus on rolls made with the item that carries it."
                     },
-                    "FirstCast": {
-                        "Label": "First Spell Cast Only",
-                        "Hint": "Skip sustained rolls of a spell, such as over-time damage or uses that spend no spell slot. Only the initial cast gets the bonus."
-                    },
                     "OncePerTurn": {
                         "Label": "Once Per Turn",
                         "Hint": "Limit this bonus to one use per turn. Outside combat it is always offered."
@@ -2129,10 +2136,6 @@
                     "RequireAdvantage": {
                         "Hint": "Only applies when the attack roll had advantage.",
                         "Label": "Require Advantage"
-                    },
-                    "SourceClasses": {
-                        "Label": "Spell Classes",
-                        "Hint": "Only trigger for spells from these comma-separated class identifiers."
                     },
                     "TargetCreatureTypes": {
                         "Label": "Target Creature Types",
@@ -2174,15 +2177,12 @@
                         "Label": "Include Thrown Ranged Attacks",
                         "Hint": "Also trigger for ranged weapon attacks made with a thrown weapon."
                     },
-                    "Name": "Damage Bonus to One Roll",
+                    "Name": "Damage Bonus",
                     "Bonus": {
                         "Hint": "Formula rolled and added to the matching damage or healing roll."
                     },
                     "UseActivityCosts": {
                         "Hint": "Pay the item's default costs when the bonus is used. The bonus needs a hit and is not offered when the costs cannot be paid."
-                    },
-                    "WeaponTypes": {
-                        "Hint": "Only trigger for weapons of these types."
                     }
                 },
                 "Grapple": {

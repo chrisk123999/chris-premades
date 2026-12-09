@@ -67,7 +67,7 @@
             "phase": "initial",
             "priority": 100,
             "_id": "7GTYRPBOo1qXQVhU",
-            "conditions": "{\"k\":\"item.school\",\"o\":\"empty\",\"v\":false}",
+            "conditions": "{\"o\":\"OR\",\"v\":[{\"k\":\"item.school\",\"o\":\"empty\",\"v\":false},{\"k\":\"item.properties\",\"o\":\"has\",\"v\":\"spellFeature\"}]}",
             "replacement": ""
           }
         ],
@@ -119,7 +119,7 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.0"
       }
     }
   },

@@ -1,6 +1,6 @@
-import {automationUtils, crosshairUtils, dialogUtils, distanceUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {automationUtils, crosshairUtils, dialogUtils, distanceUtils, itemUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 async function cast({document: item, workflow}) {
-    if (!workflow.targets.count || !(workflow.item.type === 'spell' || workflow.item.system.type?.value === 'spellFeature')) return;
+    if (!workflow.targets.count || !itemUtils.isSpell(workflow.item)) return;
     const moveDistance = automationUtils.getConfigValue(item, 'moveDistance') ?? 5;
     const allowAllTargets = automationUtils.getConfigValue(item, 'allowAllTargets');
     const validTargets = [];
@@ -39,7 +39,7 @@ async function cast({document: item, workflow}) {
 }
 export const gravityWell = {
     name: 'Gravity Well',
-    version: '2.0.0',
+    version: '2.2.0',
     rules: '2014',
     roll: [
         {

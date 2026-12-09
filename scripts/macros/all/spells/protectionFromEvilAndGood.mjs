@@ -26,12 +26,11 @@ function immune({document, effect}) {
         statuses: [...effect.statuses].filter(status => !blocked(status)),
         'system.changes': effect.system.changes.filter(change => !(constants.statusEffectKeys.includes(change.key) && blocked(change.value)))
     };
-    if (effect.flags.cat?.conditions) updates['flags.cat.conditions'] = effect.flags.cat.conditions.filter(condition => !blocked(condition));
     effect.updateSource(updates);
 }
 export const protectionFromEvilAndGood = {
     name: 'Protection from Evil and Good',
-    version: '2.1.3',
+    version: '2.2.0',
     rules: 'all',
     roll: [
         {

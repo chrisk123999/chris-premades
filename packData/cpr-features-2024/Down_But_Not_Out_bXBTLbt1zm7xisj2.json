@@ -157,14 +157,14 @@
             "roll": [
               {
                 "source": "chris-premades",
-                "identifier": "damageBonusToOneRoll",
+                "identifier": "damageBonus",
                 "rules": "all"
               }
             ]
           },
           "genericConfig": {
             "chris-premades": {
-              "damageBonusToOneRoll": {
+              "damageBonus": {
                 "bonus": "@abilities.con.mod + @attributes.exhaustion + @flags.chris-premades.pugilist.storedExhaustion",
                 "everyRoll": true,
                 "attackType": "weaponAttack",
@@ -190,7 +190,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.0"
       }
     }
   },

@@ -22,7 +22,9 @@
       },
       "description": "",
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "invisible"
+      ],
       "sort": 0,
       "flags": {
         "dnd5e": {
@@ -47,9 +49,6 @@
           "overlay": false
         },
         "cat": {
-          "conditions": [
-            "invisible"
-          ],
           "specialDuration": [
             "dealtDamage",
             "forceSave"
@@ -358,7 +357,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [
