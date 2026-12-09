@@ -1984,6 +1984,8 @@
                     "NoConditions": "You have no removable conditions."
                 },
                 "ChooseAutomationVariant": {
+                    "DDBI": "DDBI Only",
+                    "DDBIHint": "Ignore this macro if the attached item was not provided by DDBI.",
                     "Failed": "Choose Automation Variant could not find automations for any variants of {name}. (identifiers) {identifiers}",
                     "Identifiers": "Identifiers for each item variant.",
                     "Name": "Choose Automation Variant",

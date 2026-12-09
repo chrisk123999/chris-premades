@@ -441,6 +441,11 @@
       "origin": null,
       "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!3NiGK3eOkIIsJ2jy.pUnxKoxs1bCBGu6L"
     },
     {
@@ -487,6 +492,11 @@
       "origin": null,
       "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!3NiGK3eOkIIsJ2jy.aEarZhdWjLBsj4oX"
     }
   ],
@@ -520,7 +530,7 @@
   "img": "icons/magic/perception/eye-slit-pink.webp",
   "folder": "ri6RlDaHgUcMgCcU",
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },

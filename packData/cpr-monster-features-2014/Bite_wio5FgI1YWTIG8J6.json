@@ -681,6 +681,11 @@
       "origin": null,
       "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!wio5FgI1YWTIG8J6.yrhPCwjkVAqsTyUX"
     },
     {
@@ -730,7 +735,7 @@
   "img": "icons/creatures/abilities/mouth-teeth-misshapen-pink.webp",
   "folder": "gBaBecTr20DAPV7i",
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },

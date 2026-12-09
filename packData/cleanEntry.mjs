@@ -82,7 +82,8 @@ function makeKey(data, pack) {
     const monsterIdentifier = data.flags.cat?.automation?.monsterIdentifier;
     const sourceType = data.flags.cat?.automation?.sourceType;
     const rules = data.system?.source.rules;
-    const key = `${rules}|${identifier}|${sourceType}|${monsterIdentifier}`;
+    const type = data.type;
+    const key = `${rules}|${type}|${identifier}|${sourceType}|${monsterIdentifier}`;
     return {key, identifier, rules, pack, name: data.name, _id: data._id};
 }
 function getHash(entry) {

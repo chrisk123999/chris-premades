@@ -574,7 +574,11 @@
     },
     "source": {
       "revision": 1,
-      "rules": "2024"
+      "rules": "2014",
+      "book": "",
+      "page": "",
+      "custom": "",
+      "license": ""
     },
     "traits": {
       "size": "med",
@@ -607,6 +611,96 @@
         "communication": {}
       },
       "important": false
+    },
+    "rolls": {
+      "ability": {
+        "check": {
+          "bonus": "",
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "save": {
+          "bonus": "",
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "skill": {
+          "bonus": "",
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "tool": {
+          "bonus": "",
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        }
+      },
+      "attack": {
+        "bonus": "",
+        "msak": {
+          "bonus": "",
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "mwak": {
+          "bonus": "",
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "rsak": {
+          "bonus": "",
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "rwak": {
+          "bonus": "",
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "min": null,
+        "max": null,
+        "mode": 0,
+        "fail": null,
+        "success": null
+      },
+      "damage": {
+        "msak": {
+          "bonus": ""
+        },
+        "mwak": {
+          "bonus": ""
+        },
+        "rsak": {
+          "bonus": ""
+        },
+        "rwak": {
+          "bonus": ""
+        }
+      }
     }
   },
   "prototypeToken": {
@@ -723,9 +817,9 @@
     }
   },
   "_stats": {
-    "coreVersion": "14.369",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.0.6"
+    "systemVersion": "6.1.2"
   },
   "_key": "!actors!DhxfrShh1J9dRGTb"
 }

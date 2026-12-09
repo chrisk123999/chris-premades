@@ -2,6 +2,7 @@ import {applications, automationUtils, documentUtils, Logging, uiUtils} from '..
 async function chooseVariant({document: item, macroClass: {identifier, source}}) {
     const config = automationUtils.getGenericConfigValues(item, source, identifier, Object.keys(chooseAutomationVariant.genericConfig));
     const log = (msg, notify) => Logging.addMacroWarning(source, identifier, `${msg} (item) ${item.uuid} (item identifier) ${documentUtils.getIdentifier(item)}`, {notify});
+    if (config.ddbiOnly && !item.flags.ddbimporter) return log('Choose Automation Variant skipped an item not from DDBI.');
     if (!config.identifiers.length) return log('Choose Automation Variant ran without identifiers for variants.');
     const options = automationUtils.sortByPriority((await Promise.all(config.identifiers.map(async i => {
         item.system.identifier = i;
@@ -57,7 +58,7 @@ async function chooseVariant({document: item, macroClass: {identifier, source}})
  */
 export const chooseAutomationVariant = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.2.0',
     category: 'utility',
     generic: true,
     documents: ['item'],
@@ -65,6 +66,13 @@ export const chooseAutomationVariant = {
         pass, macro: chooseVariant, priority: 50
     })),
     genericConfig: {
+        ddbiOnly: {
+            default: true,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.ChooseAutomationVariant.DDBI',
+            hint: 'CHRISPREMADES.Macros.Generic.ChooseAutomationVariant.DDBIHint'
+        },
         identifiers: {
             default: [],
             type: 'selectIdentifiers',

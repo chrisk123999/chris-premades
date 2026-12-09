@@ -302,6 +302,11 @@
       "origin": null,
       "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!BWRPB3mzEPlWIS0P.jx1bLzOix4L6vAWl"
     }
   ],
@@ -317,7 +322,7 @@
   "img": "icons/magic/light/explosion-star-large-orange.webp",
   "folder": "6kM8kIcFJdnJ1Grj",
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },
