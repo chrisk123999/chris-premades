@@ -13,10 +13,11 @@ async function use(activity, token, event, targets) {
     if (config.confirm) {
         const userId = queryUtils.firstOwner(activity.actor, true);
         const others = (targets ?? []).filter(target => target.actor !== activity.actor);
+        const name = activity.item.system.activities.size > 1 && activity.name ? activity.item.name + ': ' + activity.name : activity.item.name;
         let selection;
         if (pools.length) selection = await dialogUtils.confirmRecoverUses(activity.item, pools[0], {userId});
-        else if (others.length) selection = await dialogUtils.confirm('COMMON.Confirm', _loc('CAT.Dialog.UseOn', {document: activity.item.name, target: others.map(target => target.name).join(', ')}), {userId});
-        else selection = await dialogUtils.confirmUseItem(activity.item, {userId});
+        else if (others.length) selection = await dialogUtils.confirm('COMMON.Confirm', _loc('CAT.Dialog.UseOn', {document: name, target: others.map(target => target.name).join(', ')}), {userId});
+        else selection = await dialogUtils.confirm('COMMON.Confirm', _loc('CAT.Dialog.Use', {document: name}), {userId});
         if (!selection) return;
     }
     await workflowUtils.completeActivityUse(activity, targets ?? (token ? [token] : []));
@@ -111,7 +112,7 @@ async function initiative({document, token}) {
  */
 export const useOnEvent = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.0',
     category: 'uses',
     generic: true,
     documents: ['activity'],

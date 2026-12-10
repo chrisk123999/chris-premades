@@ -936,6 +936,10 @@
                     "Acr": "Yes (Acrobatics)",
                     "Ath": "Yes (Athletics)",
                     "Creature": "Onto Another Creature",
+                    "Flying": {
+                        "Hint": "A creature that isn't prone or incapacitated subtracts its flying speed from the distance it falls.",
+                        "Label": "Subtract Flying Speed"
+                    },
                     "Ground": "Onto Ground",
                     "Reaction": "Use your reaction to hit the surface head or feet first?",
                     "SelectCreature": "Which creature do you land on?",
@@ -1542,23 +1546,34 @@
                     "TriggerActivities": {
                         "Hint": "Activities on this item rolled against those targets.",
                         "Label": "Trigger Activities"
+                    },
+                    "DropToZero": {
+                        "Label": "Drop to 0",
+                        "Hint": "Targets that fail by the amount also drop to 0 hit points."
+                    },
+                    "ExemptCondition": {
+                        "Label": "Exempt Condition",
+                        "Hint": "Targets immune to this condition keep their hit points."
                     }
                 },
                 "FallingAttack": {
+                    "DC": {
+                        "Hint": "DC of the target's Dexterity save against sharing the user's falling damage and being knocked prone."
+                    },
                     "MaxSteps": {
                         "Hint": "Caps how many times Damage per 10 Feet applies, with 0 meaning no cap."
                     },
                     "Name": "Falling Attack",
                     "PerTenFeet": {
-                        "Hint": "Replaces the activity's damage with this formula once for every 10 feet fallen, or leaves it alone when empty.",
+                        "Hint": "Replaces the activity's damage with this formula, rolled once per 10 feet fallen, and turns off the falling onto a creature rule.",
                         "Label": "Damage per 10 Feet"
                     },
                     "SelfOnMiss": {
-                        "Hint": "The user takes half the falling damage, but only when the attack misses.",
+                        "Hint": "The user takes half the falling damage on a miss and none on a hit, instead of following the falling onto a creature rule.",
                         "Label": "Fall Damage on Miss"
                     },
                     "SelfReduction": {
-                        "Hint": "Subtracts this amount from the user's falling damage, with 0 skipping the falling damage entirely.",
+                        "Hint": "Reduces the user's falling damage by this amount instead of following the falling onto a creature rule.",
                         "Label": "Fall Damage Reduction"
                     }
                 },
@@ -2919,6 +2934,14 @@
                         "Label": "Can See",
                         "Hint": "Remove targets the user cannot see."
                     },
+                    "TargetSees": {
+                        "Label": "Target Can See User",
+                        "Hint": "Remove targets that cannot see the user."
+                    },
+                    "GrappledByUser": {
+                        "Label": "Grappled By User",
+                        "Hint": "Grappled only counts toward Required Statuses when the user is the grappler."
+                    },
                     "ChooseTargets": {
                         "Label": "Choose Targets",
                         "Hint": "For area activities, show a checklist of the remaining targets after filtering and keep only the ones picked."
@@ -2956,7 +2979,16 @@
                     "Limit": {
                         "Hint": "Maximum number of targets kept. Accepts a formula. When more targets remain after filtering, the user picks which to keep.",
                         "Label": "Max Targets"
-                    }
+                    },
+                    "RequiredStatuses": {
+                        "Label": "Required Statuses",
+                        "Hint": "Remove targets that have none of these statuses."
+                    },
+                    "PromptWilling": {
+                        "Label": "Prompt Willing",
+                        "Hint": "Keep a target without a required status if the user has it charmed or confirms it is willing."
+                    },
+                    "Willing": "Is {name} willing?"
                 },
                 "Teleport": {
                     "VisitedThisTurn": {
@@ -3439,6 +3471,15 @@
                     },
                     "Display": {
                         "Hint": "Roll this item when it triggers."
+                    },
+                    "ActivityIdentifiers": {
+                        "Label": "Activity Identifiers",
+                        "Hint": "Also trigger on saves against activities with these identifiers."
+                    },
+                    "Mode": {
+                        "Label": "Mode",
+                        "Hint": "Whether the save succeeds automatically or is rolled with advantage.",
+                        "Succeed": "Succeed"
                     }
                 },
                 "ConditionGainedChoiceRemoveCondition": {
@@ -5117,6 +5158,15 @@
                 "NaturesWard": {
                     "LandItem": "Your land comes from your Circle of the Land Spells choice."
                 }
+            },
+            "ShapeShift": {
+                "BatAvatarImg": "Bat Portrait Image",
+                "BatTokenImg": "Bat Token Image",
+                "MistAvatarImg": "Mist Portrait Image",
+                "MistTokenImg": "Mist Token Image"
+            },
+            "SufferingEchoes": {
+                "Select": "Choose up to {maxAmount} creatures for the echoes."
             }
         },
         "Settings": {

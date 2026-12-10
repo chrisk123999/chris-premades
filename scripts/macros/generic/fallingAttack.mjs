@@ -1,4 +1,5 @@
 import {automationUtils, dialogUtils, documentUtils, rollUtils, workflowUtils} from '../../proxy.mjs';
+import {fallFormula, ground, landOnCreature} from '../all/actions/fall.mjs';
 async function early({document: activity, workflow}) {
     const target = workflow.targets.documents[0];
     if (!workflow.token || !target) return;
@@ -18,18 +19,30 @@ async function late({document: activity, workflow}) {
     const token = workflow.token?.document;
     const target = workflow.targets.documents[0];
     if (!token || !target) return;
-    const {selfOnMiss, selfReduction} = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'fallingAttack', configKeys);
+    const {perTenFeet, selfOnMiss, selfReduction, dc} = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'fallingAttack', configKeys);
     const distance = workflowUtils.getWorkflowProperty(workflow, 'fallingAttack.distance') ?? 0;
-    const missed = activity.hasAttack && !workflow.hitTargets.count;
-    const formula = dnd5e.rules.getFallDamageFormula(distance, token.parent.grid.units);
+    let formula = fallFormula(token.actor, distance);
     await documentUtils.update(token, {elevation: target.elevation});
-    if (!formula || (selfOnMiss ? !missed : !selfReduction)) return;
-    const {total} = await rollUtils.damageRoll(formula, activity, {type: CONFIG.DND5E.falling.damageType, properties: ['falling']});
-    const value = selfOnMiss ? Math.floor(total / 2) : Math.max(0, total - selfReduction);
-    if (value) await workflowUtils.applyDamage([token], value, CONFIG.DND5E.falling.damageType, {properties: ['falling']});
+    if (!formula) return;
+    const damageOptions = {type: CONFIG.DND5E.falling.damageType, properties: ['falling']};
+    if (perTenFeet || selfOnMiss || selfReduction) {
+        const missed = activity.hasAttack && !workflow.hitTargets.count;
+        if (selfOnMiss && !missed) return;
+        const {total} = await rollUtils.damageRoll(formula, activity, damageOptions);
+        const value = selfOnMiss ? Math.floor(total / 2) : Math.max(0, total - selfReduction);
+        if (!value) return;
+        await workflowUtils.applyDamage([token], value, damageOptions.type, {properties: damageOptions.properties});
+        await ground(token.actor);
+        return;
+    }
+    let split;
+    ({formula, split} = await landOnCreature(token.actor, target, formula, dc));
+    const {total} = await rollUtils.damageRoll(formula, activity, damageOptions);
+    await workflowUtils.applyDamage(split ? [token, target] : [token], total, damageOptions.type, {properties: damageOptions.properties});
+    await ground(token.actor);
 }
 /**
- * The user falls onto its target, scaling damage by distance fallen and taking falling damage itself.
+ * The user falls onto its target, using the rule for falling onto a creature unless a stat block option is set.
  */
 export const fallingAttack = {
     rules: 'all',
@@ -55,6 +68,13 @@ export const fallingAttack = {
         }
     ],
     genericConfig: {
+        dc: {
+            default: 15,
+            type: 'number',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Config.DC',
+            hint: 'CHRISPREMADES.Macros.Generic.FallingAttack.DC.Hint'
+        },
         perTenFeet: {
             default: '',
             type: 'formula',

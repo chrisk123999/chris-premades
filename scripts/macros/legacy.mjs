@@ -475,11 +475,15 @@ export {hungryJaws as 'hungry-jaws'} from './legacy/speciesFeatures/lizardfolk/h
 export {deckOfIllusions2014 as 'deck-of-illusions'} from './all/equipment/deckOfIllusions.mjs';
 export {teleport} from './all/spells/teleport.mjs';
 export {mastersAmulet as 'masters-amulet'} from './legacy/equipment/mastersAmulet.mjs';
-export {psychicLink as 'psychic-link|elder-brain', breakConcentrationPsychicLink as 'break-concentration|elder-brain', psychicPulse as 'psychic-pulse|elder-brain', severPsychicLink as 'sever-psychic-link|elder-brain'} from './legacy/monsters/aberration/elderBrain/psychicLink.mjs';
-export {devourIntellect as 'devour-intellect|intellect-devourer'} from './legacy/monsters/aberration/intellectDevourer/devourIntellect.mjs';
+export {breakConcentrationPsychicLink as 'break-concentration|elder-brain', psychicLink as 'psychic-link|elder-brain', psychicPulse as 'psychic-pulse|elder-brain', severPsychicLink as 'sever-psychic-link|elder-brain'} from './legacy/monsters/aberration/elderBrain/psychicLink.mjs';
 export {psionicRevitalization as 'psionic-revitalization|fragment-of-krokulmar'} from './legacy/monsters/aberration/fragmentOfKrokulmar/psionicRevitalization.mjs';
+export {devourIntellect as 'devour-intellect|intellect-devourer'} from './legacy/monsters/aberration/intellectDevourer/devourIntellect.mjs';
 export {shieldGuardianBound as 'bound|shield-guardian'} from './legacy/monsters/construct/shieldGuardian/bound.mjs';
 export {armyArcana as 'army-arcana|hobgoblin-devastator'} from './legacy/monsters/fey/hobgoblinDevastator/armyArcana.mjs';
+export {shamblingMoundSlam as 'slam|shambling-mound'} from './legacy/monsters/plant/shamblingMound/slam.mjs';
+export {sufferingEchoes as 'suffering-echoes|gallows-speaker'} from './legacy/monsters/undead/gallowsSpeaker/sufferingEchoes.mjs';
+export {ghastTurningDefiance as 'turning-defiance|ghast'} from './legacy/monsters/undead/ghast/turningDefiance.mjs';
+export {nightwalkerFingerOfDoom as 'finger-of-doom|nightwalker'} from './legacy/monsters/undead/nightwalker/fingerOfDoom.mjs';
 export {absorbElements as 'absorb-elements'} from './legacy/spells/absorbElements.mjs';
 export {animateObjects as 'animate-objects'} from './legacy/spells/animateObjects.mjs';
 export {antagonize} from './legacy/spells/antagonize.mjs';

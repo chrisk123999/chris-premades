@@ -1,8 +1,8 @@
-import {automationUtils, documentUtils, Logging, workflowUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, constants, documentUtils, Logging, workflowUtils} from '../../proxy.mjs';
 async function use({document: activity, macroClass: {identifier, source}, workflow}) {
     if (!workflow.failedSaves?.count) return;
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'failedByAmount', configKeys);
-    if (!config.triggerActivities.length) {
+    if (!config.triggerActivities.length && !config.dropToZero) {
         Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(activity.item), 'No trigger activities configured.');
         return;
     }
@@ -10,6 +10,7 @@ async function use({document: activity, macroClass: {identifier, source}, workfl
     if (dc === undefined) return;
     const targets = workflow.failedSaves.documents.filter(token => (workflow.tokenSaves?.[token.uuid]?.total ?? dc) <= dc - Number(config.amount));
     if (!targets.length) return;
+    if (config.dropToZero) await workflowUtils.dropToZero(targets.filter(token => !actorUtils.checkTrait(token.actor, 'ci', config.exemptCondition)));
     for (const id of config.triggerActivities) {
         const triggered = activity.item.system.activities.get(id);
         if (triggered) await workflowUtils.syntheticActivityRoll(triggered, targets);
@@ -18,11 +19,12 @@ async function use({document: activity, macroClass: {identifier, source}, workfl
 }
 /**
  * Rolls the trigger activities against each target that failed the activity's save by at least the configured amount.
- * A failed save with no rolled total, such as an automatic failure, does not count.
+ * A failed save with no rolled total, such as an automatic failure, does not count. With Drop to 0 on, those targets
+ * also drop to 0 hit points unless they are immune to the Exempt Condition.
  */
 export const failedByAmount = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.0',
     category: 'mechanics',
     generic: true,
     documents: ['activity'],
@@ -47,6 +49,21 @@ export const failedByAmount = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.FailedByAmount.TriggerActivities.Label',
             hint: 'CHRISPREMADES.Macros.Generic.FailedByAmount.TriggerActivities.Hint'
+        },
+        dropToZero: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.FailedByAmount.DropToZero.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.FailedByAmount.DropToZero.Hint'
+        },
+        exemptCondition: {
+            default: '',
+            type: 'select',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.FailedByAmount.ExemptCondition.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.FailedByAmount.ExemptCondition.Hint',
+            get options() { return [{value: '', label: 'CHRISPREMADES.Config.None'}, ...constants.statusOptions]; }
         }
     }
 };

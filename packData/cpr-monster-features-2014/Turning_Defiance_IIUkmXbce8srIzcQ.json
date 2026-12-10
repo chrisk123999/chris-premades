@@ -1,0 +1,153 @@
+{
+  "name": "Turning Defiance",
+  "type": "feat",
+  "effects": [
+    {
+      "_id": "zvXMAbOvqCfrnk3T",
+      "name": "Turning Defiance",
+      "img": "icons/magic/holy/barrier-shield-winged-blue.webp",
+      "transfer": false,
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "type": "base",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "turning-defiance",
+          "macros": {
+            "save": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "conditionAutoSave"
+              }
+            ]
+          },
+          "genericConfig": {
+            "chris-premades": {
+              "conditionAutoSave": {
+                "activityIdentifiers": [
+                  "turn-undead"
+                ],
+                "mode": "advantage",
+                "display": false
+              }
+            }
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!IIUkmXbce8srIzcQ.zvXMAbOvqCfrnk3T"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "turning-defiance",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0",
+        "monsterIdentifier": "ghast"
+      },
+      "macros": {
+        "aura": [
+          {
+            "source": "cat",
+            "rules": "all",
+            "identifier": "aura"
+          }
+        ]
+      },
+      "genericConfig": {
+        "cat": {
+          "aura": {
+            "radius": "30",
+            "dispositions": [
+              "ally"
+            ],
+            "includeSelf": true,
+            "creatureTypes": [
+              "undead"
+            ],
+            "effect": "zvXMAbOvqCfrnk3T",
+            "filter": "chris-premades|2014|turning-defiance|ghast",
+            "sourceDisable": [
+              "dead"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/magic/holy/barrier-shield-winged-blue.webp",
+  "folder": "Mn6kSojJSm4vbPpK",
+  "_id": "IIUkmXbce8srIzcQ",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!IIUkmXbce8srIzcQ"
+}
