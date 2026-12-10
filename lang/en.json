@@ -1428,6 +1428,10 @@
                     "Name": "Die at 0 Hit Points"
                 },
                 "EffectImmunity": {
+                    "AnySource": {
+                        "Hint": "Also skips targets made immune by another creature's copy of this item.",
+                        "Label": "Any Source"
+                    },
                     "Effect": {
                         "Hint": "Immunity effect on this item, given to targets that succeed on the save."
                     },
@@ -1538,6 +1542,24 @@
                     "TriggerActivities": {
                         "Hint": "Activities on this item rolled against those targets.",
                         "Label": "Trigger Activities"
+                    }
+                },
+                "FallingAttack": {
+                    "MaxSteps": {
+                        "Hint": "Caps how many times Damage per 10 Feet applies, with 0 meaning no cap."
+                    },
+                    "Name": "Falling Attack",
+                    "PerTenFeet": {
+                        "Hint": "Replaces the activity's damage with this formula once for every 10 feet fallen, or leaves it alone when empty.",
+                        "Label": "Damage per 10 Feet"
+                    },
+                    "SelfOnMiss": {
+                        "Hint": "The user takes half the falling damage, but only when the attack misses.",
+                        "Label": "Fall Damage on Miss"
+                    },
+                    "SelfReduction": {
+                        "Hint": "Subtracts this amount from the user's falling damage, with 0 skipping the falling damage entirely.",
+                        "Label": "Fall Damage Reduction"
                     }
                 },
                 "Gaze": {

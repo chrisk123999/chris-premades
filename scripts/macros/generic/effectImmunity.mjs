@@ -12,9 +12,10 @@ async function grantImmunity(actor, activity) {
     await effectUtils.createEffects(actor, [effectData]);
 }
 async function early({document: activity, workflow}) {
-    const {effect: effectId, skipAffected} = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'effectImmunity', ['effect', 'skipAffected']);
-    const immunityUuid = skipAffected ? undefined : activity.item.effects.get(effectId)?.uuid;
-    const isSkipped = skipAffected ? actor => isAffected(actor, activity.item) : actor => actorUtils.getEffects(actor).some(effect => effect.origin === immunityUuid);
+    const {effect: effectId, skipAffected, anySource} = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'effectImmunity', ['effect', 'skipAffected', 'anySource']);
+    const immunityUuid = activity.item.effects.get(effectId)?.uuid;
+    const isImmunity = effect => anySource ? !!effectId && effect.origin?.endsWith('.ActiveEffect.' + effectId) : effect.origin === immunityUuid;
+    const isSkipped = skipAffected ? actor => isAffected(actor, activity.item) : actor => actorUtils.getEffects(actor).some(isImmunity);
     const affected = workflow.targets.documents.filter(token => token.actor && isSkipped(token.actor));
     if (affected.length) await workflowUtils.removeTargets(workflow, affected);
 }
@@ -29,12 +30,13 @@ async function ended({document: effect}) {
     await grantImmunity(effect.parent, activity);
 }
 /**
- * Skips targets that already have an effect from this item, or only the immunity effect with Skip Affected off. Targets
- * that succeed on the save gain the chosen immunity effect.
+ * Skips targets that already have an effect from this item, or only the immunity effect with Skip Affected off. With Any
+ * Source on, an immunity effect granted by another copy of this item also counts. Targets that succeed on the save gain
+ * the chosen immunity effect.
  */
 export const effectImmunity = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.0',
     category: 'conditions',
     generic: true,
     documents: ['activity'],
@@ -64,6 +66,13 @@ export const effectImmunity = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.EffectImmunity.SkipAffected.Label',
             hint: 'CHRISPREMADES.Macros.Generic.EffectImmunity.SkipAffected.Hint'
+        },
+        anySource: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.EffectImmunity.AnySource.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.EffectImmunity.AnySource.Hint'
         }
     }
 };

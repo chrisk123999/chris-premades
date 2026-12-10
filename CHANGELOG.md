@@ -6,7 +6,12 @@
 ## Automated Species Features:
 - 2014 Pallid Elf: Incisive Sense.
 - 2014 Kalashtar: Mental Discipline.
+## Automated Monster Features:
+- 2014: Bulette, Carrion Crawler, Catoblepas, Centaur, Dune Mimic, Fire Giant Dreadnought, Fire Giant of Evil Fire, Giant Mimic, Hoard Mimic, Leucrotta, Mimic, Minotaur, Piercer, Spitting Mimic, Winter Wolf, Yeti and Yeti Tyke.
+- 2024: Abominable Yeti, Bulette, Carrion Crawler, Centaur Trooper, Centaur Warden, Fire Giant, Minotaur of Baphomet, Piercer, Winter Wolf and Yeti.
 ## Generic Macros:
+- New `fallingAttack` generic: the user drops onto its target, scaling damage by the distance fallen, then lands and takes falling damage.
+- `effectImmunity`: new Any Source option.
 - `summonModifier`: new Temporary Hit Points and Spell Schools options.
 - `damageBonusToOneRoll` is renamed `damageBonus`. Its options are grouped into Damage, Rolls, Targeting and Uses sections. Items still using the old name keep working.
 ## Automation Improvements:
