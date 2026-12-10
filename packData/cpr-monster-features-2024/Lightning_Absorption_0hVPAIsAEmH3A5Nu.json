@@ -1,0 +1,98 @@
+{
+  "name": "Lightning Absorption",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Lightning Absorption",
+      "img": "icons/magic/lightning/bolt-strike-forked-blue.webp",
+      "origin": null,
+      "transfer": true,
+      "_id": "Iwmtmy3nLjGocE2H",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.da.value",
+            "value": "lightning"
+          }
+        ],
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!0hVPAIsAEmH3A5Nu.Iwmtmy3nLjGocE2H"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "lightning-absorption",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0",
+        "monsterIdentifier": "shambling-mound"
+      }
+    }
+  },
+  "img": "icons/magic/lightning/bolt-strike-forked-blue.webp",
+  "folder": "CAUZaNadIjnMYyNs",
+  "_id": "0hVPAIsAEmH3A5Nu",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!0hVPAIsAEmH3A5Nu"
+}

@@ -7,15 +7,18 @@
 - 2014 Pallid Elf: Incisive Sense.
 - 2014 Kalashtar: Mental Discipline.
 ## Automated Monster Features:
-- 2014: Bulette, Carrion Crawler, Catoblepas, Centaur, Dune Mimic, Fire Giant Dreadnought, Fire Giant of Evil Fire, Giant Mimic, Hoard Mimic, Leucrotta, Mimic, Minotaur, Piercer, Spitting Mimic, Winter Wolf, Yeti and Yeti Tyke.
-- 2024: Abominable Yeti, Bulette, Carrion Crawler, Centaur Trooper, Centaur Warden, Fire Giant, Minotaur of Baphomet, Piercer, Winter Wolf and Yeti.
+- 2014: Avatar of Death, Bodak, Bulette, Carrion Crawler, Catoblepas, Centaur, Corpse Flower, Crawling Claw, Devkarin Lich, Dune Mimic, Fire Giant Dreadnought, Fire Giant of Evil Fire, Gallows Speaker, Ghast, Ghoul, Giant Mimic, Giant Skeleton, Hoard Mimic, Jarad Vod Savo, Leucrotta, Lich, Lynx Creatlach, Mimic, Minotaur, Nightwalker, Piercer, Revenant, Shadowghast, Shambling Mound, Skeletal Swarm, Spitting Mimic, Stomping Foot, Swarm of Campestris, Thorny Vegepygmy, Vampire, Vampire Spawn, Vegepygmy, Vegepygmy Chief, Winter Wolf, Wood Woad, Yeti and Yeti Tyke.
+- 2024: Abominable Yeti, Bulette, Carrion Crawler, Centaur Trooper, Centaur Warden, Fire Giant, Ghast, Ghast Gravecaller, Ghoul, Minotaur of Baphomet, Piercer, Revenant, Shambling Mound, Vampire, Vampire Spawn, Winter Wolf and Yeti.
 ## Generic Macros:
-- New `fallingAttack` generic: the user drops onto its target, scaling damage by the distance fallen, then lands and takes falling damage.
-- `effectImmunity`: new Any Source option.
-- `summonModifier`: new Temporary Hit Points and Spell Schools options.
-- `damageBonusToOneRoll` is renamed `damageBonus`. Its options are grouped into Damage, Rolls, Targeting and Uses sections. Items still using the old name keep working.
+- New `fallingAttack` generic.
+- New options: `effectImmunity` Any Source, `summonModifier` Temporary Hit Points and Spell Schools, `conditionAutoSave` Activity Identifiers and Mode, `targetCreatureTypes` Required Statuses, Prompt Willing, Grappled By User and Target Can See User, `failedByAmount` Drop to 0 and Exempt Condition.
+- `dieAtZeroHP` works on items, `regeneration` runs after other start-of-turn automation, and `useOnEvent` confirmations name the activity.
+- `damageBonusToOneRoll` is renamed `damageBonus`. Items using the old name keep working.
 ## Automation Improvements:
-- Steady Aim spends its use when you move on your turn again, without a chat card, and recovers it at the start of your turn. It is no longer blocked after moving, so a Gamemaster can refund the use.
+- Fall subtracts flying speed from the distance fallen and no longer knocks prone a creature immune to its damage.
+- Steady Aim spends its use when you move on your turn, without a chat card, and recovers it at the start of your turn.
+- Charm Person lasts as long as the spell, and Stable ends whenever hit points rise above 0.
+- Monster features no longer pick up automation registered for a same-named feature outside the monster.
 # 2.1.13 Release:
 ## Update Notes:
 - Improved logging for automation failures.

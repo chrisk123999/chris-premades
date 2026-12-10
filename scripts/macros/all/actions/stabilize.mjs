@@ -41,8 +41,7 @@ export async function stabilizeActor(actor, item, roller) {
         statuses: ['stable', ...(status?.statuses ?? [])],
         duration: {value: roll.total * 3600, units: 'seconds'},
         flags: {
-            dae: {specialDuration: ['isHealed', 'isDamaged']},
-            cat: {identifier: 'stabilized', macros: {effect: [{source: 'chris-premades', rules: 'all', identifier: 'stabilized'}], roll: [{source: 'chris-premades', rules: 'all', identifier: 'stabilized'}]}}
+            cat: {identifier: 'stabilized', specialDuration: ['aboveZeroHP'], macros: {effect: [{source: 'chris-premades', rules: 'all', identifier: 'stabilized'}], roll: [{source: 'chris-premades', rules: 'all', identifier: 'stabilized'}]}}
         }
     }], {effectOptions: {keepId: true}});
 }
@@ -56,7 +55,7 @@ async function wake({document: effect}) {
 }
 export const stabilize = {
     name: 'Stabilize',
-    version: '2.1.13',
+    version: '2.2.0',
     rules: 'all',
     roll: [
         {

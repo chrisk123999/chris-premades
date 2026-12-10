@@ -1,7 +1,27 @@
-import {anchoredFallLimit} from '../equipment/climbersKit.mjs';
 import {actorUtils, applications, automationUtils, dialogUtils, Logging, rollUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+import {anchoredFallLimit} from '../equipment/climbersKit.mjs';
+export function fallFormula(actor, distance, {flying = true} = {}) {
+    const flySpeed = flying && !actor.statuses.has('prone') && !actor.statuses.has('incapacitated') ? actor.system.attributes.movement.speeds?.fly ?? 0 : 0;
+    return dnd5e.rules.getFallDamageFormula(Math.max(0, distance - flySpeed), canvas.grid.units);
+}
+export async function landOnCreature(actor, target, formula, rollDC) {
+    const targetSize = actorUtils.getSize(target.actor);
+    const sourceSize = actorUtils.getSize(actor);
+    if (sourceSize === 0 || targetSize === 0) {
+        Logging.addMacroWarning('chris-premades', 'fall', 'CHRISPREMADES.Macros.All.Fall.Tiny', {notify: 'info'});
+        return {formula, split: false};
+    }
+    const save = await rollUtils.requestRoll(target.actor, 'save', 'dex', {rollDC});
+    if (save?.isSuccess) return {formula, split: false};
+    if (targetSize - sourceSize < 2) await ground(target.actor);
+    return {formula: 'floor(' + formula + ' / 2)', split: true};
+}
+export async function ground(actor) {
+    if (actorUtils.checkTrait(actor, 'di', CONFIG.DND5E.falling.damageType)) return;
+    await actorUtils.applyConditions(actor, ['prone']);
+}
 async function doFall({workflow}) {
-    const rollDC = automationUtils.getConfigValue(workflow.item, 'rollDC');
+    const {rollDC, flying} = automationUtils.getConfigValues(workflow.item, ['rollDC', 'flying']);
     const selection = await applications.DialogApp.dialog(workflow.item.name, '', [
         ['number', [
             {name: 'distance', label: _loc('CHRISPREMADES.Config.Distance')}
@@ -22,10 +42,10 @@ async function doFall({workflow}) {
     ], 'okCancel');
     if (!selection?.buttons) return;
     const limit = anchoredFallLimit(workflow.actor, workflow.token?.document);
-    let formula = dnd5e.rules.getFallDamageFormula(Math.min(selection.distance, limit ?? Infinity), canvas.grid.units);
+    let formula = fallFormula(workflow.actor, Math.min(selection.distance, limit ?? Infinity), {flying});
     if (!formula) return;
-    let otherTarget = false;
     let target;
+    let split = false;
     switch(selection.type) {
         case 'water': {
             if (actorUtils.hasUsedReaction(workflow.actor)) break;
@@ -44,32 +64,17 @@ async function doFall({workflow}) {
             const candidates = workflow.token ? tokenUtils.findNearby(workflow.token.document, 5) : [];
             target = candidates.length > 1 ? (await dialogUtils.selectTargetDialog(workflow.item.name, 'CHRISPREMADES.Macros.All.Fall.SelectCreature', candidates))?.result : candidates[0];
             if (!target) break;
-            const targetSize = actorUtils.getSize(target.actor);
-            const sourceSize = actorUtils.getSize(workflow.actor);
-            if (sourceSize === 0 || targetSize === 0) {
-                Logging.addMacroWarning('chris-premades', 'fall', 'CHRISPREMADES.Macros.All.Fall.Tiny', {notify: 'info'});
-                await ground(workflow.actor);
-                break;
-            }
-            let save = await rollUtils.requestRoll(target.actor, 'save', 'dex', {rollDC});
-            if (save?.isSuccess) break;
-            formula = 'floor(' + formula + ' / 2)';
-            otherTarget = true;
-            if (targetSize - sourceSize >= 2) break;
-            await ground(target.actor);
+            ({formula, split} = await landOnCreature(workflow.actor, target, formula, rollDC));
             break;
         }
     }
     await ground(workflow.actor);
     await workflow.setDamageRolls([await rollUtils.damageRoll(formula, workflow.activity, {type: CONFIG.DND5E.falling.damageType, properties: ['falling']})]);
-    if (otherTarget) await workflowUtils.applyDamage([target], workflow.damageTotal, CONFIG.DND5E.falling.damageType, {properties: ['falling']});
-}
-async function ground(actor) {
-    await actorUtils.applyConditions(actor, ['prone']);
+    if (split) await workflowUtils.applyDamage([target], workflow.damageTotal, CONFIG.DND5E.falling.damageType, {properties: ['falling']});
 }
 export const fall =  {
     name: 'Fall',
-    version: '2.1.13',
+    version: '2.2.0',
     rules: 'all',
     roll: [
         {
@@ -83,6 +88,13 @@ export const fall =  {
             default: 15,
             type: 'number',
             label: 'CHRISPREMADES.Config.DC',
+            category: 'behavior'
+        },
+        flying: {
+            default: true,
+            type: 'checkbox',
+            label: 'CHRISPREMADES.Macros.All.Fall.Flying.Label',
+            hint: 'CHRISPREMADES.Macros.All.Fall.Flying.Hint',
             category: 'behavior'
         }
     }

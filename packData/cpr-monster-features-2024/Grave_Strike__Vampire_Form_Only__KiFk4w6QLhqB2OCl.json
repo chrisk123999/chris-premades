@@ -257,7 +257,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "grave-strike-vampire-form-only",
+    "identifier": "grave-strike",
     "source": {
       "revision": 1,
       "rules": "2024"
@@ -303,8 +303,11 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
-        "monsterIdentifier": "vampire"
+        "version": "2.2.0",
+        "monsterIdentifier": "vampire",
+        "aliases": [
+          "grave-strike-vampire-form-only"
+        ]
       }
     }
   },

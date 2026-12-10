@@ -48,6 +48,11 @@
                   "source": "chris-premades",
                   "rules": "all",
                   "identifier": "lifesteal"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "targetCreatureTypes"
                 }
               ]
             },
@@ -64,6 +69,14 @@
                   "damageTypes": [
                     "necrotic"
                   ]
+                },
+                "targetCreatureTypes": {
+                  "requiredStatuses": [
+                    "grappled",
+                    "incapacitated",
+                    "restrained"
+                  ],
+                  "promptWilling": true
                 }
               }
             }
@@ -283,7 +296,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "bite-bat-or-vampire-form-only",
+    "identifier": "bite",
     "source": {
       "revision": 1,
       "rules": "2024"
@@ -329,9 +342,15 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
-        "monsterIdentifier": "vampire"
-      }
+        "version": "2.2.0",
+        "monsterIdentifier": "vampire",
+        "aliases": [
+          "bite-bat-or-vampire-form-only"
+        ]
+      },
+      "ignoreSpecialDuration": [
+        "charmPerson"
+      ]
     }
   },
   "img": "icons/creatures/abilities/fangs-teeth-bite.webp",

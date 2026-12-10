@@ -127,6 +127,9 @@ async function zeroHP({document: effect, workflow}) {
 async function zeroHPTargets({workflow}) {
     for (const target of workflow.targets.documents) await killAtZeroHP(target.actor, workflow);
 }
+async function zeroHPOwnerTargets({document, workflow}) {
+    if (document.documentName === 'Item' && workflow.damageList?.length) await zeroHPTargets({workflow});
+}
 function healingImmuneRest(actor, result) {
     if (!game.settings.get('chris-premades', 'healingImmuneRest')) return;
     if (!actor.system.traits?.di?.value?.has('healing') || !result.updateData) return;
@@ -371,14 +374,14 @@ export const rerollSaveOnDamage = {
 };
 /**
  * The effect's owner dies when damage drops it to 0 hit points. On an activity, each target this activity's damage
- * drops to 0 hit points dies.
+ * drops to 0 hit points dies. On an item, each target any of the owner's damage drops to 0 hit points dies.
  */
 export const dieAtZeroHP = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.0',
     category: 'conditions',
     generic: true,
-    documents: ['activeeffect', 'activity'],
+    documents: ['activeeffect', 'activity', 'item'],
     roll: [
         {
             pass: 'targetRollFinished',
@@ -388,6 +391,11 @@ export const dieAtZeroHP = {
         {
             pass: 'activityRollFinished',
             macro: zeroHPTargets,
+            priority: 100
+        },
+        {
+            pass: 'actorRollFinished',
+            macro: zeroHPOwnerTargets,
             priority: 100
         }
     ]

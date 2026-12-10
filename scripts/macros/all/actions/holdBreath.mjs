@@ -56,13 +56,12 @@ async function turnStart({document: effect, token}) {
         return;
     }
     await documentUtils.setFlag(effect, 'chris-premades', 'suffocationDropped', true);
-    const {value, temp} = actor.system.attributes.hp;
-    if (value + (temp ?? 0) > 0) await workflowUtils.applyDamage([token], value + (temp ?? 0), 'none');
+    await workflowUtils.dropToZero([token]);
     if (!actor.statuses.has('dead') && !actor.statuses.has('unconscious')) await actorUtils.applyConditions(actor, ['unconscious'], {overlay: true});
 }
 const holdBreath = {
     name: 'Hold Breath',
-    version: '2.1.13',
+    version: '2.2.0',
     roll: [
         {
             pass: 'itemRollFinished',
