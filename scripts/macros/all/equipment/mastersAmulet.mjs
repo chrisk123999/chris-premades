@@ -18,8 +18,8 @@ async function damaged({document: item, ditem, macroClass: {identifier, source}}
 }
 export const mastersAmulet = {
     name: 'Master\'s Amulet',
-    version: '2.1.13',
-    rules: '2014',
+    version: '2.2.0',
+    rules: 'all',
     roll: [
         {
             pass: 'itemRollFinished',

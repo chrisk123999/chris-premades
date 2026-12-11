@@ -1,5 +1,5 @@
 {
-  "folder": "7oCfRMcgCyAkhSWB",
+  "folder": "nvwKBMSV2OHzwAOe",
   "name": "Thunderbuss",
   "type": "weapon",
   "_id": "MBXOgTIxIkEvYL44",
@@ -14,11 +14,11 @@
       "denomination": "gp"
     },
     "source": {
-      "book": "",
+      "book": "GotG",
       "page": "",
       "license": "",
-      "custom": "Bigby Presents: Glory of the Giants",
-      "rules": "2024",
+      "custom": "",
+      "rules": "2014",
       "revision": 1
     },
     "identified": true,
@@ -306,7 +306,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [
