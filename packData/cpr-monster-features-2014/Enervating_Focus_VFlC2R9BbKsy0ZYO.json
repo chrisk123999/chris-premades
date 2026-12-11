@@ -1,6 +1,6 @@
 {
   "name": "Enervating Focus",
-  "type": "weapon",
+  "type": "feat",
   "effects": [],
   "system": {
     "activities": {
@@ -191,8 +191,26 @@
           "critical": {
             "allow": true
           },
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 5,
+              "denomination": 8,
+              "bonus": "6 + @mod",
+              "types": [
+                "necrotic"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
         },
         "identifier": "enervating-focus"
       },
@@ -388,59 +406,15 @@
     "properties": [],
     "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
-    "damage": {
-      "base": {
-        "number": 5,
-        "denomination": 8,
-        "bonus": "6",
-        "types": [
-          "necrotic"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "bonus": "",
-        "types": [],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      }
-    },
-    "range": {
-      "value": null,
-      "long": null,
-      "reach": 15,
-      "units": "ft"
-    },
-    "equipped": true,
-    "proficient": 1
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "nightwalker"
       }
     }

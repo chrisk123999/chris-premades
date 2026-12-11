@@ -1,12 +1,8 @@
 {
   "_id": "8Tpb8U6m0ex58ohw",
   "name": "Hammer Throw",
-  "type": "weapon",
+  "type": "feat",
   "system": {
-    "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
     "activities": {
       "6qPs2euHD6sFXxdQ": {
         "_id": "6qPs2euHD6sFXxdQ",
@@ -43,7 +39,8 @@
         ],
         "range": {
           "override": false,
-          "units": "self"
+          "units": "ft",
+          "value": "240"
         },
         "target": {
           "template": {
@@ -71,7 +68,7 @@
           "flat": false,
           "type": {
             "value": "ranged",
-            "classification": ""
+            "classification": "weapon"
           },
           "ability": "str",
           "bonus": ""
@@ -80,8 +77,22 @@
           "critical": {
             "bonus": ""
           },
-          "includeBase": true,
+          "includeBase": false,
           "parts": [
+            {
+              "number": 3,
+              "denomination": 10,
+              "types": [
+                "bludgeoning"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "number": 1
+              },
+              "bonus": "@mod"
+            },
             {
               "custom": {
                 "enabled": false,
@@ -228,6 +239,7 @@
       "recovery": [],
       "max": ""
     },
+    "advancement": {},
     "description": {
       "value": "",
       "chat": ""
@@ -237,76 +249,18 @@
       "revision": 1,
       "rules": "2024"
     },
-    "identified": true,
-    "unidentified": {
-      "description": ""
-    },
-    "container": null,
-    "quantity": 1,
-    "weight": {
-      "value": 0,
-      "units": "lb"
-    },
-    "price": {
-      "value": 0,
-      "denomination": "gp"
-    },
-    "attunement": "",
-    "attuned": false,
-    "equipped": true,
-    "armor": {
-      "value": null
-    },
-    "cover": null,
-    "hp": {
-      "value": null,
-      "max": null,
-      "dt": null,
-      "conditions": ""
-    },
-    "ammunition": {},
-    "damage": {
-      "base": {
-        "number": 3,
-        "denomination": 10,
-        "types": [
-          "bludgeoning"
-        ],
-        "custom": {
-          "enabled": false
-        },
-        "scaling": {
-          "number": 1
-        },
-        "bonus": "",
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "scaling": {
-          "number": 1
-        },
-        "modifiers": []
-      }
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
     },
     "properties": [],
-    "proficient": null,
-    "range": {
-      "value": 60,
-      "long": 240,
-      "reach": null,
-      "units": "ft"
-    },
-    "mastery": "",
-    "crew": {
-      "value": []
-    },
-    "rarities": []
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "folder": "DfbXJ39zgoFeesmX",
   "img": "icons/weapons/hammers/hammer-double-glowing-yellow.webp",
@@ -373,7 +327,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "fire-giant"
       }
     }

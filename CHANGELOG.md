@@ -4,6 +4,9 @@
 ## Bug Fixes:
 - Lucent Destroyer and Thunderbuss moved to the 2014 compendium, and Wall of Gloom to the 2024 compendium, matching their source books.
 - Forge Adept features list Exploring Eberron as their source.
+- Monster natural weapon attacks are now monster features. Applying one to a monster turns its natural weapon into a monster feature.
+- Bugbear, Duergar, Drow and Aarakocra weapons use their real weapon types.
+- Wild Shape has a Retained Spells option to choose which spells the druid keeps, and logs a macro warning when the system's spell list is missing.
 
 # 2.1.14 Release:
 ## Update Notes:

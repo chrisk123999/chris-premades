@@ -1,7 +1,7 @@
 {
   "_id": "FFD7DZxpA7jYDqdv",
   "name": "Infernal Glaive",
-  "type": "weapon",
+  "type": "feat",
   "system": {
     "activities": {
       "Go02oYtZAc7hQeRF": {
@@ -56,8 +56,9 @@
           }
         },
         "range": {
-          "units": "self",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "10"
         },
         "target": {
           "template": {
@@ -101,8 +102,26 @@
         },
         "damage": {
           "critical": {},
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 10,
+              "bonus": "@mod",
+              "types": [
+                "slashing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
         },
         "useConditionText": "",
         "useConditionReason": "",
@@ -239,8 +258,9 @@
         ],
         "flags": {},
         "range": {
-          "units": "self",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "10"
         },
         "target": {
           "template": {
@@ -377,40 +397,11 @@
         "identifier": "save"
       }
     },
-    "damage": {
-      "base": {
-        "number": 1,
-        "denomination": 10,
-        "bonus": "",
-        "types": [
-          "slashing"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "modifiers": [],
-        "scaling": {
-          "number": 1
-        }
-      }
-    },
     "uses": {
       "spent": null,
       "recovery": []
     },
+    "advancement": {},
     "description": {
       "value": "",
       "chat": ""
@@ -420,42 +411,17 @@
       "revision": 1,
       "rules": "2024"
     },
-    "identified": true,
-    "unidentified": {
-      "description": ""
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
     },
-    "container": null,
-    "quantity": 1,
-    "weight": {
-      "value": 0,
-      "units": "lb"
-    },
-    "price": {
-      "value": 0,
-      "denomination": "gp"
-    },
-    "rarities": [],
-    "attunement": "",
-    "attuned": false,
-    "equipped": true,
-    "crew": {
-      "value": []
-    },
-    "ammunition": {},
-    "armor": {},
-    "properties": [
-      "rch"
-    ],
-    "proficient": 1,
-    "range": {
-      "value": null,
-      "long": null,
-      "units": "ft",
-      "reach": 10
-    },
+    "properties": [],
+    "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
+      "value": "monster",
+      "subtype": ""
     }
   },
   "effects": [
@@ -534,7 +500,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.2.0",
         "monsterIdentifier": "bearded-devil"
       }
     }

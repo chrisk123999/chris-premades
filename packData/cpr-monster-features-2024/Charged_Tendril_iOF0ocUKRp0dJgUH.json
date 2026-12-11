@@ -1,6 +1,6 @@
 {
   "name": "Charged Tendril",
-  "type": "weapon",
+  "type": "feat",
   "effects": [],
   "system": {
     "activities": {
@@ -56,7 +56,7 @@
         },
         "range": {
           "units": "ft",
-          "value": "5",
+          "value": "10",
           "override": false
         },
         "target": {
@@ -188,8 +188,25 @@
           "critical": {
             "allow": true
           },
-          "includeBase": true,
+          "includeBase": false,
           "parts": [
+            {
+              "number": 1,
+              "denomination": 6,
+              "bonus": "4 + @mod",
+              "types": [
+                "bludgeoning"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            },
             {
               "number": 2,
               "denomination": 4,
@@ -238,64 +255,18 @@
       "items": [],
       "repeatable": false
     },
-    "properties": [
-      "rch"
-    ],
+    "properties": [],
     "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
-    "damage": {
-      "base": {
-        "number": 1,
-        "denomination": 6,
-        "bonus": "4",
-        "types": [
-          "bludgeoning"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "bonus": "",
-        "types": [],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      }
-    },
-    "range": {
-      "value": null,
-      "long": null,
-      "reach": 10,
-      "units": "ft"
-    },
-    "equipped": true,
-    "proficient": 1
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "shambling-mound"
       }
     }

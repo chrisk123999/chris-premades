@@ -160,6 +160,20 @@ async function preWildShape({actor, config, document: activity, token}) {
     }
     return true;
 }
+async function retainSpells(item, newActor, identifier) {
+    const retainedSpells = automationUtils.getConfigValue(item, 'retainedSpells') ?? wildShape.config.retainedSpells.default;
+    if (!retainedSpells.length) {
+        for (const key of newActor.flags.dnd5e?.transformOptions?.spellLists ?? []) {
+            const [type, listIdentifier] = key.split(':');
+            if (dnd5e.registry.spellLists.forType(type, listIdentifier) || !item.actor.identifiedItems.get(listIdentifier, type)?.size) continue;
+            Logging.addMacroWarning('chris-premades', identifier, 'Spell list not found, no spells retained: ' + key);
+        }
+        return [];
+    }
+    const removed = newActor.items.filter(i => i.type === 'spell' && !retainedSpells.includes(i.identifier)).map(i => i.id);
+    if (removed.length) await documentUtils.deleteEmbeddedDocuments(newActor, 'Item', removed);
+    return item.actor.items.filter(i => i.type === 'spell' && retainedSpells.includes(i.identifier) && !newActor.items.get(i.id)).map(i => i.toObject());
+}
 async function postWildShape({identifier, workflow}) {
     const newActor = workflow.transformedActors?.[0];
     if (!newActor) return;
@@ -188,7 +202,7 @@ async function postWildShape({identifier, workflow}) {
     const effect = await effectUtils.createEffects(newActor, [effectData], {vae: [{type: 'use', name: revertFeature.name, itemIdentifier: 'wild-shape-revert'}]});
     if (!effect || !effect[0]) return;
     const itemData = keepItems.map(i => i instanceof Item.implementation ? i.toObject() : i);
-    itemData.push(revertFeature);
+    itemData.push(revertFeature, ...await retainSpells(workflow.item, newActor, identifier));
     await documentUtils.createEmbeddedDocuments(newActor, 'Item', itemData, {keepId: true});
     const revert = actorUtils.getItemByIdentifier(newActor, 'wild-shape-revert');
     if (revert) await actorUtils.addFavorites(newActor, [revert]);
@@ -248,7 +262,7 @@ async function wildShapeExpire({document: effect, overflowDamage}) {
 }
 export const wildShape = {
     name: 'Wild Shape',
-    version: '2.1.11',
+    version: '2.2.0',
     rules: 'all',
     notes: 'Use the "actorWildShapeOptions" called event (async) to change the wild shape options before forms are offered. Mutate data.options: canFly, canSwim, cr, creatureTypes, forms, packs.\n\tData available: actor, classLevel, options, rules.\nUse the "actorWildShape" called event (async) to modify the wild shape active effect and worn items.\n\tData available: actor, classIdentifier, classLevel, form, newActor, keepItems, effectData, rules.\nUse the "actorWildShapeForms" called event (async) to provide additional actor documents as choices. Return {actor, source}, where source is the granting item and will be rolled if the actor is used.\n\tData available: activity, actor, canFly, canSwim, cr, creatureTypes, packs, rules.',
     revert: calledRevert,
@@ -311,6 +325,13 @@ export const wildShape = {
             label: 'CHRISPREMADES.Macros.All.WildShape.FormCompendiums.Label',
             hint: 'CHRISPREMADES.Macros.All.WildShape.FormCompendiums.Hint',
             category: 'linked'
+        },
+        retainedSpells: {
+            default: [],
+            type: 'selectIdentifiers',
+            label: 'CHRISPREMADES.Macros.All.WildShape.RetainedSpells.Label',
+            hint: 'CHRISPREMADES.Macros.All.WildShape.RetainedSpells.Hint',
+            category: 'homebrew'
         }
     },
     scales: [

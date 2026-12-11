@@ -1,6 +1,6 @@
 {
   "name": "Chromatic Bolt",
-  "type": "weapon",
+  "type": "feat",
   "effects": [],
   "system": {
     "activities": {
@@ -168,8 +168,31 @@
           "critical": {
             "allow": true
           },
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 2,
+              "denomination": 6,
+              "bonus": "2 + @mod",
+              "types": [
+                "acid",
+                "cold",
+                "fire",
+                "lightning",
+                "poison",
+                "thunder"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
         },
         "identifier": "chromatic-bolt"
       }
@@ -202,64 +225,15 @@
     "properties": [],
     "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
-    "damage": {
-      "base": {
-        "number": 2,
-        "denomination": 6,
-        "bonus": "2",
-        "types": [
-          "acid",
-          "cold",
-          "fire",
-          "lightning",
-          "poison",
-          "thunder"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "bonus": "",
-        "types": [],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      }
-    },
-    "range": {
-      "value": 60,
-      "long": null,
-      "reach": null,
-      "units": "ft"
-    },
-    "equipped": true,
-    "proficient": 1
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "kobold-scale-sorcerer"
       },
       "macros": {

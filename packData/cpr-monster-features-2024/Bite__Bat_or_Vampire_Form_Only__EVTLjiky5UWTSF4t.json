@@ -1,7 +1,7 @@
 {
   "_id": "EVTLjiky5UWTSF4t",
   "name": "Bite (Bat or Vampire Form Only)",
-  "type": "weapon",
+  "type": "feat",
   "system": {
     "activities": {
       "PFGmZYqrQr8PvWbm": {
@@ -83,8 +83,9 @@
           }
         },
         "range": {
-          "units": "self",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "5"
         },
         "target": {
           "template": {
@@ -258,40 +259,11 @@
         "identifier": "bite"
       }
     },
-    "damage": {
-      "base": {
-        "number": 1,
-        "denomination": 4,
-        "bonus": "4",
-        "types": [
-          "piercing"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "modifiers": [],
-        "scaling": {
-          "number": 1
-        }
-      }
-    },
     "uses": {
       "spent": null,
       "recovery": []
     },
+    "advancement": {},
     "description": {
       "value": "",
       "chat": ""
@@ -301,40 +273,17 @@
       "revision": 1,
       "rules": "2024"
     },
-    "identified": true,
-    "unidentified": {
-      "description": ""
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
     },
-    "container": null,
-    "quantity": 1,
-    "weight": {
-      "value": 0,
-      "units": "lb"
-    },
-    "price": {
-      "value": 0,
-      "denomination": "gp"
-    },
-    "rarities": [],
-    "attunement": "",
-    "attuned": false,
-    "equipped": false,
-    "crew": {
-      "value": []
-    },
-    "ammunition": {},
-    "armor": {},
     "properties": [],
-    "proficient": 0,
-    "range": {
-      "value": 5,
-      "long": null,
-      "units": "ft",
-      "reach": null
-    },
+    "requirements": "",
     "type": {
-      "value": "simpleM",
-      "baseItem": ""
+      "value": "monster",
+      "subtype": ""
     }
   },
   "effects": [],
@@ -342,7 +291,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "vampire",
         "aliases": [
           "bite-bat-or-vampire-form-only"

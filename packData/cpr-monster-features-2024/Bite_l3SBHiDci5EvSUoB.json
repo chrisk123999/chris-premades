@@ -1,12 +1,8 @@
 {
   "_id": "l3SBHiDci5EvSUoB",
   "name": "Bite",
-  "type": "weapon",
+  "type": "feat",
   "system": {
-    "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
     "activities": {
       "PeGqr87N6wpaoM8c": {
         "type": "attack",
@@ -41,7 +37,8 @@
         ],
         "range": {
           "override": false,
-          "units": "self"
+          "units": "ft",
+          "value": "5"
         },
         "target": {
           "template": {
@@ -64,12 +61,30 @@
             "threshold": null
           },
           "flat": false,
-          "type": {}
+          "type": {
+            "value": "melee",
+            "classification": "weapon"
+          }
         },
         "damage": {
           "critical": {},
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "denomination": 8,
+              "bonus": "@mod",
+              "number": 1,
+              "types": [
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
         },
         "img": null,
         "flags": {},
@@ -178,6 +193,7 @@
       "recovery": [],
       "max": ""
     },
+    "advancement": {},
     "description": {
       "value": "",
       "chat": ""
@@ -187,71 +203,18 @@
       "revision": 1,
       "rules": "2024"
     },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
     "properties": [],
-    "identified": true,
-    "unidentified": {
-      "name": "Unidentified Weapon",
-      "description": ""
-    },
-    "mastery": "",
-    "range": {
-      "units": "ft",
-      "value": null,
-      "long": null,
-      "reach": null
-    },
-    "damage": {
-      "base": {
-        "denomination": 8,
-        "bonus": "",
-        "number": 1,
-        "types": [
-          "piercing"
-        ],
-        "custom": {
-          "enabled": false
-        },
-        "scaling": {
-          "number": 1
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "scaling": {
-          "number": 1
-        },
-        "modifiers": []
-      }
-    },
-    "container": null,
-    "quantity": 1,
-    "weight": {
-      "value": 0,
-      "units": "lb"
-    },
-    "price": {
-      "value": 0,
-      "denomination": "gp"
-    },
-    "attunement": "",
-    "attuned": false,
-    "equipped": true,
-    "cover": null,
-    "ammunition": {},
-    "armor": {
-      "value": null
-    },
-    "proficient": null,
-    "crew": {
-      "value": []
-    },
-    "rarities": []
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "folder": "FXxl2cfZTi7UZmlc",
   "img": "icons/creatures/abilities/fangs-teeth-bite.webp",
@@ -308,7 +271,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
+        "version": "2.2.0",
         "monsterIdentifier": "worg"
       }
     }

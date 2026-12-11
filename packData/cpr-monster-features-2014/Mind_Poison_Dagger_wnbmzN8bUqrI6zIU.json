@@ -1,6 +1,6 @@
 {
   "name": "Mind-Poison Dagger",
-  "type": "weapon",
+  "type": "feat",
   "effects": [],
   "system": {
     "activities": {
@@ -190,8 +190,25 @@
           "critical": {
             "allow": true
           },
-          "includeBase": true,
+          "includeBase": false,
           "parts": [
+            {
+              "number": 1,
+              "denomination": 4,
+              "bonus": "3 + @mod",
+              "types": [
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            },
             {
               "number": 3,
               "denomination": 6,
@@ -467,59 +484,15 @@
     "properties": [],
     "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
-    "damage": {
-      "base": {
-        "number": 1,
-        "denomination": 4,
-        "bonus": "3",
-        "types": [
-          "piercing"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "bonus": "",
-        "types": [],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      }
-    },
-    "range": {
-      "value": null,
-      "long": null,
-      "reach": 5,
-      "units": "ft"
-    },
-    "equipped": true,
-    "proficient": 1
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "duergar-mind-master"
       }
     }

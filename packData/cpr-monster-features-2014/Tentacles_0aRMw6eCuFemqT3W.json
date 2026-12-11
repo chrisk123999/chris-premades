@@ -1,6 +1,6 @@
 {
   "name": "Tentacles",
-  "type": "weapon",
+  "type": "feat",
   "effects": [
     {
       "name": "Tentacles: Poisoned",
@@ -212,8 +212,26 @@
           "critical": {
             "allow": true
           },
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 4,
+              "bonus": "2 + @mod",
+              "types": [
+                "poison"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
         },
         "identifier": "tentacles"
       },
@@ -252,8 +270,9 @@
           }
         },
         "range": {
-          "units": "any",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "10"
         },
         "target": {
           "template": {
@@ -417,59 +436,15 @@
     "properties": [],
     "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
-    "damage": {
-      "base": {
-        "number": 1,
-        "denomination": 4,
-        "bonus": "2",
-        "types": [
-          "poison"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "bonus": "",
-        "types": [],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      }
-    },
-    "range": {
-      "value": null,
-      "long": null,
-      "reach": 10,
-      "units": "ft"
-    },
-    "equipped": true,
-    "proficient": 1
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "carrion-crawler"
       }
     }

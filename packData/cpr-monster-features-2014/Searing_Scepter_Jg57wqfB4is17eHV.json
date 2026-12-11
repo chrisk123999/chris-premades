@@ -1,6 +1,6 @@
 {
   "name": "Searing Scepter",
-  "type": "weapon",
+  "type": "feat",
   "effects": [
     {
       "name": "Searing Scepter: Branded",
@@ -221,8 +221,25 @@
           "critical": {
             "allow": true
           },
-          "includeBase": true,
+          "includeBase": false,
           "parts": [
+            {
+              "number": 3,
+              "denomination": 6,
+              "bonus": "7 + @mod",
+              "types": [
+                "bludgeoning"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            },
             {
               "number": 2,
               "denomination": 8,
@@ -273,59 +290,15 @@
     "properties": [],
     "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
-    "damage": {
-      "base": {
-        "number": 3,
-        "denomination": 6,
-        "bonus": "7",
-        "types": [
-          "bludgeoning"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "bonus": "",
-        "types": [],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      }
-    },
-    "range": {
-      "value": null,
-      "long": null,
-      "reach": 10,
-      "units": "ft"
-    },
-    "equipped": true,
-    "proficient": 1
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "fire-giant-of-evil-fire"
       }
     }

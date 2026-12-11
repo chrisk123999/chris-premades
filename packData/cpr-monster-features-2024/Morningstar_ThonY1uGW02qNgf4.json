@@ -202,8 +202,8 @@
     "properties": [],
     "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
+      "value": "martialM",
+      "baseItem": "morningstar"
     },
     "damage": {
       "base": {
@@ -254,7 +254,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "bugbear-stalker"
       },
       "macros": {

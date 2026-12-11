@@ -1035,6 +1035,10 @@
                     "FormCompendiums": {
                         "Label": "Wild Shape Compendiums",
                         "Hint": "Use these compendiums instead of the monster compendiums configured in settings."
+                    },
+                    "RetainedSpells": {
+                        "Label": "Retained Spells",
+                        "Hint": "Wild Shape keeps these spells instead of the ones on the system's spell list."
                     }
                 },
                 "CompelledDuel": {

@@ -1,10 +1,13 @@
 import {activityUtils, dialogUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
 function attackActivity(item) {
-    if (item.type === 'weapon') return item.system.activities.find(activity => activity.type === 'attack');
+    if (item.type === 'weapon' || isMonsterAttack(item)) return item.system.activities.find(activity => activity.type === 'attack');
     return item.system.activities.find(activity => activity.activation?.type === 'action' && activity.damage?.parts?.length);
 }
+function isMonsterAttack(item) {
+    return item.type === 'feat' && item.system.type.value === 'monster' && item.system.activities.some(activity => activity.type === 'attack' && activity.attack.type.classification === 'weapon');
+}
 function options(actor, cantrips) {
-    const weapons = actor.items.filter(item => item.type === 'weapon' && (item.system.equipped || item.system.identifier === 'unarmed-strike') && attackActivity(item));
+    const weapons = actor.items.filter(item => ((item.type === 'weapon' && (item.system.equipped || item.system.identifier === 'unarmed-strike')) || isMonsterAttack(item)) && attackActivity(item));
     if (!cantrips) return weapons;
     return weapons.concat(actor.items.filter(item => item.type === 'spell' && item.system.level === 0 && attackActivity(item)));
 }

@@ -1,12 +1,8 @@
 {
   "_id": "0xsba2C7ecU0p9Ea",
   "name": "Bite",
-  "type": "weapon",
+  "type": "feat",
   "system": {
-    "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
     "activities": {
       "eC5JLnsy38hT1LBO": {
         "type": "attack",
@@ -37,7 +33,8 @@
         "effects": [],
         "range": {
           "override": false,
-          "units": "self"
+          "units": "ft",
+          "value": "5"
         },
         "target": {
           "template": {
@@ -64,8 +61,8 @@
           },
           "flat": false,
           "type": {
-            "value": "",
-            "classification": ""
+            "value": "melee",
+            "classification": "weapon"
           },
           "ability": "",
           "bonus": ""
@@ -74,8 +71,23 @@
           "critical": {
             "bonus": ""
           },
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "denomination": 6,
+              "bonus": "@mod",
+              "number": 2,
+              "types": [
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
         },
         "name": "",
         "img": "",
@@ -204,6 +216,7 @@
       "recovery": [],
       "max": ""
     },
+    "advancement": {},
     "description": {
       "value": "",
       "chat": ""
@@ -213,77 +226,18 @@
       "revision": 1,
       "rules": "2024"
     },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
     "properties": [],
-    "identified": true,
-    "unidentified": {
-      "name": "Unidentified Weapon",
-      "description": ""
-    },
-    "mastery": "",
-    "range": {
-      "units": "ft",
-      "value": null,
-      "long": null,
-      "reach": null
-    },
-    "damage": {
-      "base": {
-        "denomination": 6,
-        "bonus": "",
-        "number": 2,
-        "types": [
-          "piercing"
-        ],
-        "custom": {
-          "enabled": false
-        },
-        "scaling": {
-          "number": 1
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "scaling": {
-          "number": 1
-        },
-        "modifiers": []
-      }
-    },
-    "container": null,
-    "quantity": 1,
-    "weight": {
-      "value": 0,
-      "units": "lb"
-    },
-    "price": {
-      "value": 0,
-      "denomination": "gp"
-    },
-    "attunement": "",
-    "attuned": false,
-    "equipped": true,
-    "armor": {
-      "value": null
-    },
-    "cover": null,
-    "hp": {
-      "value": null,
-      "max": null,
-      "dt": null,
-      "conditions": ""
-    },
-    "ammunition": {},
-    "proficient": null,
-    "crew": {
-      "value": []
-    },
-    "rarities": []
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "folder": "Of03Sj2XIfCyQbZL",
   "img": "icons/creatures/abilities/fangs-teeth-bite.webp",
@@ -292,7 +246,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "winter-wolf"
       }
     }

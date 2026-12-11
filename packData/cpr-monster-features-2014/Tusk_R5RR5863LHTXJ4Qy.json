@@ -1,7 +1,7 @@
 {
   "_id": "R5RR5863LHTXJ4Qy",
   "name": "Tusk",
-  "type": "weapon",
+  "type": "feat",
   "system": {
     "activities": {
       "vQSDXXjhoQmWwaLs": {
@@ -60,8 +60,9 @@
           }
         },
         "range": {
-          "units": "self",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "5"
         },
         "target": {
           "template": {
@@ -105,8 +106,26 @@
         },
         "damage": {
           "critical": {},
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 6,
+              "bonus": "@mod",
+              "types": [
+                "slashing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
         },
         "useConditionText": "",
         "useConditionReason": "",
@@ -375,40 +394,11 @@
         "identifier": "charge"
       }
     },
-    "damage": {
-      "base": {
-        "number": 1,
-        "denomination": 6,
-        "bonus": "",
-        "types": [
-          "slashing"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "modifiers": [],
-        "scaling": {
-          "number": 1
-        }
-      }
-    },
     "uses": {
       "spent": null,
       "recovery": []
     },
+    "advancement": {},
     "description": {
       "value": "",
       "chat": ""
@@ -418,40 +408,17 @@
       "revision": 1,
       "rules": "2014"
     },
-    "identified": true,
-    "unidentified": {
-      "description": ""
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
     },
-    "container": null,
-    "quantity": 1,
-    "weight": {
-      "value": 0,
-      "units": "lb"
-    },
-    "price": {
-      "value": 0,
-      "denomination": "gp"
-    },
-    "rarities": [],
-    "attunement": "",
-    "attuned": false,
-    "equipped": true,
-    "crew": {
-      "value": []
-    },
-    "ammunition": {},
-    "armor": {},
     "properties": [],
-    "proficient": 1,
-    "range": {
-      "value": null,
-      "long": null,
-      "units": "ft",
-      "reach": 5
-    },
+    "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
+      "value": "monster",
+      "subtype": ""
     }
   },
   "effects": [
@@ -494,7 +461,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.2.0",
         "monsterIdentifier": "boar"
       }
     }
