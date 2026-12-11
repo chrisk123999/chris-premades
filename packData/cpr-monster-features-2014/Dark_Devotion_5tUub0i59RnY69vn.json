@@ -1,22 +1,29 @@
 {
-  "name": "Lightning Absorption",
+  "name": "Dark Devotion",
   "type": "feat",
   "effects": [
     {
-      "name": "Lightning Absorption",
-      "img": "icons/magic/lightning/bolt-strike-forked-blue.webp",
+      "name": "Dark Devotion",
+      "img": "icons/magic/unholy/silhouette-evil-horned-giant.webp",
       "origin": null,
       "transfer": true,
-      "_id": "Iwmtmy3nLjGocE2H",
+      "_id": "gLMWIiIcGBObL6Kq",
       "type": "base",
       "system": {
         "changes": [
           {
             "phase": "initial",
             "priority": 20,
-            "type": "add",
-            "key": "system.traits.da.value",
-            "value": "lightning"
+            "type": "override",
+            "key": "flags.cat.CR.charmed",
+            "value": "1"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "override",
+            "key": "flags.cat.CR.frightened",
+            "value": "1"
           }
         ],
         "magical": false
@@ -40,7 +47,7 @@
         "systemId": "dnd5e",
         "systemVersion": "6.1.1"
       },
-      "_key": "!items.effects!0hVPAIsAEmH3A5Nu.Iwmtmy3nLjGocE2H"
+      "_key": "!items.effects!5tUub0i59RnY69vn.gLMWIiIcGBObL6Kq"
     }
   ],
   "system": {
@@ -55,13 +62,13 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "lightning-absorption",
+    "identifier": "dark-devotion",
     "source": {
       "book": "",
       "page": "",
       "license": "",
       "custom": "",
-      "rules": "2024",
+      "rules": "2014",
       "revision": 1
     },
     "crewed": false,
@@ -82,17 +89,17 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "shambling-mound"
+        "monsterIdentifier": "cultist"
       }
     }
   },
-  "img": "icons/magic/lightning/bolt-strike-forked-blue.webp",
-  "folder": "CAUZaNadIjnMYyNs",
-  "_id": "0hVPAIsAEmH3A5Nu",
+  "img": "icons/magic/unholy/silhouette-evil-horned-giant.webp",
+  "folder": "LrdrNtb7S6zj2lzv",
+  "_id": "5tUub0i59RnY69vn",
   "_stats": {
     "coreVersion": "14.370",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },
-  "_key": "!items!0hVPAIsAEmH3A5Nu"
+  "_key": "!items!5tUub0i59RnY69vn"
 }

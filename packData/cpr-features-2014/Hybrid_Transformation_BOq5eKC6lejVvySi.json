@@ -537,7 +537,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.20"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [

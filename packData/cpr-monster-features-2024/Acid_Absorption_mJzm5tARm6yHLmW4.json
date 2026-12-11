@@ -1,0 +1,97 @@
+{
+  "name": "Acid Absorption",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Acid Absorption",
+      "img": "icons/magic/acid/dissolve-drip-droplet-smoke.webp",
+      "origin": null,
+      "transfer": true,
+      "_id": "XgX2msLt1U6SmySO",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.da.value",
+            "value": "acid"
+          }
+        ],
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!mJzm5tARm6yHLmW4.XgX2msLt1U6SmySO"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "acid-absorption",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      }
+    }
+  },
+  "img": "icons/magic/acid/dissolve-drip-droplet-smoke.webp",
+  "folder": "YknR2cyjyWrSnP2j",
+  "_id": "mJzm5tARm6yHLmW4",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!mJzm5tARm6yHLmW4"
+}

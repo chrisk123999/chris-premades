@@ -1,0 +1,79 @@
+{
+  "name": "Sure-Footed",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "sure-footed",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      },
+      "macros": {
+        "save": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "conditionAutoSave"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "conditionAutoSave": {
+            "conditions": [
+              "prone"
+            ],
+            "mode": "advantage",
+            "abilities": [
+              "str",
+              "dex"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/creatures/mammals/goat-horned-blue.webp",
+  "folder": "6QXtu08KtG4405xJ",
+  "_id": "XTc2p8ReagCqta4a",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!XTc2p8ReagCqta4a"
+}

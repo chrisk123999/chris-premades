@@ -1,8 +1,8 @@
 import {actorUtils, automationUtils, dialogUtils, genericUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
-export async function transferHalfDamage(ditem, wearerToken, guardianToken, maxDistance, {identifier, source}) {
+export async function transferHalfDamage(ditem, wearerToken, guardianToken, maxDistance, {identifier, source}, {roundDown = false} = {}) {
     if (!wearerToken.object || !guardianToken.object || !tokenUtils.isWithinDistance(wearerToken, guardianToken, maxDistance, {wallsBlock: false, checkCover: false})) return Logging.addMacroWarning(source, identifier, `Bound skipped damage transfer because the guardian is unplaced or out of range. (wearer) ${wearerToken.uuid}, (guardian) ${guardianToken.uuid} (range) ${maxDistance}`);
-    const transfer = Math.ceil(ditem.totalDamage / 2);
-    workflowUtils.setDamageItemDamage(ditem, ditem.totalDamage - transfer);
+    const transfer = roundDown ? Math.floor(ditem.totalDamage / 2) : Math.ceil(ditem.totalDamage / 2);
+    workflowUtils.setDamageItemDamage(ditem, roundDown ? transfer : ditem.totalDamage - transfer);
     await workflowUtils.applyDamage([guardianToken], transfer, 'none');
 }
 async function bind({document: item, workflow}) {
@@ -33,7 +33,7 @@ async function protect({document: item, macroClass: {identifier, source}, workfl
 }
 export const shieldGuardianBound = {
     name: 'Bound',
-    version: '2.1.13',
+    version: '2.2.0',
     rules: '2024',
     monsterIdentifier: 'shield-guardian',
     roll: [

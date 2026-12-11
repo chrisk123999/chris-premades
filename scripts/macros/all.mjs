@@ -184,6 +184,7 @@ export {
     dancingSword as 'dancing-sword'
 } from './all/equipment/dancingSword.mjs';
 export {grinningSinner as 'grinning-sinner'} from './all/equipment/grinningSinner.mjs';
+export {gauntletsOfEldritchFerocity as 'gauntlets-of-eldritch-ferocity'} from './all/equipment/gauntletsOfEldritchFerocity.mjs';
 export {javelinOfLightning as 'javelin-of-lightning'} from './all/equipment/javelinOfLightning.mjs';
 export {lanternOfRevealing as 'lantern-of-revealing'} from './all/equipment/lanternOfRevealing.mjs';
 export {lightSource as 'lamp', lightSource as 'lantern-hooded', lightSourceBullseye as 'lantern-bullseye', lightSourceBullseye as 'bullseye-lantern', lightSource as 'hooded-lantern', lightSourceEffect as 'light-source-effect', lightSourceSelf as 'candle', lightSourceSelf as torch} from './all/equipment/lightSource.mjs';

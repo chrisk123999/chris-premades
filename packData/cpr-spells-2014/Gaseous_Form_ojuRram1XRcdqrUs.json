@@ -99,30 +99,30 @@
             "replacement": ""
           },
           {
-            "key": "flags.midi-qol.advantage.ability.save.str",
-            "value": 1,
+            "key": "system.abilities.str.save.roll.mode",
+            "value": "1",
             "priority": 20,
-            "type": "custom",
+            "type": "add",
             "phase": "initial",
             "_id": "N7ZFzkTozuKcmBj9",
             "conditions": "{}",
             "replacement": ""
           },
           {
-            "key": "flags.midi-qol.advantage.ability.save.dex",
-            "value": 1,
+            "key": "system.abilities.dex.save.roll.mode",
+            "value": "1",
             "priority": 20,
-            "type": "custom",
+            "type": "add",
             "phase": "initial",
             "_id": "S4d98UVCSOg6ZDLC",
             "conditions": "{}",
             "replacement": ""
           },
           {
-            "key": "flags.midi-qol.advantage.ability.save.con",
-            "value": 1,
+            "key": "system.abilities.con.save.roll.mode",
+            "value": "1",
             "priority": 20,
-            "type": "custom",
+            "type": "add",
             "phase": "initial",
             "_id": "KwYZRLdwIZLn5wNh",
             "conditions": "{}",
@@ -241,7 +241,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.0"
       }
     }
   },

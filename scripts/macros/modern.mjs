@@ -320,8 +320,16 @@ export {unarmedStrike as 'unarmed-strike'} from './modern/misc/unarmedStrike.mjs
 
 /*           Construct           */
 export {shieldGuardianBound as 'bound|shield-guardian', shieldGuardianProtection as 'protection|shield-guardian'} from './modern/monsters/construct/shieldGuardian/bound.mjs';
+export {animatedRugOfSmotheringSmother as 'smother|animated-rug-of-smothering'} from './legacy/monsters/construct/rugOfSmothering/damageTransfer.mjs';
+export {shieldGuardianSpellStoring2024 as 'spell-storing|shield-guardian'} from './legacy/monsters/construct/shieldGuardian/spellStoring.mjs';
+/*           Elemental           */
+export {fireElementalFireForm2024 as 'fire-form|fire-elemental'} from './legacy/monsters/elemental/fireElemental/fireForm.mjs';
 /*           Undead           */
 export {vampireShapeShift as 'shape-shift|vampire'} from './modern/monsters/undead/vampire/shapeShift.mjs';
+
+/*             Fiend             */
+export {incubusNightmare as 'nightmare|incubus'} from './modern/monsters/fiend/incubus/nightmare.mjs';
+export {incubusRestlessTouch as 'restless-touch|incubus'} from './modern/monsters/fiend/incubus/restlessTouch.mjs';
 
 /*===============================*/
 /*        OTHER FEATURES         */

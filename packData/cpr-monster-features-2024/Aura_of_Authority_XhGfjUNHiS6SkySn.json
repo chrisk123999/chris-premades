@@ -44,15 +44,15 @@
           {
             "phase": "initial",
             "priority": 20,
-            "type": "custom",
-            "key": "flags.midi-qol.advantage.attack.all",
+            "type": "add",
+            "key": "system.rolls.attack.mode",
             "value": "1"
           },
           {
             "phase": "initial",
             "priority": 20,
-            "type": "custom",
-            "key": "flags.midi-qol.advantage.ability.save.all",
+            "type": "add",
+            "key": "system.rolls.ability.save.mode",
             "value": "1"
           }
         ],
@@ -88,7 +88,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
+        "version": "2.2.0",
         "monsterIdentifier": "hobgoblin-captain"
       },
       "macros": {

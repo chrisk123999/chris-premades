@@ -1,22 +1,22 @@
 {
-  "name": "Lightning Absorption",
+  "name": "Evasion",
   "type": "feat",
   "effects": [
     {
-      "name": "Lightning Absorption",
-      "img": "icons/magic/lightning/bolt-strike-forked-blue.webp",
+      "name": "Evasion",
+      "img": "icons/magic/movement/trail-streak-zigzag-yellow.webp",
       "origin": null,
       "transfer": true,
-      "_id": "cj4KErGCr52JCSPu",
+      "_id": "7tv1XqZ4D6sRJ3Su",
       "type": "base",
       "system": {
         "changes": [
           {
             "phase": "initial",
             "priority": 20,
-            "type": "add",
-            "key": "system.traits.da.value",
-            "value": "lightning"
+            "type": "custom",
+            "key": "flags.midi-qol.superSaver.dex",
+            "value": "1"
           }
         ],
         "magical": false
@@ -40,7 +40,7 @@
         "systemId": "dnd5e",
         "systemVersion": "6.1.1"
       },
-      "_key": "!items.effects!N4NDOzJX1WD0v4LZ.cj4KErGCr52JCSPu"
+      "_key": "!items.effects!QhL59TREe4dq1wpE.7tv1XqZ4D6sRJ3Su"
     }
   ],
   "system": {
@@ -55,7 +55,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "lightning-absorption",
+    "identifier": "evasion",
     "source": {
       "book": "",
       "page": "",
@@ -73,7 +73,7 @@
     "properties": [],
     "requirements": "",
     "type": {
-      "value": "",
+      "value": "monster",
       "subtype": ""
     }
   },
@@ -81,18 +81,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0",
-        "monsterIdentifier": "shambling-mound"
+        "version": "2.2.0"
       }
     }
   },
-  "img": "icons/magic/lightning/bolt-strike-forked-blue.webp",
-  "folder": "6SWpOGmYGTXvlAaB",
-  "_id": "N4NDOzJX1WD0v4LZ",
+  "img": "icons/magic/movement/trail-streak-zigzag-yellow.webp",
+  "folder": "Zxcl3icueBRWiTkI",
+  "_id": "QhL59TREe4dq1wpE",
   "_stats": {
     "coreVersion": "14.370",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },
-  "_key": "!items!N4NDOzJX1WD0v4LZ"
+  "_key": "!items!QhL59TREe4dq1wpE"
 }

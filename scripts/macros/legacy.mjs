@@ -479,8 +479,18 @@ export {breakConcentrationPsychicLink as 'break-concentration|elder-brain', psyc
 export {psionicRevitalization as 'psionic-revitalization|fragment-of-krokulmar'} from './legacy/monsters/aberration/fragmentOfKrokulmar/psionicRevitalization.mjs';
 export {devourIntellect as 'devour-intellect|intellect-devourer'} from './legacy/monsters/aberration/intellectDevourer/devourIntellect.mjs';
 export {shieldGuardianBound as 'bound|shield-guardian'} from './legacy/monsters/construct/shieldGuardian/bound.mjs';
+export {shieldGuardianShield as 'shield|shield-guardian'} from './legacy/monsters/construct/shieldGuardian/shield.mjs';
+export {shieldGuardianSpellStoring as 'spell-storing|shield-guardian'} from './legacy/monsters/construct/shieldGuardian/spellStoring.mjs';
+export {rugOfSmotheringDamageTransfer as 'damage-transfer|rug-of-smothering'} from './legacy/monsters/construct/rugOfSmothering/damageTransfer.mjs';
+export {salamanderTail as 'tail|salamander'} from './legacy/monsters/elemental/salamander/tail.mjs';
+export {earthElementalMyrmidonThunderousStrike as 'thunderous-strike|earth-elemental-myrmidon'} from './legacy/monsters/elemental/earthElementalMyrmidon/thunderousStrike.mjs';
+export {fireElementalFireForm as 'fire-form|fire-elemental'} from './legacy/monsters/elemental/fireElemental/fireForm.mjs';
 export {armyArcana as 'army-arcana|hobgoblin-devastator'} from './legacy/monsters/fey/hobgoblinDevastator/armyArcana.mjs';
 export {shamblingMoundSlam as 'slam|shambling-mound'} from './legacy/monsters/plant/shamblingMound/slam.mjs';
+export {evokerWizardSculptedExplosion as 'sculpted-explosion|evoker-wizard'} from './legacy/monsters/humanoid/evokerWizard/sculptedExplosion.mjs';
+export {soulThirst as 'soul-thirst|shadar-kai-soul-monger'} from './legacy/monsters/humanoid/shadarKaiSoulMonger/soulThirst.mjs';
+export {waveOfWeariness as 'wave-of-weariness|shadar-kai-soul-monger'} from './legacy/monsters/humanoid/shadarKaiSoulMonger/waveOfWeariness.mjs';
+export {adultOblexEatMemories as 'eat-memories|adult-oblex', elderOblexEatMemories as 'eat-memories|elder-oblex'} from './legacy/monsters/ooze/oblex/eatMemories.mjs';
 export {sufferingEchoes as 'suffering-echoes|gallows-speaker'} from './legacy/monsters/undead/gallowsSpeaker/sufferingEchoes.mjs';
 export {ghastTurningDefiance as 'turning-defiance|ghast'} from './legacy/monsters/undead/ghast/turningDefiance.mjs';
 export {nightwalkerFingerOfDoom as 'finger-of-doom|nightwalker'} from './legacy/monsters/undead/nightwalker/fingerOfDoom.mjs';

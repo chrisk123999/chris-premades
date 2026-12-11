@@ -14,23 +14,23 @@
           {
             "phase": "initial",
             "priority": 20,
-            "type": "custom",
-            "key": "flags.midi-qol.disadvantage.attack.all",
-            "value": "1"
+            "type": "add",
+            "key": "system.rolls.attack.mode",
+            "value": "-1"
           },
           {
             "phase": "initial",
             "priority": 20,
-            "type": "custom",
-            "key": "flags.midi-qol.disadvantage.ability.check.all",
-            "value": "1"
+            "type": "add",
+            "key": "system.rolls.ability.check.mode",
+            "value": "-1"
           },
           {
             "phase": "initial",
             "priority": 20,
-            "type": "custom",
-            "key": "flags.midi-qol.disadvantage.ability.save.all",
-            "value": "1"
+            "type": "add",
+            "key": "system.rolls.ability.save.mode",
+            "value": "-1"
           }
         ],
         "magical": false
@@ -257,7 +257,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
+        "version": "2.2.0",
         "monsterIdentifier": "elder-brain"
       },
       "macros": {

@@ -6,9 +6,9 @@ async function filterTargets({document, workflow}) {
     const summoner = config.excludeSummoner ? summonUtils.getSummonData(workflow.actor)?.owner : undefined;
     const maxSize = config.maxSize ? CONFIG.DND5E.actorSizes[config.maxSize]?.numerical : undefined;
     const unwilling = new Set();
-    const grappled = config.grappledByUser && workflow.token && config.requiredStatuses.includes('grappled') ? tokenUtils.getGrappled(workflow.token.document) : [];
+    const grappled = config.appliedByUser && workflow.token && config.requiredStatuses.includes('grappled') ? tokenUtils.getGrappled(workflow.token.document) : [];
     if (config.requiredStatuses.length) for (const target of workflow.targets.documents) {
-        if (!target.actor || config.requiredStatuses.some(status => target.actor.statuses.has(status) && (status !== 'grappled' || !config.grappledByUser || grappled.includes(target)))) continue;
+        if (!target.actor || config.requiredStatuses.some(status => target.actor.statuses.has(status) && (!config.appliedByUser || (status === 'grappled' ? grappled.includes(target) : actorUtils.hasStatusFromActor(target.actor, [status], workflow.actor))))) continue;
         if (config.promptWilling) {
             if (actorUtils.hasStatusFromActor(target.actor, ['charmed'], workflow.actor)) continue;
             if (await dialogUtils.confirm((document.item ?? document).name, _loc('CHRISPREMADES.Macros.Generic.TargetCreatureTypes.Willing', {name: target.name}))) continue;
@@ -18,6 +18,7 @@ async function filterTargets({document, workflow}) {
     const invalid = workflow.targets.documents.filter(target => {
         if (!target.actor || unwilling.has(target)) return true;
         if (config.excludeSelf && target.id === workflow.token?.id) return true;
+        if (config.excludedStatuses.some(status => target.actor.statuses.has(status))) return true;
         if (summoner && target.actor === summoner) return true;
         if (config.aliveOnly && target.actor.system.attributes.hp.value <= 0) return true;
         if (maxSize !== undefined && actorUtils.getSize(target.actor) > maxSize) return true;
@@ -177,6 +178,14 @@ export const targetCreatureTypes = {
             hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.RequiredStatuses.Hint',
             get options() { return constants.statusOptions; }
         },
+        excludedStatuses: {
+            default: [],
+            type: 'select-many',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.ExcludedStatuses.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.ExcludedStatuses.Hint',
+            get options() { return constants.statusOptions; }
+        },
         promptWilling: {
             default: false,
             type: 'checkbox',
@@ -184,12 +193,12 @@ export const targetCreatureTypes = {
             label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.PromptWilling.Label',
             hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.PromptWilling.Hint'
         },
-        grappledByUser: {
+        appliedByUser: {
             default: false,
             type: 'checkbox',
             category: 'behavior',
-            label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.GrappledByUser.Label',
-            hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.GrappledByUser.Hint'
+            label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.AppliedByUser.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.AppliedByUser.Hint'
         },
         excludeSummoner: {
             default: false,

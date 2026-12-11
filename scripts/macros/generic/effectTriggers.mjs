@@ -137,7 +137,13 @@ function healingImmuneRest(actor, result) {
     if (result.deltas) result.deltas.hitPoints = 0;
     result.dhp = 0;
 }
-export const healingImmunityHooks = {preRestCompleted: healingImmuneRest};
+function noShortRest(actor) {
+    const effect = actorUtils.getEffects(actor).find(effect => effect.flags['chris-premades']?.noShortRest);
+    if (!effect) return;
+    genericUtils.notify('CHRISPREMADES.Macros.Generic.NoShortRest', {type: 'warn', format: {actor: actor.name, effect: effect.name}});
+    return false;
+}
+export const healingImmunityHooks = {preRestCompleted: healingImmuneRest, preShortRest: noShortRest};
 function getWound(actor, item) {
     return actorUtils.getEffects(actor).find(effect => effect.origin?.startsWith(item.uuid) && effect.flags.cat?.macros?.combat?.some(macro => macro.identifier === 'damageTurnStartEffect'));
 }

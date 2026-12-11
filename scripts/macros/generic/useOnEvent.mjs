@@ -1,4 +1,4 @@
-import {activityUtils, actorUtils, automationUtils, combatUtils, dialogUtils, documentUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {activityUtils, actorUtils, automationUtils, combatUtils, constants, dialogUtils, documentUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
 async function use(activity, token, event, targets) {
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'useOnEvent', configKeys);
     if (!config.events.includes(event)) return;
@@ -93,21 +93,28 @@ async function nearbyTurnEnd({document: activity, macroClass: {identifier, sourc
     await use(activity, owner, 'nearbyTurnEnd', [token]);
 }
 async function damaged({document: activity, macroClass: {identifier, source}, workflow}) {
+    if (workflow.item?.uuid === activity.item.uuid) return;
     const actor = activity.actor;
-    if (!workflow.damageList?.some(ditem => ditem.actorUuid === actor.uuid && (ditem.hpDamage > 0 || ditem.tempDamage > 0))) return;
+    const token = actorUtils.getFirstToken(actor);
+    const damage = token ? workflowUtils.getDamageDealt(workflow, token) : 0;
+    if (damage <= 0) return;
+    const ditem = workflow.damageList.find(entry => entry.actorUuid === actor.uuid);
     if (!automationUtils.getGenericConfigValue(activity, 'chris-premades', 'useOnEvent', 'events')?.includes('damaged')) return;
-    if (actor.statuses.has('incapacitated')) return;
+    if (actor.statuses.has('incapacitated') && !automationUtils.getGenericConfigValue(activity, 'chris-premades', 'useOnEvent', 'whileIncapacitated')) return;
+    const threshold = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'useOnEvent', 'damageThreshold');
+    if (threshold && (damage < threshold || !actor.system.attributes.hp.value)) return;
+    const damageTypes = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'useOnEvent', 'damageTypes');
+    if (damageTypes?.length && !ditem.damageDetail?.some(detail => damageTypes.includes(detail.type) && detail.value > 0)) return;
     if (!activityUtils.checkCosts(activity)) return Logging.addMacroWarning(source, identifier, `Use On Event skipped: not enough uses or resources. (activity) ${activity.uuid}`);
     if (activity.activation.type === 'reaction' && actorUtils.hasUsedReaction(actor)) return Logging.addMacroWarning(source, identifier, `Use On Event skipped: reaction already used. (activity) ${activity.uuid}`);
-    const token = actorUtils.getFirstToken(actor);
-    await use(activity, token, 'damaged', token ? [token] : []);
+    await use(activity, token, 'damaged', [token]);
 }
 async function initiative({document, token}) {
     await use(document, token, 'initiative');
 }
 /**
  * Uses the activity after a rest, at the start or end of its owner's turn, on initiative, after its owner uses another
- * item, when a nearby creature ends its turn, or after its owner takes damage. Nothing happens when the activity's costs cannot be paid. Turn events
+ * item, when a nearby creature ends its turn, or after its owner takes damage, optionally at least Damage Threshold without dropping to 0 hit points. Nothing happens when the activity's costs cannot be paid. Turn events
  * skip an incapacitated owner unless While Incapacitated is set.
  */
 export const useOnEvent = {
@@ -205,6 +212,21 @@ export const useOnEvent = {
                 {label: 'CHRISPREMADES.Config.None', value: ''},
                 {label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.Bloodied', value: 'bloodied'}
             ]
+        },
+        damageThreshold: {
+            default: 0,
+            type: 'number',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.DamageThreshold.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.DamageThreshold.Hint'
+        },
+        damageTypes: {
+            default: [],
+            type: 'select-many',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Config.DamageType',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.DamageTypes.Hint',
+            get options() { return constants.damageTypeOptions; }
         },
         whileIncapacitated: {
             default: false,

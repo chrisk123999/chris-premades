@@ -215,36 +215,8 @@
             "phase": "initial",
             "priority": 20,
             "type": "add",
-            "key": "system.rolls.attack.mwak.bonus",
-            "value": "+1d4"
-          },
-          {
-            "phase": "initial",
-            "priority": 20,
-            "type": "add",
-            "key": "system.rolls.attack.rwak.bonus",
-            "value": "+1d4"
-          },
-          {
-            "phase": "initial",
-            "priority": 20,
-            "type": "add",
-            "key": "system.rolls.attack.msak.bonus",
-            "value": "+1d4"
-          },
-          {
-            "phase": "initial",
-            "priority": 20,
-            "type": "add",
-            "key": "system.rolls.attack.rsak.bonus",
-            "value": "+1d4"
-          },
-          {
-            "phase": "initial",
-            "priority": 20,
-            "type": "add",
             "key": "system.rolls.ability.save.bonus",
-            "value": "+1d4"
+            "value": "1d4"
           }
         ],
         "magical": false
@@ -264,7 +236,32 @@
       "sort": 0,
       "flags": {
         "cat": {
-          "identifier": "leadershipBonus"
+          "identifier": "leadershipBonus",
+          "genericConfig": {
+            "chris-premades": {
+              "attackBonus": {
+                "bonus": "1d4",
+                "phase": "preRoll",
+                "ability": [],
+                "optional": false,
+                "rollActivity": "",
+                "rollItem": false,
+                "useActivityCosts": false,
+                "consumeSuccessOnly": false,
+                "identifiers": [],
+                "attackType": ""
+              }
+            }
+          },
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "attackBonus"
+              }
+            ]
+          }
         }
       },
       "_stats": {
@@ -329,7 +326,10 @@
                 "effect": "LPgEq8VUGI4LsxRU"
               }
             }
-          }
+          },
+          "specialDuration": [
+            "incapacitated"
+          ]
         }
       },
       "_stats": {

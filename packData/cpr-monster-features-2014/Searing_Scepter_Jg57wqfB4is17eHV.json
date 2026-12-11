@@ -4,7 +4,7 @@
   "effects": [
     {
       "name": "Searing Scepter: Branded",
-      "img": "icons/weapons/maces/mace-round-ornate-gold.webp",
+      "img": "icons/weapons/maces/shortmace-ornate-gold.webp",
       "origin": null,
       "transfer": false,
       "_id": "87rI5NvX5WJL034f",
@@ -330,7 +330,7 @@
       }
     }
   },
-  "img": "icons/weapons/maces/mace-round-ornate-gold.webp",
+  "img": "icons/weapons/maces/shortmace-ornate-gold.webp",
   "folder": "R7b8SihpzODxfEWC",
   "_id": "Jg57wqfB4is17eHV",
   "_stats": {

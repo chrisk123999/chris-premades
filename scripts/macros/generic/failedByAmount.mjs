@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, documentUtils, Logging, workflowUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, constants, documentUtils, effectUtils, Logging, workflowUtils} from '../../proxy.mjs';
 async function use({document: activity, macroClass: {identifier, source}, workflow}) {
     if (!workflow.failedSaves?.count) return;
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'failedByAmount', configKeys);
@@ -10,6 +10,9 @@ async function use({document: activity, macroClass: {identifier, source}, workfl
     if (dc === undefined) return;
     const targets = workflow.failedSaves.documents.filter(token => (workflow.tokenSaves?.[token.uuid]?.total ?? dc) <= dc - Number(config.amount));
     if (!targets.length) return;
+    if (config.replaceEffects) {
+        await Promise.all(targets.flatMap(token => actorUtils.getEffects(token.actor).filter(effect => effectUtils.getOriginActivitySync(effect)?.uuid === activity.uuid)).map(effect => documentUtils.deleteDocument(effect)));
+    }
     if (config.dropToZero) await workflowUtils.dropToZero(targets.filter(token => !actorUtils.checkTrait(token.actor, 'ci', config.exemptCondition)));
     for (const id of config.triggerActivities) {
         const triggered = activity.item.system.activities.get(id);
@@ -49,6 +52,13 @@ export const failedByAmount = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.FailedByAmount.TriggerActivities.Label',
             hint: 'CHRISPREMADES.Macros.Generic.FailedByAmount.TriggerActivities.Hint'
+        },
+        replaceEffects: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.FailedByAmount.ReplaceEffects.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.FailedByAmount.ReplaceEffects.Hint'
         },
         dropToZero: {
             default: false,
