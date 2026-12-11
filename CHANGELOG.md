@@ -31,6 +31,7 @@
 - Leadership's d4 now applies to attacks with a flat bonus, and the effect ends when the leader is incapacitated.
 - Darkbolt stops the target from taking reactions.
 - Monster features no longer pick up automation registered for a same-named feature outside the monster.
+- Sneak Attack's `actorSneakAttackFormula` called event can replace the base formula through `data.sneak.formula`.
 # 2.1.13 Release:
 ## Update Notes:
 - Improved logging for automation failures.
