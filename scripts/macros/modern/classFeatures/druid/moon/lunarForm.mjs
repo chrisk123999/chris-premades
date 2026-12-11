@@ -15,7 +15,7 @@ function transformed({document: item, data}) {
 }
 export const lunarForm = {
     name: 'Lunar Form',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2024',
     called: [
         {

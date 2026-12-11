@@ -14,7 +14,7 @@ async function removeItems({document: item, macroClass: {identifier, source}}) {
 }
 /** Deletes items from the specified list of identifiers when the attached item is munched, catkitted or added to a character. */
 export const removeDDBIExtras = {
-    version: '2.2.0',
+    version: '2.1.14',
     rules: 'all',
     generic: true,
     category: 'utility',

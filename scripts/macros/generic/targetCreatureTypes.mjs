@@ -79,7 +79,7 @@ async function filterTargets({document, workflow}) {
  */
 export const targetCreatureTypes = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.1.14',
     category: 'targeting',
     generic: true,
     documents: ['activity', 'item'],

@@ -67,7 +67,7 @@ async function release({document: ring, workflow}) {
 }
 export const ringOfSpellStoring = {
     name: 'Ring of Spell Storing',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: 'all',
     roll: [
         {

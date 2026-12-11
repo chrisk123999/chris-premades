@@ -49,7 +49,7 @@ async function extraTarget({document: item, macroClass: {identifier, source}, wo
  */
 export const additionalTargets = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.1.14',
     category: 'targeting',
     generic: true,
     documents: ['item'],

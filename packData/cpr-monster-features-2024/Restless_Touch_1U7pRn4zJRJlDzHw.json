@@ -299,7 +299,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0",
+        "version": "2.1.14",
         "monsterIdentifier": "incubus"
       },
       "macros": {

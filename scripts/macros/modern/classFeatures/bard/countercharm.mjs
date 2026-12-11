@@ -18,7 +18,7 @@ async function reroll({config, dialog, document: item, macroClass: {identifier, 
 }
 export const countercharm = {
     name: 'Countercharm',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2024',
     save: [
         {

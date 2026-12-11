@@ -74,7 +74,7 @@ async function doFall({workflow}) {
 }
 export const fall =  {
     name: 'Fall',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: 'all',
     roll: [
         {

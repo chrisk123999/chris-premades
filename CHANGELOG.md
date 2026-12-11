@@ -1,4 +1,4 @@
-# 2.2.0 Release:
+# 2.1.14 Release:
 ## Update Notes:
 - New Attack and Magic generic actions (2024).
 ## Automated Class Features:

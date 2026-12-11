@@ -47,7 +47,7 @@ async function cheatDeath({document: activity, ditem, macroClass: {identifier, s
 }
 export const soulOfArtifice = {
     name: 'Soul of Artifice',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     roll: [
         {

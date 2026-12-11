@@ -22,7 +22,7 @@ async function rerolls({document: item, workflow}) {
 }
 export const healer = {
     name: 'Healer',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2024',
     roll: [
         {

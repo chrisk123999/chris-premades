@@ -122,7 +122,7 @@ async function use({document, workflow}) {
  */
 export const multiSingleTarget = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.1.14',
     category: 'targeting',
     generic: true,
     documents: ['item'],

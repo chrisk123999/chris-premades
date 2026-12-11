@@ -61,7 +61,7 @@ async function turnStart({document: effect, token}) {
 }
 const holdBreath = {
     name: 'Hold Breath',
-    version: '2.2.0',
+    version: '2.1.14',
     roll: [
         {
             pass: 'itemRollFinished',

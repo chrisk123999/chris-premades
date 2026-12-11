@@ -12,7 +12,7 @@ async function use({document, workflow}) {
 }
 export const steadyAim = {
     name: 'Steady Aim',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: 'all',
     roll: [
         {

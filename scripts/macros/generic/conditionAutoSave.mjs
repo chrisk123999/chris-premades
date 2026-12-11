@@ -27,7 +27,7 @@ async function save({config, options, document, token, saveId}) {
  */
 export const conditionAutoSave = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.1.14',
     category: 'mechanics',
     generic: true,
     documents: ['item'],

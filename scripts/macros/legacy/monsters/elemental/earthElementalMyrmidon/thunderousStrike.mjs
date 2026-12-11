@@ -13,7 +13,7 @@ async function prone({document: item, workflow}) {
 }
 export const earthElementalMyrmidonThunderousStrike = {
     name: 'Thunderous Strike',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     monsterIdentifier: 'earth-elemental-myrmidon',
     roll: [

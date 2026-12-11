@@ -14,7 +14,7 @@ async function shield({document: item, macroClass: {identifier, source}, workflo
 }
 export const shieldGuardianShield = {
     name: 'Shield',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     monsterIdentifier: 'shield-guardian',
     roll: [

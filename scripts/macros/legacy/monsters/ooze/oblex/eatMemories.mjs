@@ -49,7 +49,7 @@ const roll = [
 ];
 export const adultOblexEatMemories = {
     name: 'Eat Memories',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     monsterIdentifier: 'adult-oblex',
     roll

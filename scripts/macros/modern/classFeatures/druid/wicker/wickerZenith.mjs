@@ -30,7 +30,7 @@ async function turnStart({document: item, actor}) {
 }
 export const wickerZenith = {
     name: 'Wicker Zenith',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2024',
     called: [
         {

@@ -8,7 +8,7 @@ async function late({document: activity, workflow}) {
 }
 export const vampireShapeShift = {
     name: 'Shape-Shift',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2024',
     monsterIdentifier: 'vampire',
     roll: [

@@ -12,7 +12,7 @@ async function damaged2024({ditem, macroClass, targetToken}) {
 }
 export const rugOfSmotheringDamageTransfer = {
     name: 'Damage Transfer',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     monsterIdentifier: 'rug-of-smothering',
     roll: [
@@ -25,7 +25,7 @@ export const rugOfSmotheringDamageTransfer = {
 };
 export const animatedRugOfSmotheringSmother = {
     name: 'Smother',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2024',
     monsterIdentifier: 'animated-rug-of-smothering',
     roll: [

@@ -58,7 +58,7 @@ async function chooseVariant({document: item, macroClass: {identifier, source}})
  */
 export const chooseAutomationVariant = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.1.14',
     category: 'utility',
     generic: true,
     documents: ['item'],

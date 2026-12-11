@@ -14,7 +14,7 @@ async function thirst({document: item, macroClass: {identifier, source}, workflo
 }
 export const soulThirst = {
     name: 'Soul Thirst',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     monsterIdentifier: 'shadar-kai-soul-monger',
     roll: [

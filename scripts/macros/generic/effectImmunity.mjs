@@ -36,7 +36,7 @@ async function ended({document: effect}) {
  */
 export const effectImmunity = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.1.14',
     category: 'conditions',
     generic: true,
     documents: ['activity'],

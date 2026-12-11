@@ -11,7 +11,7 @@ async function nightmare({document: activity, macroClass: {identifier, source}, 
 }
 export const incubusNightmare = {
     name: 'Nightmare',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2024',
     monsterIdentifier: 'incubus',
     roll: [

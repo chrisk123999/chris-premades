@@ -9,7 +9,7 @@ async function sculpt({document: activity, workflow}) {
 }
 export const evokerWizardSculptedExplosion = {
     name: 'Sculpted Explosion',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     monsterIdentifier: 'evoker-wizard',
     roll: [

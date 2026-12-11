@@ -22,7 +22,7 @@ async function finished({document: item, workflow, token}) {
 }
 export const gauntletsOfEldritchFerocity = {
     name: 'Gauntlets of Eldritch Ferocity',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: 'all',
     roll: [
         {

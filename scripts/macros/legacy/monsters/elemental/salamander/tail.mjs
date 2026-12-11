@@ -15,7 +15,7 @@ async function autoHit({document: activity, workflow, hitData}) {
 }
 export const salamanderTail = {
     name: 'Tail',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     monsterIdentifier: 'salamander',
     roll: [

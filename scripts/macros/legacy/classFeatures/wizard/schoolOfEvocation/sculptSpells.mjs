@@ -33,7 +33,7 @@ async function early({document: item, workflow}) {
 }
 export const sculptSpells = {
     name: 'Sculpt Spells',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     roll: [
         {

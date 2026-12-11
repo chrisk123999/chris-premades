@@ -33,7 +33,7 @@ async function protect({document: item, macroClass: {identifier, source}, workfl
 }
 export const shieldGuardianBound = {
     name: 'Bound',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2024',
     monsterIdentifier: 'shield-guardian',
     roll: [

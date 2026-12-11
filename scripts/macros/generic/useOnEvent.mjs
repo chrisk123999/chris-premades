@@ -119,7 +119,7 @@ async function initiative({document, token}) {
  */
 export const useOnEvent = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.1.14',
     category: 'uses',
     generic: true,
     documents: ['activity'],

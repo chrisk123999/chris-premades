@@ -39,7 +39,7 @@ async function cast({document: item, workflow}) {
 }
 export const gravityWell = {
     name: 'Gravity Well',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     roll: [
         {

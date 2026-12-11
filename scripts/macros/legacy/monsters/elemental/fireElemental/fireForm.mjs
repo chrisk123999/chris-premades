@@ -26,7 +26,7 @@ async function moved({document: item, macroClass: {identifier, source}, token, w
 }
 export const fireElementalFireForm = {
     name: 'Fire Form',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     monsterIdentifier: 'fire-elemental',
     move: [

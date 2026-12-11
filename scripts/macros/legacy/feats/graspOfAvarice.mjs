@@ -10,7 +10,7 @@ async function heal({document: item, workflow}) {
 }
 export const graspOfAvarice = {
     name: 'Baleful Scion: Grasp of Avarice',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     roll: [
         {

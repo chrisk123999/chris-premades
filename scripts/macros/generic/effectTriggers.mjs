@@ -384,7 +384,7 @@ export const rerollSaveOnDamage = {
  */
 export const dieAtZeroHP = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.1.14',
     category: 'conditions',
     generic: true,
     documents: ['activeeffect', 'activity', 'item'],
