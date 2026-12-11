@@ -684,6 +684,11 @@
       "origin": null,
       "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!I5PVII6Gq957fH9L.CwkPla2YHxs9rRUw"
     },
     {
@@ -730,6 +735,11 @@
       "origin": null,
       "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!I5PVII6Gq957fH9L.dsKCdoJKIvIc2HfO"
     }
   ],
@@ -745,7 +755,7 @@
   "img": "icons/magic/defensive/armor-stone-skin.webp",
   "folder": "N51OzXH9XRJSsz7G",
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },

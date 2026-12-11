@@ -1,23 +1,24 @@
-import {actorUtils, automationUtils, constants, dialogUtils, genericUtils, Logging, queryUtils, rollUtils, workflowUtils} from '../../../../proxy.mjs';
-async function reroll({config, document: item, macroClass: {identifier, source}, roll, token}) {
-    if (config['chris-premades']?.countercharm) return;
+import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, genericUtils, Logging, queryUtils, rollUtils, workflowUtils} from '../../../../proxy.mjs';
+async function reroll({config, dialog, document: item, macroClass: {identifier, source}, message, roll, token}) {
+    if (workflowUtils.getWorkflowProperty(config, 'countercharm')) return;
     if (!roll.options.target || roll.isSuccess) return;
     if (actorUtils.hasUsedReaction(item.parent)) return Logging.addMacroWarning(source, identifier, `Countercharm skipped with a spent reaction. (item) ${item.uuid}, (target) ${token.uuid}`);
-    const conditions = config.cat?.conditions;
-    if (!conditions || !conditions.size) return;
+    const activity = workflowUtils.getSaveSource(config)?.activity;
+    if (!activity) return;
     const validConditions = automationUtils.getConfigValue(item, 'conditions');
-    if (!validConditions.some(c => conditions.has(c))) return;
+    if (!activityUtils.getConditions(activity).some(c => validConditions.includes(c))) return;
     if (!await dialogUtils.confirmUseForRollTotal(item, token.actor.name, roll.total, {userId: queryUtils.firstOwner(item.parent, true)})) return;
-    await workflowUtils.completeItemUse(item, [token]);
-    genericUtils.setProperty(config, 'chris-premades.countercharm', true);
-    genericUtils.setProperty(config, 'midiOptions.advantage', true);
-    const newRoll = (await token.actor.rollSavingThrow(config, undefined, {create: false}))?.[0];
+    await workflowUtils.syntheticItemRoll(item, [token]);
+    const rerollConfig = {...config, advantage: true};
+    workflowUtils.setWorkflowProperty(rerollConfig, 'countercharm', true);
+    genericUtils.setProperty(rerollConfig, 'midiOptions.advantage', true);
+    const newRoll = (await token.actor.rollSavingThrow(rerollConfig, {...dialog, configure: false}, {...message, create: false}))?.[0];
     if (!newRoll) return;
     return rollUtils.replaceRollShowDiscarded(roll, newRoll);
 }
 export const countercharm = {
     name: 'Countercharm',
-    version: '2.1.13',
+    version: '2.1.14',
     rules: '2024',
     save: [
         {

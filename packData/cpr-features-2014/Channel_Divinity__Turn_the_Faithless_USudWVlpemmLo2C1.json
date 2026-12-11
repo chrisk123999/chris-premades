@@ -33,7 +33,9 @@
       },
       "description": "",
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "reaction"
+      ],
       "showIcon": 2,
       "folder": null,
       "sort": 0,
@@ -51,10 +53,7 @@
           "specialDuration": [
             "damaged"
           ],
-          "identifier": "turnTheFaithless",
-          "conditions": [
-            "reaction"
-          ]
+          "identifier": "turnTheFaithless"
         }
       },
       "_stats": {
@@ -204,7 +203,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.1.14"
       },
       "macros": {
         "roll": [

@@ -43,7 +43,9 @@
       "description": "",
       "origin": null,
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "reaction"
+      ],
       "showIcon": 1,
       "folder": null,
       "sort": 0,
@@ -66,9 +68,6 @@
           "overlay": false
         },
         "cat": {
-          "conditions": [
-            "reaction"
-          ],
           "specialDuration": [
             "damagedByAlly",
             "damagedByEnemy"
@@ -492,7 +491,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.1.14"
       }
     }
   },

@@ -29,7 +29,7 @@ async function extraTarget({document: activity, macroClass: {identifier, source}
 }
 export const divineReaper = {
     name: 'Divine Reaper',
-    version: '2.1.9',
+    version: '2.1.14',
     rules: '2024',
     roll: [
         {

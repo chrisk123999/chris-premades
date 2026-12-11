@@ -232,7 +232,7 @@
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "damageBonusToOneRoll",
+            "identifier": "damageBonus",
             "rules": "all"
           },
           {
@@ -244,7 +244,7 @@
       },
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "bonus": "1d6 + @prof",
             "bonusDamageType": [
               "necrotic"
@@ -275,7 +275,7 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.1.14"
       }
     }
   },

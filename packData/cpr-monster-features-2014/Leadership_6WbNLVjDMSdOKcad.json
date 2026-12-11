@@ -1,0 +1,322 @@
+{
+  "name": "Leadership",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Leadership",
+      "img": "icons/magic/control/buff-flight-wings-runes-purple-orange.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "foTX5QH3OfPZtD3W",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": "sourceStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "specialDuration": []
+        },
+        "cat": {
+          "identifier": "aureliaLeadership",
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "attackBonus"
+              }
+            ],
+            "save": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "saveBonus"
+              }
+            ]
+          },
+          "genericConfig": {
+            "chris-premades": {
+              "attackBonus": {
+                "bonus": "1d10",
+                "phase": "preResult",
+                "ability": [],
+                "optional": true,
+                "rollActivity": "",
+                "rollItem": false,
+                "useActivityCosts": false,
+                "failActivity": "",
+                "consumeSuccessOnly": false,
+                "removeEffect": true,
+                "identifiers": [],
+                "attackType": ""
+              },
+              "saveBonus": {
+                "bonus": "1d10",
+                "phase": "preResult",
+                "ability": [],
+                "optional": true,
+                "rollActivity": "",
+                "rollItem": false,
+                "useActivityCosts": false,
+                "failActivity": "",
+                "consumeSuccessOnly": false,
+                "removeEffect": true
+              }
+            }
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!6WbNLVjDMSdOKcad.foTX5QH3OfPZtD3W"
+    }
+  ],
+  "system": {
+    "activities": {
+      "OmuNCZpAg3w5tDHW": {
+        "type": "utility",
+        "name": "",
+        "_id": "OmuNCZpAg3w5tDHW",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "targetCreatureTypes"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "targetCreatureTypes": {
+                  "canSee": true,
+                  "excludeSelf": true,
+                  "excludedStatuses": [
+                    "deafened"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "1"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "leadership",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "effects": [
+          {
+            "_id": "foTX5QH3OfPZtD3W",
+            "onSave": false
+          }
+        ],
+        "identifier": "leadership"
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "leadership",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.14",
+        "monsterIdentifier": "aurelia"
+      }
+    }
+  },
+  "img": "icons/magic/control/buff-flight-wings-runes-purple-orange.webp",
+  "folder": "lY4fVZl5wPHoEpIi",
+  "_id": "6WbNLVjDMSdOKcad",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!6WbNLVjDMSdOKcad"
+}

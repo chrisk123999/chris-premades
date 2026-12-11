@@ -116,20 +116,20 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.8"
+        "version": "2.1.14"
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "all",
-            "identifier": "damageBonusToOneRoll"
+            "identifier": "damageBonus"
           }
         ]
       },
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "bonus": "1d6",
             "damageType": [
               "acid",

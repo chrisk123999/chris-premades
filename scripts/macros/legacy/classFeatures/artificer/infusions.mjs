@@ -204,9 +204,6 @@ async function enhancedFocus({macroClass: {source, identifier}, workflow}) {
     if (!data) return;
     if (config.level >= config.grantExtraBonus) for (const change of data.effect.system.changes) {
         if (![
-            'system.bonuses.msak.attack',
-            'system.bonuses.rsak.attack',
-            'system.bonuses.spell.attack',
             'system.rolls.attack.msak.bonus',
             'system.rolls.attack.rsak.bonus',
             'system.rolls.attack.spell.bonus'

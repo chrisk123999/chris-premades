@@ -525,6 +525,11 @@
       "origin": null,
       "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!OGWoouC1NPoAGG2e.AVvpEz1j6mC5Vtm8"
     }
   ],
@@ -540,7 +545,7 @@
   "img": "icons/commodities/biological/tail-scaled-green.webp",
   "folder": "1p5MhUcCgE65dN1f",
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },

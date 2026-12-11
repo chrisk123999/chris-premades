@@ -233,13 +233,13 @@
               {
                 "source": "chris-premades",
                 "rules": "all",
-                "identifier": "damageBonusToOneRoll"
+                "identifier": "damageBonus"
               }
             ]
           },
           "genericConfig": {
             "chris-premades": {
-              "damageBonusToOneRoll": {
+              "damageBonus": {
                 "bonus": "(@effect.castData.scaling)d6",
                 "itemType": [
                   "spell"
@@ -297,7 +297,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.8"
+        "version": "2.1.14"
       }
     }
   },

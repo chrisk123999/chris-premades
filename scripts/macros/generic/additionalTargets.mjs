@@ -1,7 +1,7 @@
-import {automationUtils, constants, dialogUtils, documentUtils, Logging, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {automationUtils, dialogUtils, Logging, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {damageTypeConfig, matchesItem, rollFilterConfig} from './rollFilter.mjs';
 async function extraTarget({document: item, macroClass: {identifier, source}, workflow}) {
     if (!workflow.targets.count || workflow.activity.target.template.size > 0) return;
-    const bladeCantrip = workflow.item.flags['chris-premades']?.bladeCantrip;
     const config = automationUtils.getGenericConfigValues(item, 'chris-premades', 'additionalTargets', Object.keys(additionalTargets.genericConfig));
     if (config.originalTargets >= 1 && workflow.targets.count > config.originalTargets) return;
     if (config.damageType.length) {
@@ -9,31 +9,8 @@ async function extraTarget({document: item, macroClass: {identifier, source}, wo
         if (!damage) return;
         if (!damage.parts.some(p => config.damageType.some(d => p.types.has(d)))) return;
     }
-    if (config.healingType.length) {
-        const heal = workflow.activity.healing;
-        if (!heal) return;
-        if (!config.healingType.some(d => heal.types.has(d))) return;
-    }
-    if (config.identifiers.length) {
-        if (!config.identifiers.includes(documentUtils.getIdentifier(workflow.item))) return;
-    }
-    if (config.itemType.length) {
-        if (bladeCantrip) {
-            if (!['spell', 'weapon'].some(t => config.itemType.includes(t))) return;
-        } else if (!config.itemType.includes(workflow.item.type)) return;
-    }
-    if (config.sourceClasses && !config.sourceClasses.split(',').map(value => value.trim()).includes(workflow.item.system.classIdentifier)) return;
-    if (workflow.item.type === 'spell' || bladeCantrip) {
-        if (config.spellLevel.length) {
-            const castLevel = bladeCantrip ? 0 : workflowUtils.getCastLevel(workflow);
-            if (!config.spellLevel.includes(String(castLevel))) return;
-        }
-        if (config.spellSchool.length) {
-            const school = bladeCantrip?.school ?? workflow.item.system.school;
-            if (!config.spellSchool.includes(school)) return;
-        }
-    }
-    if (config.firstCastOnly && workflowUtils.isSustainedRoll(workflow)) return;
+    if (config.sourceClasses && !config.sourceClasses.split(',').some(value => value.trim() === workflow.item.system.classIdentifier)) return;
+    if (!matchesItem(config, workflow)) return;
     const nearby = new Set();
     const options = {disposition: config.disposition, includeIncapacitated: true};
     if (config.rangeFrom === 'target') {
@@ -72,7 +49,7 @@ async function extraTarget({document: item, macroClass: {identifier, source}, wo
  */
 export const additionalTargets = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.1.14',
     category: 'targeting',
     generic: true,
     documents: ['item'],
@@ -84,67 +61,14 @@ export const additionalTargets = {
         }
     ],
     genericConfig: {
-        damageType: {
-            default: [],
-            type: 'select-many',
-            category: 'behavior',
-            label: 'CHRISPREMADES.Config.DamageType',
-            hint: 'CHRISPREMADES.Macros.Generic.Common.DamageType.Hint',
-            get options() { return constants.damageTypeOptions; }
-        },
-        healingType: {
-            default: [],
-            type: 'select-many',
-            category: 'behavior',
-            label: 'CHRISPREMADES.Macros.Generic.Common.HealingType.Label',
-            hint: 'CHRISPREMADES.Macros.Generic.Common.HealingType.Hint',
-            get options() { return constants.healingTypeOptions; }
-        },
-        identifiers: {
-            default: [],
-            type: 'selectIdentifiers',
-            category: 'behavior',
-            label: 'CHRISPREMADES.Config.Identifiers',
-            hint: 'CHRISPREMADES.Macros.Generic.Common.Identifier.Hint'
-        },
-        itemType: {
-            default: [],
-            type: 'select-many',
-            category: 'behavior',
-            label: 'CHRISPREMADES.Config.ItemTypes',
-            hint: 'CHRISPREMADES.Macros.Generic.Common.ItemType.Hint',
-            get options() { return constants.usableItemTypes; }
-        },
-        spellLevel: {
-            default: [],
-            type: 'select-many',
-            category: 'behavior',
-            label: 'CHRISPREMADES.Config.SpellLevel',
-            hint: 'CHRISPREMADES.Macros.Generic.Common.SpellLevel.Hint',
-            get options() { return constants.spellSlotOptions; }
-        },
-        sourceClasses: {
-            default: '',
-            type: 'text',
-            category: 'behavior',
-            label: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.SourceClasses.Label',
-            hint: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.SourceClasses.Hint'
-        },
-        spellSchool: {
-            default: [],
-            type: 'select-many',
-            category: 'behavior',
-            label: 'CHRISPREMADES.Config.SpellSchool',
-            hint: 'CHRISPREMADES.Macros.Generic.Common.SpellSchool.Hint',
-            get options() { return constants.spellSchoolOptions; }
-        },
-        firstCastOnly: {
-            default: false,
-            type: 'checkbox',
-            category: 'behavior',
-            label:'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.FirstCast.Label',
-            hint: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.FirstCast.Hint'
-        },
+        damageType: damageTypeConfig,
+        healingType: rollFilterConfig.healingType,
+        identifiers: rollFilterConfig.identifiers,
+        itemType: rollFilterConfig.itemType,
+        spellLevel: rollFilterConfig.spellLevel,
+        sourceClasses: rollFilterConfig.sourceClasses,
+        spellSchool: rollFilterConfig.spellSchool,
+        firstCastOnly: rollFilterConfig.firstCastOnly,
         disposition: {
             default: 'ally',
             type: 'select',

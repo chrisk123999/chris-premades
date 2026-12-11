@@ -452,13 +452,13 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.mwak.damage",
+            "key": "system.rolls.damage.mwak.bonus",
             "value": "+1d4[acid]",
             "type": "add",
             "priority": 20
           },
           {
-            "key": "system.bonuses.rwak.damage",
+            "key": "system.rolls.damage.rwak.bonus",
             "value": "+1d4[acid]",
             "type": "add",
             "priority": 20
@@ -562,13 +562,13 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.mwak.damage",
+            "key": "system.rolls.damage.mwak.bonus",
             "value": "+1d4[cold]",
             "type": "add",
             "priority": 20
           },
           {
-            "key": "system.bonuses.rwak.damage",
+            "key": "system.rolls.damage.rwak.bonus",
             "value": "+1d4[cold]",
             "type": "add",
             "priority": 20
@@ -672,13 +672,13 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.mwak.damage",
+            "key": "system.rolls.damage.mwak.bonus",
             "value": "+1d4[fire]",
             "type": "add",
             "priority": 20
           },
           {
-            "key": "system.bonuses.rwak.damage",
+            "key": "system.rolls.damage.rwak.bonus",
             "value": "+1d4[fire]",
             "type": "add",
             "priority": 20
@@ -782,13 +782,13 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.mwak.damage",
+            "key": "system.rolls.damage.mwak.bonus",
             "value": "+1d4[lightning]",
             "type": "add",
             "priority": 20
           },
           {
-            "key": "system.bonuses.rwak.damage",
+            "key": "system.rolls.damage.rwak.bonus",
             "value": "+1d4[lightning]",
             "type": "add",
             "priority": 20
@@ -892,13 +892,13 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.mwak.damage",
+            "key": "system.rolls.damage.mwak.bonus",
             "value": "+1d4[thunder]",
             "type": "add",
             "priority": 20
           },
           {
-            "key": "system.bonuses.rwak.damage",
+            "key": "system.rolls.damage.rwak.bonus",
             "value": "+1d4[thunder]",
             "type": "add",
             "priority": 20
@@ -990,7 +990,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.1.14"
       },
       "macros": {
         "roll": [

@@ -5,15 +5,27 @@ async function filterTargets({document, workflow}) {
     const config = automationUtils.getGenericConfigValues(document, 'chris-premades', 'targetCreatureTypes', configKeys);
     const summoner = config.excludeSummoner ? summonUtils.getSummonData(workflow.actor)?.owner : undefined;
     const maxSize = config.maxSize ? CONFIG.DND5E.actorSizes[config.maxSize]?.numerical : undefined;
+    const unwilling = new Set();
+    const grappled = config.appliedByUser && workflow.token && config.requiredStatuses.includes('grappled') ? tokenUtils.getGrappled(workflow.token.document) : [];
+    if (config.requiredStatuses.length) for (const target of workflow.targets.documents) {
+        if (!target.actor || config.requiredStatuses.some(status => target.actor.statuses.has(status) && (!config.appliedByUser || (status === 'grappled' ? grappled.includes(target) : actorUtils.hasStatusFromActor(target.actor, [status], workflow.actor))))) continue;
+        if (config.promptWilling) {
+            if (actorUtils.hasStatusFromActor(target.actor, ['charmed'], workflow.actor)) continue;
+            if (await dialogUtils.confirm((document.item ?? document).name, _loc('CHRISPREMADES.Macros.Generic.TargetCreatureTypes.Willing', {name: target.name}))) continue;
+        }
+        unwilling.add(target);
+    }
     const invalid = workflow.targets.documents.filter(target => {
-        if (!target.actor) return true;
+        if (!target.actor || unwilling.has(target)) return true;
         if (config.excludeSelf && target.id === workflow.token?.id) return true;
+        if (config.excludedStatuses.some(status => target.actor.statuses.has(status))) return true;
         if (summoner && target.actor === summoner) return true;
         if (config.aliveOnly && target.actor.system.attributes.hp.value <= 0) return true;
         if (maxSize !== undefined && actorUtils.getSize(target.actor) > maxSize) return true;
         if (config.maxCR >= 0 && actorUtils.getLevelOrCR(target.actor) > config.maxCR) return true;
         if (config.minIntelligence && (target.actor.system.abilities.int?.value ?? 0) < config.minIntelligence) return true;
         if (config.canSee && target.object && workflow.token && !tokenUtils.canSee(workflow.token.document, target)) return true;
+        if (config.targetSees && target.object && workflow.token && !tokenUtils.canSee(target, workflow.token.document)) return true;
         if (!config.creatureTypes.length) return false;
         return config.creatureTypes.includes(actorUtils.typeOrRace(target.actor)) === config.invert;
     });
@@ -61,12 +73,13 @@ async function filterTargets({document, workflow}) {
 }
 /**
  * Removes targets that fail the configured filters before the activity rolls, such as creature type, size or challenge
- * rating. Targets without an actor are always removed. When set on an item, it filters every activity of the item.
- * Cancelling the target prompt cancels the activity.
+ * rating. With Required Statuses set, targets without one of those statuses are removed; with Prompt Willing on, such a
+ * target stays if it is charmed by the user or is confirmed willing. Targets without an actor are always removed. When
+ * set on an item, it filters every activity of the item. Cancelling the target prompt cancels the activity.
  */
 export const targetCreatureTypes = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.1.14',
     category: 'targeting',
     generic: true,
     documents: ['activity', 'item'],
@@ -143,12 +156,49 @@ export const targetCreatureTypes = {
             label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.CanSee.Label',
             hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.CanSee.Hint'
         },
+        targetSees: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.TargetSees.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.TargetSees.Hint'
+        },
         minIntelligence: {
             default: 0,
             type: 'number',
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.MinIntelligence.Label',
             hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.MinIntelligence.Hint'
+        },
+        requiredStatuses: {
+            default: [],
+            type: 'select-many',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.RequiredStatuses.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.RequiredStatuses.Hint',
+            get options() { return constants.statusOptions; }
+        },
+        excludedStatuses: {
+            default: [],
+            type: 'select-many',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.ExcludedStatuses.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.ExcludedStatuses.Hint',
+            get options() { return constants.statusOptions; }
+        },
+        promptWilling: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.PromptWilling.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.PromptWilling.Hint'
+        },
+        appliedByUser: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.AppliedByUser.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.AppliedByUser.Hint'
         },
         excludeSummoner: {
             default: false,

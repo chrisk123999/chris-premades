@@ -1,5 +1,5 @@
 import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, Logging, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
-import {attackTypeConfig} from './damageBonusToOneRoll.mjs';
+import {attackTypeConfig} from './rollFilter.mjs';
 function isMagical(workflow) {
     if (workflow.item?.type === 'spell' || workflow.item?.system.properties?.has('mgc')) return true;
     return !!(workflow.activity?.midiProperties?.magicEffect || workflow.activity?.midiProperties?.magicDamage);

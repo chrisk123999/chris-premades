@@ -254,6 +254,11 @@
       "origin": null,
       "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!QN1qFfUyxXGo1CUW.eXCDNJ4DX8Gdh2ee"
     }
   ],
@@ -269,7 +274,7 @@
   "img": "icons/weapons/swords/swords-short.webp",
   "folder": "sZVfFtLK1ymNL0Q1",
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },

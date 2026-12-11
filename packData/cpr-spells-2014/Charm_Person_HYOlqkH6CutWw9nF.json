@@ -226,7 +226,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.1.14"
       },
       "macros": {
         "roll": [
@@ -258,8 +258,8 @@
       "name": "Charm Person",
       "origin": null,
       "duration": {
-        "value": 1,
-        "units": "hours",
+        "value": null,
+        "units": "seconds",
         "expiry": null,
         "expired": false
       },

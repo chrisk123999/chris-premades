@@ -1,0 +1,404 @@
+{
+  "name": "Misty Escape",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Shape-Shift: Mist",
+      "img": "icons/magic/air/fog-gas-smoke-dense-gray.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "cqDE3xM9Su5cq3LR",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.dr.value",
+            "value": "acid"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.dr.value",
+            "value": "bludgeoning"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.dr.value",
+            "value": "cold"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.dr.value",
+            "value": "fire"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.dr.value",
+            "value": "force"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.dr.value",
+            "value": "lightning"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.dr.value",
+            "value": "necrotic"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.dr.value",
+            "value": "piercing"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.dr.value",
+            "value": "poison"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.dr.value",
+            "value": "psychic"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.dr.value",
+            "value": "radiant"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.dr.value",
+            "value": "slashing"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.traits.dr.value",
+            "value": "thunder"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "override",
+            "key": "system.traits.size",
+            "value": "med"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "override",
+            "key": "system.attributes.movement.walk",
+            "value": "5"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "override",
+            "key": "system.attributes.movement.fly",
+            "value": "20"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "override",
+            "key": "system.attributes.movement.hover",
+            "value": "true"
+          }
+        ],
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "shape-shift",
+          "macros": {
+            "effect": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "uniqueEffect"
+              }
+            ]
+          },
+          "genericConfig": {
+            "chris-premades": {
+              "uniqueEffect": {
+                "scope": "item"
+              }
+            }
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!BB1c2oOYCdQ1Tqtw.cqDE3xM9Su5cq3LR"
+    }
+  ],
+  "system": {
+    "activities": {
+      "qFwf7C4oKy6koixK": {
+        "type": "utility",
+        "name": "",
+        "_id": "qFwf7C4oKy6koixK",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "type": "self"
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "misty-escape",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "effects": [
+          {
+            "_id": "cqDE3xM9Su5cq3LR",
+            "onSave": false
+          }
+        ],
+        "identifier": "misty-escape"
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "misty-escape",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.14",
+        "monsterIdentifier": "vampire"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "preventDeath"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "preventDeath": {
+            "confirm": true,
+            "killedOutright": true,
+            "targetHP": "1",
+            "useActivity": "qFwf7C4oKy6koixK",
+            "display": false
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/magic/air/fog-gas-smoke-dense-gray.webp",
+  "folder": "m4i1G5qWDFsrQ6P7",
+  "_id": "BB1c2oOYCdQ1Tqtw",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!BB1c2oOYCdQ1Tqtw"
+}

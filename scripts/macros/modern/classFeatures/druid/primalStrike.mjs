@@ -1,6 +1,6 @@
 export const primalStrike = {
     name: 'Elemental Fury: Primal Strike',
-    version: '2.0.3',
+    version: '2.1.14',
     rules: '2024',
     scales: [
         {

@@ -31,7 +31,8 @@ export {proneOnHit} from './generic/proneOnHit.mjs';
 /*============================*/
 export {attackRider} from './generic/attackRider.mjs';
 export {bladeSpell} from './generic/bladeSpell.mjs';
-export {damageBonusToOneRoll} from './generic/damageBonusToOneRoll.mjs';
+export {damageBonus, damageBonusToOneRoll} from './generic/damageBonus.mjs';
+export {fallingAttack} from './generic/fallingAttack.mjs';
 export {modifyNextDamage} from './generic/modifyNextDamage.mjs';
 export {negateDamageFromEffect} from './generic/negateDamageFromEffect.mjs';
 export {nextHitRider} from './generic/nextHitRider.mjs';
@@ -74,6 +75,7 @@ export {preventDeath} from './generic/preventDeath.mjs';
 export {proficiencyChoice} from './generic/proficiencyChoice.mjs';
 export {reduceMaxHP} from './generic/reduceMaxHP.mjs';
 export {regeneration} from './generic/regeneration.mjs';
+export {requireEffect} from './generic/requireEffect.mjs';
 export {requireTools} from './generic/requireTools.mjs';
 export {rolledDuration} from './generic/rolledDuration.mjs';
 export {rollForActivity} from './generic/rollForActivity.mjs';
@@ -135,6 +137,7 @@ export {useOnEvent} from './generic/useOnEvent.mjs';
 /*============================*/
 export {actionDismissal} from './generic/actionDismissal.mjs';
 export {chooseAutomationVariant} from './generic/chooseAutomationVariant.mjs';
+export {removeDDBIExtras} from './generic/removeDDBIExtras.mjs';
 export {removeRegion} from './generic/removeRegion.mjs';
 export {skillAbility} from './generic/skillAbility.mjs';
 export {uniqueEffect} from './generic/uniqueEffect.mjs';

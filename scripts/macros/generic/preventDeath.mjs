@@ -1,5 +1,5 @@
 import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, documentUtils, Logging, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
-import {hasRequiredSummons} from './damageBonusToOneRoll.mjs';
+import {hasRequiredSummons} from './rollFilter.mjs';
 async function damage({document, ditem, targetToken, workflow}) {
     if (!ditem.isHit || ditem.oldHP <= 0) return;
     const resultingHP = ditem.oldHP + (ditem.oldTempHP ?? 0) - ditem.totalDamage;

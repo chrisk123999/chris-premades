@@ -41,7 +41,7 @@
     "cat": {
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "attackType": "rangedWeaponAttack",
             "bonus": "2",
             "bonusDamageType": [],
@@ -49,7 +49,6 @@
             "healingType": [],
             "identifiers": [],
             "itemType": [],
-            "phase": "postResult",
             "rollActivity": "",
             "rollItem": false,
             "spellLevel": [],
@@ -66,14 +65,14 @@
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "damageBonusToOneRoll",
+            "identifier": "damageBonus",
             "rules": "all"
           }
         ]
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11",
+        "version": "2.1.14",
         "aliases": [
           "thrown-weapon-fighting"
         ]

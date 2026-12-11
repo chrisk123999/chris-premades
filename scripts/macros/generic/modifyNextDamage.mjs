@@ -1,9 +1,8 @@
 import {automationUtils, constants, documentUtils, effectUtils, Logging, workflowUtils} from '../../proxy.mjs';
-import {attackTypeConfig} from './damageBonusToOneRoll.mjs';
+import {attackTypeConfig, matchesItem} from './rollFilter.mjs';
 function matches(config, workflow) {
-    if (config.itemTypes.length && !config.itemTypes.includes(workflow.item.type)) return false;
+    if (!matchesItem({itemType: config.itemTypes, weaponTypes: config.weaponTypes}, workflow)) return false;
     if (workflow.item.type === 'spell' && workflowUtils.getCastLevel(workflow) > config.maxSpellLevel) return false;
-    if (config.weaponTypes.length && !config.weaponTypes.includes(workflow.item.system.type?.value)) return false;
     if (config.attackType && !workflowUtils.isAttackType(workflow, config.attackType)) return false;
     return true;
 }
@@ -42,7 +41,7 @@ async function finished({document: effect, workflow}) {
  */
 export const modifyNextDamage = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.1.14',
     category: 'damage',
     generic: true,
     documents: ['activeeffect'],

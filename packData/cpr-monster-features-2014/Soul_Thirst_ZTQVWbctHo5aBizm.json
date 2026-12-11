@@ -1,0 +1,114 @@
+{
+  "name": "Soul Thirst",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Soul Thirst",
+      "img": "icons/magic/unholy/orb-smoking-green.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "hL4zM7XBGSozjaF9",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.rolls.attack.mode",
+            "value": "1"
+          }
+        ],
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "soul-thirst",
+          "specialDuration": [
+            "tempHP"
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!ZTQVWbctHo5aBizm.hL4zM7XBGSozjaF9"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "soul-thirst",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.14",
+        "monsterIdentifier": "shadar-kai-soul-monger"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2014",
+            "identifier": "soul-thirst|shadar-kai-soul-monger"
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/magic/unholy/orb-smoking-green.webp",
+  "folder": "8Ml6fRVYLciOFQj4",
+  "_id": "ZTQVWbctHo5aBizm",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!ZTQVWbctHo5aBizm"
+}

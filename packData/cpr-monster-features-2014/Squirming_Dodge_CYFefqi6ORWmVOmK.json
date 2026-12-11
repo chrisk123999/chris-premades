@@ -21,8 +21,8 @@
           {
             "phase": "initial",
             "priority": 20,
-            "type": "custom",
-            "key": "flags.midi-qol.advantage.ability.save.all",
+            "type": "add",
+            "key": "system.rolls.ability.save.mode",
             "value": "1"
           }
         ],
@@ -248,7 +248,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
+        "version": "2.1.14",
         "monsterIdentifier": "fragment-of-krokulmar"
       }
     }

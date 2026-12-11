@@ -1,0 +1,98 @@
+{
+  "name": "Chimeric Creation",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Chimeric Creation",
+      "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+      "origin": null,
+      "transfer": true,
+      "_id": "zycWTmIE1SHTgGKJ",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "add",
+            "key": "system.skills.ste.roll.mode",
+            "value": "1"
+          }
+        ],
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!6OGTnQxQqGV3we3E.zycWTmIE1SHTgGKJ"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "chimeric-creation",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.14",
+        "monsterIdentifier": "chimeric-fox"
+      }
+    }
+  },
+  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "folder": "I79L70TR26KpQJB3",
+  "_id": "6OGTnQxQqGV3we3E",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!6OGTnQxQqGV3we3E"
+}

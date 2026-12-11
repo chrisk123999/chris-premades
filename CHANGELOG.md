@@ -1,3 +1,37 @@
+# 2.1.14 Release:
+## Update Notes:
+- New Attack and Magic generic actions (2024).
+## Automated Class Features:
+- 2014 Wizard: School of Conjuration: Durable Summons.
+## Automated Species Features:
+- 2014 Pallid Elf: Incisive Sense.
+- 2014 Kalashtar: Mental Discipline.
+## Automated Items:
+- 2014: Gauntlets of Eldritch Ferocity.
+## Automated Monster Features:
+- 2014: Aarakocra, Adult Oblex, Alagarthas, Ashen Knight, Aurelia, Autognome, Avatar of Death, Bodak, Bugbear, Bulette, Carrion Crawler, Catoblepas, Centaur, Changeling, Chasme, Chimeric Fox, Chimeric Weasel, Clay Golem, Clockwork Defender, Corpse Flower, Crawling Claw, Cult Fanatic, Cult Fanatic (Knights of the Black Sword), Cultist, Cultist (Knights of the Black Sword), Deep Gnome (Svirfneblin), Devkarin Lich, Drow, Drow House Captain, Drow Inquisitor, Drow Shadowblade, Duergar, Duergar Mind Master, Dune Mimic, Dybbuk, Earth Elemental Myrmidon, Elder Oblex, Evoker Wizard, Fire Elemental, Fire Giant Dreadnought, Fire Giant of Evil Fire, Fire Snake, Flesh Golem, Gallows Speaker, Ghast, Ghoul, Giant Mimic, Giant Skeleton, Giff, Hezrou, Hoard Mimic, Homunculus, Horgar Steelshadow V, Incubus, Jarad Vod Savo, Knight, Knight of the Mithral Shield, Kobold Scale Sorcerer, Leucrotta, Lich, Lynx Creatlach, Mimic, Minotaur, Mud Mephit, Mud Mephit (Summoner Variant), Nightwalker, Piercer, Pseudodragon, Pseudodragon (familiar variant), Revenant, Rug of Smothering, Salamander, Scarecrow, Shadar-kai Soul Monger, Shadow Demon, Shadowghast, Shambling Mound, Shield Guardian, Skeletal Swarm, Spitting Mimic, Stench Kow, Stomping Foot, Succubus, Swarm of Animated Books, Swarm of Campestris, Swarm of Mechanical Spiders, Thorny Vegepygmy, Tixie Tockworth, Troglodyte, Vampire, Vampire Spawn, Vegepygmy, Vegepygmy Chief, Winter Wolf, Wood Woad, Yeti and Yeti Tyke.
+- 2024: Aarakocra Skirmisher, Abominable Yeti, Animated Rug of Smothering, Brown Bear, Bugbear Stalker, Bulette, Carrion Crawler, Centaur Trooper, Centaur Warden, Chasme, Clay Golem, Fire Elemental, Fire Giant, Flesh Golem, Ghast, Ghast Gravecaller, Ghoul, Hezrou, Homunculus, Incubus, Minotaur of Baphomet, Mud Mephit, Piercer, Pseudodragon, Revenant, Salamander, Scarecrow, Shadow Demon, Shambling Mound, Shield Guardian, Sphinx of Wonder, Succubus, Troglodyte, Vampire, Vampire Spawn, Winter Wolf, Yeti and Zhentilar Soldier.
+- New generic monster features: Acid Absorption, Aversion to Fire, Evasion, Keen Hearing, Keen Hearing and Sight, Keen Senses, Keen Sight and Smell, Lightning Absorption and Sure-Footed.
+## Generic Macros:
+- New `fallingAttack` generic.
+- New options: `effectImmunity` Any Source, `summonModifier` Temporary Hit Points and Spell Schools, `conditionAutoSave` Activity Identifiers, Saving Throws and Mode, `targetCreatureTypes` Required Statuses, Excluded Statuses, Prompt Willing, Applied By User and Target Can See User, `rollBonus` Remove Effect on Use, `failedByAmount` Drop to 0, Exempt Condition and Replace Effects, `immuneAutoSucceed` Extra Conditions, roll bonus Ignore Sight.
+- `dieAtZeroHP` works on items, `regeneration` runs after other start-of-turn automation, and `useOnEvent` confirmations name the activity.
+- `multiSingleTarget`: active effects that add to `flags.chris-premades.multiSingleTarget.<item identifier>` add attacks, such as `flags.chris-premades.multiSingleTarget.eldritch-blast` for extra Eldritch Blast beams.
+- New `requireEffect` generic limits an activity to while its user has, or with Invert lacks, one of the chosen effects.
+- `useOnEvent`: Damage Threshold and Damage Types options, While Incapacitated covers the damaged event, and it no longer reacts to damage from its own item.
+- `damageBonusToOneRoll` is renamed `damageBonus`. Items using the old name keep working.
+## Automation Improvements:
+- Fall subtracts flying speed from the distance fallen and no longer knocks prone a creature immune to its damage.
+- Steady Aim spends its use when you move on your turn, without a chat card, and recovers it at the start of your turn.
+- Charm Person lasts as long as the spell, and Stable ends whenever hit points rise above 0.
+- Gaseous Form, Guardian of Nature, Spectral Animals and Wicker Zenith now grant their saving throw advantage, and Sever Psychic Link and Squirming Dodge apply their roll modifiers again.
+- Ring of Spell Storing only offers spells the caster can cast and uses that spell's spellcasting ability for its save DC and attack bonus.
+- Sculpt Spells only offers creatures the wizard can see.
+- `conditionAutoSave` also matches conditions that other automations apply.
+- Leadership's d4 now applies to attacks with a flat bonus, and the effect ends when the leader is incapacitated.
+- Darkbolt stops the target from taking reactions.
+- Monster features no longer pick up automation registered for a same-named feature outside the monster.
+- Sneak Attack's `actorSneakAttackFormula` called event can replace the base formula through `data.sneak.formula`.
 # 2.1.13 Release:
 ## Update Notes:
 - Improved logging for automation failures.

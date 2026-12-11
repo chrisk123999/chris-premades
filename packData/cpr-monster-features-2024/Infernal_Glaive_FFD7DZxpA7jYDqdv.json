@@ -522,6 +522,11 @@
       "origin": null,
       "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!FFD7DZxpA7jYDqdv.LHV85C1aQrYdMwXu"
     }
   ],
@@ -537,7 +542,7 @@
   "img": "icons/weapons/polearms/glaive-hooked-steel.webp",
   "folder": "UGy4oeQQrhP1iQRU",
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },

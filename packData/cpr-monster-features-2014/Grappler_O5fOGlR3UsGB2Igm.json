@@ -36,7 +36,8 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.1.14",
+        "monsterIdentifier": "mimic"
       },
       "macros": {
         "roll": [

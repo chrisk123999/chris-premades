@@ -33,7 +33,9 @@
       },
       "description": "",
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "restrained"
+      ],
       "sort": 0,
       "flags": {
         "dae": {
@@ -52,10 +54,7 @@
           "overlay": false
         },
         "cat": {
-          "identifier": "naturesWrath",
-          "conditions": [
-            "restrained"
-          ]
+          "identifier": "naturesWrath"
         }
       },
       "showIcon": 1,
@@ -281,7 +280,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.1.14"
       }
     }
   },

@@ -267,7 +267,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.1.14",
         "monsterIdentifier": "goblin-boss"
       },
       "macros": {
@@ -275,13 +275,13 @@
           {
             "source": "chris-premades",
             "rules": "all",
-            "identifier": "damageBonusToOneRoll"
+            "identifier": "damageBonus"
           }
         ]
       },
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "bonus": "1d4",
             "bonusDamageType": [
               "slashing"

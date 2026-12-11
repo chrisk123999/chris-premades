@@ -260,6 +260,11 @@
       "origin": null,
       "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!AHPDsU3fVV4BnJKZ.ENtTJorpd1uHE4p6"
     }
   ],
@@ -293,7 +298,7 @@
   "img": "icons/magic/perception/eye-slit-pink.webp",
   "folder": "euSOP0MI8fMfnzES",
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },

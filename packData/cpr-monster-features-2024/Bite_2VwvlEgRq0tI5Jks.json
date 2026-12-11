@@ -281,7 +281,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.1.14",
         "monsterIdentifier": "mimic"
       },
       "macros": {
@@ -294,7 +294,7 @@
           {
             "source": "chris-premades",
             "rules": "all",
-            "identifier": "damageBonusToOneRoll"
+            "identifier": "damageBonus"
           }
         ]
       },
@@ -305,7 +305,7 @@
               "bite"
             ]
           },
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "bonus": "1d8",
             "bonusDamageType": [
               "piercing"

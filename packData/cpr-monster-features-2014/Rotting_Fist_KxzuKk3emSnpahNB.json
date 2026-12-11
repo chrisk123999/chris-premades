@@ -711,6 +711,11 @@
       "origin": null,
       "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!KxzuKk3emSnpahNB.S5tihIpiFfDLyt6w"
     }
   ],
@@ -726,7 +731,7 @@
   "img": "icons/skills/melee/unarmed-punch-fist-blue.webp",
   "folder": "cEKCmd0BGPFqNug2",
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },

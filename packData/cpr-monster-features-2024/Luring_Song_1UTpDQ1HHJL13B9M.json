@@ -352,6 +352,11 @@
       "origin": null,
       "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!1UTpDQ1HHJL13B9M.bhUcdmj86X7rwAID"
     },
     {
@@ -399,7 +404,7 @@
   "img": "icons/tools/instruments/harp-lap-brown.webp",
   "folder": "9vjJGF0tYXBFmbLu",
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },

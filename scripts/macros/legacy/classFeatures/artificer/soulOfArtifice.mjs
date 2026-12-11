@@ -4,7 +4,7 @@ async function cheatDeath({document: activity, ditem, macroClass: {identifier, s
     if (!ditem.isHit || ditem.newHP > 0 || ditem.newHP === ditem.oldHP) return;
     const maxHP = activity.actor.system.attributes.hp.effectiveMax;
     const resultingHP = ditem.oldHP + (ditem.oldTempHP ?? 0) - ditem.totalDamage;
-    if (resultingHP <= -maxHP) 
+    if (resultingHP <= -maxHP)
         return Logging.addMacroWarning(source, identifier, `Soul of Artifice exited early, killed outright. (actor) ${activity.actor.uuid} (result hp) ${resultingHP} (max hp) ${maxHP}`);
     if (actorUtils.hasUsedReaction(activity.actor))
         return Logging.addMacroWarning(source, identifier, 'Soul of Artifice exited early due to a spent reaction.');
@@ -36,7 +36,7 @@ async function cheatDeath({document: activity, ditem, macroClass: {identifier, s
             content: 'CHRISPREMADES.Macros.Legacy.SoulOfArtifice',
             inputs: Array.from(inputs.values()),
             buttons: 'cancel'
-        }, 
+        },
         300000
     );
     const item = items.get(choice?.buttons);
@@ -47,7 +47,7 @@ async function cheatDeath({document: activity, ditem, macroClass: {identifier, s
 }
 export const soulOfArtifice = {
     name: 'Soul of Artifice',
-    version: '2.1.3',
+    version: '2.1.14',
     rules: '2014',
     roll: [
         {

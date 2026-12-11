@@ -323,13 +323,13 @@
             "priority": 20
           },
           {
-            "key": "system.bonuses.mwak.damage",
+            "key": "system.rolls.damage.mwak.bonus",
             "value": "+ (1 + min(1, floor(@classes.blood-hunter.levels / 11)) + floor(@classes.blood-hunter.levels / 18))",
             "type": "add",
             "priority": 20
           },
           {
-            "key": "system.bonuses.msak.damage",
+            "key": "system.rolls.damage.msak.bonus",
             "value": "+ (1 + min(1, floor(@classes.blood-hunter.levels / 11)) + floor(@classes.blood-hunter.levels / 18))",
             "type": "add",
             "priority": 20
@@ -442,13 +442,13 @@
             "priority": 20
           },
           {
-            "key": "system.bonuses.mwak.damage",
+            "key": "system.rolls.damage.mwak.bonus",
             "value": "+ (1 + min(1, floor(@classes.blood-hunter.levels / 11)) + floor(@classes.blood-hunter.levels / 18))",
             "type": "add",
             "priority": 20
           },
           {
-            "key": "system.bonuses.msak.damage",
+            "key": "system.rolls.damage.msak.bonus",
             "value": "+ (1 + min(1, floor(@classes.blood-hunter.levels / 11)) + floor(@classes.blood-hunter.levels / 18))",
             "type": "add",
             "priority": 20
@@ -537,7 +537,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.1.14"
       },
       "macros": {
         "roll": [

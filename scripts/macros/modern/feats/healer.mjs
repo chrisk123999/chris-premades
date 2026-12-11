@@ -1,4 +1,4 @@
-import {activityUtils, actorUtils, automationUtils, dialogUtils, Logging, queryUtils, rollUtils, workflowUtils} from '../../../proxy.mjs';
+import {activityUtils, actorUtils, automationUtils, dialogUtils, itemUtils, Logging, queryUtils, rollUtils, workflowUtils} from '../../../proxy.mjs';
 async function battleMedic({macroClass: {identifier, source}, workflow}) {
     if (workflow.activity.identifier !== 'battle-medic') return;
     const actor = workflow.targets.documents[0]?.actor;
@@ -12,7 +12,7 @@ async function battleMedic({macroClass: {identifier, source}, workflow}) {
 }
 async function rerolls({document: item, workflow}) {
     if (workflow.activity?.type !== 'heal' || !workflow.damageRolls?.length) return;
-    const fromSpell = workflow.item.type === 'spell' && automationUtils.getConfigValue(item, 'spells') !== false;
+    const fromSpell = itemUtils.isSpell(workflow.item) && automationUtils.getConfigValue(item, 'spells') !== false;
     if (!fromSpell && workflow.activity.identifier !== 'battle-medic') return;
     const rolls = await Promise.all(workflow.damageRolls.map(roll => {
         const formula = roll.terms.map(term => term instanceof foundry.dice.terms.Die && !term.modifiers.includes('r1') ? term.number + 'd' + term.faces + [...term.modifiers, 'r1'].join('') + (term.flavor ? '[' + term.flavor + ']' : '') : term.formula).join('');
@@ -22,7 +22,7 @@ async function rerolls({document: item, workflow}) {
 }
 export const healer = {
     name: 'Healer',
-    version: '2.1.13',
+    version: '2.1.14',
     rules: '2024',
     roll: [
         {

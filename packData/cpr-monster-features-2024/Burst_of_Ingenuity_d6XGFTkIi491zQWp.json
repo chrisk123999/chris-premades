@@ -1,0 +1,294 @@
+{
+  "name": "Burst of Ingenuity",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {
+      "J2NtXAiSXUKUtQ7s": {
+        "type": "utility",
+        "name": "",
+        "_id": "J2NtXAiSXUKUtQ7s",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "1"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "identifier": "burst-of-ingenuity",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "effects": [],
+        "identifier": "burst-of-ingenuity"
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "2",
+      "recovery": [
+        {
+          "period": "day",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "burst-of-ingenuity",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.14",
+        "monsterIdentifier": "sphinx-of-wonder"
+      },
+      "macros": {
+        "check": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "checkBonus"
+          }
+        ],
+        "save": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "saveBonus"
+          }
+        ],
+        "skill": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "skillBonus"
+          }
+        ],
+        "tool": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "toolBonus"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "checkBonus": {
+            "bonus": "2",
+            "range": 30,
+            "disposition": "any",
+            "includeOwner": true,
+            "rollActivity": "J2NtXAiSXUKUtQ7s",
+            "useActivityCosts": true,
+            "ignoreSight": true
+          },
+          "saveBonus": {
+            "bonus": "2",
+            "range": 30,
+            "disposition": "any",
+            "includeOwner": true,
+            "rollActivity": "J2NtXAiSXUKUtQ7s",
+            "useActivityCosts": true,
+            "ignoreSight": true
+          },
+          "skillBonus": {
+            "bonus": "2",
+            "range": 30,
+            "disposition": "any",
+            "includeOwner": true,
+            "rollActivity": "J2NtXAiSXUKUtQ7s",
+            "useActivityCosts": true,
+            "ignoreSight": true
+          },
+          "toolBonus": {
+            "bonus": "2",
+            "range": 30,
+            "disposition": "any",
+            "includeOwner": true,
+            "rollActivity": "J2NtXAiSXUKUtQ7s",
+            "useActivityCosts": true,
+            "ignoreSight": true
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/magic/light/explosion-star-glow-yellow.webp",
+  "folder": "06gMWp30dXUUyH3z",
+  "_id": "d6XGFTkIi491zQWp",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!d6XGFTkIi491zQWp"
+}

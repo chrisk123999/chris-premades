@@ -814,9 +814,6 @@
                     "ArcherRange": "Luminous Arrow Range",
                     "SwapLevel": "Form Swap Level"
                 },
-                "SteadyAim": {
-                    "Moved": "You've already moved this turn."
-                },
                 "SteelDefender": {
                     "RepairTarget": "Repair can only target the defender itself or a Construct or object it can see."
                 },
@@ -851,6 +848,9 @@
                 },
                 "WingsOfFlying": {
                     "Recharging": "Recharging"
+                },
+                "GauntletsOfEldritchFerocity": {
+                    "ExtraBeam": "Create an extra beam? Rolling a 1 or 2 on its attack deals 3d12 necrotic damage to you."
                 },
                 "RingOfSpellStoring": {
                     "Caster": "Who casts the spell into the ring?",
@@ -939,6 +939,10 @@
                     "Acr": "Yes (Acrobatics)",
                     "Ath": "Yes (Athletics)",
                     "Creature": "Onto Another Creature",
+                    "Flying": {
+                        "Hint": "A creature that isn't prone or incapacitated subtracts its flying speed from the distance it falls.",
+                        "Label": "Subtract Flying Speed"
+                    },
                     "Ground": "Onto Ground",
                     "Reaction": "Use your reaction to hit the surface head or feet first?",
                     "SelectCreature": "Which creature do you land on?",
@@ -1325,6 +1329,7 @@
                 }
             },
             "Generic": {
+                "NoShortRest": "{actor} gains no benefit from a short rest while under {effect}.",
                 "AbilityDrain": {
                     "Ability": {
                         "Hint": "Ability score that is lowered."
@@ -1431,6 +1436,10 @@
                     "Name": "Die at 0 Hit Points"
                 },
                 "EffectImmunity": {
+                    "AnySource": {
+                        "Hint": "Also skips targets made immune by another creature's copy of this item.",
+                        "Label": "Any Source"
+                    },
                     "Effect": {
                         "Hint": "Immunity effect on this item, given to targets that succeed on the save."
                     },
@@ -1538,9 +1547,42 @@
                         "Label": "Amount"
                     },
                     "Name": "Failed By Amount",
+                    "ReplaceEffects": {
+                        "Label": "Replace Effects",
+                        "Hint": "Remove this activity's own effects from those targets before the trigger activities apply theirs."
+                    },
                     "TriggerActivities": {
                         "Hint": "Activities on this item rolled against those targets.",
                         "Label": "Trigger Activities"
+                    },
+                    "DropToZero": {
+                        "Label": "Drop to 0",
+                        "Hint": "Targets that fail by the amount also drop to 0 hit points."
+                    },
+                    "ExemptCondition": {
+                        "Label": "Exempt Condition",
+                        "Hint": "Targets immune to this condition keep their hit points."
+                    }
+                },
+                "FallingAttack": {
+                    "DC": {
+                        "Hint": "DC of the target's Dexterity save against sharing the user's falling damage and being knocked prone."
+                    },
+                    "MaxSteps": {
+                        "Hint": "Caps how many times Damage per 10 Feet applies, with 0 meaning no cap."
+                    },
+                    "Name": "Falling Attack",
+                    "PerTenFeet": {
+                        "Hint": "Replaces the activity's damage with this formula, rolled once per 10 feet fallen, and turns off the falling onto a creature rule.",
+                        "Label": "Damage per 10 Feet"
+                    },
+                    "SelfOnMiss": {
+                        "Hint": "The user takes half the falling damage on a miss and none on a hit, instead of following the falling onto a creature rule.",
+                        "Label": "Fall Damage on Miss"
+                    },
+                    "SelfReduction": {
+                        "Hint": "Reduces the user's falling damage by this amount instead of following the falling onto a creature rule.",
+                        "Label": "Fall Damage Reduction"
                     }
                 },
                 "Gaze": {
@@ -1604,8 +1646,12 @@
                     "StandingHighJump": "Standing High Jump"
                 },
                 "KeenSenses": {
+                    "Hearing": "Relies on hearing",
+                    "HearingSight": "Relies on hearing or sight",
                     "HearingSmell": "Relies on hearing or smell",
+                    "Senses": "Relies on sight, hearing, or smell",
                     "Sight": "Relies on sight",
+                    "SightSmell": "Relies on sight or smell",
                     "Smell": "Relies on smell"
                 },
                 "Lifesteal": {
@@ -1667,6 +1713,19 @@
                         "Hint": "No regeneration while the owner has 0 hit points, and the owner dies normally at 0 hit points.",
                         "Label": "Requires 1 Hit Point"
                     }
+                },
+                "RequireEffect": {
+                    "Active": "{feature} can't be used while that effect is active.",
+                    "Effects": {
+                        "Hint": "Identifiers of the effects the user must have. Any one of them is enough.",
+                        "Label": "Effects"
+                    },
+                    "Invert": {
+                        "Hint": "The activity is blocked while one of the effects is active instead.",
+                        "Label": "Invert"
+                    },
+                    "Missing": "{feature} needs an effect that isn't active.",
+                    "Name": "Require Effect"
                 },
                 "RequireTools": {
                     "Equipped": {
@@ -1987,6 +2046,8 @@
                     "NoConditions": "You have no removable conditions."
                 },
                 "ChooseAutomationVariant": {
+                    "DDBI": "DDBI Only",
+                    "DDBIHint": "Ignore this macro if the attached item was not provided by DDBI.",
                     "Failed": "Choose Automation Variant could not find automations for any variants of {name}. (identifiers) {identifiers}",
                     "Identifiers": "Identifiers for each item variant.",
                     "Name": "Choose Automation Variant",
@@ -2055,6 +2116,17 @@
                     "TriggerActivities": {
                         "Hint": "Activities on the effect's origin item rolled against the effect's owner.",
                         "Label": "Trigger Activities"
+                    },
+                    "SourceClasses": {
+                        "Label": "Spell Classes",
+                        "Hint": "Only trigger for spells from these comma-separated class identifiers."
+                    },
+                    "FirstCast": {
+                        "Label": "First Spell Cast Only",
+                        "Hint": "Skip sustained rolls of a spell, such as over-time damage or uses that spend no spell slot. Only the initial cast gets the bonus."
+                    },
+                    "WeaponTypes": {
+                        "Hint": "Only trigger for weapons of these types."
                     }
                 },
                 "ContestedCheck": {
@@ -2080,7 +2152,7 @@
                         "Hint": "Roll the contest with advantage when every target is this size or smaller."
                     }
                 },
-                "DamageBonusToOneRoll": {
+                "DamageBonus": {
                     "AllyNearTarget": {
                         "Hint": "When above 0, only targets within this many feet of an ally of the attacker that isn't incapacitated get the bonus.",
                         "Label": "Ally Near Target"
@@ -2113,10 +2185,6 @@
                         "Label": "Exclude Own Item",
                         "Hint": "Do not offer this bonus on rolls made with the item that carries it."
                     },
-                    "FirstCast": {
-                        "Label": "First Spell Cast Only",
-                        "Hint": "Skip sustained rolls of a spell, such as over-time damage or uses that spend no spell slot. Only the initial cast gets the bonus."
-                    },
                     "OncePerTurn": {
                         "Label": "Once Per Turn",
                         "Hint": "Limit this bonus to one use per turn. Outside combat it is always offered."
@@ -2132,10 +2200,6 @@
                     "RequireAdvantage": {
                         "Hint": "Only applies when the attack roll had advantage.",
                         "Label": "Require Advantage"
-                    },
-                    "SourceClasses": {
-                        "Label": "Spell Classes",
-                        "Hint": "Only trigger for spells from these comma-separated class identifiers."
                     },
                     "TargetCreatureTypes": {
                         "Label": "Target Creature Types",
@@ -2177,15 +2241,12 @@
                         "Label": "Include Thrown Ranged Attacks",
                         "Hint": "Also trigger for ranged weapon attacks made with a thrown weapon."
                     },
-                    "Name": "Damage Bonus to One Roll",
+                    "Name": "Damage Bonus",
                     "Bonus": {
                         "Hint": "Formula rolled and added to the matching damage or healing roll."
                     },
                     "UseActivityCosts": {
                         "Hint": "Pay the item's default costs when the bonus is used. The bonus needs a hit and is not offered when the costs cannot be paid."
-                    },
-                    "WeaponTypes": {
-                        "Hint": "Only trigger for weapons of these types."
                     }
                 },
                 "Grapple": {
@@ -2232,7 +2293,7 @@
                     "Multiplier": "Add a multiplier to the end of the formula. This stacks with multipliers from other sources. A setting less than 0 is ignored.",
                     "Name": "Hit Dice Formula",
                     "SingleUse": "Single Use",
-                    "SingleUseHint": "An active effect holding this macro will be deleted once used."
+                    "SingleUseHint": "An active effect holding this macro will be deleted when the next hit die is rolled."
                 },
                 "ItemRecovery": {
                     "Period": {
@@ -2288,7 +2349,7 @@
                         "Hint": "The attacks are only made when this activity is used."
                     },
                     "Formula": {
-                        "Hint": "Number of attacks. @item.level uses the cast level and @scaling uses the spell's scaling value."
+                        "Hint": "Number of attacks, where @item.level is the cast level, @scaling is the spell's scaling value, and an effect adding to flags.chris-premades.multiSingleTarget.<item identifier> on the caster adds more."
                     },
                     "SkipDeadAndUnconscious": {
                         "Hint": "Targets at 0 hit points get no further attacks."
@@ -2572,6 +2633,12 @@
                         "Hint": "Only damage of these types counts. Ignored when Reduce By Roll is set."
                     }
                 },
+                "RemoveDDBIExtras": {
+                    "Cautious": "Cautious",
+                    "CautiousHint": "Skip deleting any matching items that do not have `flags.ddbimporter`.",
+                    "Identifiers": "Find and delete items with these identifiers when this item is created, munched, or catkitted.",
+                    "Name": "Remove DDBI Extras"
+                },
                 "RerollWithBonus": {
                     "Consume": {
                         "Label": "Consume",
@@ -2633,6 +2700,10 @@
                         "Label": "Blocked at Speed 0",
                         "Hint": "The bonus isn't offered while every speed of the owner is 0."
                     },
+                    "RemoveEffect": {
+                        "Label": "Remove Effect on Use",
+                        "Hint": "When this bonus sits on an effect, delete the effect once the bonus is used."
+                    },
                     "Optional": {
                         "Label": "Optional",
                         "Hint": "Prompt before the bonus is added, rather than always adding it."
@@ -2683,6 +2754,10 @@
                     "IncludeOwner": {
                         "Label": "Include Owner",
                         "Hint": "Also offer the bonus on the owner's own rolls."
+                    },
+                    "IgnoreSight": {
+                        "Label": "Ignore Sight",
+                        "Hint": "Offer the bonus for creatures in range even when the owner can't see them."
                     },
                     "FailActivity": {
                         "Label": "Activity on Failure",
@@ -2792,6 +2867,14 @@
                         "Hint": "Prompt the owner before the summon is modified.",
                         "Prompt": "Apply {document} to {summon}?"
                     },
+                    "TempHp": {
+                        "Label": "Temporary Hit Points",
+                        "Hint": "Temporary hit points the summon starts with."
+                    },
+                    "SpellSchools": {
+                        "Label": "Spell Schools",
+                        "Hint": "Only modify summons created by spells of these schools. Leave empty for any school."
+                    },
                     "HpPerHitDie": {
                         "Label": "Hit Points per Hit Die",
                         "Hint": "Hit points added to the summon's maximum for each of its hit dice."
@@ -2884,6 +2967,14 @@
                         "Label": "Can See",
                         "Hint": "Remove targets the user cannot see."
                     },
+                    "TargetSees": {
+                        "Label": "Target Can See User",
+                        "Hint": "Remove targets that cannot see the user."
+                    },
+                    "AppliedByUser": {
+                        "Label": "Applied By User",
+                        "Hint": "Required Statuses only count when the user applied them, such as a target the user grapples or charms."
+                    },
                     "ChooseTargets": {
                         "Label": "Choose Targets",
                         "Hint": "For area activities, show a checklist of the remaining targets after filtering and keep only the ones picked."
@@ -2921,7 +3012,20 @@
                     "Limit": {
                         "Hint": "Maximum number of targets kept. Accepts a formula. When more targets remain after filtering, the user picks which to keep.",
                         "Label": "Max Targets"
-                    }
+                    },
+                    "RequiredStatuses": {
+                        "Label": "Required Statuses",
+                        "Hint": "Remove targets that have none of these statuses."
+                    },
+                    "ExcludedStatuses": {
+                        "Label": "Excluded Statuses",
+                        "Hint": "Remove targets that have any of these statuses."
+                    },
+                    "PromptWilling": {
+                        "Label": "Prompt Willing",
+                        "Hint": "Keep a target without a required status if the user has it charmed or confirms it is willing."
+                    },
+                    "Willing": "Is {name} willing?"
                 },
                 "Teleport": {
                     "VisitedThisTurn": {
@@ -3017,6 +3121,13 @@
                         "Hint": "Turn start and turn end use the activity on every creature within Range of the owner, filtered by Disposition.",
                         "Label": "Target Creatures in Range"
                     },
+                    "DamageThreshold": {
+                        "Hint": "With Damaged, the activity is used only when one source deals at least this much damage, or any damage when 0, and the owner stays above 0 hit points.",
+                        "Label": "Damage Threshold"
+                    },
+                    "DamageTypes": {
+                        "Hint": "With Damaged, the activity is used only when the damage taken includes one of these types. Empty counts every type."
+                    },
                     "Empty": "All Empty",
                     "Events": {
                         "Label": "Events",
@@ -3050,7 +3161,7 @@
                     },
                     "WhileIncapacitated": {
                         "Label": "While Incapacitated",
-                        "Hint": "Turn events still fire while the owner is incapacitated."
+                        "Hint": "Turn and damaged events still fire while the owner is incapacitated."
                     },
                     "Identifiers": {
                         "Hint": "Item Used only. The owner used an item with one of these identifiers."
@@ -3404,6 +3515,19 @@
                     },
                     "Display": {
                         "Hint": "Roll this item when it triggers."
+                    },
+                    "ActivityIdentifiers": {
+                        "Label": "Activity Identifiers",
+                        "Hint": "Also trigger on saves against activities with these identifiers."
+                    },
+                    "Abilities": {
+                        "Label": "Saving Throws",
+                        "Hint": "Only these saving throws trigger. Leave empty for all."
+                    },
+                    "Mode": {
+                        "Label": "Mode",
+                        "Hint": "Whether the save succeeds automatically or is rolled with advantage.",
+                        "Succeed": "Succeed"
                     }
                 },
                 "ConditionGainedChoiceRemoveCondition": {
@@ -3432,7 +3556,11 @@
                     }
                 },
                 "ImmuneAutoSucceed": {
-                    "Name": "Immune Auto Succeed"
+                    "Name": "Immune Auto Succeed",
+                    "Conditions": {
+                        "Label": "Extra Conditions",
+                        "Hint": "Targets immune to any of these conditions also succeed, even when the activity doesn't apply them."
+                    }
                 },
                 "InheritCastLevel": {
                     "Name": "Inherit Cast Level"
@@ -4007,8 +4135,17 @@
                 "SacredWeapon": {
                     "Select": "Choose a weapon to imbue."
                 },
+                "Salamander": {
+                    "Grappling": "{feature} can only target the creature it is grappling."
+                },
                 "SculptSpells": {
                     "Select": "Which targets succeed and take no damage? (Max: {max})"
+                },
+                "ShieldGuardian": {
+                    "NoSpells": "{name} has no spell of 4th level or lower to store.",
+                    "NoWearer": "No creature on this scene wears this guardian's amulet.",
+                    "Stored": "{spell} is stored in the guardian.",
+                    "TooFar": "{name} must be within 5 feet of the guardian."
                 },
                 "ShockingGrasp": {
                     "MetalArmor": {
@@ -4581,6 +4718,14 @@
                 "SupremeSneak": {
                     "TurnEnd": "Are you behind Three-Quarters Cover or Total Cover? If not, you stop hiding."
                 },
+                "Attack": {
+                    "SelectWeapon": "Attack with which weapon?"
+                },
+                "Magic": {
+                    "SelectSpell": "Cast which spell?",
+                    "SelectRitual": "Cast which spell as a ritual?",
+                    "SelectItem": "Use which magic item?"
+                },
                 "Influence": {
                     "Attitude": "What is the creature's attitude?",
                     "Friendly": "Friendly",
@@ -5074,6 +5219,18 @@
                 "NaturesWard": {
                     "LandItem": "Your land comes from your Circle of the Land Spells choice."
                 }
+            },
+            "ShapeShift": {
+                "BatAvatarImg": "Bat Portrait Image",
+                "BatTokenImg": "Bat Token Image",
+                "MistAvatarImg": "Mist Portrait Image",
+                "MistTokenImg": "Mist Token Image"
+            },
+            "SoulThirst": {
+                "Prompt": "Gain {amount} temporary hit points?"
+            },
+            "SufferingEchoes": {
+                "Select": "Choose up to {maxAmount} creatures for the echoes."
             }
         },
         "Settings": {

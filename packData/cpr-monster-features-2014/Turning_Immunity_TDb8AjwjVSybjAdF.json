@@ -1,0 +1,79 @@
+{
+  "name": "Turning Immunity",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "turning-immunity",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.14",
+        "monsterIdentifier": "avatar-of-death"
+      },
+      "macros": {
+        "save": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "conditionAutoSave"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "conditionAutoSave": {
+            "conditions": [],
+            "activityIdentifiers": [
+              "turn-undead"
+            ],
+            "mode": "succeed",
+            "magical": false,
+            "display": false
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/magic/holy/barrier-shield-winged-cross.webp",
+  "folder": "J15xos0QXaEoy92N",
+  "_id": "TDb8AjwjVSybjAdF",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!TDb8AjwjVSybjAdF"
+}

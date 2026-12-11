@@ -8,7 +8,9 @@ async function use({document, workflow}) {
     const activityId = automationUtils.getGenericConfigValue(document, 'chris-premades', 'multiSingleTarget', 'activityId');
     if (activityId != workflow.activity.id || !workflow.targets.count) return;
     const formula = resolveCastFormula(automationUtils.getGenericConfigValue(document, 'chris-premades', 'multiSingleTarget', 'formula'), workflow.castData);
-    const totalTargets = (await rollUtils.rollDice(formula, {document: workflow.activity})).total;
+    const bonusKey = 'flags.chris-premades.multiSingleTarget.' + documentUtils.getIdentifier(workflow.item);
+    const bonus = actorUtils.getEffects(workflow.actor).filter(effect => effect.active).flatMap(effect => effect.system.changes ?? []).filter(change => change.key === bonusKey).reduce((total, change) => total + (Number(change.value) || 0), 0);
+    const totalTargets = (await rollUtils.rollDice(formula, {document: workflow.activity})).total + bonus;
     if (!totalTargets) return;
     const skipDeadAndUnconscious = automationUtils.getGenericConfigValue(document, 'chris-premades', 'multiSingleTarget', 'skipDeadAndUnconscious');
     const attackActivityId = automationUtils.getGenericConfigValue(document, 'chris-premades', 'multiSingleTarget', 'attackActivityId');
@@ -67,7 +69,7 @@ async function use({document, workflow}) {
                 continue;
             }
             let reacted = false;
-            const reactionItems = actorUtils.getCastableSpells(targetDoc.actor, {identifiers: reactionItemIdentifiers});
+            const reactionItems = reactionItemIdentifiers.length ? actorUtils.getCastableSpells(targetDoc.actor, {identifiers: reactionItemIdentifiers}) : [];
             let reactionEffect = reactionEffectIdentifiers.find(identifier => actorUtils.getEffectByIdentifier(targetDoc.actor, identifier));
             if (reactionEffect) {
                 reacted = true;
@@ -113,12 +115,14 @@ async function use({document, workflow}) {
 }
 /**
  * Splits a rolled number of single-target attacks among the activity's targets and rolls the attack activity once per
- * attack. Each target can be offered a reaction spell before its attacks. The rolled attacks carry the
+ * attack. Active effects on the user that add to `flags.chris-premades.multiSingleTarget.<item identifier>` add to the
+ * number of attacks.
+ * Each target can be offered a reaction spell before its attacks. The rolled attacks carry the
  * `chris-premades.multiSingleTarget` workflow option with the number of attacks remaining.
  */
 export const multiSingleTarget = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.14',
     category: 'targeting',
     generic: true,
     documents: ['item'],

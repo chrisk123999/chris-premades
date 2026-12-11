@@ -48,6 +48,11 @@
                   "source": "chris-premades",
                   "rules": "all",
                   "identifier": "lifesteal"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "targetCreatureTypes"
                 }
               ]
             },
@@ -64,6 +69,15 @@
                   "damageTypes": [
                     "necrotic"
                   ]
+                },
+                "targetCreatureTypes": {
+                  "requiredStatuses": [
+                    "grappled",
+                    "incapacitated",
+                    "restrained"
+                  ],
+                  "promptWilling": true,
+                  "appliedByUser": true
                 }
               }
             }
@@ -314,7 +328,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.1.14",
         "monsterIdentifier": "vampire-spawn"
       }
     }

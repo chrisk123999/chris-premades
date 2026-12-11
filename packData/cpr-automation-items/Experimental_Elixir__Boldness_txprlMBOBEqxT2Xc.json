@@ -240,31 +240,31 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.mwak.attack",
+            "key": "system.rolls.attack.mwak.bonus",
             "value": "+1d4",
             "type": "add",
             "priority": 20
           },
           {
-            "key": "system.bonuses.rwak.attack",
+            "key": "system.rolls.attack.rwak.bonus",
             "value": "+1d4",
             "type": "add",
             "priority": 20
           },
           {
-            "key": "system.bonuses.msak.attack",
+            "key": "system.rolls.attack.msak.bonus",
             "value": "+1d4",
             "type": "add",
             "priority": 20
           },
           {
-            "key": "system.bonuses.rsak.attack",
+            "key": "system.rolls.attack.rsak.bonus",
             "value": "+1d4",
             "type": "add",
             "priority": 20
           },
           {
-            "key": "system.bonuses.abilities.save",
+            "key": "system.rolls.ability.save.bonus",
             "value": "+1d4",
             "type": "add",
             "priority": 20
@@ -296,7 +296,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.1.14"
       },
       "macros": {
         "roll": [

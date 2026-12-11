@@ -1,5 +1,5 @@
 import {activityUtils, actorUtils, automationUtils, combatUtils, constants, DamageBonus, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, queryUtils, rollUtils, summonUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
-import {attackTypeConfig, identifiersConfig} from './damageBonusToOneRoll.mjs';
+import {attackTypeConfig, identifiersConfig} from './rollFilter.mjs';
 import {getCastDamageType} from './selectDamageType.mjs';
 export const riderNearbyRangeConfig = {
     default: 0,
@@ -225,7 +225,7 @@ async function summonRider({document: activity, workflow}) {
  */
 export const attackRider = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.1.14',
     category: 'damage',
     generic: true,
     documents: ['activity'],
@@ -467,7 +467,7 @@ export const attackRider = {
             default: false,
             type: 'checkbox',
             category: 'behavior',
-            label: 'CHRISPREMADES.Macros.Generic.DamageBonusToOneRoll.OncePerTurn.Label',
+            label: 'CHRISPREMADES.Macros.Generic.DamageBonus.OncePerTurn.Label',
             hint: 'CHRISPREMADES.Macros.Generic.AttackRider.OncePerTurn.Hint'
         },
         itemFlag: {

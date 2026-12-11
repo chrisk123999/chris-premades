@@ -220,7 +220,7 @@
             "roll": [
               {
                 "source": "chris-premades",
-                "identifier": "damageBonusToOneRoll",
+                "identifier": "damageBonus",
                 "rules": "all"
               }
             ],
@@ -234,7 +234,7 @@
           },
           "genericConfig": {
             "chris-premades": {
-              "damageBonusToOneRoll": {
+              "damageBonus": {
                 "bonus": "1d(6 + 2 * @flags.chris-premades.greatStature + 2 * @flags.chris-premades.runicJuggernaut)",
                 "attackType": "weaponAttack",
                 "requireHit": true,
@@ -257,7 +257,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11",
+        "version": "2.1.14",
         "sourceType": "subclass:rune-knight"
       }
     }

@@ -198,7 +198,15 @@
     "cat": {
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "removeDDBIExtras": {
+            "cautious": true,
+            "identifiers": [
+              "elemental-fury",
+              "improved-elemental-fury"
+            ],
+            "type": "feat"
+          },
+          "damageBonus": {
             "attackType": "weaponAttack",
             "bonus": "@scale.druid.elemental-fury",
             "bonusDamageType": [
@@ -224,14 +232,21 @@
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "damageBonusToOneRoll",
+            "identifier": "damageBonus",
+            "rules": "all"
+          }
+        ],
+        "item": [
+          {
+            "source": "chris-premades",
+            "identifier": "removeDDBIExtras",
             "rules": "all"
           }
         ]
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.1.14"
       }
     }
   },
@@ -239,7 +254,7 @@
   "folder": "bbR7kJffMX4MkL49",
   "_id": "oHu2YXhrtKVpNNCU",
   "_stats": {
-    "coreVersion": "14.369",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.0.6"
   },

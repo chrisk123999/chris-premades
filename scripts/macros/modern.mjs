@@ -12,8 +12,10 @@
 export {genericActionsModern as 'generic-actions'} from './all/actions/genericActions.mjs';
 export {holdBreathModern as 'hold-breath', suffocationOutOfAir} from './all/actions/holdBreath.mjs';
 export {underwaterModern as underwater} from './all/actions/underwater.mjs';
+export {attack} from './modern/actions/attack.mjs';
 export {circleCast, circleCastComplete, circleCastEffect, circleCastJoin, circleCastRegion, circleCastSafeguard} from './modern/actions/circleCast.mjs';
 export {influence} from './modern/actions/influence.mjs';
+export {magic} from './modern/actions/magic.mjs';
 
 /*===============================*/
 /*        CLASS FEATURES         */
@@ -298,8 +300,8 @@ export {charmTwister as 'charm-twister', oldBlessing, twistedHexCharm as 'twiste
 export {fateGambler as 'fate-gambler'} from './modern/feats/fateGambler.mjs';
 export {iFoughtILived as 'i-fought-i-lived'} from './modern/feats/iFoughtILived.mjs';
 export {iHidFromTheTerror as 'i-hid-from-the-terror'} from './modern/feats/iHidFromTheTerror.mjs';
-export {iOpenedTheGate as 'i-opened-the-gate'} from './modern/feats/iOpenedTheGate.mjs';
 export {inspiringLeader as 'inspiring-leader'} from './modern/feats/inspiringLeader.mjs';
+export {iOpenedTheGate as 'i-opened-the-gate'} from './modern/feats/iOpenedTheGate.mjs';
 export {lucky} from './modern/feats/lucky.mjs';
 export {protectionMoved} from './modern/feats/protection.mjs';
 export {sangromanticInitiate as 'sangromantic-initiate'} from './modern/feats/sangromanticInitiate.mjs';
@@ -318,6 +320,16 @@ export {unarmedStrike as 'unarmed-strike'} from './modern/misc/unarmedStrike.mjs
 
 /*           Construct           */
 export {shieldGuardianBound as 'bound|shield-guardian', shieldGuardianProtection as 'protection|shield-guardian'} from './modern/monsters/construct/shieldGuardian/bound.mjs';
+export {animatedRugOfSmotheringSmother as 'smother|animated-rug-of-smothering'} from './legacy/monsters/construct/rugOfSmothering/damageTransfer.mjs';
+export {shieldGuardianSpellStoring2024 as 'spell-storing|shield-guardian'} from './legacy/monsters/construct/shieldGuardian/spellStoring.mjs';
+/*           Elemental           */
+export {fireElementalFireForm2024 as 'fire-form|fire-elemental'} from './legacy/monsters/elemental/fireElemental/fireForm.mjs';
+/*           Undead           */
+export {vampireShapeShift as 'shape-shift|vampire'} from './modern/monsters/undead/vampire/shapeShift.mjs';
+
+/*             Fiend             */
+export {incubusNightmare as 'nightmare|incubus'} from './modern/monsters/fiend/incubus/nightmare.mjs';
+export {incubusRestlessTouch as 'restless-touch|incubus'} from './modern/monsters/fiend/incubus/restlessTouch.mjs';
 
 /*===============================*/
 /*        OTHER FEATURES         */
@@ -365,8 +377,8 @@ export {teleportModern as teleport} from './all/spells/teleport.mjs';
 export {ballBearings as 'ball-bearings', caltrops} from './modern/equipment/caltrops.mjs';
 export {forceGauntlet as 'force-gauntlet'} from './modern/equipment/forceGauntlet.mjs';
 export {manacles} from './modern/equipment/manacles.mjs';
-export {oil, oilCovered as 'oil-covered'} from './modern/equipment/oil.mjs';
 export {manifoldTool as 'manifold-tool'} from './modern/equipment/manifoldTool.mjs';
+export {oil, oilCovered as 'oil-covered'} from './modern/equipment/oil.mjs';
 export {orbOfDamara as 'orb-of-damara', orbOfDamaraImmunity as 'orb-of-damara-immunity'} from './modern/equipment/orbOfDamara.mjs';
 export {repeatingShot as 'repeating-shot-shortbow'} from './modern/equipment/repeatingShot.mjs';
 export {wrapsOfUnarmedPower as 'wraps-of-unarmed-power-1', wrapsOfUnarmedPower as 'wraps-of-unarmed-power-2', wrapsOfUnarmedPower as 'wraps-of-unarmed-power-3'} from './modern/equipment/wrapsOfUnarmedPower.mjs';
@@ -401,9 +413,9 @@ export {shatter} from './modern/spells/shatter.mjs';
 export {shillelagh, shillelaghEnchantment as 'shillelagh-enchantment'} from './modern/spells/shillelagh.mjs';
 export {shockingGrasp as 'shocking-grasp'} from './modern/spells/shockingGrasp.mjs';
 export {songalsElementalSuffusion as 'songals-elemental-suffusion', songalsElementalSuffusionTurn as 'songals-elemental-suffusion-turn'} from './modern/spells/songalsElementalSuffusion.mjs';
+export {spareTheDying as 'spare-the-dying'} from './modern/spells/spareTheDying.mjs';
 export {spellfireFlare as 'spellfire-flare'} from './modern/spells/spellfireFlare.mjs';
 export {spellfireStorm as 'spellfire-storm'} from './modern/spells/spellfireStorm.mjs';
-export {spareTheDying as 'spare-the-dying'} from './modern/spells/spareTheDying.mjs';
 export {sproutFoliage as 'sprout-foliage'} from './modern/spells/sproutFoliage.mjs';
 export {steelWindStrike as 'steel-wind-strike'} from './modern/spells/steelWindStrike.mjs';
 export {summerWinds as 'summer-winds'} from './modern/spells/summerWinds.mjs';

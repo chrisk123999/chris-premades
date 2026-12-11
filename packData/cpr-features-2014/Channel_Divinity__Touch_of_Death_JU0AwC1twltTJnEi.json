@@ -217,7 +217,7 @@
     "cat": {
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "bonus": "5 + 2 * @classes.cleric.levels",
             "contextual": false,
             "bonusDamageType": [
@@ -256,14 +256,14 @@
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "damageBonusToOneRoll",
+            "identifier": "damageBonus",
             "rules": "all"
           }
         ]
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.1.14"
       }
     }
   },

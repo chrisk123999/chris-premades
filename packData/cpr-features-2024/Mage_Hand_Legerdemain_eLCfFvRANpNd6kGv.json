@@ -22,7 +22,9 @@
       },
       "description": "",
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "invisible"
+      ],
       "sort": 0,
       "flags": {
         "dnd5e": {
@@ -45,11 +47,6 @@
         },
         "core": {
           "overlay": false
-        },
-        "cat": {
-          "conditions": [
-            "invisible"
-          ]
         }
       },
       "showIcon": 1,
@@ -480,7 +477,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.1.14"
       },
       "macros": {
         "summon": [

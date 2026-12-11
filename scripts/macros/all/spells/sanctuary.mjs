@@ -2,6 +2,7 @@ import {automationUtils, documentUtils, effectUtils, itemUtils, Logging, workflo
 async function targeted({document, sourceToken, workflow}) {
     if (workflow.targets.count !== 1 || !workflow.token || !workflow.activity) return;
     if (workflow.activity.target?.template?.type || workflowUtils.isSustainedRoll(workflow)) return;
+    if (workflow.item.system.properties?.has('spellFeature')) return;
     if (workflow.token.document.disposition === sourceToken.disposition) return;
     const item = effectUtils.getOriginActivitySync(document)?.item;
     if (!item) return Logging.addMacroWarning('chris-premades', 'sanctuary', 'Origin item missing.', {notify: 'warn'});
@@ -26,7 +27,7 @@ async function cast({document, workflow}) {
 }
 export const sanctuary = {
     name: 'Sanctuary',
-    version: '2.1.10',
+    version: '2.1.14',
     rules: 'all',
     roll: [
         {

@@ -595,7 +595,11 @@
     },
     "source": {
       "revision": 1,
-      "rules": "2014"
+      "rules": "2024",
+      "book": "",
+      "page": "",
+      "custom": "",
+      "license": ""
     },
     "identifier": "",
     "rolls": {}
@@ -726,9 +730,9 @@
   "folder": null,
   "_id": "HKlpJF0BhlEGf88Y",
   "_stats": {
-    "coreVersion": "14.369",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.0.6"
+    "systemVersion": "6.1.2"
   },
   "_key": "!actors!HKlpJF0BhlEGf88Y"
 }

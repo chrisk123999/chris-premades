@@ -44,6 +44,7 @@ Hooks.on('updateCombatant', alertHooks.updateCombatant);
 Hooks.on('updateItem', bg3Hooks.equipped);
 Hooks.on('dnd5e.restCompleted', bg3Hooks.rest);
 Hooks.on('dnd5e.preRestCompleted', healingImmunityHooks.preRestCompleted);
+Hooks.on('dnd5e.preShortRest', healingImmunityHooks.preShortRest);
 Hooks.on('dnd5e.preRestCompleted', dirgeHooks.preRestCompleted);
 Hooks.on('dnd5e.canEnchant', crimsonRiteHooks.canEnchant);
 Hooks.once('setup', () => {
@@ -96,13 +97,13 @@ function infoFetcherCallback(_document, defaultInfo) {
     const rules = defaultInfo.rules || 'all';
     const collection = getMacroCollection(rules);
     const baseID = defaultInfo.identifier;
-    const sourcedID = baseID + '|' + defaultInfo.sourceType;
-    const macro = collection[baseID] ?? collection[sourcedID];
-    const allMacro = all[baseID] ?? all[sourcedID];
+    const suffix = defaultInfo.monsterIdentifier ?? defaultInfo.sourceType;
+    const key = suffix ? baseID + '|' + suffix : baseID;
+    const macro = collection[key];
+    const allMacro = all[key];
     if (macro || allMacro) return {
         monsterIdentifier: macro?.monsterIdentifier ?? allMacro?.monsterIdentifier,
         scales: getScale(macro, rules) ?? getScale(allMacro, 'all'),
-        version: macro?.version ?? allMacro?.version,
         config: macro?.config ?? allMacro?.config,
         notes: macro?.notes ?? allMacro?.notes
     };

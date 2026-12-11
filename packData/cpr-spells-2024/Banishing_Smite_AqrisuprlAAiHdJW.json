@@ -350,7 +350,9 @@
     {
       "img": "icons/weapons/swords/sword-broad-crystal-paired.webp",
       "name": "Banished",
-      "statuses": [],
+      "statuses": [
+        "incapacitated"
+      ],
       "system": {
         "changes": [
           {
@@ -419,9 +421,6 @@
       "flags": {
         "cat": {
           "identifier": "banished",
-          "conditions": [
-            "incapacitated"
-          ],
           "macros": {
             "effect": [
               {
@@ -470,7 +469,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.1.14"
       },
       "macros": {
         "called": [

@@ -1,5 +1,5 @@
 import {actorUtils, automationUtils, combatUtils, documentUtils, effectUtils, Logging, tokenUtils, workflowUtils} from '../../proxy.mjs';
-import {attackTypeConfig} from './damageBonusToOneRoll.mjs';
+import {attackTypeConfig} from './rollFilter.mjs';
 function isStrongest(effect, actor) {
     const castLevel = documentUtils.getSavedCastData(effect).castLevel;
     return !actorUtils.getEffects(actor).some(other => {

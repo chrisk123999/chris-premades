@@ -22,7 +22,9 @@
       "subtype": ""
     },
     "requirements": "",
-    "properties": [],
+    "properties": [
+      "spellFeature"
+    ],
     "prerequisites": {
       "level": null,
       "items": [],
@@ -230,7 +232,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.5"
+        "version": "2.1.14"
       },
       "macros": {
         "roll": [

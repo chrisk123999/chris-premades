@@ -73,7 +73,7 @@ async function turnStart({document: item, token}) {
  */
 export const regeneration = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.1.14',
     category: 'mechanics',
     generic: true,
     documents: ['item'],
@@ -88,7 +88,7 @@ export const regeneration = {
         {
             pass: 'actorTurnStart',
             macro: turnStart,
-            priority: 50
+            priority: 60
         }
     ],
     genericConfig: {

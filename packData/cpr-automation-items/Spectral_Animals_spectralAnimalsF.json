@@ -214,8 +214,8 @@
       "system": {
         "changes": [
           {
-            "key": "flags.midi-qol.advantage.ability.save.str",
-            "type": "custom",
+            "key": "system.abilities.str.save.roll.mode",
+            "type": "add",
             "value": "1",
             "priority": 20
           }
@@ -282,7 +282,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.1.14"
       },
       "macros": {
         "aura": [

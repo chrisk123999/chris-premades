@@ -315,6 +315,11 @@
       "origin": null,
       "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!94Sugmdl7yEulwrn.7zEWgQhsMZ7oLVOV"
     }
   ],
@@ -330,7 +335,7 @@
   "img": "icons/creatures/abilities/tail-strike-bone-orange.webp",
   "folder": "4Ouwlv5oq6ED4mnl",
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },

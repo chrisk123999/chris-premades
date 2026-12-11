@@ -23,13 +23,13 @@ async function bonus({workflow, document}) {
         return;
     }
     workflowUtils.setWorkflowProperty(workflow, 'canSneak', true);
-    let formula = automationUtils.getConfigValue(document, 'formula');
+    const sneak = {formula: automationUtils.getConfigValue(document, 'formula')};
+    const extraFormulas = await automationUtils.calledEvent('sneakAttackFormula', workflow.actor, {multiResult: true, canOverlap: true, data: {workflow, sneak}});
+    let formula = [sneak.formula, ...extraFormulas.filter(Boolean)].join(' + ');
     if (documentUtils.getRules(document) === '2024' && workflow.token.document.combatant?.combat.round === 1 && actorUtils.getItemByIdentifier(workflow.actor, 'assassinate')) {
         const classLevels = workflow.actor.classes[automationUtils.getConfigValue(document, 'classIdentifier')]?.system.levels;
         if (classLevels) formula += ' + ' + classLevels;
     }
-    const extraFormulas = await automationUtils.calledEvent('sneakAttackFormula', workflow.actor, {multiResult: true, canOverlap: true, data: {workflow}});
-    extraFormulas.filter(Boolean).forEach(extra => formula += ' + ' + extra);
     const type = workflow.damageRolls[0]?.options.type ?? workflow.defaultDamageType;
     const optional = !automationUtils.getConfigValue(document, 'auto');
     const riders = await getTaggedRiders(workflow.actor, workflow, 'cunningStrike');
@@ -93,7 +93,7 @@ function validate({bonus, strikes = []}) {
 }
 export const sneakAttack = {
     name: 'Sneak Attack',
-    version: '2.1.9',
+    version: '2.1.14',
     rules: 'all',
     roll: [
         {
@@ -141,7 +141,7 @@ export const sneakAttack = {
             hint: ''
         }
     },
-    notes: 'Use the "actorSneakAttackAdditionalIdentifiers" called event (async) to let another attacking item qualify. Return its item identifier.\n\tData available: workflow.\nUse "actorSneakAttackDoSneak" (async) to qualify an attack that has no advantage and no ally beside the target. Return true to qualify. The attack may have disadvantage.\n\tData available: workflow.\nUse "actorSneakAttackFormula" (async) to add to the Sneak Attack formula. Return a formula string, which is appended.\n\tData available: workflow.\nattackRider activities tagged "sneakAttack" are offered as Sneak Attack sub-inputs.\nUse "actorSneakAttackUsed" (async) to respond after Sneak Attack is used. A truthy return skips later subscribers.\n\tData available: targetToken, workflow.\nWhen an attack qualifies, the "canSneak" workflow property is set for damage bonuses above priority 250.',
+    notes: 'Use the "actorSneakAttackAdditionalIdentifiers" called event (async) to let another attacking item qualify. Return its item identifier.\n\tData available: workflow.\nUse "actorSneakAttackDoSneak" (async) to qualify an attack that has no advantage and no ally beside the target. Return true to qualify. The attack may have disadvantage.\n\tData available: workflow.\nUse "actorSneakAttackFormula" (async) to add to the Sneak Attack formula. Return a formula string, which is appended, or change sneak.formula to replace the base formula.\n\tData available: workflow, sneak.\nattackRider activities tagged "sneakAttack" are offered as Sneak Attack sub-inputs.\nUse "actorSneakAttackUsed" (async) to respond after Sneak Attack is used. A truthy return skips later subscribers.\n\tData available: targetToken, workflow.\nWhen an attack qualifies, the "canSneak" workflow property is set for damage bonuses above priority 250.',
     scales: [
         {
             itemKey: 'class:rogue',

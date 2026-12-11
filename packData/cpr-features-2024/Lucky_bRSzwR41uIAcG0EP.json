@@ -106,14 +106,15 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.1.14",
+        "sourceType": "race:halfling"
       }
     }
   },
   "img": "icons/equipment/neck/necklace-charm-clover.webp",
   "folder": "OU2C9ZQW1g4bp4oK",
   "_stats": {
-    "coreVersion": "14.369",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },

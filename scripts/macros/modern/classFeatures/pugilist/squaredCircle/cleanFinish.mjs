@@ -10,13 +10,12 @@ async function turnEnd({document: item, macroClass: {identifier, source}, token}
     if (!activity) return Logging.addMacroWarning(source, identifier, `Clean Finish exited early without locating its activity. (item) ${item.uuid} (identifier) ${finishing ? 'finish' : 'clean-finish'}`);
     const workflow = await workflowUtils.completeActivityUse(activity, [token]);
     if (!finishing || !workflow?.failedSaves.count) return;
-    const hp = token.actor.system.attributes.hp;
-    await workflowUtils.applyDamage([token], hp.value + (hp.temp ?? 0), 'none');
+    await workflowUtils.dropToZero([token]);
     await documentUtils.update(item, {'system.uses.spent': item.system.uses.spent + 1});
 }
 export const cleanFinish = {
     name: 'Clean Finish',
-    version: '2.1.13',
+    version: '2.1.14',
     rules: '2024',
     combat: [
         {

@@ -210,7 +210,7 @@
     "cat": {
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "damageBonus": {
             "bonus": "@prof",
             "contextual": false,
             "bonusDamageType": [
@@ -264,14 +264,14 @@
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "damageBonusToOneRoll",
+            "identifier": "damageBonus",
             "rules": "all"
           }
         ]
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13"
+        "version": "2.1.14"
       }
     }
   },

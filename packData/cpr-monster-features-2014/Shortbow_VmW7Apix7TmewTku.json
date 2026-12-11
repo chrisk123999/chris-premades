@@ -696,6 +696,11 @@
       "folder": null,
       "sort": 0,
       "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!VmW7Apix7TmewTku.Qe4vCn4Fh6Sop8DK"
     },
     {
@@ -750,10 +755,9 @@
     }
   },
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },
-  "_srcPack": "dnd5e.monsters",
   "_key": "!items!VmW7Apix7TmewTku"
 }

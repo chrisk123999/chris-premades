@@ -21,7 +21,9 @@
       },
       "description": "",
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "poisoned"
+      ],
       "sort": 0,
       "flags": {
         "dnd5e": {
@@ -47,9 +49,6 @@
         },
         "cat": {
           "identifier": "envenomPoison",
-          "conditions": [
-            "poisoned"
-          ],
           "macros": {
             "combat": [
               {
@@ -293,7 +292,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.0"
+        "version": "2.1.14"
       }
     }
   },

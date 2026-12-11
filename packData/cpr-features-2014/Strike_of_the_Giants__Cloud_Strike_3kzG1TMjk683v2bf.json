@@ -338,7 +338,7 @@
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "damageBonusToOneRoll",
+            "identifier": "damageBonus",
             "rules": "all"
           }
         ],
@@ -352,7 +352,13 @@
       },
       "genericConfig": {
         "chris-premades": {
-          "damageBonusToOneRoll": {
+          "featAbility": {
+            "abilities": [
+              "str",
+              "con"
+            ]
+          },
+          "damageBonus": {
             "bonus": "1d4",
             "attackType": "meleeWeaponAttack",
             "requireHit": true,
@@ -363,18 +369,12 @@
               "thunder"
             ],
             "thrownRanged": true
-          },
-          "featAbility": {
-            "abilities": [
-              "str",
-              "con"
-            ]
           }
         }
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.1.14"
       }
     }
   },

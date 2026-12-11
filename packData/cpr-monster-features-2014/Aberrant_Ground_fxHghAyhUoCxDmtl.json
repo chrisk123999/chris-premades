@@ -236,35 +236,35 @@
             "phase": "initial",
             "priority": 20,
             "key": "system.attributes.movement.walk",
-            "value": "0",
+            "value": 0,
             "type": "override"
           },
           {
             "phase": "initial",
             "priority": 20,
             "key": "system.attributes.movement.fly",
-            "value": "0",
+            "value": 0,
             "type": "override"
           },
           {
             "phase": "initial",
             "priority": 20,
             "key": "system.attributes.movement.swim",
-            "value": "0",
+            "value": 0,
             "type": "override"
           },
           {
             "phase": "initial",
             "priority": 20,
             "key": "system.attributes.movement.climb",
-            "value": "0",
+            "value": 0,
             "type": "override"
           },
           {
             "phase": "initial",
             "priority": 20,
             "key": "system.attributes.movement.burrow",
-            "value": "0",
+            "value": 0,
             "type": "override"
           }
         ],
@@ -300,6 +300,11 @@
             "turnStart"
           ]
         }
+      },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
       },
       "_key": "!items.effects!fxHghAyhUoCxDmtl.TPhTI8cAyi0ejoQB"
     }
@@ -338,10 +343,9 @@
     }
   },
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },
-  "_srcPack": "dnd5e.monsters",
   "_key": "!items!fxHghAyhUoCxDmtl"
 }
