@@ -109,7 +109,7 @@
         "id": "cat",
         "type": "module",
         "compatibility": {
-          "minimum": "0.1.13"
+          "minimum": "0.1.14"
         }
       }
     ]
