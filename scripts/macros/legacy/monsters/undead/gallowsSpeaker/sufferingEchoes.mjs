@@ -16,7 +16,7 @@ async function late({document: activity, macroClass: {identifier, source}, workf
 }
 export const sufferingEchoes = {
     name: 'Suffering Echoes',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     monsterIdentifier: 'gallows-speaker',
     roll: [

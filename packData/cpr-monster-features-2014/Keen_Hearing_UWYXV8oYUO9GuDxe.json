@@ -1,0 +1,91 @@
+{
+  "_id": "UWYXV8oYUO9GuDxe",
+  "name": "Keen Hearing",
+  "type": "feat",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "keen-hearing",
+    "source": {
+      "revision": 1,
+      "rules": "2014"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.14"
+      },
+      "macros": {
+        "check": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "contextAdvantage"
+          }
+        ],
+        "save": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "contextAdvantage"
+          }
+        ],
+        "skill": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "contextAdvantage"
+          }
+        ],
+        "tool": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "contextAdvantage"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "contextAdvantage": {
+            "skill": [
+              "prc"
+            ],
+            "label": "CHRISPREMADES.Macros.Generic.KeenSenses.Hearing"
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/commodities/biological/ear-grey-brown.webp",
+  "folder": "I79L70TR26KpQJB3",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!UWYXV8oYUO9GuDxe"
+}

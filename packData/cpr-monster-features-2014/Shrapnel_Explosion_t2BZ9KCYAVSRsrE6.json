@@ -33,40 +33,7 @@
           "concentration": false,
           "override": false
         },
-        "flags": {
-          "cat": {
-            "macros": {
-              "roll": [
-                {
-                  "source": "chris-premades",
-                  "rules": "all",
-                  "identifier": "spellAnimation"
-                }
-              ]
-            },
-            "genericConfig": {
-              "chris-premades": {
-                "spellAnimation": {
-                  "areaAnimation": {
-                    "source": "chris-premades",
-                    "identifier": "castArea"
-                  }
-                }
-              }
-            },
-            "animationGenericConfig": {
-              "chris-premades": {
-                "spellAnimation": {
-                  "chris-premades": {
-                    "castArea": {
-                      "color": "orange"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
+        "flags": {},
         "range": {
           "units": "self",
           "override": false
@@ -257,7 +224,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0",
+        "version": "2.1.14",
         "monsterIdentifier": "fire-giant-of-evil-fire"
       },
       "macros": {
@@ -266,6 +233,13 @@
             "source": "chris-premades",
             "rules": "all",
             "identifier": "useOnDeath"
+          }
+        ],
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
           }
         ]
       },
@@ -276,12 +250,29 @@
               "dead"
             ],
             "confirm": false
+          },
+          "spellAnimation": {
+            "areaAnimation": {
+              "source": "chris-premades",
+              "identifier": "castArea"
+            }
+          }
+        }
+      },
+      "animationGenericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "chris-premades": {
+              "castArea": {
+                "color": "orange"
+              }
+            }
           }
         }
       }
     }
   },
-  "img": "icons/magic/fire/explosion-embers-evade-orange.webp",
+  "img": "icons/magic/fire/explosion-embers-orange.webp",
   "folder": "R7b8SihpzODxfEWC",
   "_id": "t2BZ9KCYAVSRsrE6",
   "_stats": {

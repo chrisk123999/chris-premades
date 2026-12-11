@@ -1,13 +1,13 @@
 {
-  "name": "Lightning Absorption",
+  "name": "Acid Absorption",
   "type": "feat",
   "effects": [
     {
-      "name": "Lightning Absorption",
-      "img": "icons/magic/lightning/bolt-strike-forked-blue.webp",
+      "name": "Acid Absorption",
+      "img": "icons/magic/acid/dissolve-drip-droplet-smoke.webp",
       "origin": null,
       "transfer": true,
-      "_id": "cj4KErGCr52JCSPu",
+      "_id": "zaHqDhbWGTFPCutY",
       "type": "base",
       "system": {
         "changes": [
@@ -16,7 +16,7 @@
             "priority": 20,
             "type": "add",
             "key": "system.traits.da.value",
-            "value": "lightning"
+            "value": "acid"
           }
         ],
         "magical": false
@@ -40,7 +40,7 @@
         "systemId": "dnd5e",
         "systemVersion": "6.1.1"
       },
-      "_key": "!items.effects!N4NDOzJX1WD0v4LZ.cj4KErGCr52JCSPu"
+      "_key": "!items.effects!JAyasW1pWIIufFoq.zaHqDhbWGTFPCutY"
     }
   ],
   "system": {
@@ -55,7 +55,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "lightning-absorption",
+    "identifier": "acid-absorption",
     "source": {
       "book": "",
       "page": "",
@@ -73,7 +73,7 @@
     "properties": [],
     "requirements": "",
     "type": {
-      "value": "",
+      "value": "monster",
       "subtype": ""
     }
   },
@@ -81,18 +81,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0",
-        "monsterIdentifier": "shambling-mound"
+        "version": "2.1.14"
       }
     }
   },
-  "img": "icons/magic/lightning/bolt-strike-forked-blue.webp",
-  "folder": "6SWpOGmYGTXvlAaB",
-  "_id": "N4NDOzJX1WD0v4LZ",
+  "img": "icons/magic/acid/dissolve-drip-droplet-smoke.webp",
+  "folder": "CeiqSxzZOspSXp6n",
+  "_id": "JAyasW1pWIIufFoq",
   "_stats": {
     "coreVersion": "14.370",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },
-  "_key": "!items!N4NDOzJX1WD0v4LZ"
+  "_key": "!items!JAyasW1pWIIufFoq"
 }

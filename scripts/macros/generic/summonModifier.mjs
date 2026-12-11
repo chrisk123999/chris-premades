@@ -71,7 +71,7 @@ async function preCreate({document, actor, summon, updates}) {
  */
 export const summonModifier = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.1.14',
     category: 'summons',
     generic: true,
     documents: ['item'],

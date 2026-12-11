@@ -266,12 +266,12 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0",
+        "version": "2.1.14",
         "monsterIdentifier": "shambling-mound"
       }
     }
   },
-  "img": "icons/magic/nature/root-vine-fist-green.webp",
+  "img": "icons/magic/nature/plant-vines-skull-green.webp",
   "folder": "6SWpOGmYGTXvlAaB",
   "_id": "bLhpwFOqU2Cz9HGw",
   "_stats": {

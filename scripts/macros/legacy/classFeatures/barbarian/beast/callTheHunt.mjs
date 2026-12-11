@@ -41,7 +41,7 @@ async function huntDamage({document: effect, macroClass: {identifier, source}, w
 }
 export const callTheHunt = {
     name: 'Call the Hunt',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     called: [
         {

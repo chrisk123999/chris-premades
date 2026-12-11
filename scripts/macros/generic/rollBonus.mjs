@@ -12,7 +12,7 @@ function getOwnerToken(owner, token, settings) {
     return ownerToken;
 }
 function inReach(ownerToken, token, settings) {
-    return tokenUtils.isWithinDistance(ownerToken, token, getRange(settings)) && tokenUtils.canSee(ownerToken, token);
+    return tokenUtils.isWithinDistance(ownerToken, token, getRange(settings)) && (settings.ignoreSight || tokenUtils.canSee(ownerToken, token));
 }
 function createBonus(document, settings, holder, identifier, roll, {targetActor, targets} = {}) {
     const item = document.documentName === 'Activity' ? document.item : document;
@@ -28,12 +28,18 @@ function createBonus(document, settings, holder, identifier, roll, {targetActor,
         phase: settings.phase === 'all' ? Object.values(constants.bonusPhases) : settings.phase,
         optional: settings.optional,
         roll,
-        targetActor
+        targetActor,
+        actor: document.documentName === 'ActiveEffect' && !settings.useActivityCosts ? document.actor : undefined
     });
-    if (settings.rollItem || settings.rollActivity) bonus.withOnUse(async ({bonus}) => {
-        settings.storedOptionalBonus = bonus;
-        if (!settings.consumeSuccessOnly) await workflowUtils.rollConfiguredSource(bonus, settings, targets);
-        else workflowUtils.setWorkflowProperty(holder, keyOf(identifier, document), settings);
+    const rollSource = settings.rollItem || settings.rollActivity;
+    const removeEffect = settings.removeEffect && document.documentName === 'ActiveEffect';
+    if (rollSource || removeEffect) bonus.withOnUse(async ({bonus}) => {
+        if (rollSource) {
+            settings.storedOptionalBonus = bonus;
+            if (!settings.consumeSuccessOnly) await workflowUtils.rollConfiguredSource(bonus, settings, targets);
+            else workflowUtils.setWorkflowProperty(holder, keyOf(identifier, document), settings);
+        }
+        if (removeEffect) await documentUtils.deleteDocument(document);
     });
     if (settings.useActivityCosts) {
         bonus.withDefaultCosts().initialize();
@@ -176,6 +182,13 @@ const genericConfig = {
         category: 'behavior',
         label: 'CHRISPREMADES.Macros.Generic.RerollWithBonus.ConsumeSuccess.Label',
         hint: 'CHRISPREMADES.Macros.Generic.RerollWithBonus.ConsumeSuccess.Hint'
+    },
+    removeEffect: {
+        default: false,
+        type: 'checkbox',
+        category: 'behavior',
+        label: 'CHRISPREMADES.Macros.Generic.RollBonus.RemoveEffect.Label',
+        hint: 'CHRISPREMADES.Macros.Generic.RollBonus.RemoveEffect.Hint'
     }
 };
 const skillConfig = {
@@ -250,6 +263,13 @@ genericConfig.includeOwner = {
     category: 'behavior',
     label: 'CHRISPREMADES.Macros.Generic.RollBonus.IncludeOwner.Label',
     hint: 'CHRISPREMADES.Macros.Generic.RollBonus.IncludeOwner.Hint'
+};
+genericConfig.ignoreSight = {
+    default: false,
+    type: 'checkbox',
+    category: 'behavior',
+    label: 'CHRISPREMADES.Macros.Generic.RollBonus.IgnoreSight.Label',
+    hint: 'CHRISPREMADES.Macros.Generic.RollBonus.IgnoreSight.Hint'
 };
 genericConfig.blockedStatuses = {
     default: [],

@@ -27,7 +27,7 @@ async function cast({document, workflow}) {
 }
 export const sanctuary = {
     name: 'Sanctuary',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: 'all',
     roll: [
         {

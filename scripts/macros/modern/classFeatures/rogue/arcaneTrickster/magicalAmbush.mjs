@@ -7,7 +7,7 @@ async function cast({workflow, document}) {
 }
 export const magicalAmbush = {
     name: 'Magical Ambush',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2024',
     roll: [
         {

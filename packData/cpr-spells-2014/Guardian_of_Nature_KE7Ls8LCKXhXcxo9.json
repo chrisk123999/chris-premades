@@ -418,7 +418,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.1.14"
       }
     }
   },
@@ -445,8 +445,8 @@
             "priority": 20
           },
           {
-            "key": "flags.midi-qol.advantage.attack.str",
-            "type": "custom",
+            "key": "system.abilities.str.attack.roll.mode",
+            "type": "add",
             "value": "1",
             "priority": 20
           },
@@ -498,20 +498,20 @@
       "system": {
         "changes": [
           {
-            "key": "flags.midi-qol.advantage.ability.save.con",
-            "type": "custom",
+            "key": "system.abilities.con.save.roll.mode",
+            "type": "add",
             "value": "1",
             "priority": 20
           },
           {
-            "key": "flags.midi-qol.advantage.attack.dex",
-            "type": "custom",
+            "key": "system.abilities.dex.attack.roll.mode",
+            "type": "add",
             "value": "1",
             "priority": 20
           },
           {
-            "key": "flags.midi-qol.advantage.attack.wis",
-            "type": "custom",
+            "key": "system.abilities.wis.attack.roll.mode",
+            "type": "add",
             "value": "1",
             "priority": 20
           }

@@ -1,7 +1,38 @@
-import {dialogUtils, documentUtils, genericUtils, queryUtils, tokenUtils} from '../../../proxy.mjs';
-function spellsOf(actor, capacity) {
-    return actor.items.filter(item => item.type === 'spell' && item.system.level > 0 && item.system.level <= capacity);
+import {actorUtils, dialogUtils, documentUtils, genericUtils, itemUtils, queryUtils, tokenUtils} from '../../../proxy.mjs';
+export function storableSpells(actor, minLevel, maxLevel) {
+    return actor.items.filter(item => item.type === 'spell' && item.system.level >= minLevel && item.system.level <= maxLevel && itemUtils.canCast(item));
 }
+export function spellChallenge(spell) {
+    const caster = spell.actor.system;
+    const ability = caster.abilities[spell.system.availableAbilities.first() ?? caster.attributes.spellcasting];
+    return {attack: ability?.attack.value ?? caster.attributes.spell.attack, save: ability?.dc ?? caster.attributes.spell.dc, override: true};
+}
+export async function spendStoringSlot(caster, name, spell, maxLevel, userId) {
+    const [slot] = await dialogUtils.selectSpellSlots(caster, name, 'CHRISPREMADES.Macros.All.RingOfSpellStoring.SelectSlot', {maxAmount: 1, maxAmountMode: 'count', minLevel: spell.system.level, maxLevel, userId}) || [];
+    if (!slot) return;
+    const level = slot.key === 'pact' ? caster.system.spells.pact.level : Number(slot.key.replace('spell', ''));
+    await actorUtils.spendSpellSlots(caster, slot.key);
+    return level;
+}
+export function storedSpellActivity(id, spell, level, {identifier, properties, flags}) {
+    return {
+        _id: id,
+        type: 'cast',
+        name: spell.name,
+        img: spell.img,
+        identifier,
+        activation: {type: spell.system.activation?.type ?? 'action', value: spell.system.activation?.value ?? 1, override: true},
+        consumption: {targets: [{type: 'activityUses', value: '1', target: ''}], scaling: {allowed: false, max: ''}, spellSlot: false},
+        uses: {spent: 0, max: '1', recovery: []},
+        spell: {uuid: spell.uuid, level, spellbook: false, properties, challenge: spellChallenge(spell)},
+        flags: {cat: flags}
+    };
+}
+export function releasedActivity(item, workflow) {
+    const linked = workflow.item.system.linkedActivity;
+    return linked?.item.id === item.id ? linked : undefined;
+}
+const spellsOf = (actor, capacity) => storableSpells(actor, 1, capacity);
 async function chooseCaster(ring, token, capacity) {
     const casters = [ring.actor, ...(token ? tokenUtils.findNearby(token, 5, {disposition: 'all'}).map(nearby => nearby.actor) : [])].filter(actor => actor && spellsOf(actor, capacity).length);
     if (casters.length < 2) return casters[0];
@@ -10,42 +41,33 @@ async function chooseCaster(ring, token, capacity) {
 async function store({document: ring, workflow}) {
     if (workflow.activity.identifier !== 'store-spell') return;
     const capacity = ring.system.uses.value;
-    if (!capacity) return genericUtils.notify('CHRISPREMADES.Macros.All.RingOfSpellStoring.Full', {type: 'info'});
+    if (!capacity) {
+        genericUtils.notify('CHRISPREMADES.Macros.All.RingOfSpellStoring.Full', {type: 'info'});
+        return;
+    }
     const caster = await chooseCaster(ring, workflow.token?.document, capacity);
-    if (!caster) return genericUtils.notify('CHRISPREMADES.Macros.All.RingOfSpellStoring.NoSpells', {type: 'info'});
+    if (!caster) {
+        genericUtils.notify('CHRISPREMADES.Macros.All.RingOfSpellStoring.NoSpells', {type: 'info'});
+        return;
+    }
     const userId = queryUtils.firstOwner(caster, true);
     const spell = await dialogUtils.selectDocumentDialog(ring.name, 'CHRISPREMADES.Macros.All.RingOfSpellStoring.SelectSpell', spellsOf(caster, capacity), {userId, showSpellLevel: true, sort: 'level'});
     if (!spell) return;
-    const [slot] = await dialogUtils.selectSpellSlots(caster, ring.name, 'CHRISPREMADES.Macros.All.RingOfSpellStoring.SelectSlot', {maxAmount: 1, maxAmountMode: 'count', minLevel: spell.system.level, maxLevel: capacity, userId}) || [];
-    if (!slot) return;
-    const level = slot.key === 'pact' ? caster.system.spells.pact.level : Number(slot.key.replace('spell', ''));
-    await documentUtils.update(caster, {['system.spells.' + slot.key + '.value']: caster.system.spells[slot.key].value - 1});
+    const level = await spendStoringSlot(caster, ring.name, spell, capacity, userId);
+    if (!level) return;
     const id = foundry.utils.randomID();
-    const activity = {
-        _id: id,
-        type: 'cast',
-        name: spell.name,
-        img: spell.img,
-        identifier: 'stored-spell-' + id.toLowerCase(),
-        activation: {type: spell.system.activation?.type ?? 'action', value: spell.system.activation?.value ?? 1, override: true},
-        consumption: {targets: [{type: 'activityUses', value: '1', target: ''}], scaling: {allowed: false, max: ''}, spellSlot: false},
-        uses: {spent: 0, max: '1', recovery: []},
-        spell: {uuid: spell.uuid, level, spellbook: false, properties: ['vocal', 'somatic', 'material'], challenge: {attack: caster.system.attributes.spell.attack, save: caster.system.attributes.spell.dc, override: true}},
-        flags: {cat: {storedLevel: level}}
-    };
+    const activity = storedSpellActivity(id, spell, level, {identifier: 'stored-spell-' + id.toLowerCase(), properties: ['vocal', 'somatic', 'material'], flags: {storedLevel: level}});
     await documentUtils.update(ring, {[`system.activities.${id}`]: activity, 'system.uses.spent': ring.system.uses.spent + level});
 }
 async function release({document: ring, workflow}) {
-    const [, itemId, , activityId] = (workflow.item.flags.dnd5e?.cachedFor ?? '').split('.').slice(-4);
-    if (itemId !== ring.id) return;
-    const live = ring.actor.items.get(ring.id);
-    const level = live?.system.activities.get(activityId)?.flags?.cat?.storedLevel;
+    const activity = releasedActivity(ring, workflow);
+    const level = activity?.flags?.cat?.storedLevel;
     if (!level) return;
-    await documentUtils.update(live, {[`system.activities.-=${activityId}`]: null, 'system.uses.spent': Math.max(live.system.uses.spent - level, 0)});
+    await documentUtils.update(activity.item, {[`system.activities.-=${activity.id}`]: null, 'system.uses.spent': Math.max(activity.item.system.uses.spent - level, 0)});
 }
 export const ringOfSpellStoring = {
     name: 'Ring of Spell Storing',
-    version: '2.1.7',
+    version: '2.1.14',
     rules: 'all',
     roll: [
         {

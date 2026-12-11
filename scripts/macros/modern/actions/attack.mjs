@@ -10,7 +10,7 @@ async function use({document: item, macroClass: {identifier, source}, workflow})
 }
 export const attack = {
     name: 'Attack',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2024',
     roll: [
         {

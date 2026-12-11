@@ -11,7 +11,7 @@ async function aura({document: item, data: {itemData}}) {
         ability = await dialogUtils.buttonDialog(item.name, translations + 'SelectAbility', buttons, {userId: queryUtils.firstOwner(item.actor, true)});
     }
     if (!ability) return;
-    return {changes: [{key: 'flags.midi-qol.advantage.ability.save.' + ability, type: 'override', value: '1', priority: 20}]};
+    return {changes: [{key: 'system.abilities.' + ability + '.save.roll.mode', type: 'add', value: '1', priority: 20}]};
 }
 async function turnStart({document: item, actor}) {
     const effigyItem = actorUtils.getItemByIdentifier(actor, 'bewitched-effigy');
@@ -30,7 +30,7 @@ async function turnStart({document: item, actor}) {
 }
 export const wickerZenith = {
     name: 'Wicker Zenith',
-    version: '2.1.4',
+    version: '2.1.14',
     rules: '2024',
     called: [
         {

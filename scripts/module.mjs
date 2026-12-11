@@ -44,6 +44,7 @@ Hooks.on('updateCombatant', alertHooks.updateCombatant);
 Hooks.on('updateItem', bg3Hooks.equipped);
 Hooks.on('dnd5e.restCompleted', bg3Hooks.rest);
 Hooks.on('dnd5e.preRestCompleted', healingImmunityHooks.preRestCompleted);
+Hooks.on('dnd5e.preShortRest', healingImmunityHooks.preShortRest);
 Hooks.on('dnd5e.preRestCompleted', dirgeHooks.preRestCompleted);
 Hooks.on('dnd5e.canEnchant', crimsonRiteHooks.canEnchant);
 Hooks.once('setup', () => {

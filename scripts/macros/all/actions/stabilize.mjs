@@ -55,7 +55,7 @@ async function wake({document: effect}) {
 }
 export const stabilize = {
     name: 'Stabilize',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: 'all',
     roll: [
         {

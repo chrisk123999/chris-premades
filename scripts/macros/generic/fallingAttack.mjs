@@ -46,7 +46,7 @@ async function late({document: activity, workflow}) {
  */
 export const fallingAttack = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.1.14',
     category: 'damage',
     generic: true,
     documents: ['activity'],

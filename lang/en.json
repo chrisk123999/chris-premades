@@ -849,6 +849,9 @@
                 "WingsOfFlying": {
                     "Recharging": "Recharging"
                 },
+                "GauntletsOfEldritchFerocity": {
+                    "ExtraBeam": "Create an extra beam? Rolling a 1 or 2 on its attack deals 3d12 necrotic damage to you."
+                },
                 "RingOfSpellStoring": {
                     "Caster": "Who casts the spell into the ring?",
                     "Full": "The ring has no room for another spell.",
@@ -1326,6 +1329,7 @@
                 }
             },
             "Generic": {
+                "NoShortRest": "{actor} gains no benefit from a short rest while under {effect}.",
                 "AbilityDrain": {
                     "Ability": {
                         "Hint": "Ability score that is lowered."
@@ -1543,6 +1547,10 @@
                         "Label": "Amount"
                     },
                     "Name": "Failed By Amount",
+                    "ReplaceEffects": {
+                        "Label": "Replace Effects",
+                        "Hint": "Remove this activity's own effects from those targets before the trigger activities apply theirs."
+                    },
                     "TriggerActivities": {
                         "Hint": "Activities on this item rolled against those targets.",
                         "Label": "Trigger Activities"
@@ -1638,8 +1646,12 @@
                     "StandingHighJump": "Standing High Jump"
                 },
                 "KeenSenses": {
+                    "Hearing": "Relies on hearing",
+                    "HearingSight": "Relies on hearing or sight",
                     "HearingSmell": "Relies on hearing or smell",
+                    "Senses": "Relies on sight, hearing, or smell",
                     "Sight": "Relies on sight",
+                    "SightSmell": "Relies on sight or smell",
                     "Smell": "Relies on smell"
                 },
                 "Lifesteal": {
@@ -1701,6 +1713,19 @@
                         "Hint": "No regeneration while the owner has 0 hit points, and the owner dies normally at 0 hit points.",
                         "Label": "Requires 1 Hit Point"
                     }
+                },
+                "RequireEffect": {
+                    "Active": "{feature} can't be used while that effect is active.",
+                    "Effects": {
+                        "Hint": "Identifiers of the effects the user must have. Any one of them is enough.",
+                        "Label": "Effects"
+                    },
+                    "Invert": {
+                        "Hint": "The activity is blocked while one of the effects is active instead.",
+                        "Label": "Invert"
+                    },
+                    "Missing": "{feature} needs an effect that isn't active.",
+                    "Name": "Require Effect"
                 },
                 "RequireTools": {
                     "Equipped": {
@@ -2324,7 +2349,7 @@
                         "Hint": "The attacks are only made when this activity is used."
                     },
                     "Formula": {
-                        "Hint": "Number of attacks. @item.level uses the cast level and @scaling uses the spell's scaling value."
+                        "Hint": "Number of attacks, where @item.level is the cast level, @scaling is the spell's scaling value, and an effect adding to flags.chris-premades.multiSingleTarget.<item identifier> on the caster adds more."
                     },
                     "SkipDeadAndUnconscious": {
                         "Hint": "Targets at 0 hit points get no further attacks."
@@ -2675,6 +2700,10 @@
                         "Label": "Blocked at Speed 0",
                         "Hint": "The bonus isn't offered while every speed of the owner is 0."
                     },
+                    "RemoveEffect": {
+                        "Label": "Remove Effect on Use",
+                        "Hint": "When this bonus sits on an effect, delete the effect once the bonus is used."
+                    },
                     "Optional": {
                         "Label": "Optional",
                         "Hint": "Prompt before the bonus is added, rather than always adding it."
@@ -2725,6 +2754,10 @@
                     "IncludeOwner": {
                         "Label": "Include Owner",
                         "Hint": "Also offer the bonus on the owner's own rolls."
+                    },
+                    "IgnoreSight": {
+                        "Label": "Ignore Sight",
+                        "Hint": "Offer the bonus for creatures in range even when the owner can't see them."
                     },
                     "FailActivity": {
                         "Label": "Activity on Failure",
@@ -2938,9 +2971,9 @@
                         "Label": "Target Can See User",
                         "Hint": "Remove targets that cannot see the user."
                     },
-                    "GrappledByUser": {
-                        "Label": "Grappled By User",
-                        "Hint": "Grappled only counts toward Required Statuses when the user is the grappler."
+                    "AppliedByUser": {
+                        "Label": "Applied By User",
+                        "Hint": "Required Statuses only count when the user applied them, such as a target the user grapples or charms."
                     },
                     "ChooseTargets": {
                         "Label": "Choose Targets",
@@ -2983,6 +3016,10 @@
                     "RequiredStatuses": {
                         "Label": "Required Statuses",
                         "Hint": "Remove targets that have none of these statuses."
+                    },
+                    "ExcludedStatuses": {
+                        "Label": "Excluded Statuses",
+                        "Hint": "Remove targets that have any of these statuses."
                     },
                     "PromptWilling": {
                         "Label": "Prompt Willing",
@@ -3084,6 +3121,13 @@
                         "Hint": "Turn start and turn end use the activity on every creature within Range of the owner, filtered by Disposition.",
                         "Label": "Target Creatures in Range"
                     },
+                    "DamageThreshold": {
+                        "Hint": "With Damaged, the activity is used only when one source deals at least this much damage, or any damage when 0, and the owner stays above 0 hit points.",
+                        "Label": "Damage Threshold"
+                    },
+                    "DamageTypes": {
+                        "Hint": "With Damaged, the activity is used only when the damage taken includes one of these types. Empty counts every type."
+                    },
                     "Empty": "All Empty",
                     "Events": {
                         "Label": "Events",
@@ -3117,7 +3161,7 @@
                     },
                     "WhileIncapacitated": {
                         "Label": "While Incapacitated",
-                        "Hint": "Turn events still fire while the owner is incapacitated."
+                        "Hint": "Turn and damaged events still fire while the owner is incapacitated."
                     },
                     "Identifiers": {
                         "Hint": "Item Used only. The owner used an item with one of these identifiers."
@@ -3476,6 +3520,10 @@
                         "Label": "Activity Identifiers",
                         "Hint": "Also trigger on saves against activities with these identifiers."
                     },
+                    "Abilities": {
+                        "Label": "Saving Throws",
+                        "Hint": "Only these saving throws trigger. Leave empty for all."
+                    },
                     "Mode": {
                         "Label": "Mode",
                         "Hint": "Whether the save succeeds automatically or is rolled with advantage.",
@@ -3508,7 +3556,11 @@
                     }
                 },
                 "ImmuneAutoSucceed": {
-                    "Name": "Immune Auto Succeed"
+                    "Name": "Immune Auto Succeed",
+                    "Conditions": {
+                        "Label": "Extra Conditions",
+                        "Hint": "Targets immune to any of these conditions also succeed, even when the activity doesn't apply them."
+                    }
                 },
                 "InheritCastLevel": {
                     "Name": "Inherit Cast Level"
@@ -4083,8 +4135,17 @@
                 "SacredWeapon": {
                     "Select": "Choose a weapon to imbue."
                 },
+                "Salamander": {
+                    "Grappling": "{feature} can only target the creature it is grappling."
+                },
                 "SculptSpells": {
                     "Select": "Which targets succeed and take no damage? (Max: {max})"
+                },
+                "ShieldGuardian": {
+                    "NoSpells": "{name} has no spell of 4th level or lower to store.",
+                    "NoWearer": "No creature on this scene wears this guardian's amulet.",
+                    "Stored": "{spell} is stored in the guardian.",
+                    "TooFar": "{name} must be within 5 feet of the guardian."
                 },
                 "ShockingGrasp": {
                     "MetalArmor": {
@@ -5164,6 +5225,9 @@
                 "BatTokenImg": "Bat Token Image",
                 "MistAvatarImg": "Mist Portrait Image",
                 "MistTokenImg": "Mist Token Image"
+            },
+            "SoulThirst": {
+                "Prompt": "Gain {amount} temporary hit points?"
             },
             "SufferingEchoes": {
                 "Select": "Choose up to {maxAmount} creatures for the echoes."

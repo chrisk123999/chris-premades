@@ -1,12 +1,17 @@
 import {activityUtils, automationUtils, constants, workflowUtils} from '../../proxy.mjs';
-async function save({config, options, document, token}) {
-    const {conditions: validConditions, activityIdentifiers, magical, mode, display} = automationUtils.getGenericConfigValues(document, 'chris-premades', 'conditionAutoSave', configKeys);
+async function save({config, options, document, token, saveId}) {
+    const {conditions: validConditions, activityIdentifiers, abilities, magical, mode, display} = automationUtils.getGenericConfigValues(document, 'chris-premades', 'conditionAutoSave', configKeys);
     if (!activityIdentifiers.length && !validConditions.length) return;
     const activity = workflowUtils.getSaveSource(config)?.activity;
     if (!activity) return;
+    if (abilities.length && !abilities.includes(saveId)) return;
     if (magical && !(activity.item.type === 'spell' || activity.item.system.properties?.has('mgc'))) return;
-    const matched = activityIdentifiers.includes(activity.identifier) || activityUtils.getConditions(activity).some(condition => validConditions.includes(condition));
-    if (!matched) return;
+    if (!activityIdentifiers.includes(activity.identifier)) {
+        if (!validConditions.length) return;
+        const workflow = workflowUtils.getWorkflow(config.midiOptions?.workflowId);
+        const conditions = new Set([...activityUtils.getConditions(activity), ...workflowUtils.getMacroConditions(workflow ?? config)]);
+        if (!validConditions.some(condition => conditions.has(condition))) return;
+    }
     if (mode === 'advantage') {
         options.advantage = true;
     } else {
@@ -22,7 +27,7 @@ async function save({config, options, document, token}) {
  */
 export const conditionAutoSave = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.1.14',
     category: 'mechanics',
     generic: true,
     documents: ['item'],
@@ -45,9 +50,17 @@ export const conditionAutoSave = {
         activityIdentifiers: {
             default: [],
             type: 'selectIdentifiers',
-            category: 'behavior',
+            category: 'homebrew',
             label: 'CHRISPREMADES.Macros.Generic.ConditionAutoSave.ActivityIdentifiers.Label',
             hint: 'CHRISPREMADES.Macros.Generic.ConditionAutoSave.ActivityIdentifiers.Hint'
+        },
+        abilities: {
+            default: [],
+            type: 'select-many',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.ConditionAutoSave.Abilities.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.ConditionAutoSave.Abilities.Hint',
+            get options() {return constants.abilityOptions;}
         },
         mode: {
             default: 'succeed',

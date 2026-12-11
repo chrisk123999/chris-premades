@@ -178,7 +178,8 @@
           "animationSpeed": 5,
           "animationIntensity": 5
         },
-        "identifier": "contact"
+        "identifier": "contact",
+        "name": "Contact"
       }
     },
     "uses": {
@@ -267,7 +268,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.1.14",
         "monsterIdentifier": "azer"
       }
     }

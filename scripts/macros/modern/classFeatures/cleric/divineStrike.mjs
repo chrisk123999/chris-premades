@@ -1,6 +1,6 @@
 export const divineStrike = {
     name: 'Blessed Strikes: Divine Strike',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2024',
     scales: [
         {

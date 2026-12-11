@@ -30,7 +30,7 @@ function immune({document, effect}) {
 }
 export const protectionFromEvilAndGood = {
     name: 'Protection from Evil and Good',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: 'all',
     roll: [
         {

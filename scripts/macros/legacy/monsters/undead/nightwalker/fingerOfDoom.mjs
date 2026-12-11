@@ -7,7 +7,7 @@ async function late({document: activity, macroClass: {identifier, source}, workf
 }
 export const nightwalkerFingerOfDoom = {
     name: 'Finger of Doom',
-    version: '2.2.0',
+    version: '2.1.14',
     rules: '2014',
     monsterIdentifier: 'nightwalker',
     roll: [

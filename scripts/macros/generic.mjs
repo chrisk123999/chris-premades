@@ -75,6 +75,7 @@ export {preventDeath} from './generic/preventDeath.mjs';
 export {proficiencyChoice} from './generic/proficiencyChoice.mjs';
 export {reduceMaxHP} from './generic/reduceMaxHP.mjs';
 export {regeneration} from './generic/regeneration.mjs';
+export {requireEffect} from './generic/requireEffect.mjs';
 export {requireTools} from './generic/requireTools.mjs';
 export {rolledDuration} from './generic/rolledDuration.mjs';
 export {rollForActivity} from './generic/rollForActivity.mjs';

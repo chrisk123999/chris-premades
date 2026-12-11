@@ -347,7 +347,7 @@
     },
     "cat": {
       "automation": {
-        "version": "2.2.0",
+        "version": "2.1.14",
         "source": "chris-premades"
       },
       "macros": {

@@ -1,0 +1,105 @@
+{
+  "name": "Chimeric Creation",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Chimeric Creation",
+      "img": "icons/magic/perception/eye-slit-orange.webp",
+      "origin": null,
+      "transfer": true,
+      "_id": "wMhIMKFkRc7N31p9",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "upgrade",
+            "key": "token.light.bright",
+            "value": "20"
+          },
+          {
+            "phase": "initial",
+            "priority": 20,
+            "type": "upgrade",
+            "key": "token.light.dim",
+            "value": "40"
+          }
+        ],
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!loF8QXoOld4j8SFh.wMhIMKFkRc7N31p9"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "chimeric-creation",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.14",
+        "monsterIdentifier": "chimeric-weasel"
+      }
+    }
+  },
+  "img": "icons/magic/perception/eye-slit-orange.webp",
+  "folder": "U0pfoaVV9bBflwJn",
+  "_id": "loF8QXoOld4j8SFh",
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!loF8QXoOld4j8SFh"
+}
