@@ -1,9 +1,18 @@
 # 2.2.0 Release:
+## Automated Class Features:
+- 2014 Barbarian: Class features and Path of the Totem Warrior.
+- 2014 Bard: Class features.
+- 2024 Barbarian: Class features.
 ## Automated Items:
 - 2024: Master's Amulet.
 ## Automated Spells:
-- 2024: Aegir's Breath, Eye Burn, Delay, Freyja's Allure, Freyja's Grace, Initiative, Peppermint Plate, Transient Bulwark
+- 2014: Beast Sense
+- 2024: Aegir's Breath, Beast Sense, Eye Burn, Delay, Freyja's Allure, Freyja's Grace, Initiative, Peppermint Plate, Transient Bulwark
+## Generic Macros:
+- New options: `useOnEvent` Attack Type, Charge Distance and Max Target Size, `activityOnRest` Spent Hit Dice.
+- `useOnEvent` skips bonus action activities once the bonus action is used.
 ## Bug Fixes:
+- Charger's push moves a creature the full distance.
 - Lucent Destroyer and Thunderbuss moved to the 2014 compendium, and Wall of Gloom to the 2024 compendium, matching their source books.
 - Forge Adept features list Exploring Eberron as their source.
 - Monster natural weapon attacks are now monster features. Applying one to a monster turns its natural weapon into a monster feature.
