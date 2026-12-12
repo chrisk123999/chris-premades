@@ -49,7 +49,7 @@ export {banish} from './generic/banish.mjs';
 export {berserk} from './generic/berserk.mjs';
 export {breathing} from './generic/breathing.mjs';
 export {conditionAutoSave} from './generic/conditionAutoSave.mjs';
-export {effectImmunity, effectImmunityEffect} from './generic/effectImmunity.mjs';
+export {effectImmunity, effectImmunityEffect, effectImmunityTracker} from './generic/effectImmunity.mjs';
 export {activityOnEffectExpiry, activityOnRest, damageTurnStart, damageTurnStartEffect, dieAtZeroHP, rerollSaveOnDamage, timeTrigger} from './generic/effectTriggers.mjs';
 export {endIfUnaffected} from './generic/endIfUnaffected.mjs';
 export {engulf, engulfEscape} from './generic/engulf.mjs';

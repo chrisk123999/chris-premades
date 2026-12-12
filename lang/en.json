@@ -1463,6 +1463,10 @@
                     "SkipAffected": {
                         "Hint": "Adjust targets that have any effect from this item. With this disabled, only targets with the immunity effect are changed.",
                         "Label": "Any Effects"
+                    },
+                    "UntilLongRest": {
+                        "Hint": "The immunity lasts until the owner of this item finishes a long rest.",
+                        "Label": "Until Long Rest"
                     }
                 },
                 "Engulf": {
@@ -1773,6 +1777,10 @@
                         "Hint": "Outcome activities matched against the roll total by name. Empty uses every other activity on the item."
                     },
                     "Name": "Roll for Activity",
+                    "Maximum": {
+                        "Label": "Maximum",
+                        "Hint": "Roll the chosen activities when the total is at or below this formula, instead of matching activity names."
+                    },
                     "Reroll": {
                         "Hint": "Roll again when the matched activity has no uses left.",
                         "Label": "Reroll"
@@ -2989,7 +2997,15 @@
                     },
                     "AppliedByUser": {
                         "Label": "Applied By User",
-                        "Hint": "Required Statuses only count when the user applied them, such as a target the user grapples or charms."
+                        "Hint": "Required Statuses and Required Effects only count when the user applied them, such as a target the user grapples or charms."
+                    },
+                    "RequiredEffects": {
+                        "Label": "Required Effects",
+                        "Hint": "Only targets with an effect of one of these identifiers. With Applied By User on, the user must have applied it."
+                    },
+                    "EndRequiredEffects": {
+                        "Label": "End Required Effects",
+                        "Hint": "The required effects end on the remaining targets when the activity is used."
                     },
                     "ChooseTargets": {
                         "Label": "Choose Targets",

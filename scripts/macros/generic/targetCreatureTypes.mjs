@@ -1,8 +1,21 @@
-import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, rollUtils, summonUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
-async function filterTargets({document, workflow}) {
+import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, documentUtils, rollUtils, summonUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+function requiredEffects(actor, config, user) {
+    return config.requiredEffects.flatMap(identifier => documentUtils.getEffectByIdentifier(actor, identifier, {multiple: true, sourceActor: config.appliedByUser ? user : undefined}));
+}
+async function itemTargeting({document, workflow}) {
     if (document.item && workflow.activity.uuid !== document.uuid) return;
+    return await filterTargets({document, workflow});
+}
+async function filterTargets({document, workflow}) {
     if (!workflow.targets.count) return;
     const config = automationUtils.getGenericConfigValues(document, 'chris-premades', 'targetCreatureTypes', configKeys);
+    await narrowTargets(document, workflow, config);
+    if (!config.endRequiredEffects || workflow.aborted) return;
+    for (const target of workflow.targets.documents) {
+        for (const effect of requiredEffects(target.actor, config, workflow.actor)) await documentUtils.deleteDocument(effect);
+    }
+}
+async function narrowTargets(document, workflow, config) {
     const summoner = config.excludeSummoner ? summonUtils.getSummonData(workflow.actor)?.owner : undefined;
     const maxSize = config.maxSize ? CONFIG.DND5E.actorSizes[config.maxSize]?.numerical : undefined;
     const unwilling = new Set();
@@ -21,6 +34,7 @@ async function filterTargets({document, workflow}) {
         if (config.excludedStatuses.some(status => target.actor.statuses.has(status))) return true;
         if (summoner && target.actor === summoner) return true;
         if (config.aliveOnly && target.actor.system.attributes.hp.value <= 0) return true;
+        if (config.requiredEffects.length && !requiredEffects(target.actor, config, workflow.actor).length) return true;
         if (maxSize !== undefined && actorUtils.getSize(target.actor) > maxSize) return true;
         if (config.maxCR >= 0 && actorUtils.getLevelOrCR(target.actor) > config.maxCR) return true;
         if (config.minIntelligence && (target.actor.system.abilities.int?.value ?? 0) < config.minIntelligence) return true;
@@ -75,17 +89,24 @@ async function filterTargets({document, workflow}) {
  * Removes targets that fail the configured filters before the activity rolls, such as creature type, size or challenge
  * rating. With Required Statuses set, targets without one of those statuses are removed; with Prompt Willing on, such a
  * target stays if it is charmed by the user or is confirmed willing. Targets without an actor are always removed. When
- * set on an item, it filters every activity of the item. Cancelling the target prompt cancels the activity.
+ * set on an item, it filters every activity of the item. Required Effects keeps only targets with one of those effects,
+ * and End Required Effects removes them from the remaining targets. On a cast activity it filters the cast spell's
+ * targets. Cancelling the target prompt cancels the activity.
  */
 export const targetCreatureTypes = {
     rules: 'all',
-    version: '2.1.14',
+    version: '2.2.0',
     category: 'targeting',
     generic: true,
     documents: ['activity', 'item'],
     roll: [
         {
             pass: 'itemTargeting',
+            macro: itemTargeting,
+            priority: 50
+        },
+        {
+            pass: 'castEnchantmentTargeting',
             macro: filterTargets,
             priority: 50
         }
@@ -199,6 +220,20 @@ export const targetCreatureTypes = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.AppliedByUser.Label',
             hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.AppliedByUser.Hint'
+        },
+        requiredEffects: {
+            default: [],
+            type: 'selectIdentifiers',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.RequiredEffects.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.RequiredEffects.Hint'
+        },
+        endRequiredEffects: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.EndRequiredEffects.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.EndRequiredEffects.Hint'
         },
         excludeSummoner: {
             default: false,

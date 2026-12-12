@@ -8,6 +8,7 @@ async function retarget({document: effect, macroClass: {identifier, source}, sou
     if (!save.uses.value) return Logging.addMacroWarning(source, identifier, `Unbreakable Majesty skipped without save activity uses. (activity) ${save.uuid}, (attacker) ${workflow.token.document.uuid}`);
     const result = await workflowUtils.syntheticActivityRoll(save, [workflow.token.document]);
     if (!result.failedSaves.count) return;
+    workflowUtils.setWorkflowProperty(workflow, 'allowNoTargets', true);
     await workflowUtils.removeTargets(workflow, [sourceToken]);
     const near = tokenUtils.findNearby(workflow.token.document, workflowUtils.getRange(workflow), {disposition: 'enemy'}).filter(t => t.id !== sourceToken.id);
     if (!near.length) return Logging.addMacroWarning(source, identifier, `Unbreakable Majesty skipped with no other target in range for the attacker. (effect) ${effect.uuid}, (attacker) ${workflow.token.document.uuid}`);
@@ -18,7 +19,7 @@ async function retarget({document: effect, macroClass: {identifier, source}, sou
 }
 export const unbreakableMajesty = {
     name: 'Unbreakable Majesty',
-    version: '2.1.13',
+    version: '2.2.0',
     rules: '2014',
     roll: [
         {

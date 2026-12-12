@@ -2,52 +2,92 @@ import {actorUtils, automationUtils, documentUtils, effectUtils, Logging, workfl
 function isAffected(actor, item) {
     return actorUtils.getEffects(actor).some(effect => effect.origin?.startsWith(item.uuid));
 }
-async function grantImmunity(actor, activity) {
-    const effectId = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'effectImmunity', 'effect');
-    const effectData = effectId ? documentUtils.getEffectData(activity, effectId) : undefined;
+const configKeys = ['effect', 'skipAffected', 'anySource', 'handling'];
+async function grantImmunity(activity, actors) {
+    if (!actors.length) return;
+    const {effect: effectId, untilLongRest} = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'effectImmunity', ['effect', 'untilLongRest']);
+    const duration = untilLongRest ? activity.item.effects.get(effectId)?.toObject().duration : undefined;
+    const effectData = effectId ? documentUtils.getEffectData(activity, effectId, {duration}) : undefined;
     if (!effectData) {
         Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(activity.item), 'Configured immunity effect not found.');
         return;
     }
-    await effectUtils.createEffects(actor, [effectData]);
+    for (const actor of actors) await effectUtils.createEffects(actor, [effectData]);
+    if (untilLongRest) await track(activity, actors, effectData.origin);
 }
-async function early({document: activity, macroClass: {identifier, source}, workflow}) {
-    const {effect: effectId, skipAffected, anySource, handling} = automationUtils.getGenericConfigValues(activity, source, identifier, ['effect', 'skipAffected', 'anySource', 'handling']);
+async function track(activity, actors, immunity) {
+    const uuids = actors.map(actor => actor.uuid);
+    const tracker = documentUtils.getEffectByIdentifier(activity.actor, 'effectImmunityTracker', {multiple: true}).find(effect => effect.origin === activity.uuid);
+    if (tracker) {
+        const tracked = new Set([...tracker.flags['chris-premades'].effectImmunity.actors, ...uuids]);
+        await documentUtils.setFlag(tracker, 'chris-premades', 'effectImmunity.actors', [...tracked]);
+        return;
+    }
+    const effectData = {
+        name: activity.item.name,
+        img: activity.item.img,
+        origin: activity.uuid,
+        flags: {
+            cat: {identifier: 'effectImmunityTracker'},
+            'chris-premades': {effectImmunity: {actors: uuids, immunity}}
+        }
+    };
+    await effectUtils.createEffects(activity.actor, [effectData], {specialDuration: ['longRest'], macros: [{type: 'effect', macros: [{source: 'chris-premades', rules: 'all', identifier: 'effectImmunityTracker'}]}]});
+}
+function immuneTargets(activity, workflow, {effect: effectId, skipAffected, anySource}) {
     const immunityUuid = activity.item.effects.get(effectId)?.uuid;
     const isImmunity = effect => anySource ? !!effectId && effect.origin?.endsWith('.ActiveEffect.' + effectId) : effect.origin === immunityUuid;
     const isSkipped = skipAffected ? actor => isAffected(actor, activity.item) : actor => actorUtils.getEffects(actor).some(isImmunity);
-    const affected = workflow.targets.documents.filter(token => token.actor && isSkipped(token.actor));
-    if (affected.length) switch (handling) {
-        case 'adv':
-        case 'succeed': return affected.forEach(t =>
-            workflowUtils.grantRollModifier(workflow, handling, t.id, identifier, _loc('CHRISPREMADES.Macros.Generic.EffectImmunity.Name'))
-        );
-        case 'remove': return await workflowUtils.removeTargets(workflow, affected);
-    }
+    return workflow.targets.documents.filter(token => token.actor && isSkipped(token.actor));
+}
+async function removeImmune({document: activity, macroClass: {identifier, source}, workflow}) {
+    const config = automationUtils.getGenericConfigValues(activity, source, identifier, configKeys);
+    if (config.handling !== 'remove') return;
+    const affected = immuneTargets(activity, workflow, config);
+    if (affected.length) await workflowUtils.removeTargets(workflow, affected);
+}
+async function early({document: activity, macroClass: {identifier, source}, workflow}) {
+    const config = automationUtils.getGenericConfigValues(activity, source, identifier, configKeys);
+    if (!['adv', 'succeed'].includes(config.handling)) return;
+    immuneTargets(activity, workflow, config).forEach(token =>
+        workflowUtils.grantRollModifier(workflow, config.handling, token.id, identifier, _loc('CHRISPREMADES.Macros.Generic.EffectImmunity.Name'))
+    );
 }
 async function late({document: activity, workflow}) {
     const alwaysImmune = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'effectImmunity', 'alwaysImmune');
     const collection = alwaysImmune ? workflow.targets.documents : workflow.saves.documents;
-    for (const token of collection) await grantImmunity(token.actor, activity);
+    await grantImmunity(activity, collection.map(token => token.actor));
+}
+async function trackerEnded({document: effect}) {
+    const {actors, immunity} = effect.flags['chris-premades'].effectImmunity;
+    await Promise.all(actors.map(uuid => fromUuidSync(uuid, {strict: false})).filter(actor => actor).map(async actor => {
+        const ids = actor.effects.filter(immunityEffect => immunityEffect.origin === immunity).map(immunityEffect => immunityEffect.id);
+        if (ids.length) await documentUtils.deleteEmbeddedDocuments(actor, 'ActiveEffect', ids);
+    }));
 }
 async function ended({document: effect}) {
     if (!(effect.parent instanceof Actor)) return;
     const activity = await effectUtils.getOriginActivity(effect);
     if (!activity?.item || isAffected(effect.parent, activity.item)) return;
-    await grantImmunity(effect.parent, activity);
+    await grantImmunity(activity, [effect.parent]);
 }
 /**
  * Skips targets that already have an effect from this item, or only the immunity effect with Skip Affected off. With Any
  * Source on, an immunity effect granted by another copy of this item also counts. Targets that succeed on the save gain
- * the chosen immunity effect.
+ * the chosen immunity effect. With Until Long Rest on, the immunity lasts until the owner finishes a long rest, tracked by an effect on the owner.
  */
 export const effectImmunity = {
     rules: 'all',
-    version: '2.1.14',
+    version: '2.2.0',
     category: 'conditions',
     generic: true,
     documents: ['activity'],
     roll: [
+        {
+            pass: 'activityTargeting',
+            macro: removeImmune,
+            priority: 50
+        },
         {
             pass: 'activityPreambleComplete',
             macro: early,
@@ -99,6 +139,13 @@ export const effectImmunity = {
                 {value: 'succeed', label: 'CHRISPREMADES.Macros.Generic.ImmuneAutoSucceed.Name'},
                 {value: 'remove', label: 'CHRISPREMADES.Macros.Generic.EffectImmunity.ImmuneHandling.Remove'}
             ]
+        },
+        untilLongRest: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.EffectImmunity.UntilLongRest.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.EffectImmunity.UntilLongRest.Hint'
         }
     }
 };
@@ -113,6 +160,20 @@ export const effectImmunityEffect = {
         {
             pass: 'deleted',
             macro: ended,
+            priority: 50
+        }
+    ]
+};
+/**
+ * Removes the immunity effects it tracks when it ends.
+ */
+export const effectImmunityTracker = {
+    rules: 'all',
+    version: effectImmunity.version,
+    effect: [
+        {
+            pass: 'deleted',
+            macro: trackerEnded,
             priority: 50
         }
     ]

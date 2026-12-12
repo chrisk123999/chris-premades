@@ -2,6 +2,7 @@
 ## Automated Class Features:
 - 2014 Barbarian: Class features and Path of the Totem Warrior.
 - 2014 Bard: Class features.
+- 2014 Cleric: Class features and Knowledge Domain.
 - 2024 Barbarian: Class features.
 ## Automated Items:
 - 2024: Master's Amulet.
@@ -9,7 +10,8 @@
 - 2014: Beast Sense
 - 2024: Aegir's Breath, Beast Sense, Eye Burn, Delay, Freyja's Allure, Freyja's Grace, Initiative, Peppermint Plate, Transient Bulwark
 ## Generic Macros:
-- New options: `useOnEvent` Attack Type, Charge Distance and Max Target Size, `activityOnRest` Spent Hit Dice.
+- New options: `useOnEvent` Attack Type, Charge Distance and Max Target Size, `activityOnRest` Spent Hit Dice, `rollForActivity` Maximum, `effectImmunity` Until Long Rest, `targetCreatureTypes` Required Effects and End Required Effects.
+- `targetCreatureTypes` filters the targets of a spell cast from a cast activity.
 - `useOnEvent` skips bonus action activities once the bonus action is used.
 ## Bug Fixes:
 - Charger's push moves a creature the full distance.
