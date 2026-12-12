@@ -14,15 +14,19 @@ const settings = {
     },
     addActions: {
         menu: 'mechanics',
-        type: String,
-        default: 'off',
+        type: Number,
+        default: 0,
         choices: {
-            off: 'CHRISPREMADES.Settings.AddActions.Off',
-            all: 'CHRISPREMADES.Settings.AddActions.All',
-            character: 'CHRISPREMADES.Settings.AddActions.Character',
-            linked: 'CHRISPREMADES.Settings.AddActions.Linked',
-            playerLinked: 'CHRISPREMADES.Settings.AddActions.PlayerLinked',
-            player: 'CHRISPREMADES.Settings.AddActions.Player'
+            0: 'CHRISPREMADES.Settings.AddActions.0',
+            1: 'CHRISPREMADES.Settings.AddActions.1',
+            2: 'CHRISPREMADES.Settings.AddActions.2',
+            3: 'CHRISPREMADES.Settings.AddActions.3',
+            4: 'CHRISPREMADES.Settings.AddActions.4',
+            5: 'CHRISPREMADES.Settings.AddActions.5',
+            6: 'CHRISPREMADES.Settings.AddActions.6',
+            7: 'CHRISPREMADES.Settings.AddActions.7',
+            8: 'CHRISPREMADES.Settings.AddActions.8',
+            9: 'CHRISPREMADES.Settings.AddActions.9'
         }
     },
     genericActionsItem: {menu: 'mechanics', type: Boolean, default: true},
@@ -44,16 +48,16 @@ const settings = {
     bg3WeaponActions: {type: Boolean, default: false},
     explodingHeals: {type: Boolean, default: false},
     criticalFumbleMode: {
-        type: String,
-        default: 'off',
+        type: Number,
+        default: 0,
         choices: {
-            off: 'CHRISPREMADES.Settings.CriticalFumbleMode.Off',
-            random: 'CHRISPREMADES.Settings.CriticalFumbleMode.Random',
-            selected: 'CHRISPREMADES.Settings.CriticalFumbleMode.Selected',
-            randomCritical: 'CHRISPREMADES.Settings.CriticalFumbleMode.RandomCritical',
-            selectedCritical: 'CHRISPREMADES.Settings.CriticalFumbleMode.SelectedCritical',
-            randomFumble: 'CHRISPREMADES.Settings.CriticalFumbleMode.RandomFumble',
-            selectedFumble: 'CHRISPREMADES.Settings.CriticalFumbleMode.SelectedFumble'
+            0: 'CHRISPREMADES.Settings.CriticalFumbleMode.Off',
+            1: 'CHRISPREMADES.Settings.CriticalFumbleMode.Random',
+            2: 'CHRISPREMADES.Settings.CriticalFumbleMode.Selected',
+            3: 'CHRISPREMADES.Settings.CriticalFumbleMode.RandomCritical',
+            4: 'CHRISPREMADES.Settings.CriticalFumbleMode.SelectedCritical',
+            5: 'CHRISPREMADES.Settings.CriticalFumbleMode.RandomFumble',
+            6: 'CHRISPREMADES.Settings.CriticalFumbleMode.SelectedFumble'
         }
     },
     criticalCompendium: {type: String, default: '', choices: itemPackChoices},
@@ -116,8 +120,8 @@ export function registerSettings() {
     });
 }
 const critFumbleCompendiums = {
-    criticalCompendium: mode => !mode.endsWith('Fumble'),
-    fumbleCompendium: mode => !mode.endsWith('Critical')
+    criticalCompendium: mode => mode < 5,
+    fumbleCompendium: mode => mode < 3 || mode > 4
 };
 export function registerTroubleshooterChecks() {
     api.registerTroubleshooterCheck({
@@ -126,7 +130,7 @@ export function registerTroubleshooterChecks() {
         group: 'CAT.Troubleshooter.Groups.MissingCompendiums',
         run: () => {
             const mode = game.settings.get('chris-premades', 'criticalFumbleMode');
-            if (mode === 'off') return;
+            if (!mode) return;
             return Object.entries(critFumbleCompendiums).filter(([key, needed]) => needed(mode) && !game.packs.has(game.settings.get('chris-premades', key))).map(([key]) => ({
                 status: 'fail',
                 label: 'CHRISPREMADES.Settings.' + key.capitalize() + '.Name',

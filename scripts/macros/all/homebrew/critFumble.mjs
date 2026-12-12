@@ -1,11 +1,11 @@
 import {dialogUtils, Logging, rollUtils, workflowUtils} from '../../../proxy.mjs';
 const modes = {
-    random: {random: true, critical: true, fumble: true},
-    selected: {random: false, critical: true, fumble: true},
-    randomCritical: {random: true, critical: true, fumble: false},
-    selectedCritical: {random: false, critical: true, fumble: false},
-    randomFumble: {random: true, critical: false, fumble: true},
-    selectedFumble: {random: false, critical: false, fumble: true}
+    1: {random: true, critical: true, fumble: true},
+    2: {random: false, critical: true, fumble: true},
+    3: {random: true, critical: true, fumble: false},
+    4: {random: false, critical: true, fumble: false},
+    5: {random: true, critical: false, fumble: true},
+    6: {random: false, critical: false, fumble: true}
 };
 async function rollItem(type, mode, workflow) {
     const pack = game.packs.get(game.settings.get('chris-premades', type === 'critical' ? 'criticalCompendium' : 'fumbleCompendium'));

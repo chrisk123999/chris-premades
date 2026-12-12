@@ -5262,12 +5262,16 @@
             "AddActions": {
                 "Name": "Add Actions to Tokens",
                 "Hint": "Which creatures get actions when placed.",
-                "Off": "None - No Actions",
-                "All": "All - Any Creature",
-                "Character": "All Characters Only",
-                "Linked": "All Linked Only",
-                "PlayerLinked": "Player Owned Linked Only",
-                "Player": "All Player Owned and Controlled"
+                "0": "Disabled",
+                "1": "Linked Characters",
+                "2": "Unlinked Characters",
+                "3": "All Characters",
+                "4": "Linked NPCs",
+                "5": "Unlinked NPCs",
+                "6": "All NPCs",
+                "7": "Linked Characters and NPCs",
+                "8": "Unlinked Characters and NPCs",
+                "9": "All Characters and NPCs"
             },
             "CircleCast": {
                 "Name": "Circle Cast",
