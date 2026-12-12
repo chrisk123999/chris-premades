@@ -4,12 +4,9 @@ function getCharge(item, workflow) {
     const target = workflow.hitTargets.documents[0];
     if (!token || !target?.actor || workflow.hitTargets.count !== 1) return;
     if (workflow.activity.activation?.type !== 'action' || !workflowUtils.isAttackType(workflow, 'meleeWeaponAttack')) return;
-    const movementId = token.movementHistory.at(-1)?.movementId;
-    const flags = item.flags['chris-premades']?.charger ?? {};
-    if (!movementId || token.movementHistory.some(waypoint => waypoint.movementId === flags.movementId)) return;
-    if (combatUtils.isStampedThisTurn(flags.stamps, token.id, tokenUtils.getCombatData(token))) return;
-    if (tokenUtils.getLinearDistanceMoved(token, {toward: target}) < automationUtils.getConfigValue(item, 'distance')) return;
-    return {token, target, movementId};
+    if (combatUtils.isStampedThisTurn(item.flags['chris-premades']?.charger?.stamps, token.id, tokenUtils.getCombatData(token))) return;
+    const movementId = tokenUtils.getChargeMovementId(token, target, automationUtils.getConfigValue(item, 'distance'), item.flags['chris-premades']?.charger?.movementId);
+    if (movementId) return {token, target, movementId};
 }
 async function spendCharge(item, {token, movementId}) {
     const stamps = combatUtils.addTurnStamp(item.flags['chris-premades']?.charger?.stamps ?? [], token.id, tokenUtils.getCombatData(token));
@@ -36,7 +33,7 @@ async function push({document: item, workflow}) {
 }
 export const charger = {
     name: 'Charger',
-    version: '2.1.13',
+    version: '2.2.0',
     rules: '2024',
     roll: [
         {

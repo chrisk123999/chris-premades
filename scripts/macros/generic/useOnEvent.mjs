@@ -41,6 +41,12 @@ async function itemUsed({document: activity, workflow}) {
     if (config.activationTypes.length && !config.activationTypes.includes(source.activation.type)) return;
     if (config.ownTurn && workflow.token && !combatUtils.isOwnTurn(workflow.token.document)) return;
     if (config.consumedItems.length && !consumedIdentifiers(source).some(identifier => config.consumedItems.includes(identifier))) return;
+    if (config.attackType && !workflowUtils.isAttackType(workflow, config.attackType)) return;
+    const movementId = config.chargeDistance ? tokenUtils.getChargeMovementId(workflow.token?.document, workflow.targets.count === 1 ? workflow.targets.documents[0] : undefined, config.chargeDistance, activity.item.flags['chris-premades']?.useOnEvent?.movementId) : undefined;
+    if (config.chargeDistance && !movementId) return;
+    if (config.maxTargetSize && !workflow.targets.documents.some(token => actorUtils.isWithinSize(token.actor, config.maxTargetSize))) return;
+    if (activity.activation.type === 'bonus' && actorUtils.hasUsedBonusAction(activity.actor)) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(activity.item), `Use On Event skipped: bonus action already used. (activity) ${activity.uuid}`);
+    if (movementId) await documentUtils.setFlag(activity.item, 'chris-premades', 'useOnEvent.movementId', movementId);
     let targets = config.sameTargets ? workflow.targets.documents : activity.target?.affects?.type === 'self' ? undefined : Array.from(game.user.targets, token => token.document).filter(token => token.actor !== activity.actor);
     if (targets?.length > 1 && Number(activity.target?.affects?.count) === 1) {
         const selection = await dialogUtils.selectTargetDialog(activity.item.name, 'CHRISPREMADES.Generic.SelectTarget', targets, {userId: queryUtils.firstOwner(activity.actor, true), skipDeadAndUnconscious: false});
@@ -119,7 +125,7 @@ async function initiative({document, token}) {
  */
 export const useOnEvent = {
     rules: 'all',
-    version: '2.1.14',
+    version: '2.2.0',
     category: 'uses',
     generic: true,
     documents: ['activity'],
@@ -270,6 +276,29 @@ export const useOnEvent = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.ConsumedItems.Label',
             hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.ConsumedItems.Hint'
+        },
+        attackType: {
+            default: '',
+            type: 'select',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Config.AttackType.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.AttackType.Hint',
+            get options() { return [{value: '', label: 'CHRISPREMADES.Config.None'}, ...constants.attackTypeOptions]; }
+        },
+        chargeDistance: {
+            default: 0,
+            type: 'number',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.ChargeDistance.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.ChargeDistance.Hint'
+        },
+        maxTargetSize: {
+            default: '',
+            type: 'select',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Config.MaxSize',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.MaxTargetSize.Hint',
+            get options() { return [{value: '', label: 'CHRISPREMADES.Config.None'}, ...constants.sizeOptions]; }
         },
         requiredEffects: {
             default: [],

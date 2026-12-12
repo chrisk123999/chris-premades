@@ -3215,6 +3215,16 @@
                     "SameTargets": {
                         "Label": "Use on the Same Targets",
                         "Hint": "Item Used only. Use this activity on the used activity's targets."
+                    },
+                    "AttackType": {
+                        "Hint": "Item Used only. The used activity makes an attack of this type."
+                    },
+                    "ChargeDistance": {
+                        "Label": "Charge Distance",
+                        "Hint": "Item Used only. The owner moved at least this many feet in a straight line toward the single target right before the attack, and each move counts once. 0 skips the check."
+                    },
+                    "MaxTargetSize": {
+                        "Hint": "Item Used only. At least one target is this size or smaller."
                     }
                 },
                 "ReflectOnHit": {
