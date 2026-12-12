@@ -292,12 +292,27 @@ export {memorizeSpell as 'memorize-spell'} from './modern/classFeatures/wizard/m
 export {fullBlooded as 'full-blooded'} from './modern/classFeatures/wizard/sangromancer/fullBlooded.mjs';
 
 /*===============================*/
+/*           EQUIPMENT           */
+/*===============================*/
+
+export {deckOfIllusions2024 as 'deck-of-illusions'} from './all/equipment/deckOfIllusions.mjs';
+export {ballBearings as 'ball-bearings', caltrops} from './modern/equipment/caltrops.mjs';
+export {forceGauntlet as 'force-gauntlet'} from './modern/equipment/forceGauntlet.mjs';
+export {manacles} from './modern/equipment/manacles.mjs';
+export {manifoldTool as 'manifold-tool'} from './modern/equipment/manifoldTool.mjs';
+export {oil, oilCovered as 'oil-covered'} from './modern/equipment/oil.mjs';
+export {orbOfDamara as 'orb-of-damara', orbOfDamaraImmunity as 'orb-of-damara-immunity'} from './modern/equipment/orbOfDamara.mjs';
+export {repeatingShot as 'repeating-shot-shortbow'} from './modern/equipment/repeatingShot.mjs';
+export {wrapsOfUnarmedPower as 'wraps-of-unarmed-power-1', wrapsOfUnarmedPower as 'wraps-of-unarmed-power-2', wrapsOfUnarmedPower as 'wraps-of-unarmed-power-3'} from './modern/equipment/wrapsOfUnarmedPower.mjs';
+
+/*===============================*/
 /*             FEATS             */
 /*===============================*/
 export {alert} from './modern/feats/alert.mjs';
 export {charger} from './modern/feats/charger.mjs';
 export {charmTwister as 'charm-twister', oldBlessing, twistedHexCharm as 'twisted-hex-charm'} from './modern/feats/charmTwister.mjs';
 export {fateGambler as 'fate-gambler'} from './modern/feats/fateGambler.mjs';
+export {healer} from './modern/feats/healer.mjs';
 export {iFoughtILived as 'i-fought-i-lived'} from './modern/feats/iFoughtILived.mjs';
 export {iHidFromTheTerror as 'i-hid-from-the-terror'} from './modern/feats/iHidFromTheTerror.mjs';
 export {inspiringLeader as 'inspiring-leader'} from './modern/feats/inspiringLeader.mjs';
@@ -372,17 +387,8 @@ export {packHunter as 'pack-hunter'} from './modern/speciesFeatures/wulven/packH
 /*===============================*/
 /*            SPELLS             */
 /*===============================*/
-export {deckOfIllusions2024 as 'deck-of-illusions'} from './all/equipment/deckOfIllusions.mjs';
-export {teleportModern as teleport} from './all/spells/teleport.mjs';
-export {ballBearings as 'ball-bearings', caltrops} from './modern/equipment/caltrops.mjs';
-export {forceGauntlet as 'force-gauntlet'} from './modern/equipment/forceGauntlet.mjs';
-export {manacles} from './modern/equipment/manacles.mjs';
-export {manifoldTool as 'manifold-tool'} from './modern/equipment/manifoldTool.mjs';
-export {oil, oilCovered as 'oil-covered'} from './modern/equipment/oil.mjs';
-export {orbOfDamara as 'orb-of-damara', orbOfDamaraImmunity as 'orb-of-damara-immunity'} from './modern/equipment/orbOfDamara.mjs';
-export {repeatingShot as 'repeating-shot-shortbow'} from './modern/equipment/repeatingShot.mjs';
-export {wrapsOfUnarmedPower as 'wraps-of-unarmed-power-1', wrapsOfUnarmedPower as 'wraps-of-unarmed-power-2', wrapsOfUnarmedPower as 'wraps-of-unarmed-power-3'} from './modern/equipment/wrapsOfUnarmedPower.mjs';
-export {healer} from './modern/feats/healer.mjs';
+
+export {aegirsBreath as 'aegirs-breath'} from './modern/spells/aegirsBreath.mjs';
 export {alterSelf as 'alter-self'} from './modern/spells/alterSelf.mjs';
 export {antilifeShell as 'antilife-shell'} from './modern/spells/antilifeShell.mjs';
 export {arcaneVigor as 'arcane-vigor'} from './modern/spells/arcaneVigor.mjs';
@@ -394,16 +400,21 @@ export {commandEffect as 'command-effect'} from './modern/spells/command.mjs';
 export {conjureCelestial as 'conjure-celestial'} from './modern/spells/conjureCelestial.mjs';
 export {conjureElementalElement as 'conjure-elemental-element', conjureElementalFree as 'conjure-elemental-free'} from './modern/spells/conjureElemental.mjs';
 export {crimsonLash as 'crimson-lash'} from './modern/spells/crimsonLash.mjs';
+export {delay, delayEffect} from './modern/spells/delay.mjs';
 export {dirge} from './modern/spells/dirge.mjs';
 export {doomtide} from './modern/spells/doomtide.mjs';
+export {eyeBurn as 'eye-burn'} from './modern/spells/eyeBurn.mjs';
 export {findSteed as 'find-steed', findSteedLifeBond as 'find-steed-life-bond', otherworldlySteedFeyStep as 'otherworldly-steed-fey-step'} from './modern/spells/findSteed.mjs';
 export {forestGuard as 'forest-guard'} from './modern/spells/forestGuard.mjs';
+export {freyjasGrace as 'freyjas-grace'} from './modern/spells/freyjasGrace.mjs';
 export {goodberry} from './modern/spells/goodberry.mjs';
 export {guidance} from './modern/spells/guidance.mjs';
 export {hungerOfHadar as 'hunger-of-hadar'} from './modern/spells/hungerOfHadar.mjs';
 export {huntersMark as 'hunters-mark', huntersMarkAttack as 'hunters-mark-attack'} from './modern/spells/huntersMark.mjs';
+export {initiative} from './modern/spells/initiative.mjs';
 export {luckyCharm as 'lucky-charm', luckyCharmCaster as 'lucky-charm-caster', luckyCharmObject as 'lucky-charm-object'} from './modern/spells/luckyCharm.mjs';
 export {magicWeapon as 'magic-weapon'} from './modern/spells/magicWeapon.mjs';
+export {peppermintPlate as 'peppermint-plate'} from './modern/spells/peppermintPlate.mjs';
 export {powerWordKill as 'power-word-kill'} from './modern/spells/powerWordKill.mjs';
 export {rayOfEnfeeblement as 'ray-of-enfeeblement'} from './modern/spells/rayOfEnfeeblement.mjs';
 export {resistance, resistanceEffect as 'resistance-effect'} from './modern/spells/resistance.mjs';
@@ -419,6 +430,7 @@ export {spellfireStorm as 'spellfire-storm'} from './modern/spells/spellfireStor
 export {sproutFoliage as 'sprout-foliage'} from './modern/spells/sproutFoliage.mjs';
 export {steelWindStrike as 'steel-wind-strike'} from './modern/spells/steelWindStrike.mjs';
 export {summerWinds as 'summer-winds'} from './modern/spells/summerWinds.mjs';
+export {teleportModern as teleport} from './all/spells/teleport.mjs';
 export {timeStop as 'time-stop', timeStopEffect as 'time-stop-effect'} from './modern/spells/timeStop.mjs';
 export {wardaway, wardawayEffect as 'wardaway-effect'} from './modern/spells/wardaway.mjs';
 export {wiltingSmite as 'wilting-smite'} from './modern/spells/wiltingSmite.mjs';

@@ -268,8 +268,7 @@
         "units": "ft",
         "stationary": false
       }
-    },
-    "sourceItem": "class:druid"
+    }
   },
   "effects": [
     {

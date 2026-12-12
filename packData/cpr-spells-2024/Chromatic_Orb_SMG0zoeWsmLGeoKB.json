@@ -420,8 +420,7 @@
         "units": "ft",
         "stationary": false
       }
-    },
-    "sourceItem": "class:cleric"
+    }
   },
   "effects": [],
   "name": "Chromatic Orb",

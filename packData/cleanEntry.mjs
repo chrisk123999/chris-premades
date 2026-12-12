@@ -125,6 +125,7 @@ function cleanEntry(entry, {pack, warnings, duplicates, versions} = {}) {
     }
     if (entry.system?.source?.sourceClass) delete entry.system.source.sourceClass;
     if (entry.system?.sourceClass === '') delete entry.system.sourceClass;
+    if (entry.system?.sourceItem) delete entry.system.sourceItem;
     if (entry.system?.preparation && entry.system.method !== undefined) delete entry.system.preparation;
     if (entry.system?.materials?.value) entry.system.materials.value = '';
     Object.values(entry.system?.activities ?? {}).forEach(activity => {

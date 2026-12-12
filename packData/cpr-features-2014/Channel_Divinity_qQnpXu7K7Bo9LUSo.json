@@ -49,7 +49,10 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.12",
-        "sourceType": "class:paladin"
+        "sourceType": "class:paladin",
+        "aliases": [
+          "channel-divinity-paladin"
+        ]
       }
     }
   },

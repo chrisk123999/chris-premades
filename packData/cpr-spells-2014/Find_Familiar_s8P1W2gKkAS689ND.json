@@ -523,7 +523,6 @@
     },
     "identifier": "find-familiar",
     "method": "spell",
-    "sourceItem": "class:bard",
     "prepared": 1
   },
   "name": "Find Familiar",

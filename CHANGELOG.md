@@ -1,6 +1,8 @@
 # 2.2.0 Release:
 ## Automated Items:
 - 2024: Master's Amulet.
+## Automated Spells:
+- 2024: Aegir's Breath, Eye Burn, Delay, Freyja's Allure, Freyja's Grace, Initiative, Peppermint Plate, Transient Bulwark
 ## Bug Fixes:
 - Lucent Destroyer and Thunderbuss moved to the 2014 compendium, and Wall of Gloom to the 2024 compendium, matching their source books.
 - Forge Adept features list Exploring Eberron as their source.

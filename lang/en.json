@@ -1440,17 +1440,25 @@
                     "Name": "Die at 0 Hit Points"
                 },
                 "EffectImmunity": {
+                    "Always": "Always Immune",
+                    "AlwaysHint": "Targets always gain immunity after the first roll, success or fail.",
                     "AnySource": {
                         "Hint": "Also skips targets made immune by another creature's copy of this item.",
                         "Label": "Any Source"
                     },
                     "Effect": {
-                        "Hint": "Immunity effect on this item, given to targets that succeed on the save."
+                        "Hint": "Immunity effect on this item."
+                    },
+                    "ImmuneHandling": {
+                        "Advantage": "Immune Roll With Advantage",
+                        "Label": "Immune Handling",
+                        "Hint": "How immune targets are handled on subsequent rolls.",
+                        "Remove": "Remove Immune Targets"
                     },
                     "Name": "Effect Immunity",
                     "SkipAffected": {
-                        "Hint": "Skip targets that already have any effect from this item. Off, only targets with the immunity effect are skipped.",
-                        "Label": "Skip Affected"
+                        "Hint": "Adjust targets that have any effect from this item. With this disabled, only targets with the immunity effect are changed.",
+                        "Label": "Any Effects"
                     }
                 },
                 "Engulf": {
@@ -4460,6 +4468,10 @@
                 }
             },
             "Modern": {
+                "AegirsBreath": {
+                    "Terrain": "Damage Upgrade Surfaces",
+                    "TerrainHint": "The damage dice upgrade is applied to targets standing in difficult terrain regions of these types. Toggle the enchantment on the item to quickly change dice manually."
+                },
                 "Charger": {
                     "Push": "Push {target} away?",
                     "Distance": {
@@ -4508,6 +4520,10 @@
                     },
                     "Limit": "{name} can't move farther from the anchor point."
                 },
+                "Delay": {
+                    "Note": "<b>{name}</b> changed initiative: <b>{old} → {new}</b>.",
+                    "Warn": "Targets are not in combat!"
+                },
                 "DigDeep": {
                     "TooExhausted": "You can't gain more Exhaustion this way."
                 },
@@ -4536,6 +4552,11 @@
                 },
                 "Groundwork": {
                     "Inescapable": "Spend 1 Moxie to give the target disadvantage on the saving throw?"
+                },
+                "Initiative": {
+                    "Condition": "{condition} removed from <b>{name}</b>.",
+                    "Advantage": "Granted initiative advantage to <b>{name}</b>.",
+                    "RetroactiveAdvantage": "Rolled initiative again for <b>{name}</b>, {old} → {new}."
                 },
                 "InspiringLeader": {
                     "Select": "Choose up to {maxAmount} allies who witness the performance.",

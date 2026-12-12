@@ -11,17 +11,24 @@ async function grantImmunity(actor, activity) {
     }
     await effectUtils.createEffects(actor, [effectData]);
 }
-async function early({document: activity, workflow}) {
-    const {effect: effectId, skipAffected, anySource} = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'effectImmunity', ['effect', 'skipAffected', 'anySource']);
+async function early({document: activity, macroClass: {identifier, source}, workflow}) {
+    const {effect: effectId, skipAffected, anySource, handling} = automationUtils.getGenericConfigValues(activity, source, identifier, ['effect', 'skipAffected', 'anySource', 'handling']);
     const immunityUuid = activity.item.effects.get(effectId)?.uuid;
     const isImmunity = effect => anySource ? !!effectId && effect.origin?.endsWith('.ActiveEffect.' + effectId) : effect.origin === immunityUuid;
     const isSkipped = skipAffected ? actor => isAffected(actor, activity.item) : actor => actorUtils.getEffects(actor).some(isImmunity);
     const affected = workflow.targets.documents.filter(token => token.actor && isSkipped(token.actor));
-    if (affected.length) await workflowUtils.removeTargets(workflow, affected);
+    if (affected.length) switch (handling) {
+        case 'adv':
+        case 'succeed': return affected.forEach(t =>
+            workflowUtils.grantRollModifier(workflow, handling, t.id, identifier, _loc('CHRISPREMADES.Macros.Generic.EffectImmunity.Name'))
+        );
+        case 'remove': return await workflowUtils.removeTargets(workflow, affected);
+    }
 }
 async function late({document: activity, workflow}) {
-    const saved = workflow.targets.documents.filter(token => token.actor && !workflow.failedSaves.has(token));
-    for (const token of saved) await grantImmunity(token.actor, activity);
+    const alwaysImmune = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'effectImmunity', 'alwaysImmune');
+    const collection = alwaysImmune ? workflow.targets.documents : workflow.saves.documents;
+    for (const token of collection) await grantImmunity(token.actor, activity);
 }
 async function ended({document: effect}) {
     if (!(effect.parent instanceof Actor)) return;
@@ -73,6 +80,25 @@ export const effectImmunity = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.EffectImmunity.AnySource.Label',
             hint: 'CHRISPREMADES.Macros.Generic.EffectImmunity.AnySource.Hint'
+        },
+        alwaysImmune: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.EffectImmunity.Always',
+            hint: 'CHRISPREMADES.Macros.Generic.EffectImmunity.AlwaysHint'
+        },
+        handling: {
+            default: 'remove',
+            type: 'select',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.EffectImmunity.ImmuneHandling.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.EffectImmunity.ImmuneHandling.Hint',
+            options: [
+                {value: 'adv', label: 'CHRISPREMADES.Macros.Generic.EffectImmunity.ImmuneHandling.Advantage'},
+                {value: 'succeed', label: 'CHRISPREMADES.Macros.Generic.ImmuneAutoSucceed.Name'},
+                {value: 'remove', label: 'CHRISPREMADES.Macros.Generic.EffectImmunity.ImmuneHandling.Remove'}
+            ]
         }
     }
 };
