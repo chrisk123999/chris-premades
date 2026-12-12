@@ -1377,6 +1377,10 @@
                     "TriggerOnce": {
                         "Hint": "The effect ends after the activities roll once.",
                         "Label": "Trigger Once"
+                    },
+                    "SpentHitDice": {
+                        "Hint": "Only roll when the owner spent at least one Hit Die during the rest, while Trigger Once still ends the effect after the rest.",
+                        "Label": "Spent Hit Dice"
                     }
                 },
                 "AttackDisadvantage": {
