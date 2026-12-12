@@ -1,15 +1,9 @@
 import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, Logging, tokenUtils, workflowUtils} from '../../proxy.mjs';
 function charged(activity, workflow, config) {
-    const token = workflow.token?.document;
-    const movementId = token?.movementHistory.at(-1)?.movementId;
-    const used = activity.item.flags['chris-premades']?.movementBonusActivity?.movementId;
-    if (!movementId || token.movementHistory.some(waypoint => waypoint.movementId === used)) return;
-    if (tokenUtils.getLinearDistanceMoved(token, {toward: workflow.targets.documents[0]}) < Number(config.distance)) return;
-    return movementId;
+    return tokenUtils.getChargeMovementId(workflow.token?.document, workflow.targets.documents[0], config.distance, activity.item.flags['chris-premades']?.movementBonusActivity?.movementId);
 }
 function inSize(token, config) {
-    const limit = config.maxSize ? CONFIG.DND5E.actorSizes[config.maxSize]?.numerical : undefined;
-    return !!token.actor && (limit === undefined || actorUtils.getSize(token.actor) <= limit);
+    return actorUtils.isWithinSize(token.actor, config.maxSize);
 }
 async function damage({document: activity, workflow}) {
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'movementBonusActivity', configKeys);
@@ -40,7 +34,7 @@ async function late({document: activity, macroClass: {identifier, source}, workf
  */
 export const movementBonusActivity = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.0',
     category: 'damage',
     generic: true,
     documents: ['activity'],
