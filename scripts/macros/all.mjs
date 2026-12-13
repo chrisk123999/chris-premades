@@ -167,6 +167,13 @@ export {psychicBlades as 'psychic-blades'} from './all/classFeatures/rogue/soulk
 /*     Eldritch Invocations      */
 export {oneWithShadows as 'one-with-shadows'} from './all/classFeatures/warlock/invocations/oneWithShadows.mjs';
 
+/*********************************/
+/*            Wizard             */
+/*********************************/
+export {arcaneRecovery as 'arcane-recovery'} from './all/classFeatures/wizard/arcaneRecovery.mjs';
+export {signatureSpells as 'signature-spells'} from './all/classFeatures/wizard/signatureSpells.mjs';
+export {spellMastery as 'spell-mastery'} from './all/classFeatures/wizard/spellMastery.mjs';
+
 /*===============================*/
 /*           EQUIPMENT           */
 /*===============================*/

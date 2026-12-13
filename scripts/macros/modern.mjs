@@ -285,7 +285,6 @@ export {thoughtShield as 'thought-shield'} from './modern/classFeatures/warlock/
 /*********************************/
 /*            Wizard             */
 /*********************************/
-export {arcaneRecovery as 'arcane-recovery'} from './modern/classFeatures/wizard/arcaneRecovery.mjs';
 export {memorizeSpell as 'memorize-spell'} from './modern/classFeatures/wizard/memorizeSpell.mjs';
 
 /*         Sangromancer          */
