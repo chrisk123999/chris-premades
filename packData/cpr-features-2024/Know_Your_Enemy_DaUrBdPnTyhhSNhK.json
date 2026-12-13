@@ -406,7 +406,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [
@@ -414,8 +414,22 @@
             "source": "chris-premades",
             "rules": "2024",
             "identifier": "know-your-enemy"
+          },
+          {
+            "source": "chris-premades",
+            "identifier": "restoreUses",
+            "rules": "all"
           }
         ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "restoreUses": {
+            "restoreActivity": "knowYourEnemyRst",
+            "requireEmpty": true,
+            "offerRestore": true
+          }
+        }
       }
     }
   },

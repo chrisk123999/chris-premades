@@ -21,6 +21,10 @@ export function addRiders(workflow, uuids) {
     const riders = workflowUtils.getWorkflowProperty(workflow, 'attackRiders') ?? [];
     workflowUtils.setWorkflowProperty(workflow, 'attackRiders', [...riders, ...uuids]);
 }
+function withinRange(actor, workflow, range) {
+    const token = actorUtils.getFirstToken(actor);
+    return !!token && workflow.hitTargets.documents.every(target => tokenUtils.isWithinDistance(token, target, range));
+}
 function applies(activity, actor, workflow, config) {
     if (!workflow.hitTargets.count || workflow.activity?.uuid === activity.uuid) return false;
     if (!itemUtils.getEquipmentState(activity.item)) return false;
@@ -42,6 +46,7 @@ function applies(activity, actor, workflow, config) {
         const maxSize = CONFIG.DND5E.actorSizes[config.maxSize]?.numerical;
         if (workflow.hitTargets.documents.some(token => actorUtils.getSize(token.actor) > maxSize)) return false;
     }
+    if (config.maxRange && !withinRange(actor, workflow, config.maxRange)) return false;
     if (config.sizeAboveUser !== '' && workflow.hitTargets.documents.some(token => actorUtils.getSize(token.actor) > actorUtils.getSize(actor) + Number(config.sizeAboveUser))) return false;
     if (config.attackModes.length && !config.attackModes.includes(workflow.attackMode)) return false;
     if (config.itemFlag && !genericUtils.getProperty(workflow.item, config.itemFlag)) return false;
@@ -225,7 +230,7 @@ async function summonRider({document: activity, workflow}) {
  */
 export const attackRider = {
     rules: 'all',
-    version: '2.1.14',
+    version: '2.2.0',
     category: 'damage',
     generic: true,
     documents: ['activity'],
@@ -389,6 +394,13 @@ export const attackRider = {
             label: 'CHRISPREMADES.Config.MaxSize',
             hint: 'CHRISPREMADES.Macros.Generic.AttackRider.MaxSize.Hint',
             get options() { return [{value: '', label: 'CHRISPREMADES.Config.None'}, ...constants.sizeOptions]; }
+        },
+        maxRange: {
+            default: 0,
+            type: 'number',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.AttackRider.MaxRange.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.AttackRider.MaxRange.Hint'
         },
         sizeAboveUser: {
             default: '',
