@@ -96,7 +96,6 @@ export {moteOfPotential as 'mote-of-potential', moteOfPotentialEffect} from './l
 
 /*            Glamour            */
 export {mantleOfInspiration as 'mantle-of-inspiration'} from './legacy/classFeatures/bard/glamour/mantleOfInspiration.mjs';
-export {unbreakableMajesty as 'unbreakable-majesty'} from './legacy/classFeatures/bard/glamour/unbreakableMajesty.mjs';
 
 /*            Swords             */
 export {bladeFlourish as 'blade-flourish'} from './legacy/classFeatures/bard/swords/bladeFlourish.mjs';

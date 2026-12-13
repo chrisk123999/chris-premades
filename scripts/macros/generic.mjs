@@ -21,7 +21,9 @@ export {attackBonus, checkBonus, saveBonus, skillBonus, toolBonus} from './gener
 /*============================*/
 /*         CONDITIONS         */
 /*============================*/
+export {attackerSave} from './generic/attackerSave.mjs';
 export {choiceRemoveCondition, conditionGainedChoiceRemoveCondition, turnEndChoiceRemoveCondition, turnStartChoiceRemoveCondition} from './generic/choiceRemoveCondition.mjs';
+export {creatureConditionImmunity} from './generic/creatureConditionImmunity.mjs';
 export {grapple, grappleOnHit} from './generic/grapple.mjs';
 export {proneOnFail} from './generic/proneOnFail.mjs';
 export {proneOnHit} from './generic/proneOnHit.mjs';
@@ -59,12 +61,14 @@ export {featAbility} from './generic/featAbility.mjs';
 export {firearm} from './generic/firearm.mjs';
 export {gaze, gazeEffect} from './generic/gaze.mjs';
 export {grantedAction} from './generic/grantedAction.mjs';
+export {grantSpells} from './generic/grantSpells.mjs';
 export {grappleAttackAdvantage} from './generic/grappleAttackAdvantage.mjs';
 export {grappleSizeBonus} from './generic/grappleSizeBonus.mjs';
 export {hide} from './generic/hide.mjs';
 export {ignoreCover} from './generic/ignoreCover.mjs';
 export {immuneAutoSucceed} from './generic/immuneAutoSucceed.mjs';
 export {inheritCastLevel} from './generic/inheritCastLevel.mjs';
+export {itemEnchantment} from './generic/itemEnchantment.mjs';
 export {jumpModifier} from './generic/jumpModifier.mjs';
 export {languageChoice} from './generic/languageChoice.mjs';
 export {lifesteal} from './generic/lifesteal.mjs';

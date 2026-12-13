@@ -213,14 +213,14 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.0"
       },
       "macros": {
         "item": [
           {
             "source": "chris-premades",
-            "identifier": "star-map",
-            "rules": "all"
+            "rules": "all",
+            "identifier": "grantSpells"
           }
         ],
         "roll": [
@@ -230,6 +230,14 @@
             "rules": "all"
           }
         ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "grantSpells": {
+            "spells": "guidance, guiding-bolt",
+            "classIdentifier": "druid"
+          }
+        }
       }
     }
   },
