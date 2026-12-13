@@ -1,0 +1,16 @@
+{
+  "type": "Item",
+  "folder": "8ax5XkSTWyxxPBH8",
+  "name": "Eldritch Knight",
+  "color": null,
+  "sorting": "a",
+  "_id": "Khws15xZa3dPiKmx",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!folders!Khws15xZa3dPiKmx"
+}
