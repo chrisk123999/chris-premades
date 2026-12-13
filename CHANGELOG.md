@@ -25,6 +25,7 @@
 - Monster natural weapon attacks are now monster features. Applying one to a monster turns its natural weapon into a monster feature.
 - Bugbear, Duergar, Drow and Aarakocra weapons use their real weapon types.
 - Wild Shape has a Retained Spells option to choose which spells the druid keeps, and logs a macro warning when the system's spell list is missing.
+- Find Familiar, Find Steed, Find Greater Steed and Flock of Familiars pick their creatures from the monster compendiums, falling back to the SRD. 2024 Find Familiar offers the 2024 familiars.
 
 # 2.1.14 Release:
 ## Update Notes:
