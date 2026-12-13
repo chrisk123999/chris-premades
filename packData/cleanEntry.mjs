@@ -98,8 +98,13 @@ function getHash(entry) {
         });
     });
 
+    const sortKeys = value => {
+        if (Array.isArray(value)) return value.map(sortKeys);
+        if (!value || typeof value !== 'object') return value;
+        return Object.fromEntries(Object.keys(value).sort().map(key => [key, sortKeys(value[key])]));
+    };
     let hash = 0;
-    const str = JSON.stringify(copy);
+    const str = JSON.stringify(sortKeys(copy));
     for (let i = 0, len = str.length; i < len; i++) {
         const char = str.charCodeAt(i);
         hash = ((hash << 5) - hash) + char;
@@ -162,7 +167,7 @@ function cleanEntry(entry, {pack, warnings, duplicates, versions} = {}) {
     const missingInfo = verifyAutomationInfo(entry, pack);
     if (missingInfo) warnings.push(missingInfo);
     const newHash = getHash(entry);
-    const {version, hash} = versions.get(`${keyData.rules}|${entry._id}`) ?? {};
+    const {version, hash} = versions.get(`${pack}|${entry._key}`) ?? {};
     const newVersion = entry.flags.cat?.automation?.version;
     if (version && version === newVersion && hash !== undefined && hash !== newHash) warnings.push([
         `An automation may have been changed without a version bump.`,
