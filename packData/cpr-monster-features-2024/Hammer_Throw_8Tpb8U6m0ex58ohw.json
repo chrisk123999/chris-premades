@@ -277,7 +277,7 @@
             "phase": "initial",
             "priority": 20,
             "key": "flags.midi-qol.disadvantage.attack.all",
-            "value": "1",
+            "value": 1,
             "type": "custom"
           }
         ],
@@ -320,6 +320,11 @@
       },
       "showIcon": 1,
       "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!8Tpb8U6m0ex58ohw.u30UAF3ArSdQ1gqw"
     }
   ],
@@ -333,10 +338,9 @@
     }
   },
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },
-  "_srcPack": "dnd-monster-manual.actors",
   "_key": "!items!8Tpb8U6m0ex58ohw"
 }

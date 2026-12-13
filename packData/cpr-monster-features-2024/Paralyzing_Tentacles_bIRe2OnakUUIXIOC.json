@@ -257,6 +257,11 @@
       "flags": {},
       "showIcon": 2,
       "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!bIRe2OnakUUIXIOC.xq33uW9W26ogGrTu"
     }
   ],
@@ -270,10 +275,9 @@
     }
   },
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },
-  "_srcPack": "dnd-monster-manual.actors",
   "_key": "!items!bIRe2OnakUUIXIOC"
 }

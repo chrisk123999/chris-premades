@@ -309,6 +309,11 @@
           }
         }
       },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
       "_key": "!items.effects!HnW6NCYU08YpNlhc.IS1zH4M7hv1rohEJ"
     }
   ],
@@ -323,10 +328,9 @@
     }
   },
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.1.1"
   },
-  "_srcPack": "dnd5e.monsters",
   "_key": "!items!HnW6NCYU08YpNlhc"
 }
