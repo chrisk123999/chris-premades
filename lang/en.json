@@ -1383,6 +1383,24 @@
                         "Label": "Spent Hit Dice"
                     }
                 },
+                "AttackerSave": {
+                    "Failed": "The attacker failed the save. It must choose a different target, or the attack misses.",
+                    "SaveActivity": {
+                        "Label": "Save Activity",
+                        "Hint": "The save the attacker rolls before attacking the bearer."
+                    },
+                    "CreatureTypes": {
+                        "Hint": "Only attackers of these creature types roll. Empty checks every attacker."
+                    },
+                    "ImmunityEffect": {
+                        "Label": "Immunity Effect",
+                        "Hint": "Applied to an attacker that succeeds, which then attacks freely while it lasts."
+                    },
+                    "ConsumeUses": {
+                        "Label": "Consume Uses",
+                        "Hint": "The attacker rolls only while the save activity has uses, and each roll spends one."
+                    }
+                },
                 "AttackDisadvantage": {
                     "Against": {
                         "Label": "Disadvantage Against",
@@ -2318,6 +2336,31 @@
                     "Name": "Hit Dice Formula",
                     "SingleUse": "Single Use",
                     "SingleUseHint": "An active effect holding this macro will be deleted when the next hit die is rolled."
+                },
+                "CreatureConditionImmunity": {
+                    "Statuses": {
+                        "Hint": "Saves against activities that apply any of these conditions succeed automatically."
+                    },
+                    "CreatureTypes": {
+                        "Hint": "Only activities used by creatures of these types. Empty covers every creature."
+                    }
+                },
+                "GrantSpells": {
+                    "Spells": {
+                        "Label": "Spells",
+                        "Hint": "Comma-separated spell identifiers, each with an optional class level like 3:hold-person."
+                    },
+                    "ClassIdentifier": {
+                        "Hint": "Class whose level unlocks each spell. Empty grants every listed spell."
+                    }
+                },
+                "ItemEnchantment": {
+                    "Identifier": {
+                        "Hint": "Identifier of the item on the actor that receives the enchantment."
+                    },
+                    "Effect": {
+                        "Hint": "The effect on this item whose changes are copied onto the target item."
+                    }
                 },
                 "ItemRecovery": {
                     "Period": {
@@ -3716,6 +3759,9 @@
                 }
             },
             "Legacy": {
+                "LandsStride": {
+                    "Plants": "Plants magically impeding movement"
+                },
                 "Disarm": {
                     "Dropped": "{target} drops {item}.",
                     "Failed": "{target} keeps hold.",
@@ -4230,7 +4276,6 @@
                     "Prompt": "End a condition on {target} or grant temp HP?"
                 },
                 "TwilightShroud": "Allies gain these conditions while within your Twilight Sanctuary.",
-                "UnbreakableMajesty": "You must choose a new target or waste the attack.",
                 "WailsFromTheGrave": {
                     "MustSpend": "{feature} has no uses remaining. You must spend {name} to activate it.",
                     "Select": "Choose a second creature within 30 feet of the target for {item}.",

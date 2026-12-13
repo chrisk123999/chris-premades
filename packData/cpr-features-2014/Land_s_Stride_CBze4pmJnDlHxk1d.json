@@ -1,0 +1,123 @@
+{
+  "_id": "CBze4pmJnDlHxk1d",
+  "name": "Land's Stride",
+  "type": "feat",
+  "img": "icons/magic/nature/root-vine-entwined-thorns.webp",
+  "folder": "7y9XNDM6J8HDvZbt",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "book": "SRD 5.1",
+      "page": "",
+      "custom": "",
+      "license": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "identifier": "lands-stride",
+    "activities": {},
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "",
+    "properties": [],
+    "prerequisites": {
+      "level": 6,
+      "repeatable": false
+    },
+    "enchant": {},
+    "advancement": [],
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "qeoGZkgWJeEqed5b",
+      "name": "Land's Stride",
+      "img": "icons/magic/nature/root-vine-entwined-thorns.webp",
+      "type": "base",
+      "origin": null,
+      "transfer": true,
+      "disabled": false,
+      "statuses": [],
+      "description": "",
+      "tint": "#ffffff",
+      "sort": 0,
+      "showIcon": 1,
+      "folder": null,
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.attributes.movement.ignoredDifficultTerrain",
+            "value": "nonmagical",
+            "type": "add"
+          }
+        ],
+        "magical": true
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        },
+        "cat": {
+          "macros": {
+            "save": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "contextAdvantage"
+              }
+            ]
+          },
+          "genericConfig": {
+            "chris-premades": {
+              "contextAdvantage": {
+                "save": [
+                  "str",
+                  "dex"
+                ],
+                "label": "CHRISPREMADES.Macros.Legacy.LandsStride.Plants"
+              }
+            }
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!CBze4pmJnDlHxk1d.qeoGZkgWJeEqed5b"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!CBze4pmJnDlHxk1d"
+}

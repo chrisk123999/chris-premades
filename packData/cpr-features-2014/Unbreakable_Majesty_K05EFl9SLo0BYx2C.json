@@ -60,10 +60,20 @@
             "roll": [
               {
                 "source": "chris-premades",
-                "rules": "2014",
-                "identifier": "unbreakable-majesty"
+                "rules": "all",
+                "identifier": "attackerSave"
               }
             ]
+          },
+          "genericConfig": {
+            "chris-premades": {
+              "attackerSave": {
+                "saveActivity": "addSave1IIIIIIII",
+                "creatureTypes": [],
+                "immunityEffect": "",
+                "consumeUses": true
+              }
+            }
           }
         }
       },
@@ -587,7 +597,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.0"
       }
     }
   },

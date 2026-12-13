@@ -3,6 +3,7 @@
 - 2014 Barbarian: Class features and Path of the Totem Warrior.
 - 2014 Bard: Class features.
 - 2014 Cleric: Class features and Knowledge Domain.
+- 2014 Druid: Class features and Circle of the Land.
 - 2024 Barbarian: Class features.
 ## Automated Items:
 - 2024: Master's Amulet.
@@ -12,6 +13,8 @@
 ## Generic Macros:
 - New options: `useOnEvent` Attack Type, Charge Distance and Max Target Size, `activityOnRest` Spent Hit Dice, `rollForActivity` Maximum, `effectImmunity` Until Long Rest, `targetCreatureTypes` Required Effects and End Required Effects.
 - `targetCreatureTypes` filters the targets of a spell cast from a cast activity.
+- New `attackerSave`, `creatureConditionImmunity`, `grantSpells` and `itemEnchantment` generics.
+- Unbreakable Majesty and Star Map now use the `attackerSave` and `grantSpells` generics.
 - `useOnEvent` skips bonus action activities once the bonus action is used.
 ## Bug Fixes:
 - Charger's push moves a creature the full distance.

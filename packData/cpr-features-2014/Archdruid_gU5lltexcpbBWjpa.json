@@ -1,0 +1,118 @@
+{
+  "_id": "gU5lltexcpbBWjpa",
+  "name": "Archdruid",
+  "type": "feat",
+  "img": "icons/magic/nature/wolf-paw-glow-large-green.webp",
+  "folder": "HPNohpxDJVTcZMqJ",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "book": "SRD 5.1",
+      "page": "",
+      "custom": "",
+      "license": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "identifier": "archdruid",
+    "activities": {},
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "",
+    "properties": [],
+    "prerequisites": {
+      "level": 20,
+      "repeatable": false
+    },
+    "enchant": {},
+    "advancement": [],
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "wn4ifir5fK8zxQCi",
+      "name": "Archdruid",
+      "img": "icons/magic/nature/wolf-paw-glow-large-green.webp",
+      "type": "base",
+      "origin": null,
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "description": "",
+      "tint": "#ffffff",
+      "sort": 0,
+      "showIcon": 1,
+      "folder": null,
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "activities[transform].consumption.targets",
+            "value": "[]",
+            "type": "override"
+          }
+        ],
+        "magical": true
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!gU5lltexcpbBWjpa.wn4ifir5fK8zxQCi"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "itemEnchantment"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "itemEnchantment": {
+            "identifier": "wild-shape",
+            "effect": "wn4ifir5fK8zxQCi"
+          }
+        }
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!gU5lltexcpbBWjpa"
+}
