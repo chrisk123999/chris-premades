@@ -174,6 +174,10 @@ export {arcaneRecovery as 'arcane-recovery'} from './all/classFeatures/wizard/ar
 export {signatureSpells as 'signature-spells'} from './all/classFeatures/wizard/signatureSpells.mjs';
 export {spellMastery as 'spell-mastery'} from './all/classFeatures/wizard/spellMastery.mjs';
 
+/*          Abjuration           */
+export {arcaneWard as 'arcane-ward', arcaneWardAddHP} from './all/classFeatures/wizard/abjuration/arcaneWard.mjs';
+export {projectedWard as 'projected-ward'} from './all/classFeatures/wizard/abjuration/projectedWard.mjs';
+
 /*===============================*/
 /*           EQUIPMENT           */
 /*===============================*/

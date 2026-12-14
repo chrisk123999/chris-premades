@@ -287,6 +287,10 @@ export {thoughtShield as 'thought-shield'} from './modern/classFeatures/warlock/
 /*********************************/
 export {memorizeSpell as 'memorize-spell'} from './modern/classFeatures/wizard/memorizeSpell.mjs';
 
+/*           Abjurer             */
+export {arcaneWardSpendSlot} from './modern/classFeatures/wizard/abjurer/arcaneWard.mjs';
+export {spellBreaker as 'spell-breaker'} from './modern/classFeatures/wizard/abjurer/spellBreaker.mjs';
+
 /*         Sangromancer          */
 export {fullBlooded as 'full-blooded'} from './modern/classFeatures/wizard/sangromancer/fullBlooded.mjs';
 

@@ -4756,6 +4756,7 @@
                     "Resistance": "Choose a damage type to resist.",
                     "Select": "Choose the creatures the Elemental Pulse affects."
                 },
+                "SpellBreaker": "Refunded <b>{name}</b>.",
                 "SpellfireStorm": {
                     "Dissipated": "{spell} dissipates in the Spellfire Storm.",
                     "LightColor": {

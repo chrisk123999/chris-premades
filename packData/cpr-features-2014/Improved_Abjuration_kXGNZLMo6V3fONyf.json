@@ -1,0 +1,66 @@
+{
+  "name": "Improved Abjuration",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "improved-abjuration",
+    "source": {
+      "book": "PHB",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 10,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      },
+      "macros": {
+        "check": [
+          {
+            "source": "chris-premades",
+            "rules": "2014",
+            "identifier": "improved-abjuration"
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/magic/defensive/shield-barrier-flaming-pentagon-blue.webp",
+  "folder": "z0BdCKoHiCFxYvnn",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "kXGNZLMo6V3fONyf",
+  "_key": "!items!kXGNZLMo6V3fONyf"
+}

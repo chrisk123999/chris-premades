@@ -374,8 +374,7 @@ export {graveTouched as 'grave-touched'} from './legacy/classFeatures/warlock/un
 /*********************************/
 
 /*          Abjuration           */
-export {arcaneWard as 'arcane-ward'} from './legacy/classFeatures/wizard/schoolOfAbjuration/arcaneWard.mjs';
-export {projectedWard as 'projected-ward'} from './legacy/classFeatures/wizard/schoolOfAbjuration/projectedWard.mjs';
+export {improvedAbjuration as 'improved-abjuration'} from './legacy/classFeatures/wizard/schoolOfAbjuration/improvedAbjuration.mjs';
 
 /*         Bladesinging          */
 export {bladesong as 'bladesong'} from './legacy/classFeatures/wizard/bladeSinging/bladesong.mjs';
