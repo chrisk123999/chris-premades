@@ -27,6 +27,7 @@ export {creatureConditionImmunity} from './generic/creatureConditionImmunity.mjs
 export {grapple, grappleOnHit} from './generic/grapple.mjs';
 export {proneOnFail} from './generic/proneOnFail.mjs';
 export {proneOnHit} from './generic/proneOnHit.mjs';
+export {zeroHPOnFail} from './generic/zeroHPOnFail.mjs';
 
 /*============================*/
 /*           DAMAGE           */

@@ -49,3 +49,17 @@ export const cloakOfShadowsEffect = {
         }
     ]
 };
+export const shadowStep2024 = {...shadowStep, version: '2.2.0', rules: '2024'};
+export const cloakOfShadows2024 = {...cloakOfShadows, version: '2.2.0', rules: '2024'};
+export const cloakOfShadowsEffect2024 = {
+    name: cloakOfShadowsEffect.name,
+    version: '2.2.0',
+    rules: '2024',
+    combat: [
+        {
+            pass: 'actorTurnEnd',
+            macro: moved,
+            priority: 50
+        }
+    ]
+};
