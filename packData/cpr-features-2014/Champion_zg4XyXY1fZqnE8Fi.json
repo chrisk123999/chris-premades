@@ -1,0 +1,16 @@
+{
+  "type": "Item",
+  "folder": "Oz52XoWXHOkDQLvw",
+  "name": "Champion",
+  "color": null,
+  "sorting": "a",
+  "_id": "zg4XyXY1fZqnE8Fi",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!folders!zg4XyXY1fZqnE8Fi"
+}

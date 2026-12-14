@@ -17,10 +17,11 @@ async function use(activity, token, event, targets) {
         let selection;
         if (pools.length) selection = await dialogUtils.confirmRecoverUses(activity.item, pools[0], {userId});
         else if (others.length) selection = await dialogUtils.confirm('COMMON.Confirm', _loc('CAT.Dialog.UseOn', {document: name, target: others.map(target => target.name).join(', ')}), {userId});
-        else selection = await dialogUtils.confirm('COMMON.Confirm', _loc('CAT.Dialog.Use', {document: name}), {userId});
+        else selection = await dialogUtils.confirm('COMMON.Confirm', config.prompt ? _loc(config.prompt) : _loc('CAT.Dialog.Use', {document: name}), {userId});
         if (!selection) return;
     }
     await workflowUtils.completeActivityUse(activity, targets ?? (token ? [token] : []));
+    return true;
 }
 function consumedIdentifiers(activity) {
     return activity.consumption.targets.filter(target => target.type === 'itemUses').map(target => {
@@ -36,6 +37,9 @@ async function itemUsed({document: activity, workflow}) {
     if (!config.events.includes('itemUsed')) return;
     if (config.identifiers.length && !config.identifiers.includes(documentUtils.getIdentifier(workflow.item))) return;
     if (config.activityIdentifiers.length && !config.activityIdentifiers.includes(workflow.activity.identifier)) return;
+    if (config.criticalHit && !workflow.isCritical) return;
+    if (config.spellLevels.length && (workflow.item.type !== 'spell' || !config.spellLevels.includes(String(workflow.item.system.level)))) return;
+    if (config.exclusive && workflowUtils.getWorkflowProperty(workflow, 'useOnEventExclusive')?.includes(activity.item.id)) return;
     const cachedFor = workflow.item.flags.dnd5e?.cachedFor;
     const source = (cachedFor && fromUuidSync(cachedFor, {relative: workflow.actor, strict: false})) || workflow.activity;
     if (config.activationTypes.length && !config.activationTypes.includes(source.activation.type)) return;
@@ -53,7 +57,8 @@ async function itemUsed({document: activity, workflow}) {
         if (!selection?.result) return;
         targets = [selection.result];
     }
-    await use(activity, workflow.token?.document, 'itemUsed', targets);
+    const used = await use(activity, workflow.token?.document, 'itemUsed', targets);
+    if (used && config.exclusive) workflowUtils.setWorkflowProperty(workflow, 'useOnEventExclusive', [...workflowUtils.getWorkflowProperty(workflow, 'useOnEventExclusive') ?? [], activity.item.id]);
 }
 async function short({document, token}) {
     await use(document, token, 'short');
@@ -255,6 +260,14 @@ export const useOnEvent = {
             label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.ActivityIdentifiers.Label',
             hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.ActivityIdentifiers.Hint'
         },
+        spellLevels: {
+            default: [],
+            type: 'select-many',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.SpellLevels.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.SpellLevels.Hint',
+            get options() { return constants.spellSlotOptions; }
+        },
         activationTypes: {
             default: [],
             type: 'select-many',
@@ -291,6 +304,13 @@ export const useOnEvent = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.ChargeDistance.Label',
             hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.ChargeDistance.Hint'
+        },
+        criticalHit: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.CriticalHit.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.CriticalHit.Hint'
         },
         maxTargetSize: {
             default: '',
@@ -361,12 +381,26 @@ export const useOnEvent = {
             label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.SameTargets.Label',
             hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.SameTargets.Hint'
         },
+        exclusive: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.Exclusive.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.Exclusive.Hint'
+        },
         confirm: {
             default: false,
             type: 'checkbox',
             category: 'behavior',
             label: 'CHRISPREMADES.Config.PromptToUse',
             hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.Confirm.Hint'
+        },
+        prompt: {
+            default: '',
+            type: 'text',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.Prompt.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.Prompt.Hint'
         }
     }
 };

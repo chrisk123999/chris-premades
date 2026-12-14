@@ -1759,6 +1759,10 @@
                     }
                 },
                 "RequireEffect": {
+                    "ConcentrationSpells": {
+                        "Label": "Concentration Spells",
+                        "Hint": "Spell identifiers that also count as the required effect while the user is concentrating on one of them."
+                    },
                     "Active": "{feature} can't be used while that effect is active.",
                     "Effects": {
                         "Hint": "Identifiers of the effects the user must have. Any one of them is enough.",
@@ -1925,6 +1929,10 @@
                         "Label": "Single Target Only",
                         "Hint": "Only offer this option when the attack hits exactly one target."
                     },
+                    "MaxRange": {
+                        "Label": "Max Range",
+                        "Hint": "Only offer this option when every hit target is within this many feet of the creature with the rider, or at any range when 0."
+                    },
                     "SizeAboveUser": {
                         "Label": "Sizes Above Attacker",
                         "Hint": "Only offer this option when every hit target is at most this many sizes larger than the attacker. Leave blank to ignore size."
@@ -2053,6 +2061,9 @@
                     }
                 },
                 "ChoiceRemoveCondition": {
+                    "Confirm": {
+                        "Hint": "Turn start and turn end only. Ask before rolling the activity."
+                    },
                     "Affects": {
                         "Label": "Remove From",
                         "Hint": "Remove conditions from the user of the activity or from its target."
@@ -2291,7 +2302,11 @@
                     },
                     "Name": "Damage Bonus",
                     "Bonus": {
-                        "Hint": "Formula rolled and added to the matching damage or healing roll."
+                        "Hint": "Formula rolled and added to the matching damage or healing roll. @attackMod is the ability modifier of the attack."
+                    },
+                    "AttackModes": {
+                        "Label": "Attack Modes",
+                        "Hint": "Only attacks made in one of these modes. Empty allows every mode."
                     },
                     "UseActivityCosts": {
                         "Hint": "Pay the item's default costs when the bonus is used. The bonus needs a hit and is not offered when the costs cannot be paid."
@@ -3285,6 +3300,10 @@
                         "Label": "Use on the Same Targets",
                         "Hint": "Item Used only. Use this activity on the used activity's targets."
                     },
+                    "Exclusive": {
+                        "Label": "One Activity per Use",
+                        "Hint": "Item Used only. Once one activity of this item is used for a roll, its other activities skip that roll."
+                    },
                     "AttackType": {
                         "Hint": "Item Used only. The used activity makes an attack of this type."
                     },
@@ -3292,8 +3311,20 @@
                         "Label": "Charge Distance",
                         "Hint": "Item Used only. The owner moved at least this many feet in a straight line toward the single target right before the attack, and each move counts once. 0 skips the check."
                     },
+                    "SpellLevels": {
+                        "Label": "Spell Levels",
+                        "Hint": "Item Used only. The used item is a spell of one of these levels."
+                    },
                     "MaxTargetSize": {
                         "Hint": "Item Used only. At least one target is this size or smaller."
+                    },
+                    "CriticalHit": {
+                        "Label": "Critical Hit",
+                        "Hint": "Item Used only. The used activity scored a critical hit."
+                    },
+                    "Prompt": {
+                        "Label": "Prompt Text",
+                        "Hint": "Replaces the question asked when Prompt to Use is on, when it applies to no other creature."
                     }
                 },
                 "ReflectOnHit": {
@@ -4818,6 +4849,9 @@
                 },
                 "KnowYourEnemy": {
                     "None": "It has no immunities, resistances or vulnerabilities."
+                },
+                "RemarkableAthlete": {
+                    "Prompt": "Move up to half your Speed without provoking Opportunity Attacks?"
                 },
                 "WardingManeuver": {
                     "Use": "Use Warding Maneuver to protect {name}?"

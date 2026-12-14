@@ -4,16 +4,18 @@
 - 2014 Bard: Class features.
 - 2014 Cleric: Class features and Knowledge Domain.
 - 2014 Druid: Class features and Circle of the Land.
+- 2014 Fighter: Class features, Champion and Eldritch Knight.
 - 2024 Barbarian: Class features.
+- 2024 Fighter: Class features, Battle Master, Champion, Eldritch Knight and Psi Warrior.
 ## Automated Items:
 - 2024: Master's Amulet.
 ## Automated Spells:
 - 2014: Beast Sense
 - 2024: Aegir's Breath, Beast Sense, Eye Burn, Delay, Freyja's Allure, Freyja's Grace, Initiative, Peppermint Plate, Transient Bulwark
 ## Generic Macros:
-- New options: `useOnEvent` Attack Type, Charge Distance and Max Target Size, `activityOnRest` Spent Hit Dice, `rollForActivity` Maximum, `effectImmunity` Until Long Rest, `targetCreatureTypes` Required Effects and End Required Effects.
+- New options: `useOnEvent` Attack Type, Charge Distance, Max Target Size, Spell Levels, One Activity per Use, Critical Hit and Prompt Text, `attackRider` Max Range, `activityOnRest` Spent Hit Dice, `rollForActivity` Maximum, `effectImmunity` Until Long Rest, `targetCreatureTypes` Required Effects and End Required Effects, `damageBonus` Attack Modes, `requireEffect` Concentration Spells, `choiceRemoveCondition` Prompt to Use.
 - `targetCreatureTypes` filters the targets of a spell cast from a cast activity.
-- New `attackerSave`, `creatureConditionImmunity`, `grantSpells` and `itemEnchantment` generics.
+- New `attackerSave`, `creatureConditionImmunity`, `grantSpells`, `itemEnchantment`, `sourceSaveDisadvantage` and `endOnIncapacitated` generics.
 - Unbreakable Majesty and Star Map now use the `attackerSave` and `grantSpells` generics.
 - `useOnEvent` skips bonus action activities once the bonus action is used.
 ## Bug Fixes:
@@ -23,6 +25,7 @@
 - Monster natural weapon attacks are now monster features. Applying one to a monster turns its natural weapon into a monster feature.
 - Bugbear, Duergar, Drow and Aarakocra weapons use their real weapon types.
 - Wild Shape has a Retained Spells option to choose which spells the druid keeps, and logs a macro warning when the system's spell list is missing.
+- Find Familiar, Find Steed, Find Greater Steed and Flock of Familiars pick their creatures from the monster compendiums, falling back to the SRD. 2024 Find Familiar offers the 2024 familiars.
 
 # 2.1.14 Release:
 ## Update Notes:

@@ -1,5 +1,12 @@
 import {activityUtils, automationUtils, compendiumUtils, constants, dialogUtils, documentUtils, folderUtils, itemUtils, Logging, summonUtils} from '../../../proxy.mjs';
-export const srdFamiliars = ['bat', 'cat', 'crab', 'frog', 'hawk', 'lizard', 'octopus', 'owl', 'poisonous-snake', 'quipper', 'rat', 'raven', 'sea-horse', 'spider', 'weasel'];
+export const srdFamiliars = {
+    2014: ['bat', 'cat', 'crab', 'frog', 'hawk', 'lizard', 'octopus', 'owl', 'piranha', 'rat', 'raven', 'sea-horse', 'spider', 'venomous-snake', 'weasel'],
+    2024: ['bat', 'cat', 'frog', 'hawk', 'lizard', 'octopus', 'owl', 'rat', 'raven', 'spider', 'weasel']
+};
+export async function getMonsters(identifiers, rules) {
+    const entries = await compendiumUtils.getFilteredActors({identifiers, rules});
+    return await Promise.all(entries.map(entry => fromUuid(entry.uuid)));
+}
 async function preventRecast({document: activity}) {
     if (!summonUtils.getSummonsBySource(activity.item).length) return;
     Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(activity.item), 'A familiar is already summoned.');
@@ -20,7 +27,8 @@ async function summon({workflow}) {
     const linkedItem = workflow.item.system.linkedActivity?.item;
     const getConfig = key => (linkedItem && automationUtils.getConfigValue(linkedItem, key)) ?? automationUtils.getConfigValue(workflow.item, key);
     const folder = getConfig('folder');
-    const actors = folder ? await folderUtils.getActorsInFolder(folder) : await compendiumUtils.getDocumentsBySlug('dnd5e.monsters', srdFamiliars);
+    const rules = workflow.item.system.source?.rules || '2014';
+    const actors = folder ? await folderUtils.getActorsInFolder(folder) : await getMonsters(srdFamiliars[rules], rules);
     if (!actors.length) {
         Logging.addMacroWarning('chris-premades', identifier, 'CHRISPREMADES.Macros.All.FindFamiliar.NoActors', {notify: 'warn', format: {folder}});
         return;
@@ -56,7 +64,7 @@ async function pocket({workflow}) {
 }
 export const findFamiliar = {
     name: 'Find Familiar',
-    version: '2.1.13',
+    version: '2.2.0',
     rules: 'all',
     roll: [
         {

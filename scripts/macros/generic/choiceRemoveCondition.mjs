@@ -77,7 +77,11 @@ async function remove({workflow, macroClass: {identifier, source}}) {
     await reactionRemove(workflow.item, actor, config.reactionConditions, source, identifier);
 }
 async function rollFeature({document: activity, macroClass: {identifier}}) {
-    await rollConditions(activity, getConditions(activity, identifier));
+    const {conditions: statuses, confirm} = automationUtils.getGenericConfigValues(activity, 'chris-premades', identifier, ['conditions', 'confirm']);
+    const conditions = actorUtils.getStatusSources(activity.actor, statuses);
+    if (!conditions?.length) return;
+    if (confirm && !await dialogUtils.confirm(activity.item.name, _loc('CAT.Dialog.Use', {document: activity.name}), {userId: queryUtils.firstOwner(activity.actor, true)})) return;
+    await rollConditions(activity, conditions);
 }
 async function conditionGained({document: activity, effect, macroClass: {identifier}}) {
     const {conditions, minimumRoll} = automationUtils.getGenericConfigValues(activity, 'chris-premades', identifier, ['conditions', 'minimumRoll']);
@@ -102,7 +106,7 @@ async function rollConditions(activity, conditions) {
  */
 export const choiceRemoveCondition = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.0',
     category: 'conditions',
     generic: true,
     documents: ['activity'],
@@ -180,6 +184,13 @@ export const choiceRemoveCondition = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.ChoiceRemoveCondition.MinimumRoll.Label',
             hint: 'CHRISPREMADES.Macros.Generic.ChoiceRemoveCondition.MinimumRoll.Hint'
+        },
+        confirm: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Config.PromptToUse',
+            hint: 'CHRISPREMADES.Macros.Generic.ChoiceRemoveCondition.Confirm.Hint'
         }
     }
 };

@@ -1,5 +1,5 @@
 {
-  "_id": "2vmTMriWJigCQ8Qu",
+  "_id": "zczSlb6LyxaRk39Z",
   "name": "Improved Defender",
   "type": "feat",
   "img": "icons/magic/lightning/bolt-strike-blue.webp",
@@ -43,7 +43,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.0"
       }
     }
   },
@@ -52,5 +52,5 @@
     "systemId": "dnd5e",
     "systemVersion": "6.0.6"
   },
-  "_key": "!items!2vmTMriWJigCQ8Qu"
+  "_key": "!items!zczSlb6LyxaRk39Z"
 }
