@@ -24,7 +24,7 @@ function getSeeingTokens(region, workflow) {
     if (!identifiers.length || !workflow?.token) return;
     const castActivity = workflow.item?.system.linkedActivity;
     if (!castActivity) return;
-    if (!identifiers.includes(documentUtils.getIdentifier(castActivity.item))) return;
+    if (!identifiers.includes(documentUtils.getIdentifier(castActivity.item)) && !identifiers.includes(castActivity.identifier)) return;
     return [workflow.token.document.uuid];
 }
 function getDarkenedToken(region, activity, workflow) {
@@ -61,6 +61,13 @@ async function created({document: region, workflow}) {
 }
 async function moved({document: region}) {
     await syncRegionLights(region);
+    const {darknessLight, darknessToken} = region.flags['chris-premades'] ?? {};
+    const originItem = getOriginItem(region);
+    if (!originItem || darknessLight || darknessToken) return;
+    const {animation, options} = automationUtils.getResolvedAnimation(originItem, 'animation');
+    if (!animation?.macros?.darkness) return;
+    await animation.macros.endDarkness?.(region);
+    await animation.macros.darkness(region, options);
 }
 async function deleted({document: region}) {
     const {darknessLight, darknessToken} = region.flags['chris-premades'] ?? {};
@@ -71,7 +78,7 @@ async function deleted({document: region}) {
 }
 export const darkness = {
     name: 'Darkness',
-    version: '2.1.5',
+    version: '2.2.0',
     rules: 'all',
     region: [
         {pass: 'created', macro: created, priority: 50},
@@ -80,7 +87,7 @@ export const darkness = {
     ],
     config: {
         seeThroughIdentifiers: {
-            default: ['eyes-of-the-dark'],
+            default: ['eyes-of-the-dark', 'shadow-arts-darkness'],
             type: 'selectIdentifiers',
             label: 'CHRISPREMADES.Macros.All.Darkness.SeeThroughIdentifiers.Label',
             hint: 'CHRISPREMADES.Macros.All.Darkness.SeeThroughIdentifiers.Hint',

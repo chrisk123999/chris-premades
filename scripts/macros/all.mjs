@@ -134,6 +134,7 @@ export {sweepingAttack as 'maneuvers-sweeping-attack'} from './all/classFeatures
 /*********************************/
 export {stepOfTheWindJump} from './all/classFeatures/monk/flurryOfBlows.mjs';
 export {slowFall as 'slow-fall'} from './all/classFeatures/monk/slowFall.mjs';
+export {quiveringPalm as 'quivering-palm'} from './all/classFeatures/monk/quiveringPalm.mjs';
 
 /*********************************/
 /*            Paladin            */

@@ -104,8 +104,7 @@
         },
         "spell": {
           "properties": [
-            "vocal",
-            "somatic"
+            "material"
           ],
           "spellbook": false,
           "challenge": {
@@ -271,8 +270,7 @@
         },
         "spell": {
           "properties": [
-            "vocal",
-            "somatic"
+            "material"
           ],
           "spellbook": false,
           "challenge": {
@@ -438,8 +436,7 @@
         },
         "spell": {
           "properties": [
-            "vocal",
-            "somatic"
+            "material"
           ],
           "spellbook": false,
           "challenge": {
@@ -605,8 +602,7 @@
         },
         "spell": {
           "properties": [
-            "vocal",
-            "somatic"
+            "material"
           ],
           "spellbook": false,
           "challenge": {
@@ -764,10 +760,7 @@
           "identifier": ""
         },
         "spell": {
-          "properties": [
-            "somatic",
-            "material"
-          ],
+          "properties": [],
           "spellbook": true,
           "challenge": {
             "override": false
@@ -871,7 +864,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.0"
       }
     }
   },

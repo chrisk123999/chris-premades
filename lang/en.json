@@ -922,7 +922,7 @@
                 "Darkness": {
                     "SeeThroughIdentifiers": {
                         "Label": "See-Through Feature Identifiers",
-                        "Hint": "Casting this spell through one of these features lets the caster see through the darkness it creates."
+                        "Hint": "Casting this spell through a feature or activity with one of these identifiers lets the caster see through the darkness it creates."
                     },
                     "SpreadAroundCorners": {
                         "Label": "Spreads Around Corners",
@@ -1974,9 +1974,17 @@
                         "Label": "Item Flag",
                         "Hint": "Only offer for attacks with items that have this flag path set. A damage type stored there is used when no damage type is set."
                     },
+                    "RequiredEffects": {
+                        "Label": "Required Effects",
+                        "Hint": "Only offered while the owner has an effect with one of these identifiers."
+                    },
                     "TargetEffects": {
                         "Label": "Target Effects",
                         "Hint": "Only offer when every hit target has an effect from the owner with one of these identifiers."
+                    },
+                    "StampItem": {
+                        "Label": "Shared Turn Limit",
+                        "Hint": "Identifier of another item whose once-per-turn limit this rider shares. It is not offered alongside that item's rider."
                     },
                     "TurnLimit": {
                         "Label": "Uses per Turn",
@@ -3305,6 +3313,10 @@
                         "Label": "Charge Distance",
                         "Hint": "Item Used only. The owner moved at least this many feet in a straight line toward the single target right before the attack, and each move counts once. 0 skips the check."
                     },
+                    "ExcludeActivityIdentifiers": {
+                        "Label": "Excluded Activity Identifiers",
+                        "Hint": "Item Used only. Activities with these identifiers never trigger it."
+                    },
                     "SpellLevels": {
                         "Label": "Spell Levels",
                         "Hint": "Item Used only. The used item is a spell of one of these levels."
@@ -3343,6 +3355,11 @@
                     }
                 },
                 "ProneOnFail": {
+                    "Confirm": {
+                        "Label": "Confirm",
+                        "Hint": "Ask the owner before knocking the targets prone."
+                    },
+                    "Prompt": "Knock {targets} prone?",
                     "MaxSize": {
                         "Hint": "Targets larger than this size are not knocked prone."
                     },

@@ -35,73 +35,44 @@
       "repeatable": false
     },
     "enchant": {},
-    "advancement": [],
+    "advancement": {
+      "ddcCL1h1ycFPlpul": {
+        "type": "AbilityScoreImprovement",
+        "_id": "ddcCL1h1ycFPlpul",
+        "configuration": {
+          "cap": 4,
+          "fixed": {
+            "str": 4,
+            "dex": 0,
+            "con": 4,
+            "int": 0,
+            "wis": 0,
+            "cha": 0
+          },
+          "locked": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ],
+          "points": 0,
+          "recommendation": null,
+          "max": 25
+        },
+        "value": {
+          "type": "asi"
+        },
+        "level": 20,
+        "hint": "",
+        "name": "",
+        "flags": {}
+      }
+    },
     "crewed": false
   },
-  "effects": [
-    {
-      "_id": "VpCYa0evDQJEpTfZ",
-      "name": "Primal Champion",
-      "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
-      "type": "base",
-      "origin": null,
-      "transfer": true,
-      "disabled": false,
-      "statuses": [],
-      "description": "",
-      "tint": "#ffffff",
-      "sort": 0,
-      "showIcon": 1,
-      "folder": null,
-      "system": {
-        "changes": [
-          {
-            "priority": 10,
-            "key": "system.abilities.str.max",
-            "value": "25",
-            "type": "upgrade"
-          },
-          {
-            "priority": 10,
-            "key": "system.abilities.con.max",
-            "value": "25",
-            "type": "upgrade"
-          },
-          {
-            "priority": 20,
-            "key": "system.abilities.str.value",
-            "value": "4",
-            "type": "add"
-          },
-          {
-            "priority": 20,
-            "key": "system.abilities.con.value",
-            "value": "4",
-            "type": "add"
-          }
-        ],
-        "magical": true
-      },
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "flags": {
-        "dae": {
-          "stackable": "noneName",
-          "specialDuration": []
-        }
-      },
-      "_stats": {
-        "coreVersion": "14.370",
-        "systemId": "dnd5e",
-        "systemVersion": "6.1.1"
-      },
-      "_key": "!items.effects!sXVzfx6XlP53SpK3.VpCYa0evDQJEpTfZ"
-    }
-  ],
+  "effects": [],
   "flags": {
     "cat": {
       "automation": {

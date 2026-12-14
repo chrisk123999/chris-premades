@@ -176,6 +176,7 @@ export {deflectAttacks as 'deflect-attacks'} from './modern/classFeatures/monk/d
 export {empoweredStrikes as 'empowered-strikes'} from './modern/classFeatures/monk/empoweredStrikes.mjs';
 export {heightenedFocus as 'heightened-focus'} from './modern/classFeatures/monk/heightenedFocus.mjs';
 export {stunningStrike as 'stunning-strike'} from './modern/classFeatures/monk/stunningStrike.mjs';
+export {cloakOfShadows2024 as 'cloak-of-shadows', cloakOfShadowsEffect2024 as 'cloak-of-shadows-effect', shadowStep2024 as 'shadow-step'} from './legacy/classFeatures/monk/wayOfShadow/shadowLight.mjs';
 
 /*    Warrior of the Elements    */
 export {elementalAttunement as 'elemental-attunement', elementalAttunementActive} from './modern/classFeatures/monk/warriorOfTheElements/elementalAttunement.mjs';

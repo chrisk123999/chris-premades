@@ -38,6 +38,7 @@ async function itemUsed({document: activity, workflow}) {
     if (config.identifiers.length && !config.identifiers.includes(documentUtils.getIdentifier(workflow.item))) return;
     if (config.activityIdentifiers.length && !config.activityIdentifiers.includes(workflow.activity.identifier)) return;
     if (config.criticalHit && !workflow.isCritical) return;
+    if (config.excludeActivityIdentifiers.includes(workflow.activity.identifier)) return;
     if (config.spellLevels.length && (workflow.item.type !== 'spell' || !config.spellLevels.includes(String(workflow.item.system.level)))) return;
     if (config.exclusive && workflowUtils.getWorkflowProperty(workflow, 'useOnEventExclusive')?.includes(activity.item.id)) return;
     const cachedFor = workflow.item.flags.dnd5e?.cachedFor;
@@ -259,6 +260,13 @@ export const useOnEvent = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.ActivityIdentifiers.Label',
             hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.ActivityIdentifiers.Hint'
+        },
+        excludeActivityIdentifiers: {
+            default: [],
+            type: 'selectIdentifiers',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.ExcludeActivityIdentifiers.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.ExcludeActivityIdentifiers.Hint'
         },
         spellLevels: {
             default: [],

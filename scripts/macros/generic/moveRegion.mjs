@@ -23,7 +23,7 @@ export async function syncRegionLights(region) {
     if (updates.length) await documentUtils.updateEmbeddedDocuments(region.parent, 'AmbientLight', updates);
 }
 function getPlacedRegion(activity, scene) {
-    return regionUtils.getPlacedRegions(scene, activity).at(-1);
+    return regionUtils.getPlacedRegions(scene, activity.cachedSpell ?? activity).at(-1);
 }
 async function use({document, workflow}) {
     const newRegion = workflow.template;
@@ -50,18 +50,22 @@ async function use({document, workflow}) {
         }
     }
     const {shapes, elevation, levels} = newRegion.toObject();
+    const spread = region.flags.cat?.spreadAroundCorners;
+    const {x, y} = regionUtils.getArea(newRegion);
     await documentUtils.deleteDocument(newRegion);
-    await documentUtils.update(region, {shapes, elevation, levels});
+    await documentUtils.update(region, spread ? {elevation, levels} : {shapes, elevation, levels});
+    if (spread) await regionUtils.spreadAroundCorners(region, {area: {x, y, radius: spread.radius}});
     await syncRegionLights(region);
 }
 /**
- * Moves the region an earlier activity placed to the area this activity places, then deletes the new area. Lights
- * made dependent on the region follow it to its new center. When no placed region is found or the move is out of
- * range, the new area is deleted and nothing moves.
+ * Moves the region an earlier activity placed to the area this activity places, then deletes the new area. A cast
+ * activity as the source moves the region its spell placed. Lights made dependent on the region follow it to its new
+ * center, and a region spread around corners spreads again from there. When no placed region is found or the move is
+ * out of range, the new area is deleted and nothing moves.
  */
 export const moveRegion = {
     rules: 'all',
-    version: '2.0.0',
+    version: '2.2.0',
     category: 'movement',
     generic: true,
     documents: ['activity'],
