@@ -80,9 +80,17 @@ Hooks.once('setup', () => {
             });
         }
     });
-    if (game.settings.get('chris-premades', 'thirdPartyMasteries')) {
+
+    const masteriesBySourcebook = Object.groupBy(Object.entries(weaponMasteries), ([_key, data]) => data.book ?? 'other');
+    const deprecatedSetting = game.settings.get('chris-premades', 'thirdPartyMasteries');
+    if (deprecatedSetting && game.user.isGM) migrateMasterySettings(masteriesBySourcebook);
+    const thirdPartyMasteries = deprecatedSetting ? Object.keys(weaponMasteries) :
+        Object.keys(masteriesBySourcebook).flatMap(book => game.settings.get('chris-premades', 'tpm-' + book));
+    if (thirdPartyMasteries.length) {
         delete CONFIG.DND5E.weaponMasteries.strongDraw;
-        Object.entries(weaponMasteries).forEach(([mastery, value]) => api.registerMastery({...value, mastery}));
+        thirdPartyMasteries.forEach(mastery =>
+            weaponMasteries[mastery] && api.registerMastery({...weaponMasteries[mastery], mastery})
+        );
     }
 });
 Hooks.once('catReady', () => {
@@ -125,4 +133,13 @@ function getScale(macro, rules) {
         itemKey: i.itemKey,
         rules
     }));
+}
+
+function migrateMasterySettings(masteries) {
+    Hooks.once('ready', async () => {
+        await game.settings.set('chris-premades', 'thirdPartyMasteries', false);
+        await Promise.all(Object.entries(masteries).map(([book, list]) =>
+            game.settings.set('chris-premades', 'tpm-' + book, list.map(([key]) => key))
+        ));
+    });
 }

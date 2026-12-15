@@ -5464,6 +5464,7 @@
                 "Name": "Spotlight Omnisearch: Summons"
             },
             "ThirdPartyMasteries": {
+                "Label": "Configure",
                 "Name": "Third-Party Weapon Masteries",
                 "Hint": "Adds third-party weapon masteries. Requires a reload."
             },
@@ -5584,6 +5585,12 @@
             }
         },
         "WeaponMasteries": {
+            "SourceBook": {
+                "GHPG": "Grim Hollow: Player’s Guide",
+                "NWB": "Northlands Worldbook",
+                "TGC": "The Gunslinger Class: Valda’s Spire of Secrets",
+                "other": "Other (No Source Specified)"
+            },
             "Automatic": {
                 "Label": "Automatic",
                 "Prompt": "Make two attacks with Disadvantage instead of one?"

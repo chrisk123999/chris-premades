@@ -45,6 +45,7 @@ async function preItemRoll({document: item, workflow}) {
 }
 export const explodeMastery = {
     label: 'CHRISPREMADES.WeaponMasteries.Explode.Label',
+    book: 'TGC',
     roll: [
         {pass: 'itemPreItemRoll', macro: preItemRoll, priority: 50}
     ]

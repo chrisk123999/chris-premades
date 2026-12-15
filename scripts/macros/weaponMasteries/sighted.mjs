@@ -11,6 +11,7 @@ async function damage({document: item, workflow}) {
 }
 export const sightedMastery = {
     label: 'CHRISPREMADES.WeaponMasteries.Sighted.Label',
+    book: 'TGC',
     roll: [
         {pass: 'itemAttackRollConfig', macro: attack, priority: 50},
         {pass: 'itemDamageRollComplete', macro: damage, priority: 50}

@@ -1,4 +1,5 @@
 import {actions} from './macros/legacy/homebrew/bg3WeaponActions.mjs';
+import * as weaponMasteries from './macros/weaponMasteries.mjs';
 import {api, applications, constants} from './proxy.mjs';
 const itemPackChoices = () => ({'': '', ...Object.fromEntries(game.packs.filter(pack => pack.documentName === 'Item').map(pack => [pack.collection, pack.title]))});
 const settings = {
@@ -41,7 +42,18 @@ const settings = {
         },
         requiresReload: true
     },
-    thirdPartyMasteries: {menu: 'mechanics', type: Boolean, default: false, requiresReload: true},
+    thirdPartyMasteries: {menu: '', type: Boolean, default: false},
+    ...Object.fromEntries(Object.entries(
+        Object.groupBy(Object.entries(weaponMasteries), ([key, data]) => data.book ?? 'other')
+    ).map(([book, masteries]) => ['tpm-' + book, {
+        type: Array,
+        default: [],
+        requiresReload: true,
+        menu: 'thirdPartyMasteries',
+        name: 'CHRISPREMADES.WeaponMasteries.SourceBook.' + book,
+        hint: '',
+        choices: () => Object.fromEntries(masteries.map(([key, data]) => [key, data.label]))
+    }])),
     healingSurge: {menu: 'mechanics', type: Boolean, default: false},
     circleCast: {menu: 'mechanics', type: Boolean, default: false},
     healingImmuneRest: {menu: 'mechanics', type: Boolean, default: false},
@@ -90,7 +102,7 @@ export function registerSettings() {
         restricted: true,
         type: class extends applications.SettingsMenuBase {
             constructor() {
-                super('mechanics', {namespace: 'chris-premades', langPrefix: 'CHRISPREMADES'});
+                super('mechanics', {namespace: 'chris-premades', langPrefix: 'CHRISPREMADES', subMenus: ['thirdPartyMasteries']});
             }
         }
     });

@@ -1,3 +1,7 @@
+# 2.2.1 Release:
+## Update Notes
+- Third party weapon masteries can now be enabled individually.
+
 # 2.2.0 Release:
 ## Automated Class Features:
 - 2014 Barbarian: Class features and Path of the Totem Warrior.

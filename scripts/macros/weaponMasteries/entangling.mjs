@@ -22,6 +22,7 @@ function preItemRoll({document: item, workflow}) {
 }
 export const entanglingMastery = {
     label: 'CHRISPREMADES.WeaponMasteries.Entangling.Label',
+    book: 'GHPG',
     macro: hit,
     roll: [
         {pass: 'itemPreItemRoll', macro: preItemRoll, priority: 50}

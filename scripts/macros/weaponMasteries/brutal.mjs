@@ -9,6 +9,7 @@ async function damage({document: item, workflow}) {
 }
 export const brutalMastery = {
     label: 'CHRISPREMADES.WeaponMasteries.Brutal.Label',
+    book: 'GHPG',
     roll: [
         {pass: 'itemAttackRollConfig', macro: attack, priority: 50},
         {pass: 'itemDamageRoll', macro: damage, priority: 50}
