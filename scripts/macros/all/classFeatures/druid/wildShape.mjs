@@ -45,16 +45,22 @@ async function learnForm({identifier, workflow}) {
         icon: workflow.item.img,
         packIds: config.packs,
         maxCR: config.cr,
-        excludeMovement
+        excludeMovement,
+        amount: selected ? 1 : config.forms - forms.length,
+        filters: [{o: 'NOT', v: {k: 'uuid', o: 'in', v: wildShapeActivity.profiles.map(profile => profile.uuid)}}]
     });
     if (!choice?.length) return;
     if (!selected) {
-        wildShapeActivity.profiles.push({_id: foundry.utils.randomID(), uuid: choice[0].uuid});
+        wildShapeActivity.profiles.push(...choice.map(actor => ({_id: foundry.utils.randomID(), uuid: actor.uuid})));
     } else {
         const profile = wildShapeActivity.profiles.find(p => p.uuid === selected.uuid);
         profile.uuid = choice[0].uuid;
     }
-    await documentUtils.update(wildShapeActivity, {profiles: wildShapeActivity.profiles});
+    const links = wildShapeActivity.profiles.map(profile => `@UUID[${profile.uuid}]`).join(', ');
+    await documentUtils.update(workflow.item, {
+        ['system.activities.' + wildShapeActivity.id + '.profiles']: wildShapeActivity.profiles,
+        'system.description.value': itemUtils.replaceDescriptionBlock(workflow.item.system.description.value, '<p><b>' + _loc('CHRISPREMADES.Macros.All.WildShape.KnownForms') + ':</b> ' + links + '</p>')
+    });
 }
 async function preWildShape({actor, config, document: activity, token}) {
     if (config.midiOptions['chris-premades']?.wildShape) return;

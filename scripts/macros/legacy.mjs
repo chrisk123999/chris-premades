@@ -239,6 +239,7 @@ export {dispatersInterdictionTelekineticSeal as 'dispaters-interdiction-telekine
 export {dedicatedWeapon as 'dedicated-weapon'} from './legacy/classFeatures/monk/dedicatedWeapon.mjs';
 export {focusedAim as 'focused-aim'} from './legacy/classFeatures/monk/focusedAim.mjs';
 export {kiEmpoweredStrikes as 'ki-empowered-strikes'} from './legacy/classFeatures/monk/kiEmpoweredStrikes.mjs';
+export {tranquility} from './legacy/classFeatures/monk/wayOfTheOpenHand/tranquility.mjs';
 export {stunningStrike as 'stunning-strike'} from './legacy/classFeatures/monk/stunningStrike.mjs';
 
 /*       Ascendant Dragon        */

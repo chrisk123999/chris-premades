@@ -6,7 +6,7 @@
   "library": "false",
   "socket": true,
   "compatibility": {
-    "minimum": "14",
+    "minimum": "14.371",
     "verified": "14",
     "maximum": "14"
   },
@@ -95,14 +95,14 @@
         "id": "midi-qol",
         "type": "module",
         "compatibility": {
-          "minimum": "14.7.2"
+          "minimum": "14.7.4"
         }
       },
       {
         "id": "dae",
         "type": "module",
         "compatibility": {
-          "minimum": "14.6.11"
+          "minimum": "14.6.12"
         }
       },
       {

@@ -1,4 +1,4 @@
-import {actorUtils, activityUtils, automationUtils, dialogUtils, itemUtils, Logging, queryUtils, workflowUtils} from '../../../proxy.mjs';
+import {activityUtils, actorUtils, automationUtils, dialogUtils, itemUtils, Logging, queryUtils, rollUtils, workflowUtils} from '../../../proxy.mjs';
 import {playAreaAnimation} from '../../generic/spellAnimation.mjs';
 function damage({workflow, targetToken, ditem}) {
     if (!workflow.token || workflow.activity.identifier === 'bloom') return;
@@ -9,7 +9,8 @@ async function late({document, workflow}) {
     if (!workflow.token || workflow.activity.identifier === 'bloom') return;
     const {animation, options} = automationUtils.getResolvedAnimation(document, 'animation');
     playAreaAnimation(workflow, {animation, options});
-    const allies = workflow.targets.documents.filter(token => token.disposition === workflow.token.document.disposition && token.actor?.type === 'character');
+    const inArea = workflow.template ? Array.from(workflow.template.tokens) : workflow.targets.documents;
+    const allies = inArea.filter(token => token.disposition === workflow.token.document.disposition && token.actor?.type === 'character');
     if (!allies.length) return Logging.addMacroWarning('chris-premades', 'wither-and-bloom', 'No allied character in the area to heal.');
     let target = allies[0];
     if (allies.length > 1) {
@@ -24,12 +25,13 @@ async function late({document, workflow}) {
     const {count, formula} = await actorUtils.spendHitDice(target.actor, selections, {roll: false});
     if (!count) return Logging.addMacroWarning('chris-premades', 'wither-and-bloom', 'No Hit Dice spent.');
     if (animation?.macros?.heal) animation.macros.heal(target);
-    const activityData = activityUtils.getDamageModifiedActivityData(activity, formula + ' + @mod');
+    const {roll} = await rollUtils.rollDice(formula, {document: target.actor, message: true, flavor: document.name, speaker: ChatMessage.getSpeaker({token: target})});
+    const activityData = activityUtils.getDamageModifiedActivityData(activity, roll.total + ' + @mod');
     await workflowUtils.syntheticActivityDataRoll(activityData, document, [target], {spellSlot: false, consumeResources: false});
 }
 export const witherAndBloom = {
     name: 'Wither and Bloom',
-    version: '2.1.9',
+    version: '2.2.0',
     rules: '2014',
     roll: [
         {

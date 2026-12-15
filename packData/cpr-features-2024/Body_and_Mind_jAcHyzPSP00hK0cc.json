@@ -1,0 +1,90 @@
+{
+  "_id": "jAcHyzPSP00hK0cc",
+  "name": "Body and Mind",
+  "type": "feat",
+  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "folder": "tJ727NhyyBNb6ZNf",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "book": "",
+      "page": "",
+      "custom": "PHB 2024",
+      "license": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "identifier": "body-and-mind",
+    "activities": {},
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "",
+    "properties": [],
+    "prerequisites": {
+      "level": 20,
+      "repeatable": false
+    },
+    "enchant": {},
+    "advancement": {
+      "ekyWnwFSzO8rHqAD": {
+        "type": "AbilityScoreImprovement",
+        "_id": "ekyWnwFSzO8rHqAD",
+        "configuration": {
+          "cap": 4,
+          "fixed": {
+            "str": 0,
+            "dex": 4,
+            "con": 0,
+            "int": 0,
+            "wis": 4,
+            "cha": 0
+          },
+          "locked": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ],
+          "points": 0,
+          "recommendation": null,
+          "max": 25
+        },
+        "value": {
+          "type": "asi"
+        },
+        "level": 20,
+        "hint": "",
+        "name": "",
+        "flags": {}
+      }
+    },
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!jAcHyzPSP00hK0cc"
+}

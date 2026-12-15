@@ -55,6 +55,7 @@ function applies(activity, actor, workflow, config) {
     if (own && config.properties.length && !config.properties.some(property => workflow.item.system.properties?.has(property))) return false;
     if (config.oncePerTurn && isStamped(activity, config)) return false;
     if (config.requiredItems.length && !actorUtils.getItemByIdentifiers(actor, config.requiredItems)) return false;
+    if (config.requiredEffects.length && !config.requiredEffects.some(identifier => documentUtils.getEffectByIdentifier(actor, identifier))) return false;
     if (config.suppressedBy.length && actorUtils.getItemByIdentifiers(actor, config.suppressedBy)) return false;
     if (activity.item.type === 'spell' && !itemUtils.canCast(activity.item)) {
         Logging.addMacroWarning('chris-premades', 'attackRider', `Attack Rider skipped: the spell cannot be cast, no spell slots available. (activity) ${activity.uuid}`);
@@ -93,9 +94,13 @@ function turnData(activity) {
     const token = actorUtils.getFirstToken(activity.actor);
     return token ? {token, combatData: tokenUtils.getCombatData(token)} : {};
 }
-function turnCount(activity) {
+function stampItem(activity) {
+    const identifier = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'attackRider', 'stampItem');
+    return (identifier && actorUtils.getItemByIdentifier(activity.actor, identifier)) || activity.item;
+}
+function turnCount(activity, item = stampItem(activity)) {
     const {token, combatData} = turnData(activity);
-    const stamps = activity.item.flags['chris-premades']?.attackRider?.stamps;
+    const stamps = item.flags['chris-premades']?.attackRider?.stamps;
     if (!token || !combatUtils.isStampedThisTurn(stamps, token.id, combatData)) return 0;
     return stamps.find(entry => entry.id === token.id)?.count ?? 1;
 }
@@ -106,9 +111,10 @@ function isStamped(activity, config) {
 async function stamp(activity) {
     const {token, combatData} = turnData(activity);
     if (!combatData?.inCombat) return;
-    const count = turnCount(activity) + 1;
-    const stamps = combatUtils.addTurnStamp(activity.item.flags['chris-premades']?.attackRider?.stamps ?? [], token.id, combatData).map(entry => entry.id === token.id ? {...entry, count} : entry);
-    await documentUtils.setFlag(activity.item, 'chris-premades', 'attackRider.stamps', stamps);
+    const item = stampItem(activity);
+    const count = turnCount(activity, item) + 1;
+    const stamps = combatUtils.addTurnStamp(item.flags['chris-premades']?.attackRider?.stamps ?? [], token.id, combatData).map(entry => entry.id === token.id ? {...entry, count} : entry);
+    await documentUtils.setFlag(item, 'chris-premades', 'attackRider.stamps', stamps);
 }
 function isOwnedSummon(activity, workflow, config) {
     if (!config.summonAttacks.length || workflow.actor?.uuid === activity.actor.uuid) return false;
@@ -156,6 +162,7 @@ async function damage({document: activity, actor, token, workflow}) {
             addRiders(workflow, [bonus.document.uuid]);
             if (config.oncePerTurn && !config.riderPick) await stamp(activity);
         });
+    if (config.stampItem) bonus.withValidation(({otherBonuses}) => !otherBonuses.some(other => other.active && other.document?.item && documentUtils.getIdentifier(other.document.item) === config.stampItem));
     if (config.useActivityCosts) {
         bonus.withDefaultCosts();
         if (formula) bonus.withDefaultScaling();
@@ -482,6 +489,13 @@ export const attackRider = {
             label: 'CHRISPREMADES.Macros.Generic.DamageBonus.OncePerTurn.Label',
             hint: 'CHRISPREMADES.Macros.Generic.AttackRider.OncePerTurn.Hint'
         },
+        stampItem: {
+            default: '',
+            type: 'text',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.AttackRider.StampItem.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.AttackRider.StampItem.Hint'
+        },
         itemFlag: {
             default: '',
             type: 'text',
@@ -495,6 +509,13 @@ export const attackRider = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.AttackRider.TargetEffects.Label',
             hint: 'CHRISPREMADES.Macros.Generic.AttackRider.TargetEffects.Hint'
+        },
+        requiredEffects: {
+            default: [],
+            type: 'selectIdentifiers',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.AttackRider.RequiredEffects.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.AttackRider.RequiredEffects.Hint'
         },
         summonAttacks: {
             default: [],

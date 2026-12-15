@@ -5,9 +5,11 @@
 - 2014 Cleric: Class features and Knowledge Domain.
 - 2014 Druid: Class features and Circle of the Land.
 - 2014 Fighter: Class features, Champion and Eldritch Knight.
+- 2014 Monk: Class features, Way of the Four Elements and Way of the Open Hand.
 - 2014 Wizard: Class features, School of Abjuration and School of Conjuration.
 - 2024 Barbarian: Class features.
 - 2024 Fighter: Class features, Battle Master, Champion, Eldritch Knight and Psi Warrior.
+- 2024 Monk: Class features, Warrior of Mercy, Warrior of Shadow and Warrior of the Open Hand.
 - 2024 Wizard: Clas features, Abjurer and Conjurer.
 ## Automated Items:
 - 2024: Master's Amulet.
@@ -15,12 +17,15 @@
 - 2014: Beast Sense
 - 2024: Aegir's Breath, Beast Sense, Eye Burn, Delay, Freyja's Allure, Freyja's Grace, Initiative, Peppermint Plate, Transient Bulwark
 ## Generic Macros:
-- New options: `useOnEvent` Attack Type, Charge Distance, Max Target Size, Spell Levels, One Activity per Use, Critical Hit and Prompt Text, `attackRider` Max Range, `activityOnRest` Spent Hit Dice, `rollForActivity` Maximum, `effectImmunity` Until Long Rest, `targetCreatureTypes` Required Effects and End Required Effects, `damageBonus` Attack Modes, `requireEffect` Concentration Spells, `choiceRemoveCondition` Prompt to Use.
+- New options: `useOnEvent` Attack Type, Charge Distance, Max Target Size, Spell Levels, One Activity per Use, Critical Hit and Prompt Text, `attackRider` Max Range, `activityOnRest` Spent Hit Dice, `rollForActivity` Maximum, `effectImmunity` Until Long Rest, `targetCreatureTypes` Required Effects and End Required Effects, `damageBonus` Attack Modes, `requireEffect` Concentration Spells, `choiceRemoveCondition` Prompt to Use, `attackRider` Required Effects and Shared Turn Limit, `useOnEvent` Excluded Activity Identifiers, `proneOnFail` Confirm.
 - `targetCreatureTypes` filters the targets of a spell cast from a cast activity.
-- New `attackerSave`, `creatureConditionImmunity`, `grantSpells`, `itemEnchantment`, `sourceSaveDisadvantage` and `endOnIncapacitated` generics.
+- New `attackerSave`, `creatureConditionImmunity`, `grantSpells`, `itemEnchantment`, `sourceSaveDisadvantage`, `endOnIncapacitated` and `zeroHPOnFail` generics.
+- `selectDamageType` on an effect converts the damage type of the owner's matching items.
+- `moveRegion` moves the area of a spell cast from a cast activity.
 - Unbreakable Majesty and Star Map now use the `attackerSave` and `grantSpells` generics.
 - `useOnEvent` skips bonus action activities once the bonus action is used.
 ## Bug Fixes:
+- Primal Champion raises its scores through the system's ability score advancement, so a character advanced by the system or DDB Importer isn't counted twice.
 - Charger's push moves a creature the full distance.
 - Lucent Destroyer and Thunderbuss moved to the 2014 compendium, and Wall of Gloom to the 2024 compendium, matching their source books.
 - Forge Adept features list Exploring Eberron as their source.
@@ -28,6 +33,8 @@
 - Bugbear, Duergar, Drow and Aarakocra weapons use their real weapon types.
 - Wild Shape has a Retained Spells option to choose which spells the druid keeps, and logs a macro warning when the system's spell list is missing.
 - Find Familiar, Find Steed, Find Greater Steed and Flock of Familiars pick their creatures from the monster compendiums, falling back to the SRD. 2024 Find Familiar offers the 2024 familiars.
+- Wild Shape's Learn Form picks every open form at once from the compendium browser and lists the learned forms in the feature's description.
+- Wither and Bloom offers its healing to allies anywhere in the area, including the caster, not only those targeted for the save. The healed creature rolls its own Hit Dice.
 
 # 2.1.14 Release:
 ## Update Notes:
