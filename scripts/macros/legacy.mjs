@@ -460,7 +460,6 @@ export {healingMachine as 'healing-machine'} from './legacy/speciesFeatures/auto
 
 /*           Dragonborn          */
 export * from './legacy/speciesFeatures/dragonborn/breathWeapon.mjs';
-export {draconblood} from './legacy/speciesFeatures/dragonborn/draconblood.mjs';
 
 /*             Eladrin           */
 export {eladrinSeason as 'eladrin-season'} from './legacy/speciesFeatures/eladrin/eladrinSeason.mjs';

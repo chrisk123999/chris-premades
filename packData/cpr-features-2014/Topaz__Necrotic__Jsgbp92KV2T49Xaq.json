@@ -224,7 +224,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "fizban-breath-weapon-topaz",
+    "identifier": "breath-weapon-necrotic",
     "source": {
       "book": "FToD",
       "page": "",
@@ -278,7 +278,7 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.1"
       }
     }
   },
