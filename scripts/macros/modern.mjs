@@ -291,6 +291,10 @@ export {memorizeSpell as 'memorize-spell'} from './modern/classFeatures/wizard/m
 export {arcaneWardSpendSlot} from './modern/classFeatures/wizard/abjurer/arcaneWard.mjs';
 export {spellBreaker as 'spell-breaker'} from './modern/classFeatures/wizard/abjurer/spellBreaker.mjs';
 
+/*           Conjurer            */
+export {distantTransposition as 'distant-transposition'} from './modern/classFeatures/wizard/conjurer/distantTransposition.mjs';
+export {splinteredSummons as 'splintered-summons'} from './modern/classFeatures/wizard/conjurer/splinteredSummons.mjs';
+
 /*         Sangromancer          */
 export {fullBlooded as 'full-blooded'} from './modern/classFeatures/wizard/sangromancer/fullBlooded.mjs';
 

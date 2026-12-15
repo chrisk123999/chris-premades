@@ -3358,6 +3358,13 @@
                     },
                     "Name": "Prone on Fail"
                 },
+                "SkipConcentration": {
+                    "Creature": "Damage from these creature types cannot break concentration.",
+                    "Ignore": "Damage from these item identifiers cannot break concentration.",
+                    "Items": "Protected Concentration Items",
+                    "Name": "Skip Concentration",
+                    "School": "Concentration can't be broken for spells from these schools."
+                },
                 "EndIfUnaffected": {
                     "Condition": {
                         "Label": "End When",
@@ -5215,7 +5222,6 @@
                     "NoInspiration": "You do not have Heroic Inspiration."
                 },
                 "GuidedPrecision": {
-                    "ConcentrationSpells": "Protected Concentration Spells",
                     "TargetEffects": "Marking Effects"
                 },
                 "IngeniousMovement": {

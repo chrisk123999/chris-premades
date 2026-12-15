@@ -383,6 +383,10 @@ export {songOfDefense as 'song-of-defense'} from './legacy/classFeatures/wizard/
 /*        Chronurgy Magic        */
 export {chronalShift as 'chronal-shift'} from './legacy/classFeatures/wizard/chronurgyMagic/chronalShift.mjs';
 
+/*         Conjuration           */
+export {benignTransposition as 'benign-transposition'} from './legacy/classFeatures/wizard/schoolOfConjuration/benignTransposition.mjs';
+export {minorConjuration as 'minor-conjuration'} from './legacy/classFeatures/wizard/schoolOfConjuration/minorConjuration.mjs';
+
 /*          Divination           */
 export {expertDivination as 'expert-divination'} from './legacy/classFeatures/wizard/schoolOfDivination/expertDivination.mjs';
 

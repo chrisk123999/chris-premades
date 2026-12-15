@@ -117,8 +117,9 @@ function getHash(entry) {
  * @param {object} entry A document's source data, mutated in place.
  * @returns {void}
  */
-function cleanEntry(entry, {pack, warnings, duplicates, versions} = {}) {
-    const type = getType(entry);
+function cleanEntry(entry, {pack, warnings, duplicates, versions, counter} = {}) {
+    const type = getType(entry, counter);
+    if (counter && type) counter[type]++;
     cleanStats(entry);
     delete entry.sort;
     delete entry.ownership;

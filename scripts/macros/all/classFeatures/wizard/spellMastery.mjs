@@ -32,7 +32,6 @@ async function chooseMastery({document: activity, macroClass: {identifier, sourc
             })))
         }
     })))]];
-    console.log('DATA', {config, existing, inputs});
     const selections = await applications.DialogApp.dialog(
         activity.item.name,
         'CHRISPREMADES.Macros.All.SpellMastery.Prompt',

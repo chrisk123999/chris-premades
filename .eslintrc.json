@@ -96,6 +96,7 @@
 		"foundry": "writable",
 		"Token": "writable",
 		"dnd5e": "writable",
-		"_loc": "writable"
+		"_loc": "writable",
+		"process": "readonly"
 	}
 }

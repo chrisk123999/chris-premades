@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, genericUtils, queryUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, genericUtils, queryUtils, rollUtils} from '../../proxy.mjs';
 const formulaKeys = ['healing.bonus', 'healing.custom.formula'];
 export function sourceItemType(item) {
     if (item && automationUtils.getConfigValue(item, 'spellSummon')) return 'spell';
@@ -54,7 +54,10 @@ async function preCreate({document, actor, summon, updates}) {
             genericUtils.setProperty(updates, 'system.attributes.hp.value', max);
         }
     }
-    if (config.tempHp) genericUtils.setProperty(updates, 'system.attributes.hp.temp', Math.max(genericUtils.getProperty(updates, 'system.attributes.hp.temp') ?? 0, config.tempHp));
+    if (config.tempHp) {
+        const amount = (await rollUtils.rollDice(String(config.tempHp), {document}))?.total ?? 0;
+        genericUtils.setProperty(updates, 'system.attributes.hp.temp', Math.max(genericUtils.getProperty(updates, 'system.attributes.hp.temp') ?? 0, amount));
+    }
     if (!config.magicalWeapons) return;
     updates.items ??= sourceActor.items.map(item => item.toObject());
     updates.items.forEach(itemData => {
@@ -144,7 +147,7 @@ export const summonModifier = {
         },
         tempHp: {
             default: 0,
-            type: 'number',
+            type: 'formula',
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.SummonModifier.TempHp.Label',
             hint: 'CHRISPREMADES.Macros.Generic.SummonModifier.TempHp.Hint'
