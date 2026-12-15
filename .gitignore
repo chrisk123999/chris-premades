@@ -5,11 +5,4 @@ dist/
 module.json
 node_modules/
 symlinks/
-wiki/*.md
-!wiki/Home.md
-!wiki/FAQ.md
-!wiki/Getting-Started.md
-!wiki/Info.md
-!wiki/Macro-Conversion-Guide.md
-!wiki/_Sidebar.md
-!wiki/v13-*.md
+wiki/
