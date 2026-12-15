@@ -1,0 +1,77 @@
+{
+  "_id": "1Apgle0qim5zzUEN",
+  "name": "Two-Weapon Fighting",
+  "type": "feat",
+  "img": "icons/skills/melee/weapons-crossed-swords-yellow.webp",
+  "folder": "CIKnrWi8pzShUTW9",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "book": "SRD 5.1",
+      "page": "",
+      "custom": "",
+      "license": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "identifier": "two-weapon-fighting",
+    "activities": {},
+    "type": {
+      "value": "feat",
+      "subtype": "fightingStyle"
+    },
+    "requirements": "",
+    "properties": [],
+    "prerequisites": {
+      "level": null,
+      "repeatable": false
+    },
+    "enchant": {},
+    "advancement": [],
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "damageBonus"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "damageBonus": {
+            "attackModes": [
+              "offhand",
+              "thrown-offhand"
+            ],
+            "bonus": "max(@attackMod, 0)",
+            "allowCritical": true
+          }
+        }
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!1Apgle0qim5zzUEN"
+}

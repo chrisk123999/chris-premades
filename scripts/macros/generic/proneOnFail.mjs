@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, documentUtils, Logging, workflowUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, Logging, queryUtils, workflowUtils} from '../../proxy.mjs';
 async function skipProne({document: activity, workflow}) {
     if (!automationUtils.getGenericConfigValue(activity, 'chris-premades', 'proneOnFail', 'skipProne')) return;
     const proneTargets = workflow.targets.documents.filter(token => !token.actor || token.actor.statuses.has('prone') || actorUtils.checkTrait(token.actor, 'ci', 'prone'));
@@ -13,9 +13,11 @@ async function macroConditions({workflow}) {
     workflowUtils.addMacroConditions(workflow, 'prone');
 }
 async function fail({document: activity, macroClass: {identifier, source}, workflow}) {
-    const maxSize = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'proneOnFail', 'maxSize');
+    const {maxSize, confirm} = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'proneOnFail', ['maxSize', 'confirm']);
     const limit = maxSize ? CONFIG.DND5E.actorSizes[maxSize]?.numerical : undefined;
     const failed = workflow.failedSaves.documents.filter(token => !workflow.activity?.attack || workflow.hitTargets.has(token));
+    if (!failed.length) return;
+    if (confirm && !await dialogUtils.confirm(activity.item.name, _loc('CHRISPREMADES.Macros.Generic.ProneOnFail.Prompt', {targets: failed.map(token => dialogUtils.getTokenName(token)).join(', ')}), {userId: queryUtils.firstOwner(activity.actor, true)})) return;
     await Promise.all(failed.map(async token => {
         if (!token.actor) return;
         if (limit !== undefined && actorUtils.getSize(token.actor) > limit) return Logging.addMacroWarning(source, identifier, `Prone On Fail skipped a target larger than the size limit. (activity) ${activity.uuid} (target) ${token.uuid} (maxSize) ${maxSize}`);
@@ -24,11 +26,12 @@ async function fail({document: activity, macroClass: {identifier, source}, workf
 }
 /**
  * Knocks prone each target that fails the activity's save. On an attack activity, only targets it hit count. With a
- * maximum size, larger targets are not knocked prone. Adds `prone` to the workflow's `conditions` property.
+ * maximum size, larger targets are not knocked prone. With confirm, the owner is asked first. Adds `prone` to the
+ * workflow's `conditions` property.
  */
 export const proneOnFail = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.0',
     category: 'conditions',
     generic: true,
     documents: ['activity'],
@@ -56,6 +59,13 @@ export const proneOnFail = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.ProneOnFail.SkipProne.Label',
             hint: 'CHRISPREMADES.Macros.Generic.ProneOnFail.SkipProne.Hint'
+        },
+        confirm: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.ProneOnFail.Confirm.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.ProneOnFail.Confirm.Hint'
         },
         maxSize: {
             default: '',

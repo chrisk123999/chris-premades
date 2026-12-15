@@ -1,6 +1,6 @@
 {
   "name": "Foretelling Touch",
-  "type": "weapon",
+  "type": "feat",
   "effects": [
     {
       "name": "Foretelling Touch",
@@ -250,8 +250,26 @@
           "critical": {
             "allow": true
           },
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 2,
+              "denomination": 10,
+              "bonus": "4 + @mod",
+              "types": [
+                "psychic"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
         },
         "identifier": "foretelling-touch"
       }
@@ -284,59 +302,15 @@
     "properties": [],
     "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
-    "damage": {
-      "base": {
-        "number": 2,
-        "denomination": 10,
-        "bonus": "4",
-        "types": [
-          "psychic"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "bonus": "",
-        "types": [],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      }
-    },
-    "range": {
-      "value": null,
-      "long": null,
-      "reach": 5,
-      "units": "ft"
-    },
-    "equipped": true,
-    "proficient": 1
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "gallows-speaker"
       }
     }

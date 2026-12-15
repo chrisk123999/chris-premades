@@ -15,6 +15,7 @@ function matchesRoll(config, workflow, document) {
     if (config.ownTurn && workflow.token && !combatUtils.isOwnTurn(workflow.token.document)) return false;
     if (config.requireAdvantage && !workflow.attackRoll?.hasAdvantage) return false;
     if (config.combatRound && workflow.token?.document.combatant?.combat?.round !== config.combatRound) return false;
+    if (config.attackModes.length && !config.attackModes.includes(workflow.attackMode)) return false;
     if (config.attackType.length) {
         const thrown = config.thrownRanged && workflowUtils.isAttackType(workflow, 'rangedWeaponAttack') && workflow.item.system.properties?.has('thr');
         if (!thrown && !workflowUtils.isAttackType(workflow, config.attackType)) return false;
@@ -68,7 +69,7 @@ async function damage({document, macroClass: {identifier, source}, workflow}) {
     if (targets && !targets.length) return;
     if (config.askWithoutStatus && (targets ?? workflow.targets.documents).some(token => token.actor && !hasTargetStatus(config, token.actor))) optional = true;
     const bonus = new DamageBonus(document, {
-        roll: new CONFIG.Dice.DamageRoll(config.bonus, dataUtils.getFormulaData({document, workflow})),
+        roll: new CONFIG.Dice.DamageRoll(config.bonus, {...dataUtils.getFormulaData({document, workflow}), ...(config.bonus.includes('@attackMod') && {attackMod: workflow.activity?.getRollData().mod ?? 0})}),
         maxTargets: config.maxTargets || undefined,
         allowCritical: config.allowCritical,
         type: config.bonusDamageType,
@@ -100,7 +101,7 @@ async function damage({document, macroClass: {identifier, source}, workflow}) {
  */
 export const damageBonus = {
     rules: 'all',
-    version: '2.1.14',
+    version: '2.2.0',
     category: 'damage',
     generic: true,
     documents: ['activeeffect', 'item'],
@@ -174,6 +175,14 @@ export const damageBonus = {
             label: 'CHRISPREMADES.Config.AttackType.Label',
             hint: 'CHRISPREMADES.Macros.Generic.Common.AttackType.Hint',
             get options() { return constants.attackTypeOptions; }
+        },
+        attackModes: {
+            default: [],
+            type: 'select-many',
+            category: 'rolls',
+            label: 'CHRISPREMADES.Macros.Generic.DamageBonus.AttackModes.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.DamageBonus.AttackModes.Hint',
+            get options() { return Object.entries(CONFIG.DND5E.attackModes).map(([value, {label}]) => ({value, label})); }
         },
         thrownRanged: {
             default: false,

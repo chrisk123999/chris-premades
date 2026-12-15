@@ -1,0 +1,138 @@
+{
+  "_id": "hLk5CdpGP3RO42Cg",
+  "name": "Nature's Ward",
+  "type": "feat",
+  "img": "icons/magic/nature/leaf-glow-triple-green.webp",
+  "folder": "7y9XNDM6J8HDvZbt",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "book": "SRD 5.1",
+      "page": "",
+      "custom": "",
+      "license": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "identifier": "natures-ward",
+    "activities": {},
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "",
+    "properties": [],
+    "prerequisites": {
+      "level": 10,
+      "repeatable": false
+    },
+    "enchant": {},
+    "advancement": [],
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "RKi9jshXFly3Msc9",
+      "name": "Nature's Ward",
+      "img": "icons/magic/nature/leaf-glow-triple-green.webp",
+      "type": "base",
+      "origin": null,
+      "transfer": true,
+      "disabled": false,
+      "statuses": [],
+      "description": "",
+      "tint": "#ffffff",
+      "sort": 0,
+      "showIcon": 1,
+      "folder": null,
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.traits.ci.value",
+            "value": "poisoned",
+            "type": "add"
+          },
+          {
+            "priority": 20,
+            "key": "system.traits.ci.value",
+            "value": "diseased",
+            "type": "add"
+          },
+          {
+            "priority": 20,
+            "key": "system.traits.di.value",
+            "value": "poison",
+            "type": "add"
+          }
+        ],
+        "magical": true
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        },
+        "cat": {
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "creatureConditionImmunity"
+              }
+            ]
+          },
+          "genericConfig": {
+            "chris-premades": {
+              "creatureConditionImmunity": {
+                "statuses": [
+                  "charmed",
+                  "frightened"
+                ],
+                "creatureTypes": [
+                  "elemental",
+                  "fey"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!hLk5CdpGP3RO42Cg.RKi9jshXFly3Msc9"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!hLk5CdpGP3RO42Cg"
+}

@@ -15,13 +15,6 @@ async function damage({document: item, workflow}) {
     if (!listSpell) bonus.targets = marked;
     return bonus;
 }
-async function concentration({document: item, workflow}) {
-    const actor = item.actor;
-    const spells = automationUtils.getConfigValue(item, 'concentrationSpells');
-    if (!Array.from(actor.concentration?.items ?? []).some(spell => spells.includes(documentUtils.getIdentifier(spell)))) return;
-    if (workflow.targets.documents.some(token => token.actor && token.actor !== actor && token.actor.concentration?.effects.size)) return Logging.addMacroWarning('chris-premades', 'guided-precision', `Guided Precision did not skip the concentration check, another target is concentrating. (actor) ${actor.uuid}`);
-    workflow.workflowOptions.noConcentrationCheck = true;
-}
 export const guidedPrecision = {
     name: 'Guided Precision',
     version: '2.1.4',
@@ -31,11 +24,6 @@ export const guidedPrecision = {
             pass: 'actorOptionalBonusDamage',
             macro: damage,
             priority: 250
-        },
-        {
-            pass: 'targetDamageComplete',
-            macro: concentration,
-            priority: 50
         }
     ],
     config: {
@@ -62,12 +50,6 @@ export const guidedPrecision = {
             type: 'selectIdentifiers',
             category: 'homebrew',
             label: 'CHRISPREMADES.Macros.Modern.GuidedPrecision.TargetEffects'
-        },
-        concentrationSpells: {
-            default: ['faerie-fire'],
-            type: 'selectIdentifiers',
-            category: 'homebrew',
-            label: 'CHRISPREMADES.Macros.Modern.GuidedPrecision.ConcentrationSpells'
         }
     }
 };

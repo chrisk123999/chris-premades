@@ -1,6 +1,6 @@
 {
   "name": "Tentacle",
-  "type": "weapon",
+  "type": "feat",
   "effects": [
     {
       "name": "Tentacle",
@@ -240,8 +240,26 @@
           "critical": {
             "allow": true
           },
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 4,
+              "denomination": 8,
+              "bonus": "2 + @mod",
+              "types": [
+                "bludgeoning"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
         },
         "identifier": "tentacle"
       },
@@ -434,8 +452,26 @@
           "critical": {
             "allow": true
           },
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 4,
+              "denomination": 8,
+              "bonus": "2 + @mod",
+              "types": [
+                "bludgeoning"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
         },
         "identifier": "tentacle-legendary"
       }
@@ -468,59 +504,15 @@
     "properties": [],
     "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
-    "damage": {
-      "base": {
-        "number": 4,
-        "denomination": 8,
-        "bonus": "2",
-        "types": [
-          "bludgeoning"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "bonus": "",
-        "types": [],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      }
-    },
-    "range": {
-      "value": null,
-      "long": null,
-      "reach": 30,
-      "units": "ft"
-    },
-    "equipped": true,
-    "proficient": 1
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
+        "version": "2.2.0",
         "monsterIdentifier": "elder-brain"
       }
     }

@@ -1,4 +1,5 @@
-import {activityUtils, automationUtils, compendiumUtils, constants, dialogUtils, documentUtils, effectUtils, folderUtils, Logging, summonUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+import {activityUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, folderUtils, Logging, summonUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+import {getMonsters} from '../../all/spells/findFamiliar.mjs';
 const srdSteeds = {
     'find-steed': ['warhorse', 'pony', 'camel', 'elk', 'mastiff'],
     'find-greater-steed': ['griffon', 'pegasus', 'dire-wolf', 'rhinoceros', 'saber-toothed-tiger']
@@ -10,7 +11,7 @@ const effectIdentifiers = {
 async function summon({workflow}) {
     const identifier = documentUtils.getIdentifier(workflow.item);
     const folder = automationUtils.getConfigValue(workflow.item, 'folder');
-    const actors = folder ? await folderUtils.getActorsInFolder(folder) : await compendiumUtils.getDocumentsBySlug('dnd5e.monsters', srdSteeds[identifier] ?? []);
+    const actors = folder ? await folderUtils.getActorsInFolder(folder) : await getMonsters(srdSteeds[identifier] ?? [], '2014');
     if (!actors.length) {
         Logging.addMacroWarning('chris-premades', 'find-steed', 'CHRISPREMADES.Macros.Legacy.FindSteed.NoActors', {notify: 'warn', format: {folder}});
         return;
@@ -122,7 +123,7 @@ const config = {
 };
 export const findSteed = {
     name: 'Find Steed',
-    version: '2.1.4',
+    version: '2.2.0',
     rules: '2014',
     roll: [
         {

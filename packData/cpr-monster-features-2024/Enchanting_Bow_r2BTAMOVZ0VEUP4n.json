@@ -1,12 +1,8 @@
 {
   "_id": "r2BTAMOVZ0VEUP4n",
   "name": "Enchanting Bow",
-  "type": "weapon",
+  "type": "feat",
   "system": {
-    "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
     "activities": {
       "jhW2zVWk4lTSmnKO": {
         "_id": "jhW2zVWk4lTSmnKO",
@@ -42,7 +38,8 @@
         ],
         "range": {
           "override": false,
-          "units": "self"
+          "units": "ft",
+          "value": "160"
         },
         "target": {
           "template": {
@@ -70,7 +67,7 @@
           "flat": false,
           "type": {
             "value": "ranged",
-            "classification": ""
+            "classification": "weapon"
           },
           "ability": "",
           "bonus": ""
@@ -207,6 +204,7 @@
       "recovery": [],
       "max": ""
     },
+    "advancement": {},
     "description": {
       "value": "",
       "chat": ""
@@ -216,74 +214,18 @@
       "revision": 1,
       "rules": "2024"
     },
-    "identified": true,
-    "unidentified": {
-      "description": ""
-    },
-    "container": null,
-    "quantity": 1,
-    "weight": {
-      "value": 0,
-      "units": "lb"
-    },
-    "price": {
-      "value": 0,
-      "denomination": "gp"
-    },
-    "attunement": "",
-    "attuned": false,
-    "equipped": true,
-    "armor": {
-      "value": null
-    },
-    "cover": null,
-    "hp": {
-      "value": null,
-      "max": null,
-      "dt": null,
-      "conditions": ""
-    },
-    "ammunition": {},
-    "damage": {
-      "base": {
-        "number": null,
-        "denomination": 0,
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "scaling": {
-          "number": 1
-        },
-        "bonus": "",
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "scaling": {
-          "number": 1
-        },
-        "modifiers": []
-      }
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
     },
     "properties": [],
-    "proficient": null,
-    "range": {
-      "value": 40,
-      "long": 160,
-      "reach": null,
-      "units": "ft"
-    },
-    "mastery": "",
-    "crew": {
-      "value": []
-    },
-    "rarities": []
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "folder": "jnoBpSHJ2k4xJamD",
   "img": "icons/weapons/bows/shortbow-recurve-yellow.webp",
@@ -333,7 +275,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
+        "version": "2.2.0",
         "monsterIdentifier": "sprite"
       }
     }

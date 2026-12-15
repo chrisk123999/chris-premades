@@ -221,8 +221,7 @@
     },
     "identifier": "entangle",
     "method": "spell",
-    "prepared": 0,
-    "sourceItem": "class:druid"
+    "prepared": 0
   },
   "effects": [
     {

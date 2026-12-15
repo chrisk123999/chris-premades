@@ -1,20 +1,9 @@
-import {actorUtils, automationUtils, documentUtils, itemUtils, Logging} from '../../proxy.mjs';
+import {actorUtils, automationUtils, documentUtils, Logging} from '../../proxy.mjs';
+import {addItemEnchantment} from './itemEnchantment.mjs';
 export async function addItemRecovery(feature, targetIdentifier, recovery) {
     const target = actorUtils.getItemByIdentifier(feature.actor, targetIdentifier);
     if (!target) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(feature), 'Target item not found on actor: ' + targetIdentifier);
-    const identifier = 'recovery-' + documentUtils.getIdentifier(feature);
-    const existing = documentUtils.getEffectByIdentifier(target, identifier);
-    if (existing && foundry.utils.equals(existing.system.changes[0]?.value, [recovery])) return;
-    if (existing) await documentUtils.deleteDocument(existing);
-    const effectData = documentUtils.getBaseEffectData(feature, {
-        name: feature.name,
-        img: feature.img,
-        origin: feature.uuid,
-        identifier,
-        parentEntity: feature,
-        changes: [{key: 'system.uses.recovery', type: 'add', value: [recovery], priority: 20}]
-    });
-    await itemUtils.enchantItem(target, effectData);
+    await addItemEnchantment(feature, target, 'recovery-' + documentUtils.getIdentifier(feature), {changes: [{key: 'system.uses.recovery', type: 'add', value: [recovery], priority: 20}]});
 }
 async function added({document, macroClass}) {
     const {identifier, period, formula} = automationUtils.getGenericConfigValues(document, 'chris-premades', 'itemRecovery', ['identifier', 'period', 'formula']);
@@ -26,7 +15,7 @@ async function added({document, macroClass}) {
  * the recovery changes.
  */
 export const itemRecovery = {
-    version: '2.1.13',
+    version: '2.2.0',
     rules: 'all',
     category: 'uses',
     generic: true,

@@ -1,5 +1,5 @@
-import {activityUtils, automationUtils, compendiumUtils, constants, dialogUtils, documentUtils, effectUtils, folderUtils, itemUtils, Logging, summonUtils, workflowUtils} from '../../../proxy.mjs';
-import {srdFamiliars} from '../../all/spells/findFamiliar.mjs';
+import {activityUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, folderUtils, itemUtils, Logging, summonUtils, workflowUtils} from '../../../proxy.mjs';
+import {getMonsters, srdFamiliars} from '../../all/spells/findFamiliar.mjs';
 async function summon({workflow}) {
     const identifier = documentUtils.getIdentifier(workflow.item);
     const familiars = summonUtils.getSummonsByIdentifier('find-familiar', {actor: workflow.actor});
@@ -10,7 +10,7 @@ async function summon({workflow}) {
         return;
     }
     const folder = automationUtils.getConfigValue(workflow.item, 'folder');
-    const actors = folder ? await folderUtils.getActorsInFolder(folder) : await compendiumUtils.getDocumentsBySlug('dnd5e.monsters', srdFamiliars);
+    const actors = folder ? await folderUtils.getActorsInFolder(folder) : await getMonsters(srdFamiliars[2014], '2014');
     if (!actors.length) {
         Logging.addMacroWarning('chris-premades', identifier, 'CHRISPREMADES.Macros.All.FindFamiliar.NoActors', {notify: 'warn', format: {folder}});
         await effectUtils.endConcentration(workflow.actor, workflow.item);
@@ -52,7 +52,7 @@ async function summon({workflow}) {
 }
 export const flockOfFamiliars = {
     name: 'Flock of Familiars',
-    version: '2.1.10',
+    version: '2.2.0',
     rules: '2014',
     roll: [
         {pass: 'activityRollFinished', macro: summon, priority: 50}

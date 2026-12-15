@@ -45,19 +45,23 @@ async function rollTriggers(effect, activityIds, token) {
 function savedAny(results) {
     return results.some(({activity, workflow}) => activity.save && workflow && !workflow.failedSaves.count);
 }
-async function rested(effect, token, event) {
+async function rested(effect, token, event, result) {
     const config = automationUtils.getGenericConfigValues(effect, 'chris-premades', 'activityOnRest', restKeys);
     if (!config.events.includes(event)) return;
     if (event === 'long' && config.events.includes('short')) return;
+    if (config.spentHitDice && !(result?.dhd < 0)) {
+        if (config.triggerOnce) await documentUtils.deleteDocument(effect);
+        return;
+    }
     const results = await rollTriggers(effect, config.triggerActivities, token ?? getAnyToken(effectUtils.getActor(effect)));
     if (!results.length) return;
     if (config.triggerOnce || (config.expireOnSave && savedAny(results))) await documentUtils.deleteDocument(effect);
 }
-async function shortRest({document, token}) {
-    await rested(document, token, 'short');
+async function shortRest({document, token, result}) {
+    await rested(document, token, 'short', result);
 }
-async function longRest({document, token}) {
-    await rested(document, token, 'long');
+async function longRest({document, token, result}) {
+    await rested(document, token, 'long', result);
 }
 const manualReasons = new Set(['manual-deletion', 'effect-deleted']);
 async function expired({document: effect, options}) {
@@ -197,7 +201,7 @@ const triggerActivities = {
  */
 export const activityOnRest = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.0',
     category: 'mechanics',
     generic: true,
     documents: ['activeeffect'],
@@ -246,6 +250,13 @@ export const activityOnRest = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.ActivityOnRest.TriggerOnce.Label',
             hint: 'CHRISPREMADES.Macros.Generic.ActivityOnRest.TriggerOnce.Hint'
+        },
+        spentHitDice: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.ActivityOnRest.SpentHitDice.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.ActivityOnRest.SpentHitDice.Hint'
         }
     }
 };

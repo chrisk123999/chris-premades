@@ -134,6 +134,7 @@ export {sweepingAttack as 'maneuvers-sweeping-attack'} from './all/classFeatures
 /*********************************/
 export {stepOfTheWindJump} from './all/classFeatures/monk/flurryOfBlows.mjs';
 export {slowFall as 'slow-fall'} from './all/classFeatures/monk/slowFall.mjs';
+export {quiveringPalm as 'quivering-palm'} from './all/classFeatures/monk/quiveringPalm.mjs';
 
 /*********************************/
 /*            Paladin            */
@@ -167,6 +168,17 @@ export {psychicBlades as 'psychic-blades'} from './all/classFeatures/rogue/soulk
 /*     Eldritch Invocations      */
 export {oneWithShadows as 'one-with-shadows'} from './all/classFeatures/warlock/invocations/oneWithShadows.mjs';
 
+/*********************************/
+/*            Wizard             */
+/*********************************/
+export {arcaneRecovery as 'arcane-recovery'} from './all/classFeatures/wizard/arcaneRecovery.mjs';
+export {signatureSpells as 'signature-spells'} from './all/classFeatures/wizard/signatureSpells.mjs';
+export {spellMastery as 'spell-mastery'} from './all/classFeatures/wizard/spellMastery.mjs';
+
+/*          Abjuration           */
+export {arcaneWard as 'arcane-ward', arcaneWardAddHP} from './all/classFeatures/wizard/abjuration/arcaneWard.mjs';
+export {projectedWard as 'projected-ward'} from './all/classFeatures/wizard/abjuration/projectedWard.mjs';
+
 /*===============================*/
 /*           EQUIPMENT           */
 /*===============================*/
@@ -188,6 +200,7 @@ export {gauntletsOfEldritchFerocity as 'gauntlets-of-eldritch-ferocity'} from '.
 export {javelinOfLightning as 'javelin-of-lightning'} from './all/equipment/javelinOfLightning.mjs';
 export {lanternOfRevealing as 'lantern-of-revealing'} from './all/equipment/lanternOfRevealing.mjs';
 export {lightSource as 'lamp', lightSource as 'lantern-hooded', lightSourceBullseye as 'lantern-bullseye', lightSourceBullseye as 'bullseye-lantern', lightSource as 'hooded-lantern', lightSourceEffect as 'light-source-effect', lightSourceSelf as 'candle', lightSourceSelf as torch} from './all/equipment/lightSource.mjs';
+export {mastersAmulet as 'masters-amulet'} from './all/equipment/mastersAmulet.mjs';
 export {meatHookshot as 'meat-hookshot'} from './all/equipment/meatHookshot.mjs';
 export {mindSharpener as 'mind-sharpener'} from './all/equipment/mindSharpener.mjs';
 export {mysteryKey as 'mystery-key'} from './all/equipment/mysteryKey.mjs';

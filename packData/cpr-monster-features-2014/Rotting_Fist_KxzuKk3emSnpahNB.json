@@ -1,7 +1,7 @@
 {
   "_id": "KxzuKk3emSnpahNB",
   "name": "Rotting Fist",
-  "type": "weapon",
+  "type": "feat",
   "system": {
     "activities": {
       "Zh0zc2AQx6Jg8ane": {
@@ -37,8 +37,9 @@
         "effects": [],
         "flags": {},
         "range": {
-          "units": "self",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "5"
         },
         "target": {
           "template": {
@@ -82,8 +83,25 @@
         },
         "damage": {
           "critical": {},
-          "includeBase": true,
+          "includeBase": false,
           "parts": [
+            {
+              "number": 2,
+              "denomination": 6,
+              "bonus": "@mod",
+              "types": [
+                "bludgeoning"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            },
             {
               "number": 3,
               "denomination": 6,
@@ -239,8 +257,9 @@
         ],
         "flags": {},
         "range": {
-          "units": "self",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "5"
         },
         "target": {
           "template": {
@@ -431,8 +450,9 @@
           }
         },
         "range": {
-          "units": "any",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "5"
         },
         "target": {
           "template": {
@@ -550,40 +570,11 @@
         "identifier": "rot"
       }
     },
-    "damage": {
-      "base": {
-        "number": 2,
-        "denomination": 6,
-        "bonus": "",
-        "types": [
-          "bludgeoning"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "modifiers": [],
-        "scaling": {
-          "number": 1
-        }
-      }
-    },
     "uses": {
       "spent": null,
       "recovery": []
     },
+    "advancement": {},
     "description": {
       "value": "",
       "chat": ""
@@ -593,40 +584,17 @@
       "revision": 1,
       "rules": "2014"
     },
-    "identified": true,
-    "unidentified": {
-      "description": ""
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
     },
-    "container": null,
-    "quantity": 1,
-    "weight": {
-      "value": 0,
-      "units": "lb"
-    },
-    "price": {
-      "value": 0,
-      "denomination": "gp"
-    },
-    "rarities": [],
-    "attunement": "",
-    "attuned": false,
-    "equipped": true,
-    "crew": {
-      "value": []
-    },
-    "ammunition": {},
-    "armor": {},
     "properties": [],
-    "proficient": 1,
-    "range": {
-      "value": null,
-      "long": null,
-      "units": "ft",
-      "reach": 5
-    },
+    "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
+      "value": "monster",
+      "subtype": ""
     }
   },
   "effects": [
@@ -723,7 +691,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.2.0",
         "monsterIdentifier": "mummy"
       }
     }

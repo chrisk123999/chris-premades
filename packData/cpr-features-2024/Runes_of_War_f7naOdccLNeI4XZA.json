@@ -10,7 +10,7 @@
       "chat": ""
     },
     "source": {
-      "book": "",
+      "book": "ExEb",
       "page": "",
       "custom": "",
       "license": "",
@@ -990,7 +990,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [

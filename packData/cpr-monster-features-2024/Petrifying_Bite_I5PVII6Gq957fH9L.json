@@ -1,7 +1,7 @@
 {
   "_id": "I5PVII6Gq957fH9L",
   "name": "Petrifying Bite",
-  "type": "weapon",
+  "type": "feat",
   "system": {
     "activities": {
       "mLvOplL1ir6T43EO": {
@@ -37,8 +37,9 @@
         "effects": [],
         "flags": {},
         "range": {
-          "units": "self",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "5"
         },
         "target": {
           "template": {
@@ -82,8 +83,26 @@
         },
         "damage": {
           "critical": {},
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 4,
+              "bonus": "@mod",
+              "types": [
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
         },
         "useConditionText": "",
         "useConditionReason": "",
@@ -220,8 +239,9 @@
         ],
         "flags": {},
         "range": {
-          "units": "self",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "5"
         },
         "target": {
           "template": {
@@ -404,8 +424,9 @@
           }
         },
         "range": {
-          "units": "any",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "5"
         },
         "target": {
           "affects": {
@@ -537,40 +558,11 @@
         "identifier": "petrify"
       }
     },
-    "damage": {
-      "base": {
-        "number": 1,
-        "denomination": 4,
-        "bonus": "",
-        "types": [
-          "piercing"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "modifiers": [],
-        "scaling": {
-          "number": 1
-        }
-      }
-    },
     "uses": {
       "spent": null,
       "recovery": []
     },
+    "advancement": {},
     "description": {
       "value": "",
       "chat": ""
@@ -580,40 +572,17 @@
       "revision": 1,
       "rules": "2024"
     },
-    "identified": true,
-    "unidentified": {
-      "description": ""
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
     },
-    "container": null,
-    "quantity": 1,
-    "weight": {
-      "value": 0,
-      "units": "lb"
-    },
-    "price": {
-      "value": 0,
-      "denomination": "gp"
-    },
-    "rarities": [],
-    "attunement": "",
-    "attuned": false,
-    "equipped": true,
-    "crew": {
-      "value": []
-    },
-    "ammunition": {},
-    "armor": {},
     "properties": [],
-    "proficient": 1,
-    "range": {
-      "value": null,
-      "long": null,
-      "units": "ft",
-      "reach": 5
-    },
+    "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
+      "value": "monster",
+      "subtype": ""
     }
   },
   "effects": [
@@ -747,7 +716,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.2.0",
         "monsterIdentifier": "cockatrice"
       }
     }

@@ -98,8 +98,13 @@ function getHash(entry) {
         });
     });
 
+    const sortKeys = value => {
+        if (Array.isArray(value)) return value.map(sortKeys);
+        if (!value || typeof value !== 'object') return value;
+        return Object.fromEntries(Object.keys(value).sort().map(key => [key, sortKeys(value[key])]));
+    };
     let hash = 0;
-    const str = JSON.stringify(copy);
+    const str = JSON.stringify(sortKeys(copy));
     for (let i = 0, len = str.length; i < len; i++) {
         const char = str.charCodeAt(i);
         hash = ((hash << 5) - hash) + char;
@@ -112,8 +117,9 @@ function getHash(entry) {
  * @param {object} entry A document's source data, mutated in place.
  * @returns {void}
  */
-function cleanEntry(entry, {pack, warnings, duplicates, versions} = {}) {
-    const type = getType(entry);
+function cleanEntry(entry, {pack, warnings, duplicates, versions, counter} = {}) {
+    const type = getType(entry, counter);
+    if (counter && type) counter[type]++;
     cleanStats(entry);
     delete entry.sort;
     delete entry.ownership;
@@ -125,6 +131,7 @@ function cleanEntry(entry, {pack, warnings, duplicates, versions} = {}) {
     }
     if (entry.system?.source?.sourceClass) delete entry.system.source.sourceClass;
     if (entry.system?.sourceClass === '') delete entry.system.sourceClass;
+    if (entry.system?.sourceItem) delete entry.system.sourceItem;
     if (entry.system?.preparation && entry.system.method !== undefined) delete entry.system.preparation;
     if (entry.system?.materials?.value) entry.system.materials.value = '';
     Object.values(entry.system?.activities ?? {}).forEach(activity => {
@@ -161,7 +168,7 @@ function cleanEntry(entry, {pack, warnings, duplicates, versions} = {}) {
     const missingInfo = verifyAutomationInfo(entry, pack);
     if (missingInfo) warnings.push(missingInfo);
     const newHash = getHash(entry);
-    const {version, hash} = versions.get(`${keyData.rules}|${entry._id}`) ?? {};
+    const {version, hash} = versions.get(`${pack}|${entry._key}`) ?? {};
     const newVersion = entry.flags.cat?.automation?.version;
     if (version && version === newVersion && hash !== undefined && hash !== newHash) warnings.push([
         `An automation may have been changed without a version bump.`,

@@ -10,7 +10,7 @@
       "chat": ""
     },
     "source": {
-      "book": "",
+      "book": "PHB",
       "page": "",
       "custom": "",
       "license": "",
@@ -70,9 +70,9 @@
     }
   },
   "_stats": {
-    "coreVersion": "14.370",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.0.6"
+    "systemVersion": "6.1.2"
   },
   "_key": "!items!L2imb2DKNKBMuci3"
 }

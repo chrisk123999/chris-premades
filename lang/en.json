@@ -922,7 +922,7 @@
                 "Darkness": {
                     "SeeThroughIdentifiers": {
                         "Label": "See-Through Feature Identifiers",
-                        "Hint": "Casting this spell through one of these features lets the caster see through the darkness it creates."
+                        "Hint": "Casting this spell through a feature or activity with one of these identifiers lets the caster see through the darkness it creates."
                     },
                     "SpreadAroundCorners": {
                         "Label": "Spreads Around Corners",
@@ -1014,10 +1014,16 @@
                     "HeavyArmor": "You are wearing heavy armor and cannot rage!",
                     "Spellcasting": "You can't spellcast while raging!"
                 },
+                "SignatureSpells": "Choose up to {max} {name}. This replaces existing choices.",
                 "SneakAttack": {
                     "Auto": "Automatically Use",
                     "CunningStrike": "Cunning Strike",
                     "Riders": "Additional Riders"
+                },
+                "SpellMastery": {
+                    "AlwaysPrepared": "Chosen spells are always prepared.",
+                    "LevelsHint": "A choice of one spell is offered for each selected spell level. At least one is required.",
+                    "Prompt": "Choose a mastered spell for each level. This replaces exisiting choices."
                 },
                 "UnarmedFighting": "Deal damage to which grappled creature?",
                 "WildShape": {
@@ -1035,6 +1041,10 @@
                     "FormCompendiums": {
                         "Label": "Wild Shape Compendiums",
                         "Hint": "Use these compendiums instead of the monster compendiums configured in settings."
+                    },
+                    "RetainedSpells": {
+                        "Label": "Retained Spells",
+                        "Hint": "Wild Shape keeps these spells instead of the ones on the system's spell list."
                     }
                 },
                 "CompelledDuel": {
@@ -1373,6 +1383,28 @@
                     "TriggerOnce": {
                         "Hint": "The effect ends after the activities roll once.",
                         "Label": "Trigger Once"
+                    },
+                    "SpentHitDice": {
+                        "Hint": "Only roll when the owner spent at least one Hit Die during the rest, while Trigger Once still ends the effect after the rest.",
+                        "Label": "Spent Hit Dice"
+                    }
+                },
+                "AttackerSave": {
+                    "Failed": "The attacker failed the save. It must choose a different target, or the attack misses.",
+                    "SaveActivity": {
+                        "Label": "Save Activity",
+                        "Hint": "The save the attacker rolls before attacking the bearer."
+                    },
+                    "CreatureTypes": {
+                        "Hint": "Only attackers of these creature types roll. Empty checks every attacker."
+                    },
+                    "ImmunityEffect": {
+                        "Label": "Immunity Effect",
+                        "Hint": "Applied to an attacker that succeeds, which then attacks freely while it lasts."
+                    },
+                    "ConsumeUses": {
+                        "Label": "Consume Uses",
+                        "Hint": "The attacker rolls only while the save activity has uses, and each roll spends one."
                     }
                 },
                 "AttackDisadvantage": {
@@ -1436,17 +1468,29 @@
                     "Name": "Die at 0 Hit Points"
                 },
                 "EffectImmunity": {
+                    "Always": "Always Immune",
+                    "AlwaysHint": "Targets always gain immunity after the first roll, success or fail.",
                     "AnySource": {
                         "Hint": "Also skips targets made immune by another creature's copy of this item.",
                         "Label": "Any Source"
                     },
                     "Effect": {
-                        "Hint": "Immunity effect on this item, given to targets that succeed on the save."
+                        "Hint": "Immunity effect on this item."
+                    },
+                    "ImmuneHandling": {
+                        "Advantage": "Immune Roll With Advantage",
+                        "Label": "Immune Handling",
+                        "Hint": "How immune targets are handled on subsequent rolls.",
+                        "Remove": "Remove Immune Targets"
                     },
                     "Name": "Effect Immunity",
                     "SkipAffected": {
-                        "Hint": "Skip targets that already have any effect from this item. Off, only targets with the immunity effect are skipped.",
-                        "Label": "Skip Affected"
+                        "Hint": "Adjust targets that have any effect from this item. With this disabled, only targets with the immunity effect are changed.",
+                        "Label": "Any Effects"
+                    },
+                    "UntilLongRest": {
+                        "Hint": "The immunity lasts until the owner of this item finishes a long rest.",
+                        "Label": "Until Long Rest"
                     }
                 },
                 "Engulf": {
@@ -1715,6 +1759,10 @@
                     }
                 },
                 "RequireEffect": {
+                    "ConcentrationSpells": {
+                        "Label": "Concentration Spells",
+                        "Hint": "Spell identifiers that also count as the required effect while the user is concentrating on one of them."
+                    },
                     "Active": "{feature} can't be used while that effect is active.",
                     "Effects": {
                         "Hint": "Identifiers of the effects the user must have. Any one of them is enough.",
@@ -1757,6 +1805,10 @@
                         "Hint": "Outcome activities matched against the roll total by name. Empty uses every other activity on the item."
                     },
                     "Name": "Roll for Activity",
+                    "Maximum": {
+                        "Label": "Maximum",
+                        "Hint": "Roll the chosen activities when the total is at or below this formula, instead of matching activity names."
+                    },
                     "Reroll": {
                         "Hint": "Roll again when the matched activity has no uses left.",
                         "Label": "Reroll"
@@ -1877,6 +1929,10 @@
                         "Label": "Single Target Only",
                         "Hint": "Only offer this option when the attack hits exactly one target."
                     },
+                    "MaxRange": {
+                        "Label": "Max Range",
+                        "Hint": "Only offer this option when every hit target is within this many feet of the creature with the rider, or at any range when 0."
+                    },
                     "SizeAboveUser": {
                         "Label": "Sizes Above Attacker",
                         "Hint": "Only offer this option when every hit target is at most this many sizes larger than the attacker. Leave blank to ignore size."
@@ -1924,9 +1980,17 @@
                         "Label": "Item Flag",
                         "Hint": "Only offer for attacks with items that have this flag path set. A damage type stored there is used when no damage type is set."
                     },
+                    "RequiredEffects": {
+                        "Label": "Required Effects",
+                        "Hint": "Only offered while the owner has an effect with one of these identifiers."
+                    },
                     "TargetEffects": {
                         "Label": "Target Effects",
                         "Hint": "Only offer when every hit target has an effect from the owner with one of these identifiers."
+                    },
+                    "StampItem": {
+                        "Label": "Shared Turn Limit",
+                        "Hint": "Identifier of another item whose once-per-turn limit this rider shares. It is not offered alongside that item's rider."
                     },
                     "TurnLimit": {
                         "Label": "Uses per Turn",
@@ -2005,6 +2069,9 @@
                     }
                 },
                 "ChoiceRemoveCondition": {
+                    "Confirm": {
+                        "Hint": "Turn start and turn end only. Ask before rolling the activity."
+                    },
                     "Affects": {
                         "Label": "Remove From",
                         "Hint": "Remove conditions from the user of the activity or from its target."
@@ -2243,7 +2310,11 @@
                     },
                     "Name": "Damage Bonus",
                     "Bonus": {
-                        "Hint": "Formula rolled and added to the matching damage or healing roll."
+                        "Hint": "Formula rolled and added to the matching damage or healing roll. @attackMod is the ability modifier of the attack."
+                    },
+                    "AttackModes": {
+                        "Label": "Attack Modes",
+                        "Hint": "Only attacks made in one of these modes. Empty allows every mode."
                     },
                     "UseActivityCosts": {
                         "Hint": "Pay the item's default costs when the bonus is used. The bonus needs a hit and is not offered when the costs cannot be paid."
@@ -2294,6 +2365,31 @@
                     "Name": "Hit Dice Formula",
                     "SingleUse": "Single Use",
                     "SingleUseHint": "An active effect holding this macro will be deleted when the next hit die is rolled."
+                },
+                "CreatureConditionImmunity": {
+                    "Statuses": {
+                        "Hint": "Saves against activities that apply any of these conditions succeed automatically."
+                    },
+                    "CreatureTypes": {
+                        "Hint": "Only activities used by creatures of these types. Empty covers every creature."
+                    }
+                },
+                "GrantSpells": {
+                    "Spells": {
+                        "Label": "Spells",
+                        "Hint": "Comma-separated spell identifiers, each with an optional class level like 3:hold-person."
+                    },
+                    "ClassIdentifier": {
+                        "Hint": "Class whose level unlocks each spell. Empty grants every listed spell."
+                    }
+                },
+                "ItemEnchantment": {
+                    "Identifier": {
+                        "Hint": "Identifier of the item on the actor that receives the enchantment."
+                    },
+                    "Effect": {
+                        "Hint": "The effect on this item whose changes are copied onto the target item."
+                    }
                 },
                 "ItemRecovery": {
                     "Period": {
@@ -2973,7 +3069,15 @@
                     },
                     "AppliedByUser": {
                         "Label": "Applied By User",
-                        "Hint": "Required Statuses only count when the user applied them, such as a target the user grapples or charms."
+                        "Hint": "Required Statuses and Required Effects only count when the user applied them, such as a target the user grapples or charms."
+                    },
+                    "RequiredEffects": {
+                        "Label": "Required Effects",
+                        "Hint": "Only targets with an effect of one of these identifiers. With Applied By User on, the user must have applied it."
+                    },
+                    "EndRequiredEffects": {
+                        "Label": "End Required Effects",
+                        "Hint": "The required effects end on the remaining targets when the activity is used."
                     },
                     "ChooseTargets": {
                         "Label": "Choose Targets",
@@ -3203,6 +3307,36 @@
                     "SameTargets": {
                         "Label": "Use on the Same Targets",
                         "Hint": "Item Used only. Use this activity on the used activity's targets."
+                    },
+                    "Exclusive": {
+                        "Label": "One Activity per Use",
+                        "Hint": "Item Used only. Once one activity of this item is used for a roll, its other activities skip that roll."
+                    },
+                    "AttackType": {
+                        "Hint": "Item Used only. The used activity makes an attack of this type."
+                    },
+                    "ChargeDistance": {
+                        "Label": "Charge Distance",
+                        "Hint": "Item Used only. The owner moved at least this many feet in a straight line toward the single target right before the attack, and each move counts once. 0 skips the check."
+                    },
+                    "ExcludeActivityIdentifiers": {
+                        "Label": "Excluded Activity Identifiers",
+                        "Hint": "Item Used only. Activities with these identifiers never trigger it."
+                    },
+                    "SpellLevels": {
+                        "Label": "Spell Levels",
+                        "Hint": "Item Used only. The used item is a spell of one of these levels."
+                    },
+                    "MaxTargetSize": {
+                        "Hint": "Item Used only. At least one target is this size or smaller."
+                    },
+                    "CriticalHit": {
+                        "Label": "Critical Hit",
+                        "Hint": "Item Used only. The used activity scored a critical hit."
+                    },
+                    "Prompt": {
+                        "Label": "Prompt Text",
+                        "Hint": "Replaces the question asked when Prompt to Use is on, when it applies to no other creature."
                     }
                 },
                 "ReflectOnHit": {
@@ -3227,6 +3361,11 @@
                     }
                 },
                 "ProneOnFail": {
+                    "Confirm": {
+                        "Label": "Confirm",
+                        "Hint": "Ask the owner before knocking the targets prone."
+                    },
+                    "Prompt": "Knock {targets} prone?",
                     "MaxSize": {
                         "Hint": "Targets larger than this size are not knocked prone."
                     },
@@ -3235,6 +3374,13 @@
                         "Hint": "Targets that are already prone or immune to prone are removed before the save. The use is canceled when no target is left."
                     },
                     "Name": "Prone on Fail"
+                },
+                "SkipConcentration": {
+                    "Creature": "Damage from these creature types cannot break concentration.",
+                    "Ignore": "Damage from these item identifiers cannot break concentration.",
+                    "Items": "Protected Concentration Items",
+                    "Name": "Skip Concentration",
+                    "School": "Concentration can't be broken for spells from these schools."
                 },
                 "EndIfUnaffected": {
                     "Condition": {
@@ -3674,6 +3820,9 @@
                 }
             },
             "Legacy": {
+                "LandsStride": {
+                    "Plants": "Plants magically impeding movement"
+                },
                 "Disarm": {
                     "Dropped": "{target} drops {item}.",
                     "Failed": "{target} keeps hold.",
@@ -4188,7 +4337,6 @@
                     "Prompt": "End a condition on {target} or grant temp HP?"
                 },
                 "TwilightShroud": "Allies gain these conditions while within your Twilight Sanctuary.",
-                "UnbreakableMajesty": "You must choose a new target or waste the attack.",
                 "WailsFromTheGrave": {
                     "MustSpend": "{feature} has no uses remaining. You must spend {name} to activate it.",
                     "Select": "Choose a second creature within 30 feet of the target for {item}.",
@@ -4456,6 +4604,10 @@
                 }
             },
             "Modern": {
+                "AegirsBreath": {
+                    "Terrain": "Damage Upgrade Surfaces",
+                    "TerrainHint": "The damage dice upgrade is applied to targets standing in difficult terrain regions of these types. Toggle the enchantment on the item to quickly change dice manually."
+                },
                 "Charger": {
                     "Push": "Push {target} away?",
                     "Distance": {
@@ -4504,6 +4656,10 @@
                     },
                     "Limit": "{name} can't move farther from the anchor point."
                 },
+                "Delay": {
+                    "Note": "<b>{name}</b> changed initiative: <b>{old} → {new}</b>.",
+                    "Warn": "Targets are not in combat!"
+                },
                 "DigDeep": {
                     "TooExhausted": "You can't gain more Exhaustion this way."
                 },
@@ -4532,6 +4688,11 @@
                 },
                 "Groundwork": {
                     "Inescapable": "Spend 1 Moxie to give the target disadvantage on the saving throw?"
+                },
+                "Initiative": {
+                    "Condition": "{condition} removed from <b>{name}</b>.",
+                    "Advantage": "Granted initiative advantage to <b>{name}</b>.",
+                    "RetroactiveAdvantage": "Rolled initiative again for <b>{name}</b>, {old} → {new}."
                 },
                 "InspiringLeader": {
                     "Select": "Choose up to {maxAmount} allies who witness the performance.",
@@ -4650,6 +4811,7 @@
                     "Resistance": "Choose a damage type to resist.",
                     "Select": "Choose the creatures the Elemental Pulse affects."
                 },
+                "SpellBreaker": "Refunded <b>{name}</b>.",
                 "SpellfireStorm": {
                     "Dissipated": "{spell} dissipates in the Spellfire Storm.",
                     "LightColor": {
@@ -4711,6 +4873,9 @@
                 },
                 "KnowYourEnemy": {
                     "None": "It has no immunities, resistances or vulnerabilities."
+                },
+                "RemarkableAthlete": {
+                    "Prompt": "Move up to half your Speed without provoking Opportunity Attacks?"
                 },
                 "WardingManeuver": {
                     "Use": "Use Warding Maneuver to protect {name}?"
@@ -5074,7 +5239,6 @@
                     "NoInspiration": "You do not have Heroic Inspiration."
                 },
                 "GuidedPrecision": {
-                    "ConcentrationSpells": "Protected Concentration Spells",
                     "TargetEffects": "Marking Effects"
                 },
                 "IngeniousMovement": {
@@ -5237,12 +5401,16 @@
             "AddActions": {
                 "Name": "Add Actions to Tokens",
                 "Hint": "Which creatures get actions when placed.",
-                "Off": "None - No Actions",
-                "All": "All - Any Creature",
-                "Character": "All Characters Only",
-                "Linked": "All Linked Only",
-                "PlayerLinked": "Player Owned Linked Only",
-                "Player": "All Player Owned and Controlled"
+                "0": "Disabled",
+                "1": "Linked Characters",
+                "2": "Unlinked Characters",
+                "3": "All Characters",
+                "4": "Linked NPCs",
+                "5": "Unlinked NPCs",
+                "6": "All NPCs",
+                "7": "Linked Characters and NPCs",
+                "8": "Unlinked Characters and NPCs",
+                "9": "All Characters and NPCs"
             },
             "CircleCast": {
                 "Name": "Circle Cast",

@@ -138,13 +138,13 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.8"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
-            "rules": "2014",
+            "rules": "all",
             "identifier": "masters-amulet"
           }
         ]

@@ -246,7 +246,7 @@
     "properties": [],
     "requirements": "",
     "type": {
-      "value": "",
+      "value": "monster",
       "subtype": ""
     }
   },
@@ -254,7 +254,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
+        "version": "2.2.0",
         "monsterIdentifier": "mind-flayer"
       }
     }

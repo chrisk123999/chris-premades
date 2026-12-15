@@ -1,0 +1,133 @@
+{
+  "name": "Spell Resistance",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Spell Resistance",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dr.midi.spell",
+            "value": true,
+            "type": "override",
+            "priority": 5,
+            "phase": "initial",
+            "_id": "hyoJnZ5zds5di1pv",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.advantage.save.all",
+            "type": "custom",
+            "value": "workflow?.item.type === 'spell'",
+            "phase": "initial",
+            "_id": "BEcJb47p4do3AlnC",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "disabled": false,
+      "showIcon": 1,
+      "flags": {
+        "dae": {
+          "transfer": true,
+          "stackable": "noneNameOnly",
+          "disableCondition": "",
+          "expiryMode": "delete",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        }
+      },
+      "description": "",
+      "img": "icons/magic/defensive/shield-barrier-glowing-blue.webp",
+      "_id": "k6wqOMfztSo6XRnv",
+      "type": "base",
+      "origin": "Compendium.chris-premades.CPRFeatures2014.Item.paY10RCvUmQv6Z4P",
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!paY10RCvUmQv6Z4P.k6wqOMfztSo6XRnv"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "spell-resistance",
+    "source": {
+      "book": "PHB",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 14,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      }
+    }
+  },
+  "img": "icons/magic/defensive/shield-barrier-glowing-blue.webp",
+  "folder": "z0BdCKoHiCFxYvnn",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "paY10RCvUmQv6Z4P",
+  "_key": "!items!paY10RCvUmQv6Z4P"
+}

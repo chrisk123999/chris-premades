@@ -1,6 +1,6 @@
 {
   "name": "Bolt of Imix",
-  "type": "weapon",
+  "type": "feat",
   "effects": [
     {
       "name": "Bolt of Imix: Frightened",
@@ -44,18 +44,6 @@
     }
   ],
   "system": {
-    "description": {
-      "value": "",
-      "chat": ""
-    },
-    "source": {
-      "book": "",
-      "page": "",
-      "license": "",
-      "custom": "",
-      "rules": "2014",
-      "revision": 1
-    },
     "activities": {
       "Qxv6gqbBB1fQH3e2": {
         "type": "save",
@@ -92,8 +80,9 @@
           }
         },
         "range": {
-          "units": "any",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "120"
         },
         "target": {
           "template": {
@@ -454,78 +443,40 @@
       "max": "",
       "recovery": []
     },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
     "identifier": "bolt-of-imix",
-    "damage": {
-      "base": {
-        "number": null,
-        "denomination": null,
-        "bonus": "",
-        "types": [],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "modifiers": [],
-        "scaling": {
-          "number": 1
-        }
-      }
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
     },
-    "identified": true,
-    "unidentified": {
-      "description": ""
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
     },
-    "container": null,
-    "quantity": 1,
-    "weight": {
-      "value": 0,
-      "units": "lb"
-    },
-    "price": {
-      "value": 0,
-      "denomination": "gp"
-    },
-    "rarities": [],
-    "attunement": "",
-    "attuned": false,
-    "equipped": true,
-    "crew": {
-      "value": []
-    },
-    "ammunition": {},
-    "armor": {},
     "properties": [
       "mgc"
     ],
-    "proficient": 1,
-    "range": {
-      "value": 120,
-      "long": null,
-      "units": "ft",
-      "reach": null
-    },
+    "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
+      "value": "monster",
+      "subtype": ""
     }
   },
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "fire-giant-of-evil-fire"
       }
     }

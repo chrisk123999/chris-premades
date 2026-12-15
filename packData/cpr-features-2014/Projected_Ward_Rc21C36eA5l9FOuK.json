@@ -9,7 +9,10 @@
     "source": {
       "custom": "",
       "revision": 1,
-      "rules": "2014"
+      "rules": "2014",
+      "book": "PHB",
+      "page": "",
+      "license": ""
     },
     "uses": {
       "max": "",
@@ -40,9 +43,19 @@
           "override": false
         },
         "consumption": {
-          "targets": [],
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "feat:arcane-ward",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ],
           "scaling": {
-            "allowed": false,
+            "allowed": true,
             "max": ""
           },
           "spellSlot": true
@@ -89,8 +102,8 @@
           "recovery": []
         },
         "roll": {
-          "formula": "",
-          "name": "",
+          "formula": "@scaling",
+          "name": "Ward Damage",
           "prompt": false,
           "visible": false
         },
@@ -119,12 +132,12 @@
           "triggeredActivityRollAs": "self",
           "forceDialog": false,
           "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "",
           "confirmTargets": "default",
           "autoTargetType": "any",
           "autoTargetAction": "default",
           "automationOnly": false,
-          "otherActivityCompatible": true,
+          "otherActivityCompatible": false,
           "otherActivityAsParentType": true,
           "identifier": "",
           "displayActivityName": false,
@@ -149,7 +162,25 @@
         "img": "",
         "appliedEffects": [],
         "visibility": {
-          "requireMagic": true
+          "requireMagic": true,
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "identifier": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "projected-ward"
+                }
+              ]
+            }
+          }
         }
       }
     },
@@ -159,58 +190,10 @@
     "crewed": false
   },
   "flags": {
-    "midi-qol": {
-      "effectActivation": false,
-      "rollAttackPerTarget": "default",
-      "itemCondition": "",
-      "reactionCondition": "false",
-      "effectCondition": "",
-      "AoETargetType": "any",
-      "AoETargetTypeIncludeSelf": true,
-      "autoTarget": "default",
-      "removeAttackDamageButtons": "default",
-      "otherCondition": ""
-    },
-    "midiProperties": {
-      "nodam": false,
-      "fulldam": false,
-      "halfdam": false,
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "rollOther": false,
-      "critOther": false,
-      "offHandWeapon": false,
-      "magicdam": false,
-      "magiceffect": false,
-      "concentration": false,
-      "toggleEffect": false,
-      "ignoreTotalCover": false,
-      "confirmTargets": "default",
-      "noConcentrationCheck": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
-    "dnd5e": {
-      "riders": {
-        "activity": [],
-        "effect": []
-      }
-    },
     "cat": {
-      "macros": {
-        "roll": [
-          {
-            "source": "chris-premades",
-            "rules": "2014",
-            "identifier": "projected-ward"
-          }
-        ]
-      },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.0"
       }
     }
   },
@@ -219,9 +202,9 @@
   "folder": "z0BdCKoHiCFxYvnn",
   "_id": "Rc21C36eA5l9FOuK",
   "_stats": {
-    "coreVersion": "14.369",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.0.6"
+    "systemVersion": "6.1.2"
   },
   "_key": "!items!Rc21C36eA5l9FOuK"
 }

@@ -96,7 +96,6 @@ export {moteOfPotential as 'mote-of-potential', moteOfPotentialEffect} from './l
 
 /*            Glamour            */
 export {mantleOfInspiration as 'mantle-of-inspiration'} from './legacy/classFeatures/bard/glamour/mantleOfInspiration.mjs';
-export {unbreakableMajesty as 'unbreakable-majesty'} from './legacy/classFeatures/bard/glamour/unbreakableMajesty.mjs';
 
 /*            Swords             */
 export {bladeFlourish as 'blade-flourish'} from './legacy/classFeatures/bard/swords/bladeFlourish.mjs';
@@ -240,6 +239,7 @@ export {dispatersInterdictionTelekineticSeal as 'dispaters-interdiction-telekine
 export {dedicatedWeapon as 'dedicated-weapon'} from './legacy/classFeatures/monk/dedicatedWeapon.mjs';
 export {focusedAim as 'focused-aim'} from './legacy/classFeatures/monk/focusedAim.mjs';
 export {kiEmpoweredStrikes as 'ki-empowered-strikes'} from './legacy/classFeatures/monk/kiEmpoweredStrikes.mjs';
+export {tranquility} from './legacy/classFeatures/monk/wayOfTheOpenHand/tranquility.mjs';
 export {stunningStrike as 'stunning-strike'} from './legacy/classFeatures/monk/stunningStrike.mjs';
 
 /*       Ascendant Dragon        */
@@ -375,8 +375,7 @@ export {graveTouched as 'grave-touched'} from './legacy/classFeatures/warlock/un
 /*********************************/
 
 /*          Abjuration           */
-export {arcaneWard as 'arcane-ward'} from './legacy/classFeatures/wizard/schoolOfAbjuration/arcaneWard.mjs';
-export {projectedWard as 'projected-ward'} from './legacy/classFeatures/wizard/schoolOfAbjuration/projectedWard.mjs';
+export {improvedAbjuration as 'improved-abjuration'} from './legacy/classFeatures/wizard/schoolOfAbjuration/improvedAbjuration.mjs';
 
 /*         Bladesinging          */
 export {bladesong as 'bladesong'} from './legacy/classFeatures/wizard/bladeSinging/bladesong.mjs';
@@ -384,6 +383,10 @@ export {songOfDefense as 'song-of-defense'} from './legacy/classFeatures/wizard/
 
 /*        Chronurgy Magic        */
 export {chronalShift as 'chronal-shift'} from './legacy/classFeatures/wizard/chronurgyMagic/chronalShift.mjs';
+
+/*         Conjuration           */
+export {benignTransposition as 'benign-transposition'} from './legacy/classFeatures/wizard/schoolOfConjuration/benignTransposition.mjs';
+export {minorConjuration as 'minor-conjuration'} from './legacy/classFeatures/wizard/schoolOfConjuration/minorConjuration.mjs';
 
 /*          Divination           */
 export {expertDivination as 'expert-divination'} from './legacy/classFeatures/wizard/schoolOfDivination/expertDivination.mjs';
@@ -474,7 +477,6 @@ export {hungryJaws as 'hungry-jaws'} from './legacy/speciesFeatures/lizardfolk/h
 /*===============================*/
 export {deckOfIllusions2014 as 'deck-of-illusions'} from './all/equipment/deckOfIllusions.mjs';
 export {teleport} from './all/spells/teleport.mjs';
-export {mastersAmulet as 'masters-amulet'} from './legacy/equipment/mastersAmulet.mjs';
 export {breakConcentrationPsychicLink as 'break-concentration|elder-brain', psychicLink as 'psychic-link|elder-brain', psychicPulse as 'psychic-pulse|elder-brain', severPsychicLink as 'sever-psychic-link|elder-brain'} from './legacy/monsters/aberration/elderBrain/psychicLink.mjs';
 export {psionicRevitalization as 'psionic-revitalization|fragment-of-krokulmar'} from './legacy/monsters/aberration/fragmentOfKrokulmar/psionicRevitalization.mjs';
 export {devourIntellect as 'devour-intellect|intellect-devourer'} from './legacy/monsters/aberration/intellectDevourer/devourIntellect.mjs';

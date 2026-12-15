@@ -391,8 +391,8 @@
     ],
     "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
+      "value": "simpleM",
+      "baseItem": "javelin"
     },
     "damage": {
       "base": {
@@ -443,7 +443,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "bugbear"
       }
     }

@@ -158,11 +158,6 @@
     }
   },
   "flags": {
-    "dnd5e": {
-      "riders": {
-        "activity": []
-      }
-    },
     "cat": {
       "automation": {
         "source": "chris-premades",
@@ -183,7 +178,7 @@
   "folder": "nI3GATxbj6jaLDB8",
   "_id": "rTyDLEaCMlFTlJOO",
   "_stats": {
-    "coreVersion": "14.369",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.0.6"
   },

@@ -1,6 +1,6 @@
 {
   "name": "Bite",
-  "type": "weapon",
+  "type": "feat",
   "effects": [
     {
       "name": "Bite: Poisoned",
@@ -258,8 +258,26 @@
           "critical": {
             "allow": true
           },
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "1",
+              "types": [
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
         },
         "identifier": "bite"
       },
@@ -298,8 +316,9 @@
           }
         },
         "range": {
-          "units": "any",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "5"
         },
         "target": {
           "template": {
@@ -476,8 +495,9 @@
           }
         },
         "range": {
-          "units": "any",
-          "override": false
+          "units": "ft",
+          "override": false,
+          "value": "5"
         },
         "target": {
           "template": {
@@ -641,59 +661,15 @@
     "properties": [],
     "requirements": "",
     "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
-    "damage": {
-      "base": {
-        "number": null,
-        "denomination": null,
-        "bonus": "1",
-        "types": [
-          "piercing"
-        ],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "bonus": "",
-        "types": [],
-        "custom": {
-          "enabled": false,
-          "formula": ""
-        },
-        "scaling": {
-          "mode": "",
-          "number": null,
-          "formula": ""
-        },
-        "modifiers": []
-      }
-    },
-    "range": {
-      "value": null,
-      "long": null,
-      "reach": 5,
-      "units": "ft"
-    },
-    "equipped": true,
-    "proficient": 1
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.0",
         "monsterIdentifier": "homunculus"
       }
     }

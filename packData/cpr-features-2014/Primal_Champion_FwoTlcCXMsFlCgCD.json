@@ -1,0 +1,90 @@
+{
+  "_id": "FwoTlcCXMsFlCgCD",
+  "name": "Primal Champion",
+  "type": "feat",
+  "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+  "folder": "oHVJeSGqBDErtjs9",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "book": "SRD 5.1",
+      "page": "",
+      "custom": "",
+      "license": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "identifier": "primal-champion",
+    "activities": {},
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "",
+    "properties": [],
+    "prerequisites": {
+      "level": 20,
+      "repeatable": false
+    },
+    "enchant": {},
+    "advancement": {
+      "wT596BE7HldlJBAF": {
+        "type": "AbilityScoreImprovement",
+        "_id": "wT596BE7HldlJBAF",
+        "configuration": {
+          "cap": 4,
+          "fixed": {
+            "str": 4,
+            "dex": 0,
+            "con": 4,
+            "int": 0,
+            "wis": 0,
+            "cha": 0
+          },
+          "locked": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ],
+          "points": 0,
+          "recommendation": null,
+          "max": 24
+        },
+        "value": {
+          "type": "asi"
+        },
+        "level": 20,
+        "hint": "",
+        "name": "",
+        "flags": {}
+      }
+    },
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!FwoTlcCXMsFlCgCD"
+}

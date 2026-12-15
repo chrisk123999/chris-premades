@@ -1,0 +1,16 @@
+{
+  "type": "Item",
+  "folder": "3c0NSnjmkxO9LGz0",
+  "name": "Knowledge Domain",
+  "color": null,
+  "sorting": "a",
+  "_id": "40RZDfLj46HAEsGW",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!folders!40RZDfLj46HAEsGW"
+}

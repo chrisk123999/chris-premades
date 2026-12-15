@@ -102,14 +102,11 @@ function createToken(token, _options, userId) {
     });
 }
 function includeActor(mode, actor, token) {
-    switch (mode) {
-        case 'all': return true;
-        case 'character': return actor.type === 'character';
-        case 'linked': return token.actorLink;
-        case 'playerLinked': return token.actorLink && actor.hasPlayerOwner;
-        case 'player': return actor.hasPlayerOwner;
-        default: return false;
-    }
+    if (!mode) return false;
+    const type = ['character', 'npc'][Math.floor((mode - 1) / 3)];
+    if (type && actor.type !== type) return false;
+    const link = (mode - 1) % 3;
+    return link === 2 || token.actorLink === !link;
 }
 async function addActions(token) {
     const actor = token.actor;

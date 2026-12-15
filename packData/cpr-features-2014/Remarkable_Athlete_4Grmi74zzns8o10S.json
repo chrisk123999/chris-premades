@@ -1,0 +1,122 @@
+{
+  "_id": "4Grmi74zzns8o10S",
+  "name": "Remarkable Athlete",
+  "type": "feat",
+  "img": "icons/skills/movement/figure-running-gray.webp",
+  "folder": "zg4XyXY1fZqnE8Fi",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "book": "SRD 5.1",
+      "page": "",
+      "custom": "",
+      "license": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "identifier": "remarkable-athlete",
+    "activities": {},
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "",
+    "properties": [],
+    "prerequisites": {
+      "level": 7,
+      "repeatable": false
+    },
+    "enchant": {},
+    "advancement": [],
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "BVs9HzRDoe2HLR9Z",
+      "name": "Remarkable Athlete",
+      "img": "icons/skills/movement/figure-running-gray.webp",
+      "type": "base",
+      "origin": null,
+      "transfer": true,
+      "disabled": false,
+      "statuses": [],
+      "description": "",
+      "tint": "#ffffff",
+      "sort": 0,
+      "showIcon": 1,
+      "folder": null,
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "flags.dnd5e.remarkableAthlete",
+            "value": "true",
+            "type": "override"
+          }
+        ],
+        "magical": true
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        },
+        "cat": {
+          "macros": {
+            "called": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "jumpModifier"
+              }
+            ]
+          },
+          "genericConfig": {
+            "chris-premades": {
+              "jumpModifier": {
+                "jumpTypes": [
+                  "long-jump"
+                ],
+                "bonus": "@abilities.str.mod"
+              }
+            }
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!4Grmi74zzns8o10S.BVs9HzRDoe2HLR9Z"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!4Grmi74zzns8o10S"
+}

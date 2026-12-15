@@ -21,10 +21,13 @@ export {attackBonus, checkBonus, saveBonus, skillBonus, toolBonus} from './gener
 /*============================*/
 /*         CONDITIONS         */
 /*============================*/
+export {attackerSave} from './generic/attackerSave.mjs';
 export {choiceRemoveCondition, conditionGainedChoiceRemoveCondition, turnEndChoiceRemoveCondition, turnStartChoiceRemoveCondition} from './generic/choiceRemoveCondition.mjs';
+export {creatureConditionImmunity} from './generic/creatureConditionImmunity.mjs';
 export {grapple, grappleOnHit} from './generic/grapple.mjs';
 export {proneOnFail} from './generic/proneOnFail.mjs';
 export {proneOnHit} from './generic/proneOnHit.mjs';
+export {zeroHPOnFail} from './generic/zeroHPOnFail.mjs';
 
 /*============================*/
 /*           DAMAGE           */
@@ -49,9 +52,10 @@ export {banish} from './generic/banish.mjs';
 export {berserk} from './generic/berserk.mjs';
 export {breathing} from './generic/breathing.mjs';
 export {conditionAutoSave} from './generic/conditionAutoSave.mjs';
-export {effectImmunity, effectImmunityEffect} from './generic/effectImmunity.mjs';
+export {effectImmunity, effectImmunityEffect, effectImmunityTracker} from './generic/effectImmunity.mjs';
 export {activityOnEffectExpiry, activityOnRest, damageTurnStart, damageTurnStartEffect, dieAtZeroHP, rerollSaveOnDamage, timeTrigger} from './generic/effectTriggers.mjs';
 export {endIfUnaffected} from './generic/endIfUnaffected.mjs';
+export {endOnIncapacitated} from './generic/endOnIncapacitated.mjs';
 export {engulf, engulfEscape} from './generic/engulf.mjs';
 export {environment, environmentEffect} from './generic/environment.mjs';
 export {failedByAmount} from './generic/failedByAmount.mjs';
@@ -59,12 +63,14 @@ export {featAbility} from './generic/featAbility.mjs';
 export {firearm} from './generic/firearm.mjs';
 export {gaze, gazeEffect} from './generic/gaze.mjs';
 export {grantedAction} from './generic/grantedAction.mjs';
+export {grantSpells} from './generic/grantSpells.mjs';
 export {grappleAttackAdvantage} from './generic/grappleAttackAdvantage.mjs';
 export {grappleSizeBonus} from './generic/grappleSizeBonus.mjs';
 export {hide} from './generic/hide.mjs';
 export {ignoreCover} from './generic/ignoreCover.mjs';
 export {immuneAutoSucceed} from './generic/immuneAutoSucceed.mjs';
 export {inheritCastLevel} from './generic/inheritCastLevel.mjs';
+export {itemEnchantment} from './generic/itemEnchantment.mjs';
 export {jumpModifier} from './generic/jumpModifier.mjs';
 export {languageChoice} from './generic/languageChoice.mjs';
 export {lifesteal} from './generic/lifesteal.mjs';
@@ -80,6 +86,8 @@ export {requireTools} from './generic/requireTools.mjs';
 export {rolledDuration} from './generic/rolledDuration.mjs';
 export {rollForActivity} from './generic/rollForActivity.mjs';
 export {saveToEndWhenFar} from './generic/saveToEndWhenFar.mjs';
+export {skipConcentration} from './generic/skipConcentration.mjs';
+export {sourceSaveDisadvantage} from './generic/sourceSaveDisadvantage.mjs';
 export {spellTurning} from './generic/spellTurning.mjs';
 export {suffocate} from './generic/suffocate.mjs';
 export {transform} from './generic/transform.mjs';

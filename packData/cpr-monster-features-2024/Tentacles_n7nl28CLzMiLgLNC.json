@@ -1,12 +1,8 @@
 {
   "_id": "n7nl28CLzMiLgLNC",
   "name": "Tentacles",
-  "type": "weapon",
+  "type": "feat",
   "system": {
-    "type": {
-      "value": "natural",
-      "baseItem": ""
-    },
     "activities": {
       "nPB5mmLsmN7JRSrg": {
         "_id": "nPB5mmLsmN7JRSrg",
@@ -37,7 +33,8 @@
         "effects": [],
         "range": {
           "override": false,
-          "units": "self"
+          "units": "ft",
+          "value": "5"
         },
         "target": {
           "template": {
@@ -65,7 +62,7 @@
           "flat": false,
           "type": {
             "value": "melee",
-            "classification": ""
+            "classification": "weapon"
           },
           "ability": "int",
           "bonus": ""
@@ -74,8 +71,23 @@
           "critical": {
             "bonus": ""
           },
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 4,
+              "denomination": 8,
+              "types": [
+                "psychic"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "number": 1
+              },
+              "bonus": "@mod"
+            }
+          ]
         },
         "name": "",
         "img": "",
@@ -208,6 +220,7 @@
       "recovery": [],
       "max": ""
     },
+    "advancement": {},
     "description": {
       "value": "",
       "chat": ""
@@ -221,76 +234,18 @@
       "custom": "",
       "license": ""
     },
-    "identified": true,
-    "unidentified": {
-      "description": ""
-    },
-    "container": null,
-    "quantity": 1,
-    "weight": {
-      "value": 0,
-      "units": "lb"
-    },
-    "price": {
-      "value": 0,
-      "denomination": "gp"
-    },
-    "attunement": "",
-    "attuned": false,
-    "equipped": true,
-    "armor": {
-      "value": null
-    },
-    "cover": null,
-    "hp": {
-      "value": null,
-      "max": null,
-      "dt": null,
-      "conditions": ""
-    },
-    "ammunition": {},
-    "damage": {
-      "base": {
-        "number": 4,
-        "denomination": 8,
-        "types": [
-          "psychic"
-        ],
-        "custom": {
-          "enabled": false
-        },
-        "scaling": {
-          "number": 1
-        },
-        "bonus": "",
-        "modifiers": []
-      },
-      "versatile": {
-        "number": null,
-        "denomination": null,
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "scaling": {
-          "number": 1
-        },
-        "modifiers": []
-      }
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
     },
     "properties": [],
-    "proficient": null,
-    "range": {
-      "value": null,
-      "long": null,
-      "reach": 5,
-      "units": "ft"
-    },
-    "mastery": "",
-    "crew": {
-      "value": []
-    },
-    "rarities": []
+    "requirements": "",
+    "type": {
+      "value": "monster",
+      "subtype": ""
+    }
   },
   "folder": "y8cMOQs3flGFNHpE",
   "img": "icons/creatures/tentacles/tentacles-suctioncups-pink.webp",
@@ -299,7 +254,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
+        "version": "2.2.0",
         "monsterIdentifier": "mind-flayer"
       }
     }

@@ -254,12 +254,12 @@
       "origin": null,
       "folder": null,
       "sort": 0,
-      "_key": "!items.effects!In2rjV9KDmYqTCmD.piZHPnxVmN1LpyIE",
       "_stats": {
         "coreVersion": "14.371",
         "systemId": "dnd5e",
         "systemVersion": "6.1.1"
-      }
+      },
+      "_key": "!items.effects!In2rjV9KDmYqTCmD.piZHPnxVmN1LpyIE"
     }
   ],
   "flags": {

@@ -184,8 +184,7 @@
     },
     "identifier": "hideous-laughter",
     "method": "spell",
-    "prepared": 0,
-    "sourceItem": "class:bard"
+    "prepared": 0
   },
   "effects": [
     {
