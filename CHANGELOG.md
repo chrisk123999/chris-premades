@@ -31,6 +31,8 @@
 - Bugbear, Duergar, Drow and Aarakocra weapons use their real weapon types.
 - Wild Shape has a Retained Spells option to choose which spells the druid keeps, and logs a macro warning when the system's spell list is missing.
 - Find Familiar, Find Steed, Find Greater Steed and Flock of Familiars pick their creatures from the monster compendiums, falling back to the SRD. 2024 Find Familiar offers the 2024 familiars.
+- Wild Shape's Learn Form picks every open form at once from the compendium browser and lists the learned forms in the feature's description.
+- Wither and Bloom offers its healing to allies anywhere in the area, including the caster, not only those targeted for the save. The healed creature rolls its own Hit Dice.
 
 # 2.1.14 Release:
 ## Update Notes:
