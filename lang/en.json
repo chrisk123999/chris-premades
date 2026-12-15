@@ -1014,10 +1014,16 @@
                     "HeavyArmor": "You are wearing heavy armor and cannot rage!",
                     "Spellcasting": "You can't spellcast while raging!"
                 },
+                "SignatureSpells": "Choose up to {max} {name}. This replaces existing choices.",
                 "SneakAttack": {
                     "Auto": "Automatically Use",
                     "CunningStrike": "Cunning Strike",
                     "Riders": "Additional Riders"
+                },
+                "SpellMastery": {
+                    "AlwaysPrepared": "Chosen spells are always prepared.",
+                    "LevelsHint": "A choice of one spell is offered for each selected spell level. At least one is required.",
+                    "Prompt": "Choose a mastered spell for each level. This replaces exisiting choices."
                 },
                 "UnarmedFighting": "Deal damage to which grappled creature?",
                 "WildShape": {
@@ -3369,6 +3375,13 @@
                     },
                     "Name": "Prone on Fail"
                 },
+                "SkipConcentration": {
+                    "Creature": "Damage from these creature types cannot break concentration.",
+                    "Ignore": "Damage from these item identifiers cannot break concentration.",
+                    "Items": "Protected Concentration Items",
+                    "Name": "Skip Concentration",
+                    "School": "Concentration can't be broken for spells from these schools."
+                },
                 "EndIfUnaffected": {
                     "Condition": {
                         "Label": "End When",
@@ -4798,6 +4811,7 @@
                     "Resistance": "Choose a damage type to resist.",
                     "Select": "Choose the creatures the Elemental Pulse affects."
                 },
+                "SpellBreaker": "Refunded <b>{name}</b>.",
                 "SpellfireStorm": {
                     "Dissipated": "{spell} dissipates in the Spellfire Storm.",
                     "LightColor": {
@@ -5225,7 +5239,6 @@
                     "NoInspiration": "You do not have Heroic Inspiration."
                 },
                 "GuidedPrecision": {
-                    "ConcentrationSpells": "Protected Concentration Spells",
                     "TargetEffects": "Marking Effects"
                 },
                 "IngeniousMovement": {

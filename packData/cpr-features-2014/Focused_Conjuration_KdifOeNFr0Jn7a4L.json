@@ -1,0 +1,79 @@
+{
+  "name": "Focused Conjuration",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "focused-conjuration",
+    "source": {
+      "book": "PHB",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 10,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "genericConfig": {
+        "chris-premades": {
+          "skipConcentration": {
+            "items": [],
+            "damageSources": [],
+            "damageTypes": [],
+            "spellSchools": [
+              "con"
+            ],
+            "creatureTypes": []
+          }
+        }
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "identifier": "skipConcentration",
+            "rules": "all"
+          }
+        ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      }
+    }
+  },
+  "img": "icons/magic/air/air-burst-spiral-blue-gray.webp",
+  "folder": "CBXGvPXXTUUCkafx",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "KdifOeNFr0Jn7a4L",
+  "_key": "!items!KdifOeNFr0Jn7a4L"
+}

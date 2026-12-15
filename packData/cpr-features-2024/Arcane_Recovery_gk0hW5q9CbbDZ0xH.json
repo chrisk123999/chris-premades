@@ -50,7 +50,7 @@
           },
           "affects": {
             "choice": false,
-            "type": "self",
+            "type": "",
             "special": ""
           },
           "override": false,
@@ -129,7 +129,8 @@
         },
         "otherActivityId": "none",
         "otherActivityAsParentType": true,
-        "name": ""
+        "name": "",
+        "img": ""
       }
     },
     "uses": {
@@ -171,21 +172,16 @@
     }
   },
   "flags": {
-    "dnd5e": {
-      "riders": {
-        "activity": []
-      }
-    },
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.4"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
-            "rules": "2024",
+            "rules": "all",
             "identifier": "arcane-recovery"
           }
         ]
@@ -196,9 +192,9 @@
   "folder": "nI3GATxbj6jaLDB8",
   "_id": "gk0hW5q9CbbDZ0xH",
   "_stats": {
-    "coreVersion": "14.369",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.0.6"
+    "systemVersion": "6.1.2"
   },
   "_key": "!items!gk0hW5q9CbbDZ0xH"
 }

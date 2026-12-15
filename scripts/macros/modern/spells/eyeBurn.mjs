@@ -1,7 +1,7 @@
 import {activityUtils, actorUtils, automationUtils, dialogUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
 const warnings = {
     range: ctx => `Eye Burn skipped for an attacker out of range. (activity) ${ctx.activity.uuid} (attacker) ${ctx.attacker.uuid} (self) ${ctx.self.uuid} (range) ${ctx.range}`,
-    sight: ctx => `Eye Burn skipped for an attacker than could not be seen. (activity) ${ctx.activity.uuid} (attacker) ${ctx.attacker.uuid} (self) ${ctx.self.uuid}`
+    sight: ctx => `Eye Burn skipped for an attacker that could not be seen. (activity) ${ctx.activity.uuid} (attacker) ${ctx.attacker.uuid} (self) ${ctx.self.uuid}`
 };
 async function doBurn({document: activity, macroClass: {identifier, source}, sourceToken, workflow}) {
     if (actorUtils.hasAntimagic(activity.actor)) return;

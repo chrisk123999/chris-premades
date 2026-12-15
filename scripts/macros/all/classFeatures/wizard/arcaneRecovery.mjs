@@ -1,4 +1,4 @@
-import {automationUtils} from '../../../../proxy.mjs';
+import {automationUtils, constants} from '../../../../proxy.mjs';
 import {recoverSlots} from '../../../generic/spellSlotRecovery.mjs';
 async function use({workflow}) {
     const formula = automationUtils.getConfigValue(workflow.item, 'formula');
@@ -8,8 +8,8 @@ async function use({workflow}) {
 }
 export const arcaneRecovery = {
     name: 'Arcane Recovery',
-    version: '2.1.11',
-    rules: '2024',
+    version: '2.2.0',
+    rules: 'all',
     notes: 'Use the "actorArcaneRecoveryBonus" called event (async) to modify the number of spell slots that can be recovered.\n\tData available: workflow.',
     roll: [
         {
@@ -22,14 +22,15 @@ export const arcaneRecovery = {
         formula: {
             default: 'ceil(@classes.wizard.levels / 2)',
             type: 'formula',
-            label: 'CHRISPREMADES.Config.Formula',
-            category: 'homebrew'
+            category: 'homebrew',
+            label: 'CHRISPREMADES.Config.Formula'
         },
         maxSlotLevel: {
             default: 5,
-            type: 'number',
+            type: 'select',
+            category: 'homebrew',
             label: 'CHRISPREMADES.Config.MaxLevel',
-            category: 'homebrew'
+            get options() { return constants.spellSlotOptions; }
         }
     }
 };

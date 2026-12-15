@@ -212,7 +212,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.4"
+        "version": "2.2.0"
       },
       "macros": {
         "roll": [
@@ -220,15 +220,33 @@
             "source": "chris-premades",
             "rules": "2024",
             "identifier": "guided-precision"
+          },
+          {
+            "source": "chris-premades",
+            "identifier": "skipConcentration",
+            "rules": "all"
           }
         ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "skipConcentration": {
+            "items": [
+              "faerie-fire"
+            ],
+            "damageSources": [],
+            "damageTypes": [],
+            "spellSchools": [],
+            "creatureTypes": []
+          }
+        }
       }
     }
   },
   "img": "icons/skills/targeting/target-strike-triple-blue.webp",
   "folder": "7ILgQkGrDbhgtrD5",
   "_stats": {
-    "coreVersion": "14.369",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.0.6"
   },

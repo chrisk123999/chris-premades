@@ -6,9 +6,11 @@
 - 2014 Druid: Class features and Circle of the Land.
 - 2014 Fighter: Class features, Champion and Eldritch Knight.
 - 2014 Monk: Class features, Way of the Four Elements and Way of the Open Hand.
+- 2014 Wizard: Class features, School of Abjuration and School of Conjuration.
 - 2024 Barbarian: Class features.
 - 2024 Fighter: Class features, Battle Master, Champion, Eldritch Knight and Psi Warrior.
 - 2024 Monk: Class features, Warrior of Mercy, Warrior of Shadow and Warrior of the Open Hand.
+- 2024 Wizard: Clas features, Abjurer and Conjurer.
 ## Automated Items:
 - 2024: Master's Amulet.
 ## Automated Spells:

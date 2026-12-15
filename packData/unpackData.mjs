@@ -24,7 +24,8 @@ let actorPacks = [
 let context = {
     warnings: [],
     versions: new Map(),
-    duplicates: new Map()
+    duplicates: new Map(),
+    counter: {actor: 0, item: 0, folder: 0}
 };
 function readOldVersions() {
     for (const pack of [...itemPacks, ...actorPacks]) {
@@ -44,7 +45,10 @@ function readOldVersions() {
         }
     }
 }
-function printWarn(lines) {
+function printLog(...lines) {
+    console.log(chalk.cyan('LOG'), ...lines);
+}
+function printWarn(...lines) {
     console.log(chalk.yellow('WARNING'), lines.join('\n  '));
 }
 function isOlder(version, other) {
@@ -74,6 +78,8 @@ async function extract(packs, documentType) {
     }
 }
 
+printLog('Collecting pack data versions\n');
+
 readOldVersions();
 const stale = [...await findStale(itemPacks, 'Item'), ...await findStale(actorPacks, 'Actor')];
 if (stale.length) {
@@ -82,7 +88,11 @@ if (stale.length) {
 }
 await extract(itemPacks, 'Item');
 await extract(actorPacks, 'Actor');
-for (const warning of context.warnings) printWarn(warning);
+for (const warning of context.warnings) printWarn(...warning);
+
+console.log();
+printLog(`Verifying pack data: ${context.counter.actor} actors, ${context.counter.item} items, ${context.counter.folder} folders\n`);
+
 const ids = new Map();
 for (const pack of [...itemPacks, ...actorPacks]) {
     for (const file of fs.readdirSync(path.resolve('packData', pack))) {
@@ -91,10 +101,10 @@ for (const pack of [...itemPacks, ...actorPacks]) {
         if (_id) ids.set(_id, [...(ids.get(_id) ?? []), `${pack}/${file}`]);
     }
 }
-for (const [id, files] of ids) if (files.length > 1) printWarn([`Duplicate ID! Pack documents must not share an ID: ${id}`, ...files]);
+for (const [id, files] of ids) if (files.length > 1) printWarn(`Duplicate ID! Pack documents must not share an ID: ${id}`, ...files);
 for (const duplicates of context.duplicates.values()) {
-    if (duplicates.length > 1) printWarn([
+    if (duplicates.length > 1) printWarn(
         `Duplicate Identifier! These automations may need sourceType or monsterIdentifier.`,
         ...duplicates.map(d => `${d.name} (${d.rules}) > ${d.identifier} | Pack: ${d.pack} | ID: ${d._id}`)
-    ]);
+    );
 }

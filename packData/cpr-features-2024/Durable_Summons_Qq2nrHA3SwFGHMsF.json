@@ -1,0 +1,243 @@
+{
+  "name": "Durable Summons",
+  "type": "feat",
+  "effects": [
+    {
+      "name": "Durable Summon",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "bludgeoning",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "NmrhQEjTgjpoO09o",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "piercing",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "42g6TjkFMoXXwdik",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "slashing",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "5FAmApBAw9GM5rnP",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "acid",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "ZJc97b47UOvLVcRo",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "cold",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "3sSHZInsm2I4M6eo",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "fire",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "swJrI3GTbB5f191m",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "lightning",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "V6TBxfR9J7lbLM6u",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "thunder",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "FXQcHtEuXUiqpGqT",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "poison",
+            "priority": 20,
+            "phase": "initial",
+            "_id": "QBrssyh4SPXCrZin",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": false,
+      "disabled": false,
+      "showIcon": 1,
+      "flags": {
+        "dae": {
+          "transfer": false,
+          "stackable": "noneNameOnly",
+          "enableCondition": "",
+          "disableCondition": "",
+          "applicationMode": "default",
+          "expiryMode": "delete",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "specialDuration": []
+        },
+        "cat": {
+          "specialDuration": [
+            "tempHP"
+          ]
+        }
+      },
+      "description": "",
+      "_id": "Sks8imVrwFUrz9yZ",
+      "img": "icons/creatures/unholy/demon-horned-black-yellow.webp",
+      "type": "base",
+      "origin": null,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!Qq2nrHA3SwFGHMsF.Sks8imVrwFUrz9yZ"
+    }
+  ],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "durable-summons",
+    "source": {
+      "book": "AU",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 6,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.0"
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "summonModifier": {
+            "sourceIdentifiers": [],
+            "sourceItemTypes": [
+              "spell"
+            ],
+            "spellSchools": [
+              "con"
+            ],
+            "creatureTypes": [],
+            "effect": "Sks8imVrwFUrz9yZ",
+            "items": [],
+            "ownerFormulas": false,
+            "hpPerHitDie": 0,
+            "tempHp": "2 * @classes.wizard.levels",
+            "magicalWeapons": false,
+            "confirm": false
+          }
+        }
+      },
+      "macros": {
+        "summon": [
+          {
+            "source": "chris-premades",
+            "identifier": "summonModifier",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  },
+  "img": "icons/creatures/unholy/demon-horned-black-yellow.webp",
+  "folder": "MJf5m6miZc9qnmYk",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "Qq2nrHA3SwFGHMsF",
+  "_key": "!items!Qq2nrHA3SwFGHMsF"
+}

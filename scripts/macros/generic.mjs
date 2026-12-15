@@ -86,6 +86,7 @@ export {requireTools} from './generic/requireTools.mjs';
 export {rolledDuration} from './generic/rolledDuration.mjs';
 export {rollForActivity} from './generic/rollForActivity.mjs';
 export {saveToEndWhenFar} from './generic/saveToEndWhenFar.mjs';
+export {skipConcentration} from './generic/skipConcentration.mjs';
 export {sourceSaveDisadvantage} from './generic/sourceSaveDisadvantage.mjs';
 export {spellTurning} from './generic/spellTurning.mjs';
 export {suffocate} from './generic/suffocate.mjs';
