@@ -8,7 +8,7 @@ async function setType(item, {initial = false} = {}) {
     let type = automationUtils.getConfigValue(item, 'damageType');
     if (!type) {
         const types = automationUtils.getConfigValue(item, 'damageTypes').filter(damageType => initial || damageType !== change.value);
-        type = await dialogUtils.selectDamageType(types, item.name, 'CHRISPREMADES.Macros.Modern.AuraOfElementalShielding.Select', {addNo: !initial, userId: queryUtils.firstOwner(item.actor, true)});
+        type = await dialogUtils.selectDamageType(types, item.name, 'CHRISPREMADES.Macros.Modern.AuraOfElementalShielding.Select', {keep: initial ? undefined : change.value, userId: queryUtils.firstOwner(item.actor, true)});
     }
     if (!type || type === change.value) return;
     change.value = type;
@@ -17,12 +17,21 @@ async function setType(item, {initial = false} = {}) {
 async function created({document: item, massApply}) {
     if (item.actor && !massApply) await setType(item, {initial: true});
 }
-async function turnStart({document: item}) {
+async function turnStart({document: item, combat}) {
+    const promptMode = automationUtils.getConfigValue(item, 'promptMode');
+    if (promptMode === 'chat') return;
+    if (promptMode === 'combat') {
+        if (item.flags['chris-premades']?.shieldingCombat === combat.id) return;
+        await documentUtils.update(item, {'flags.chris-premades.shieldingCombat': combat.id});
+    }
     await setType(item);
+}
+async function choose({document: activity}) {
+    await setType(activity.item);
 }
 export const auraOfElementalShielding = {
     name: 'Aura of Elemental Shielding',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2024',
     item: [
         {
@@ -33,6 +42,13 @@ export const auraOfElementalShielding = {
         {
             pass: 'medkit',
             macro: created,
+            priority: 50
+        }
+    ],
+    roll: [
+        {
+            pass: 'activityRollFinished',
+            macro: choose,
             priority: 50
         }
     ],
@@ -51,6 +67,18 @@ export const auraOfElementalShielding = {
             hint: 'CHRISPREMADES.Macros.Modern.AuraOfElementalShielding.DamageType.Hint',
             category: 'behavior',
             get options() { return [{value: '', label: 'CHRISPREMADES.Macros.Modern.AuraOfElementalShielding.Ask'}, ...constants.damageTypeOptions]; }
+        },
+        promptMode: {
+            default: 'turn',
+            type: 'select',
+            label: 'CHRISPREMADES.Macros.Modern.AuraOfElementalShielding.PromptMode.Label',
+            hint: 'CHRISPREMADES.Macros.Modern.AuraOfElementalShielding.PromptMode.Hint',
+            category: 'behavior',
+            options: [
+                {value: 'turn', label: 'CHRISPREMADES.Macros.Modern.AuraOfElementalShielding.PromptMode.Turn'},
+                {value: 'combat', label: 'CHRISPREMADES.Macros.Modern.AuraOfElementalShielding.PromptMode.Combat'},
+                {value: 'chat', label: 'CHRISPREMADES.Macros.Modern.AuraOfElementalShielding.PromptMode.Chat'}
+            ]
         },
         damageTypes: {
             default: ['acid', 'cold', 'fire', 'lightning', 'thunder'],

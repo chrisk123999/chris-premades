@@ -221,7 +221,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.2.1",
         "aliases": [
           "maneuver-options-bait-and-switch"
         ]
@@ -230,7 +230,7 @@
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "maneuvers-bait-and-switch",
+            "identifier": "bait-and-switch",
             "rules": "2024"
           }
         ]

@@ -12,7 +12,7 @@ async function attacked({macroClass: {identifier, source}, workflow}) {
         if (actorUtils.hasUsedReaction(t.actor)) return;
         if (workflow.targets.has(t)) return;
         if (!tokenUtils.canSee(t, workflow.token.document)) return;
-        const protection = actorUtils.getItemByIdentifier(t.actor, 'protection') ?? actorUtils.getItemByIdentifier(t.actor, 'fighting-style-protection');
+        const protection = actorUtils.getItemByIdentifier(t.actor, 'protection');
         if (!protection) return;
         genericUtils.setProperty(t, 'chris-premades.protection', protection);
         return true;
@@ -27,7 +27,7 @@ async function attacked({macroClass: {identifier, source}, workflow}) {
         )) continue;
         workflowUtils.setWorkflowProperty(workflow, 'protection.protected', t.uuid);
         if (documentUtils.getRules(protection) === '2014') {
-            workflow.tracker.disadvantage.add('fighting-style-protection', protection.name);
+            workflow.tracker.disadvantage.add('protection', protection.name);
             await workflowUtils.syntheticItemRoll(protection, [target]);
             return;
         }
@@ -48,7 +48,7 @@ async function attacked({macroClass: {identifier, source}, workflow}) {
 export const protection = {
     name: 'Protection',
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.1',
     roll: [
         {
             pass: 'sceneAttackRollConfig',

@@ -21,7 +21,7 @@ async function roll({document: activity, macroClass: {identifier, source}, token
         .withDefaultCosts();
     return target.actor.uuid !== activity.actor.uuid ? bonus.withDefaultRequest() : bonus;
 }
-const macro = [{pass: 'sceneOptionalBonus',  macro: roll, priority: 500}];
+const macro = [{pass: 'sceneOptionalBonus',  macro: roll, priority: 500, canOverlap: true}];
 export const flashOfGenius = {
     name: 'Flash of Genius',
     version: '2.1.4',

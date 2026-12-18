@@ -15,13 +15,14 @@ async function turnEnd({document: item, macroClass: {identifier, source}, token}
 }
 export const cleanFinish = {
     name: 'Clean Finish',
-    version: '2.1.14',
+    version: '2.2.1',
     rules: '2024',
     combat: [
         {
             pass: 'sceneTurnEnd',
             macro: turnEnd,
-            priority: 50
+            priority: 50,
+            canOverlap: true
         }
     ]
 };

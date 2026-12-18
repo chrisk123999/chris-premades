@@ -512,7 +512,7 @@
         "chris-premades": {
           "multiSingleTarget": {
             "activityId": "am5h5gSYgiDStJiF",
-            "formula": "1 + floor((@details.level + 1) / 6)",
+            "formula": "1 + @scaling.increase",
             "skipDeadAndUnconscious": true,
             "attackActivityId": "4sWVpIUEckgAnGNy",
             "animation": {
@@ -548,7 +548,7 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0"
+        "version": "2.2.1"
       }
     }
   },

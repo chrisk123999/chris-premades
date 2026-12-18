@@ -215,7 +215,7 @@
         "otherActivityAsParentType": true
       }
     },
-    "identifier": "maneuvers-maneuvering-attack",
+    "identifier": "maneuvering-attack",
     "enchant": {},
     "advancement": {},
     "crewed": false
@@ -230,13 +230,16 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1",
+        "aliases": [
+          "maneuvers-maneuvering-attack"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "maneuvers-maneuvering-attack",
+            "identifier": "maneuvering-attack",
             "rules": "2014"
           }
         ],

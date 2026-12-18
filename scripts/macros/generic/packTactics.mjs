@@ -35,7 +35,7 @@ async function attack({document, macroClass: {identifier, source}, workflow}) {
  */
 export const packTactics = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.2.1',
     category: 'mechanics',
     generic: true,
     documents: ['activeeffect', 'activity', 'item'],
@@ -43,7 +43,8 @@ export const packTactics = {
         {
             pass: 'sceneAttackRollConfig',
             macro: attack,
-            priority: 600
+            priority: 600,
+            canOverlap: true
         }
     ],
     genericConfig: {

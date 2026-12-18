@@ -46,9 +46,18 @@
                 {
                   "source": "chris-premades",
                   "rules": "all",
-                  "identifier": "spell-refueling-ring"
+                  "identifier": "spellSlotRecovery"
                 }
               ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "spellSlotRecovery": {
+                  "formula": "1",
+                  "mode": "count",
+                  "maxSlotLevel": "3"
+                }
+              }
             }
           }
         },
@@ -234,7 +243,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1"
       }
     }
   },

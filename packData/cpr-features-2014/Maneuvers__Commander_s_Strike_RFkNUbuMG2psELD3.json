@@ -41,7 +41,7 @@
           "targets": [
             {
               "type": "itemUses",
-              "target": "feat:superiority-dice",
+              "target": "feat:combat-superiority",
               "value": "1",
               "scaling": {}
             }
@@ -202,7 +202,7 @@
         "name": "Commander's Strike"
       }
     },
-    "identifier": "maneuvers-commanders-strike",
+    "identifier": "commanders-strike",
     "enchant": {},
     "advancement": {},
     "crewed": false
@@ -217,13 +217,16 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1",
+        "aliases": [
+          "maneuvers-commanders-strike"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "maneuvers-commanders-strike",
+            "identifier": "commanders-strike",
             "rules": "2014"
           }
         ],

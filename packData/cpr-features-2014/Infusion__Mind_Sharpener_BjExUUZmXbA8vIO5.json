@@ -205,7 +205,7 @@
                 {
                   "source": "chris-premades",
                   "rules": "2014",
-                  "identifier": "infusion-mind-sharpener"
+                  "identifier": "mind-sharpener"
                 }
               ]
             }
@@ -340,7 +340,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "infusion-mind-sharpener",
+    "identifier": "mind-sharpener",
     "source": {
       "book": "TCoE",
       "page": "",
@@ -470,7 +470,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1",
+        "aliases": [
+          "infusion-mind-sharpener"
+        ]
       }
     }
   },

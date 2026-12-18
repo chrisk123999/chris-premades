@@ -53,7 +53,7 @@ function averted({document: effect, workflow}) {
  */
 export const gaze = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.1',
     category: 'mechanics',
     generic: true,
     documents: ['item'],
@@ -63,7 +63,8 @@ export const gaze = {
             macro: turnStart,
             priority: 50,
             configDistance: 'distance',
-            dispositions: ['enemy']
+            dispositions: ['enemy'],
+            canOverlap: true
         }
     ],
     genericConfig: {

@@ -23,7 +23,7 @@ async function eagle({data}) {
         key: 'system.attributes.movement.speeds.fly', type: 'upgrade', value: '@attributes.movement.speeds.walk'
     });
 }
-const meta = {version: '2.1.4', rules: '2014'};
+const meta = {version: '2.2.1', rules: '2014'};
 const macro = (name, fn, config) => ({
     name: 'Totemic Attunement: ' + name,
     ...meta,
@@ -39,7 +39,8 @@ export const bearAttack = {
             macro: attack,
             priority: 500,
             dispositions: ['enemy'],
-            distance: 5
+            distance: 5,
+            canOverlap: true
         }
     ]
 };

@@ -14,6 +14,7 @@ import {crimsonRiteHooks} from './macros/legacy/classFeatures/bloodHunter/crimso
 import {bg3Hooks} from './macros/legacy/homebrew/bg3WeaponActions.mjs';
 import {dmgCleaveHooks} from './macros/legacy/homebrew/dmgCleave.mjs';
 import {circleCastHooks} from './macros/modern/actions/circleCast.mjs';
+import {battleFamiliarHooks} from './macros/modern/spells/battleFamiliar.mjs';
 import {alertHooks} from './macros/modern/feats/alert.mjs';
 import {dirgeHooks} from './macros/modern/spells/dirge.mjs';
 import * as weaponMasteries from './macros/weaponMasteries.mjs';
@@ -38,6 +39,7 @@ Hooks.on('createActiveEffect', mountHooks.createActiveEffect);
 Hooks.on('preCreateRegion', circleCastHooks.preCreateRegion);
 Hooks.on('preDeleteActiveEffect', circleCastHooks.preDeleteActiveEffect);
 Hooks.on('deleteActiveEffect', circleCastHooks.deleteActiveEffect);
+Hooks.on('updateActor', battleFamiliarHooks.updateActor);
 Hooks.on('createToken', environmentHooks.createToken);
 Hooks.on('dnd5e.preRollDamageV2', selectDamageTypeHooks.preRollDamage);
 Hooks.on('updateCombatant', alertHooks.updateCombatant);

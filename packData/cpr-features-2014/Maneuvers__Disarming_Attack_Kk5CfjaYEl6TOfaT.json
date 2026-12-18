@@ -234,7 +234,7 @@
         "name": "Disarming Attack"
       }
     },
-    "identifier": "maneuvers-disarming-attack",
+    "identifier": "disarming-attack",
     "enchant": {},
     "advancement": {},
     "crewed": false
@@ -249,7 +249,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1",
+        "aliases": [
+          "maneuvers-disarming-attack"
+        ]
       },
       "macros": {
         "item": [

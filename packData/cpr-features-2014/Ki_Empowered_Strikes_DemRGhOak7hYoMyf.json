@@ -22,7 +22,7 @@
       "spent": 0,
       "recovery": []
     },
-    "identifier": "ki-empowered-strikes",
+    "identifier": "empowered-strikes",
     "activities": {},
     "type": {
       "value": "class",
@@ -43,13 +43,16 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.1",
+        "aliases": [
+          "ki-empowered-strikes"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "ki-empowered-strikes",
+            "identifier": "empowered-strikes",
             "rules": "2014"
           }
         ]

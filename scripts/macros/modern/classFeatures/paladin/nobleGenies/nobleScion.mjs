@@ -33,12 +33,13 @@ const bonusPass = [
         macro: d20Test,
         priority: 450,
         configDistance: 'distance',
-        dispositions: ['ally']
+        dispositions: ['ally'],
+        canOverlap: true
     }
 ];
 export const nobleScion = {
     name: 'Noble Scion',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2024',
     roll: [
         {
@@ -46,7 +47,8 @@ export const nobleScion = {
             macro: attack,
             priority: 850,
             configDistance: 'distance',
-            dispositions: ['ally']
+            dispositions: ['ally'],
+            canOverlap: true
         }
     ],
     check: bonusPass,

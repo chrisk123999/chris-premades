@@ -46,7 +46,7 @@ async function halveDamage({ditem, workflow}) {
 }
 export const sentinelAtDeathsDoor = {
     name: 'Sentinel at Death\'s Door',
-    version: '2.1.9',
+    version: '2.2.1',
     rules: 'all',
     roll: [
         {
@@ -58,7 +58,8 @@ export const sentinelAtDeathsDoor = {
         {
             pass: 'sceneDamagePercentReductions',
             macro: halveDamage,
-            priority: 600
+            priority: 600,
+            canOverlap: true
         }
     ]
 };

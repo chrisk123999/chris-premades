@@ -174,7 +174,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "stage-2-boon-undead-resilience",
+    "identifier": "undead-resilience",
     "source": {
       "book": "GHPG",
       "page": "",
@@ -200,7 +200,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.1",
+        "aliases": [
+          "stage-2-boon-undead-resilience"
+        ]
       },
       "macros": {
         "roll": [

@@ -198,7 +198,7 @@
                 {
                   "source": "chris-premades",
                   "rules": "2014",
-                  "identifier": "infusion-spell-refueling-ring"
+                  "identifier": "spell-refueling-ring"
                 }
               ]
             }
@@ -333,7 +333,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "infusion-spell-refueling-ring",
+    "identifier": "spell-refueling-ring",
     "source": {
       "book": "TCoE",
       "page": "",
@@ -364,7 +364,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.2.1",
+        "aliases": [
+          "infusion-spell-refueling-ring"
+        ]
       }
     }
   },

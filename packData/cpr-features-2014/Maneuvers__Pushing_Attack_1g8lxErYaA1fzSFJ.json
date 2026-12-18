@@ -232,7 +232,7 @@
         }
       }
     },
-    "identifier": "maneuvers-pushing-attack",
+    "identifier": "pushing-attack",
     "enchant": {},
     "advancement": {},
     "crewed": false
@@ -247,7 +247,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1",
+        "aliases": [
+          "maneuvers-pushing-attack"
+        ]
       },
       "macros": {
         "item": [

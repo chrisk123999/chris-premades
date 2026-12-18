@@ -241,7 +241,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.2.1",
         "aliases": [
           "maneuver-options-sweeping-attack"
         ]
@@ -250,7 +250,7 @@
         "called": [
           {
             "source": "chris-premades",
-            "identifier": "maneuvers-sweeping-attack",
+            "identifier": "sweeping-attack",
             "rules": "2024"
           }
         ]

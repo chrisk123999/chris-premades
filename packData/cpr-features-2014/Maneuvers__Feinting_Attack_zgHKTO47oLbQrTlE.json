@@ -41,7 +41,7 @@
           "targets": [
             {
               "type": "itemUses",
-              "target": "feat:superiority-dice",
+              "target": "feat:combat-superiority",
               "value": "1",
               "scaling": {}
             }
@@ -208,7 +208,7 @@
         "otherActivityAsParentType": true
       }
     },
-    "identifier": "maneuvers-feinting-attack",
+    "identifier": "feinting-attack",
     "enchant": {},
     "advancement": {},
     "crewed": false
@@ -223,7 +223,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14"
+        "version": "2.2.1",
+        "aliases": [
+          "maneuvers-feinting-attack"
+        ]
       },
       "macros": {
         "item": [

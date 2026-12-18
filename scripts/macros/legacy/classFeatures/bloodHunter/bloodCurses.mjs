@@ -150,13 +150,14 @@ async function howl({document: item, workflow}) {
 }
 export const bloodCurseOfTheFallenPuppet = {
     name: 'Blood Curse of the Fallen Puppet',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2014',
     roll: [
         {
             pass: 'sceneRollFinished',
             macro: fallenPuppet,
-            priority: 60
+            priority: 60,
+            canOverlap: true
         }
     ]
 };
@@ -180,7 +181,8 @@ export const bloodCurseOfExposure = {
         {
             pass: 'sceneDamage',
             macro: exposure,
-            priority: 50
+            priority: 50,
+            canOverlap: true
         }
     ]
 };

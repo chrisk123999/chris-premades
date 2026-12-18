@@ -33,7 +33,7 @@ async function turnEnd({document: effect}) {
 }
 export const debilitatingBarrage = {
     name: 'Debilitating Barrage',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2014',
     roll: [
         {
@@ -58,7 +58,8 @@ export const debilitatingBarrageEffect = {
         {
             pass: 'sceneTurnEnd',
             macro: turnEnd,
-            priority: 50
+            priority: 50,
+            canOverlap: true
         }
     ]
 };

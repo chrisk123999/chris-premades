@@ -53,7 +53,8 @@
             "chris-premades": {
               "conditionAutoSave": {
                 "activityIdentifiers": [
-                  "turn-undead"
+                  "turn-undead",
+                  "turn-the-unholy"
                 ],
                 "mode": "advantage",
                 "display": false
@@ -108,7 +109,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.1",
         "monsterIdentifier": "ghast"
       },
       "macros": {

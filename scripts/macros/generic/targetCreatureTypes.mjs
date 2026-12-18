@@ -28,10 +28,16 @@ async function narrowTargets(document, workflow, config) {
         }
         unwilling.add(target);
     }
+    if (config.promptWilling && !config.requiredStatuses.length) for (const target of workflow.targets.documents) {
+        if (!target.actor || target.id === workflow.token?.id || target.disposition === workflow.token?.document.disposition) continue;
+        if (actorUtils.hasStatusFromActor(target.actor, ['charmed'], workflow.actor)) continue;
+        if (!await dialogUtils.confirm((document.item ?? document).name, _loc('CHRISPREMADES.Macros.Generic.TargetCreatureTypes.Willing', {name: target.name}))) unwilling.add(target);
+    }
     const invalid = workflow.targets.documents.filter(target => {
         if (!target.actor || unwilling.has(target)) return true;
         if (config.excludeSelf && target.id === workflow.token?.id) return true;
         if (config.excludedStatuses.some(status => target.actor.statuses.has(status))) return true;
+        if (config.immuneConditions.some(condition => actorUtils.checkTrait(target.actor, 'ci', condition))) return true;
         if (summoner && target.actor === summoner) return true;
         if (config.aliveOnly && target.actor.system.attributes.hp.value <= 0) return true;
         if (config.requiredEffects.length && !requiredEffects(target.actor, config, workflow.actor).length) return true;
@@ -86,16 +92,11 @@ async function narrowTargets(document, workflow, config) {
     await workflowUtils.updateTargets(workflow, selection.result?.length ? selection.result : candidates.slice(0, maxAmount));
 }
 /**
- * Removes targets that fail the configured filters before the activity rolls, such as creature type, size or challenge
- * rating. With Required Statuses set, targets without one of those statuses are removed; with Prompt Willing on, such a
- * target stays if it is charmed by the user or is confirmed willing. Targets without an actor are always removed. When
- * set on an item, it filters every activity of the item. Required Effects keeps only targets with one of those effects,
- * and End Required Effects removes them from the remaining targets. On a cast activity it filters the cast spell's
- * targets. Cancelling the target prompt cancels the activity.
+ * Removes targets that fail the configured filters before the activity rolls.
  */
 export const targetCreatureTypes = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.2.1',
     category: 'targeting',
     generic: true,
     documents: ['activity', 'item'],
@@ -205,6 +206,14 @@ export const targetCreatureTypes = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.ExcludedStatuses.Label',
             hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.ExcludedStatuses.Hint',
+            get options() { return constants.statusOptions; }
+        },
+        immuneConditions: {
+            default: [],
+            type: 'select-many',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.ImmuneConditions.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.TargetCreatureTypes.ImmuneConditions.Hint',
             get options() { return constants.statusOptions; }
         },
         promptWilling: {

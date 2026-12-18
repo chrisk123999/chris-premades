@@ -39,13 +39,14 @@ async function enter({document: region, macroClass: {identifier, source}, tokens
 }
 export const cauterizingFlames = {
     name: 'Cauterizing Flames',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2014',
     effect: [
         {
             pass: 'sceneCreated',
             macro: died,
-            priority: 50
+            priority: 50,
+            canOverlap: true
         }
     ],
     region: [

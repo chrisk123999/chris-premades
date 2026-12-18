@@ -48,7 +48,7 @@ async function initiative({document: effect, token}) {
 }
 export const cosmicOmen = {
     name: 'Cosmic Omen',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: 'all',
     roll: [
         {
@@ -87,7 +87,8 @@ export const cosmicOmenActive = {
         {
             pass: 'scenePreInitiative',
             macro: initiative,
-            priority: 50
+            priority: 50,
+            canOverlap: true
         }
     ]
 };

@@ -149,3 +149,8 @@ export {removeDDBIExtras} from './generic/removeDDBIExtras.mjs';
 export {removeRegion} from './generic/removeRegion.mjs';
 export {skillAbility} from './generic/skillAbility.mjs';
 export {uniqueEffect} from './generic/uniqueEffect.mjs';
+export {senseCreatures} from './generic/senseCreatures.mjs';
+export {castAsBonusAction} from './generic/castAsBonusAction.mjs';
+export {attackWithWeapon} from './generic/attackWithWeapon.mjs';
+export {defensiveReaction} from './generic/defensiveReaction.mjs';
+export {forceHit} from './generic/forceHit.mjs';

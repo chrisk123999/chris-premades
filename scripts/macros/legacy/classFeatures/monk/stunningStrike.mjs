@@ -8,14 +8,14 @@ async function stun({document: activity, macroClass: {identifier, source}, workf
         return true;
     });
     if (!valid.length) return;
-    const ki = actorUtils.getItemByIdentifier(activity.actor, 'ki', {type: 'feat'});
+    const ki = actorUtils.getItemByIdentifier(activity.actor, 'monks-focus', {type: 'feat'});
     if (!ki?.system.uses.value) return Logging.addMacroWarning(source, identifier, `Stunning Strike skipped with no remaining ki. (activity) ${activity.uuid}`);
     if (!await dialogUtils.confirmUseItem(activity.item)) return;
     await workflowUtils.syntheticActivityRoll(activity, valid);
 }
 export const stunningStrike = {
     name: 'Stunning Strike',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2014',
     roll: [
         {

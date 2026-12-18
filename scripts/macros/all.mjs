@@ -52,7 +52,6 @@ export {relentlessRage as 'relentless-rage'} from './all/classFeatures/barbarian
 
 /*           Berserker           */
 export {mindlessRage as 'mindless-rage'} from './all/classFeatures/barbarian/berserker/mindlessRage.mjs';
-export {retaliation} from './all/classFeatures/barbarian/berserker/retaliation.mjs';
 
 /*            Zealot             */
 export {divineFury as 'divine-fury', divineFuryDamage} from './all/classFeatures/barbarian/zealot/divineFury.mjs';
@@ -98,7 +97,7 @@ export {blessingOfTheTrickster as 'blessing-of-the-trickster'} from './all/class
 export {invokeDuplicity, invokeDuplicityDistraction, invokeDuplicitySpell} from './all/classFeatures/cleric/trickery/invokeDuplicity.mjs';
 
 /*              War              */
-export {warGodsBlessing as 'channel-divinity-war-gods-blessing', warGodsBlessing as 'guided-strike'} from './all/classFeatures/cleric/war/warGodsBlessing.mjs';
+export {warGodsBlessing as 'channel-divinity-war-gods-blessing', warGodsBlessing as 'channel-divinity-guided-strike'} from './all/classFeatures/cleric/war/warGodsBlessing.mjs';
 export {warPriest as 'war-priest'} from './all/classFeatures/cleric/war/warPriest.mjs';
 
 /*********************************/
@@ -121,13 +120,13 @@ export {starryForm as 'starry-form', starryFormActive as 'starry-form-active'} f
 export {indomitable} from './all/classFeatures/fighter/indomitable.mjs';
 
 /*         Battle Master         */
-export {ambush as 'maneuvers-ambush'} from './all/classFeatures/fighter/battleMaster/ambush.mjs';
-export {baitAndSwitch as 'maneuvers-bait-and-switch'} from './all/classFeatures/fighter/battleMaster/baitAndSwitch.mjs';
-export {commandersStrike as 'maneuvers-commanders-strike'} from './all/classFeatures/fighter/battleMaster/commandersStrike.mjs';
-export {maneuveringAttack as 'maneuvers-maneuvering-attack'} from './all/classFeatures/fighter/battleMaster/maneuveringAttack.mjs';
-export {brace as 'maneuvers-brace', riposte as 'maneuvers-riposte'} from './all/classFeatures/fighter/battleMaster/riposte.mjs';
-export {superiorityDice as 'combat-superiority', superiorityDice as 'superiority-dice'} from './all/classFeatures/fighter/battleMaster/superiorityDice.mjs';
-export {sweepingAttack as 'maneuvers-sweeping-attack'} from './all/classFeatures/fighter/battleMaster/sweepingAttack.mjs';
+export {ambush as 'ambush'} from './all/classFeatures/fighter/battleMaster/ambush.mjs';
+export {baitAndSwitch as 'bait-and-switch'} from './all/classFeatures/fighter/battleMaster/baitAndSwitch.mjs';
+export {commandersStrike as 'commanders-strike'} from './all/classFeatures/fighter/battleMaster/commandersStrike.mjs';
+export {maneuveringAttack as 'maneuvering-attack'} from './all/classFeatures/fighter/battleMaster/maneuveringAttack.mjs';
+export {brace as 'brace', riposte as 'riposte'} from './all/classFeatures/fighter/battleMaster/riposte.mjs';
+export {superiorityDice as 'combat-superiority'} from './all/classFeatures/fighter/battleMaster/superiorityDice.mjs';
+export {sweepingAttack as 'sweeping-attack'} from './all/classFeatures/fighter/battleMaster/sweepingAttack.mjs';
 
 /*********************************/
 /*             Monk              */
@@ -213,7 +212,6 @@ export {repulsionShield as 'repulsion-shield'} from './all/equipment/repulsionSh
 export {ringOfSpellStoring as 'ring-of-spell-storing'} from './all/equipment/ringOfSpellStoring.mjs';
 export {robeOfUsefulItemsSetup as 'robe-of-useful-items-setup'} from './all/equipment/robeOfUsefulItems.mjs';
 export {silverEagleMusket as 'silver-eagle-musket'} from './all/equipment/silverEagleMusket.mjs';
-export {spellRefuelingRing as 'spell-refueling-ring'} from './all/equipment/spellRefuelingRing.mjs';
 export {thunderbuss as 'thunderbuss'} from './all/equipment/thunderbuss.mjs';
 export {wingsOfFlying as 'wings-of-flying', wingsOfFlyingRecharge as 'wings-of-flying-recharge'} from './all/equipment/wingsOfFlying.mjs';
 

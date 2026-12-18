@@ -169,7 +169,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "fighting-style-protection",
+    "identifier": "protection",
     "source": {
       "book": "PHB",
       "page": "",
@@ -196,7 +196,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.3"
+        "version": "2.2.1",
+        "aliases": [
+          "fighting-style-protection"
+        ]
       },
       "macros": {
         "roll": [

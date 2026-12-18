@@ -20,11 +20,11 @@ async function nearbyMoved({document: effect, token, action}) {
 }
 export const antilifeShell = {
     name: 'Antilife Shell',
-    version: '2.1.3',
+    version: '2.2.1',
     rules: '2024',
     move: [
         {pass: 'actorMoved', macro: moved, priority: 50},
-        {pass: 'nearbyMoved', macro: nearbyMoved, priority: 50}
+        {pass: 'nearbyMoved', macro: nearbyMoved, priority: 50, canOverlap: true}
     ],
     config: {
         ignoredCreatureTypes: {

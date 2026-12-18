@@ -22,13 +22,14 @@ async function attackBonus({document: activity, macroClass: {identifier, source}
 }
 export const warGodsBlessing = {
     name: 'War God\'s Blessing',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: 'all',
     roll: [
         {
             pass: 'sceneOptionalBonusAttack',
             macro: attackBonus,
-            priority: 600
+            priority: 600,
+            canOverlap: true
         }
     ],
     config: {

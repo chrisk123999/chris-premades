@@ -67,6 +67,116 @@
     ],
     "attuned": false,
     "activities": {
+      "crimsonMistExalt": {
+        "_id": "crimsonMistExalt",
+        "type": "utility",
+        "sort": 0,
+        "name": "Crimson Mist",
+        "img": "",
+        "identifier": "crimson-mist",
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "activityUses",
+              "value": "1",
+              "target": ""
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "special": "",
+          "units": "self"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "sr",
+              "type": "recoverAll"
+            }
+          ]
+        },
+        "midiProperties": {
+          "identifier": "crimson-mist"
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "teleport"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "teleport": {
+                  "targets": "self",
+                  "range": "30",
+                  "requireSight": true,
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "mistyStep"
+                  }
+                }
+              }
+            },
+            "animationGenericConfig": {
+              "chris-premades": {
+                "teleport": {
+                  "chris-premades": {
+                    "mistyStep": {
+                      "color": "dark_red"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "visibility": {
+          "requireMagic": true
+        }
+      },
       "cSqALdyO1dwIdLLT": {
         "type": "utility",
         "_id": "cSqALdyO1dwIdLLT",
@@ -197,116 +307,6 @@
         "visibility": {
           "requireMagic": true
         }
-      },
-      "crimsonMistExalt": {
-        "_id": "crimsonMistExalt",
-        "type": "utility",
-        "sort": 0,
-        "name": "Crimson Mist",
-        "img": "",
-        "identifier": "crimson-mist",
-        "activation": {
-          "type": "bonus",
-          "value": null,
-          "override": false,
-          "condition": ""
-        },
-        "consumption": {
-          "targets": [
-            {
-              "type": "activityUses",
-              "value": "1",
-              "target": ""
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": true
-        },
-        "description": {
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "concentration": false,
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "override": false,
-          "special": "",
-          "units": "self"
-        },
-        "target": {
-          "template": {
-            "contiguous": false,
-            "units": "ft",
-            "type": ""
-          },
-          "affects": {
-            "choice": false,
-            "count": "",
-            "type": "",
-            "special": ""
-          },
-          "override": false,
-          "prompt": true
-        },
-        "uses": {
-          "spent": 0,
-          "max": "1",
-          "recovery": [
-            {
-              "period": "sr",
-              "type": "recoverAll"
-            }
-          ]
-        },
-        "midiProperties": {
-          "identifier": "crimson-mist"
-        },
-        "flags": {
-          "cat": {
-            "macros": {
-              "roll": [
-                {
-                  "source": "chris-premades",
-                  "rules": "all",
-                  "identifier": "teleport"
-                }
-              ]
-            },
-            "genericConfig": {
-              "chris-premades": {
-                "teleport": {
-                  "targets": "self",
-                  "range": "30",
-                  "requireSight": true,
-                  "animation": {
-                    "source": "chris-premades",
-                    "identifier": "mistyStep"
-                  }
-                }
-              }
-            },
-            "animationGenericConfig": {
-              "chris-premades": {
-                "teleport": {
-                  "chris-premades": {
-                    "mistyStep": {
-                      "color": "dark_red"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "visibility": {
-          "requireMagic": true
-        }
       }
     },
     "identifier": "wraps-of-dyamak-exalted"
@@ -316,7 +316,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1"
       },
       "macros": {
         "roll": [

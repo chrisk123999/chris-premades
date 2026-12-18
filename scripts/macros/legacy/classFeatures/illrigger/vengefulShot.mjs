@@ -17,13 +17,14 @@ async function attacked({document: item, macroClass: {identifier, source}, workf
 }
 export const interdictBoonVengefulShot = {
     name: 'Interdict Boons: Vengeful Shot',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2014',
     roll: [
         {
             pass: 'sceneAttackRollComplete',
             macro: attacked,
-            priority: 300
+            priority: 300,
+            canOverlap: true
         }
     ],
     config: {
