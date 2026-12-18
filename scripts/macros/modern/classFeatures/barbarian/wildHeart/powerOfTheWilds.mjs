@@ -9,7 +9,7 @@ async function attack({document: effect, macroClass: {identifier, source}, workf
 }
 export const powerOfTheWilds = {
     name: 'Power of the Wilds',
-    version: '2.1.4',
+    version: '2.2.1',
     rules: '2024',
     called: [
         {
@@ -28,7 +28,8 @@ export const lionAttack = {
             macro: attack,
             priority: 500,
             dispositions: ['enemy'],
-            distance: 5
+            distance: 5,
+            canOverlap: true
         }
     ]
 };

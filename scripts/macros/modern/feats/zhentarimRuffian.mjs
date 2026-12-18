@@ -1,11 +1,11 @@
 import {automationUtils, dialogUtils, documentUtils, queryUtils, workflowUtils} from '../../../proxy.mjs';
 function count({workflow}) {
-    if (!workflow.workflowOptions?.['gambits-premades']?.opportunityAttack) return;
+    if (!workflowUtils.isOpportunityAttack(workflow)) return;
     workflowUtils.setWorkflowProperty(workflow, 'exploitOpeningRolls', workflow.damageRolls?.length ?? 0);
 }
 async function damage({document: item, workflow}) {
     const rollCount = workflowUtils.getWorkflowProperty(workflow, 'exploitOpeningRolls');
-    if (!rollCount || !workflow.workflowOptions?.['gambits-premades']?.opportunityAttack) return;
+    if (!rollCount || !workflowUtils.isOpportunityAttack(workflow)) return;
     await workflowUtils.rerollKeepDamage(workflow, item, {keep: automationUtils.getConfigValue(item, 'keep'), count: rollCount});
 }
 async function preInitiative({document: activity, actor, token, combat}) {
@@ -17,7 +17,7 @@ async function preInitiative({document: activity, actor, token, combat}) {
 }
 export const zhentarimRuffian = {
     name: 'Zhentarim Ruffian',
-    version: '2.1.11',
+    version: '2.2.1',
     rules: '2024',
     combat: [
         {

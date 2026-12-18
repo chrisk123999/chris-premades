@@ -289,7 +289,7 @@
             },
             {
               "type": "itemUses",
-              "target": "feat:ki",
+              "target": "feat:monks-focus",
               "value": "1",
               "scaling": {}
             }
@@ -414,7 +414,7 @@
             },
             {
               "type": "itemUses",
-              "target": "feat:ki",
+              "target": "feat:monks-focus",
               "value": "1",
               "scaling": {}
             }
@@ -533,7 +533,7 @@
           "targets": [
             {
               "type": "itemUses",
-              "target": "feat:ki",
+              "target": "feat:monks-focus",
               "value": "2",
               "scaling": {}
             },
@@ -616,7 +616,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.1"
       },
       "macros": {
         "roll": [

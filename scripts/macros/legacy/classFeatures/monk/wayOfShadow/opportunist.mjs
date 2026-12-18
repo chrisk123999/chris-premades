@@ -13,13 +13,14 @@ async function hit({document: item, macroClass: {identifier, source}, workflow})
 }
 export const opportunist = {
     name: 'Opportunist',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2014',
     roll: [
         {
             pass: 'sceneRollFinished',
             macro: hit,
-            priority: 50
+            priority: 50,
+            canOverlap: true
         }
     ]
 };

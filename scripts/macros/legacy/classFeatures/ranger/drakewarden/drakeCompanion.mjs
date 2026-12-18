@@ -175,19 +175,19 @@ export const drakeCompanionSummon = {
 };
 export const drakeCompanionResistance = {
     name: 'Drake Companion: Reflexive Resistance',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: drakeCompanionSummon.rules,
     roll: [
-        {pass: 'sceneAttackRollComplete', macro: resistance, priority: 50},
-        {pass: 'sceneSavesComplete', macro: resistance, priority: 50}
+        {pass: 'sceneAttackRollComplete', macro: resistance, priority: 50, canOverlap: true},
+        {pass: 'sceneSavesComplete', macro: resistance, priority: 50, canOverlap: true}
     ]
 };
 export const drakeCompanionInfuse = {
     name: 'Drake Companion: Infused Strikes',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: drakeCompanionSummon.rules,
     roll: [
-        {pass: 'sceneOptionalBonusDamage', macro: infuse, priority: 50}
+        {pass: 'sceneOptionalBonusDamage', macro: infuse, priority: 50, canOverlap: true}
     ],
     config: {
         formula: {

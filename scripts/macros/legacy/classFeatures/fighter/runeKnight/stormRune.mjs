@@ -25,21 +25,21 @@ async function d20({actor, document: effect, options}, label) {
 }
 export const stormRune = {
     name: 'Storm Rune',
-    version: '2.1.11',
+    version: '2.2.1',
     rules: '2014',
     roll: [
-        {pass: 'sceneAttackRollConfig', macro: attack, priority: 270}
+        {pass: 'sceneAttackRollConfig', macro: attack, priority: 270, canOverlap: true}
     ],
     save: [
-        {pass: 'sceneSituational', macro: args => d20(args, _loc('DND5E.SavingThrow')), priority: 270}
+        {pass: 'sceneSituational', macro: args => d20(args, _loc('DND5E.SavingThrow')), priority: 270, canOverlap: true}
     ],
     check: [
-        {pass: 'sceneSituational', macro: args => d20(args, _loc('DND5E.ActionAbil')), priority: 270}
+        {pass: 'sceneSituational', macro: args => d20(args, _loc('DND5E.ActionAbil')), priority: 270, canOverlap: true}
     ],
     skill: [
-        {pass: 'sceneSituational', macro: args => d20(args, _loc('DND5E.ActionAbil')), priority: 270}
+        {pass: 'sceneSituational', macro: args => d20(args, _loc('DND5E.ActionAbil')), priority: 270, canOverlap: true}
     ],
     tool: [
-        {pass: 'sceneSituational', macro: args => d20(args, _loc('DND5E.ActionAbil')), priority: 270}
+        {pass: 'sceneSituational', macro: args => d20(args, _loc('DND5E.ActionAbil')), priority: 270, canOverlap: true}
     ]
 };

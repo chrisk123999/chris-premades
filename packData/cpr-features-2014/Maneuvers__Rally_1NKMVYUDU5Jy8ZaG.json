@@ -42,7 +42,7 @@
           "targets": [
             {
               "type": "itemUses",
-              "target": "feat:superiority-dice",
+              "target": "feat:combat-superiority",
               "value": "1",
               "scaling": {}
             }
@@ -205,7 +205,7 @@
         }
       }
     },
-    "identifier": "maneuvers-rally",
+    "identifier": "rally",
     "enchant": {},
     "advancement": {},
     "crewed": false
@@ -220,7 +220,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1",
+        "aliases": [
+          "maneuvers-rally"
+        ]
       },
       "macros": {
         "item": [

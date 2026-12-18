@@ -20,13 +20,14 @@ async function attack({document: item, workflow}) {
 }
 export const cloudRune = {
     name: 'Cloud Rune',
-    version: '2.1.12',
+    version: '2.2.1',
     rules: '2014',
     roll: [
         {
             pass: 'sceneAttackRollBonuses',
             macro: attack,
-            priority: 260
+            priority: 260,
+            canOverlap: true
         }
     ]
 };

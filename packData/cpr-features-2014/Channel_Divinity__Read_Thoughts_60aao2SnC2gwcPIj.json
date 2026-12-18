@@ -22,7 +22,7 @@
       "spent": 0,
       "recovery": []
     },
-    "identifier": "channel-divinity-read-thoughts",
+    "identifier": "read-thoughts",
     "activities": {
       "837xpdPveTimBZd9": {
         "type": "save",
@@ -473,7 +473,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0"
+        "version": "2.2.1",
+        "aliases": [
+          "channel-divinity-read-thoughts"
+        ]
       }
     }
   },

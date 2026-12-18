@@ -12,7 +12,7 @@ async function spent({document: item, actor, macroClass: {identifier, source}, t
 }
 export const tirelessReveler = {
     name: 'Tireless Reveler',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2024',
     called: [
         {
@@ -21,7 +21,8 @@ export const tirelessReveler = {
             thirdParty: true,
             priority: 50,
             configDistance: 'distance',
-            dispositions: ['ally']
+            dispositions: ['ally'],
+            canOverlap: true
         }
     ],
     config: {

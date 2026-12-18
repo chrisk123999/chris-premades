@@ -33,7 +33,7 @@ async function protect({document: item, macroClass: {identifier, source}, workfl
 }
 export const shieldGuardianBound = {
     name: 'Bound',
-    version: '2.1.14',
+    version: '2.2.1',
     rules: '2024',
     monsterIdentifier: 'shield-guardian',
     roll: [
@@ -45,7 +45,8 @@ export const shieldGuardianBound = {
         {
             pass: 'sceneDamageFlatReductions',
             macro: damaged,
-            priority: 250
+            priority: 250,
+            canOverlap: true
         }
     ],
     config: {
@@ -72,7 +73,8 @@ export const shieldGuardianProtection = {
         {
             pass: 'sceneAttackRoll',
             macro: protect,
-            priority: 100
+            priority: 100,
+            canOverlap: true
         }
     ]
 };

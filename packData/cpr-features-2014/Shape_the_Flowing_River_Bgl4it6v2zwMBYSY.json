@@ -38,7 +38,7 @@
             {
               "type": "itemUses",
               "value": "1",
-              "target": "feat:ki",
+              "target": "feat:monks-focus",
               "scaling": {}
             }
           ],
@@ -177,7 +177,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0"
+        "version": "2.2.1"
       }
     }
   },

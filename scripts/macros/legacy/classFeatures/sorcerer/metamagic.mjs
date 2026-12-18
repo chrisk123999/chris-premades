@@ -1,4 +1,5 @@
 import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, workflowUtils} from '../../../../proxy.mjs';
+import {bonusActionData} from '../../../generic/castAsBonusAction.mjs';
 export const subtleComponents = ['vocal', 'somatic'];
 function getAvailablePoints(actor) {
     return actorUtils.getItemByIdentifier(actor, 'font-of-magic')?.system.uses.value ?? 0;
@@ -117,7 +118,7 @@ async function earlyHeightened({document: effect, workflow}) {
 async function useQuickened({document, workflow}) {
     const selection = await selectSpell(document, getValidSpells(workflow.actor, spell => spell.system.activation.type === 'action'));
     if (!selection) return;
-    await recast(selection, workflow, {'system.activation.type': 'bonus'});
+    await workflowUtils.syntheticItemDataRoll(bonusActionData(selection), workflow.actor, getTargets(workflow), {options: {configureDialog: true}, dialog: {configure: true}});
 }
 async function attackSeeking({document, workflow}) {
     if (!workflow.attackRoll || !workflow.targets.count || workflow.item.type !== 'spell') return;
@@ -285,7 +286,7 @@ export const heightenedSpellEffect = {
 };
 export const quickenedSpell = {
     name: 'Metamagic: Quickened Spell',
-    version: carefulSpell.version,
+    version: '2.2.1',
     rules: carefulSpell.rules,
     roll: [
         {pass: 'itemRollFinished', macro: useQuickened, priority: 50}

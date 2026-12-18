@@ -41,7 +41,7 @@
           "targets": [
             {
               "type": "itemUses",
-              "target": "feat:superiority-dice",
+              "target": "feat:combat-superiority",
               "value": "1",
               "scaling": {}
             }
@@ -203,7 +203,7 @@
         "name": "Bait and Switch"
       }
     },
-    "identifier": "maneuvers-bait-and-switch",
+    "identifier": "bait-and-switch",
     "enchant": {},
     "advancement": {},
     "crewed": false
@@ -218,13 +218,16 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1",
+        "aliases": [
+          "maneuvers-bait-and-switch"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "maneuvers-bait-and-switch",
+            "identifier": "bait-and-switch",
             "rules": "2014"
           }
         ],

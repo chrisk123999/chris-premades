@@ -39,13 +39,13 @@ async function incapacitated({document: item, effect}) {
 }
 export const spiritTotem = {
     name: 'Spirit Totem',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2014',
     effect: [
         {pass: 'actorCreated', macro: incapacitated, priority: 50}
     ],
     roll: [
-        {pass: 'sceneAttackRollConfig', macro: hawk, priority: 60},
+        {pass: 'sceneAttackRollConfig', macro: hawk, priority: 60, canOverlap: true},
         {pass: 'actorRollFinished', macro: unicorn, priority: 60}
     ],
     config: {

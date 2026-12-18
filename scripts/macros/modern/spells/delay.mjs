@@ -39,7 +39,7 @@ async function updateInitiativeFromEffect({combat, document: effect, macroClass:
 }
 export const delay = {
     name: 'Delay',
-    version: '2.2.0',
+    version: '2.2.1',
     rules: '2024',
     roll: [
         {
@@ -61,7 +61,8 @@ export const delayEffect = {
         {
             pass: 'sceneTurnEnd',
             macro: updateInitiativeFromEffect,
-            priority: 200
+            priority: 200,
+            canOverlap: true
         }
     ]
 };

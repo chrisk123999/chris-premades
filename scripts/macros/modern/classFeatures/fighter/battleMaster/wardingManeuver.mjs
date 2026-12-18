@@ -40,13 +40,14 @@ async function ward({document: item, macroClass: {identifier, source}, workflow}
 }
 export const wardingManeuver = {
     name: 'Maneuvers: Warding Maneuver',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2024',
     roll: [
         {
             pass: 'sceneAttackRollComplete',
             macro: ward,
-            priority: 100
+            priority: 100,
+            canOverlap: true
         }
     ]
 };

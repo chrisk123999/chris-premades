@@ -27,13 +27,14 @@ async function repair({workflow}) {
 }
 export const steelDefenderDeflectAttack = {
     name: 'Deflect Attack',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: 'all',
     roll: [
         {
             pass: 'sceneAttackRollConfig',
             macro: deflect,
-            priority: 550
+            priority: 550,
+            canOverlap: true
         }
     ]
 };

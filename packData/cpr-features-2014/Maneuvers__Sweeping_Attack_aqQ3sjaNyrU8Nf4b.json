@@ -41,7 +41,7 @@
           "targets": [
             {
               "type": "itemUses",
-              "target": "feat:superiority-dice",
+              "target": "feat:combat-superiority",
               "value": "1",
               "scaling": {}
             }
@@ -223,7 +223,7 @@
         "otherActivityAsParentType": true
       }
     },
-    "identifier": "maneuvers-sweeping-attack",
+    "identifier": "sweeping-attack",
     "enchant": {},
     "advancement": {},
     "crewed": false
@@ -238,13 +238,16 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1",
+        "aliases": [
+          "maneuvers-sweeping-attack"
+        ]
       },
       "macros": {
         "called": [
           {
             "source": "chris-premades",
-            "identifier": "maneuvers-sweeping-attack",
+            "identifier": "sweeping-attack",
             "rules": "2014"
           }
         ],

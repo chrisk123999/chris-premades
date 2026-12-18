@@ -14,14 +14,15 @@ async function shield({document: item, macroClass: {identifier, source}, workflo
 }
 export const shieldGuardianShield = {
     name: 'Shield',
-    version: '2.1.14',
+    version: '2.2.1',
     rules: '2014',
     monsterIdentifier: 'shield-guardian',
     roll: [
         {
             pass: 'sceneAttackRoll',
             macro: shield,
-            priority: 100
+            priority: 100,
+            canOverlap: true
         }
     ]
 };

@@ -41,7 +41,7 @@
           "targets": [
             {
               "type": "itemUses",
-              "target": "feat:superiority-dice",
+              "target": "feat:combat-superiority",
               "value": "1",
               "scaling": {}
             }
@@ -226,7 +226,7 @@
         "otherActivityAsParentType": true
       }
     },
-    "identifier": "maneuvers-precision-attack",
+    "identifier": "precision-attack",
     "enchant": {},
     "advancement": {},
     "crewed": false
@@ -241,7 +241,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1",
+        "aliases": [
+          "maneuvers-precision-attack"
+        ]
       },
       "macros": {
         "item": [

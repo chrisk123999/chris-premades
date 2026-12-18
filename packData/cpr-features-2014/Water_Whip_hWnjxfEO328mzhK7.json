@@ -41,7 +41,7 @@
             {
               "type": "itemUses",
               "value": "2",
-              "target": "feat:ki",
+              "target": "feat:monks-focus",
               "scaling": {
                 "mode": "amount",
                 "formula": ""
@@ -256,7 +256,7 @@
             {
               "type": "itemUses",
               "value": "2",
-              "target": "feat:ki",
+              "target": "feat:monks-focus",
               "scaling": {
                 "mode": "amount",
                 "formula": ""
@@ -470,7 +470,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0"
+        "version": "2.2.1"
       }
     }
   },

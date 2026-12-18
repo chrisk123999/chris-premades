@@ -437,19 +437,7 @@
           "override": false
         },
         "effects": [],
-        "flags": {
-          "cat": {
-            "macros": {
-              "roll": [
-                {
-                  "source": "chris-premades",
-                  "rules": "2024",
-                  "identifier": "mantleOfMajestyRecover"
-                }
-              ]
-            }
-          }
-        },
+        "flags": {},
         "range": {
           "units": "self",
           "special": "",
@@ -646,7 +634,7 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14"
+        "version": "2.2.1"
       },
       "config": {
         "spellSlot": "6"

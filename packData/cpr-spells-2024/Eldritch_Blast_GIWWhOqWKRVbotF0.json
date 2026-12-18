@@ -356,7 +356,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.0"
+        "version": "2.2.1"
       },
       "macros": {
         "roll": [
@@ -372,7 +372,7 @@
           "multiSingleTarget": {
             "activityId": "dnd5eactivity000",
             "attackActivityId": "tkjHNE52HnpTEqnI",
-            "formula": "1 + floor((@details.level + 1) / 6)",
+            "formula": "1 + @scaling.increase",
             "skipDeadAndUnconscious": true,
             "animation": {
               "source": "chris-premades",

@@ -1,9 +1,10 @@
 import {activityUtils, actorUtils, automationUtils, combatUtils, constants, dialogUtils, documentUtils, Logging, queryUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {canAttackWithWeapon} from './attackWithWeapon.mjs';
 async function use(activity, token, event, targets) {
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'useOnEvent', configKeys);
     if (!config.events.includes(event)) return;
     if (event === 'long' && config.events.includes('short')) return;
-    if (['turnStart', 'turnEnd'].includes(event) && !config.whileIncapacitated && activity.actor.statuses.has('incapacitated')) return;
+    if (['turnStart', 'turnEnd'].includes(event) && (activity.actor.statuses.has('dead') || (!config.whileIncapacitated && activity.actor.statuses.has('incapacitated')))) return;
     if (config.requiredEffects.length && !actorUtils.getEffects(activity.actor).some(effect => config.requiredEffects.includes(documentUtils.getIdentifier(effect)))) return;
     if (!activityUtils.checkCosts(activity)) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(activity.item), 'CHRISPREMADES.Macros.Generic.Common.NotEnoughUses');
     const pools = activityUtils.getRecoveryPools(activity).filter(({document}) => document.documentName === 'Item').map(({document}) => document);
@@ -13,7 +14,7 @@ async function use(activity, token, event, targets) {
     if (config.confirm) {
         const userId = queryUtils.firstOwner(activity.actor, true);
         const others = (targets ?? []).filter(target => target.actor !== activity.actor);
-        const name = activity.item.system.activities.size > 1 && activity.name ? activity.item.name + ': ' + activity.name : activity.item.name;
+        const name = activity.item.system.activities.size > 1 && activity.name && activity.name !== activity.item.name ? activity.item.name + ': ' + activity.name : activity.item.name;
         let selection;
         if (pools.length) selection = await dialogUtils.confirmRecoverUses(activity.item, pools[0], {userId});
         else if (others.length) selection = await dialogUtils.confirm('COMMON.Confirm', _loc('CAT.Dialog.UseOn', {document: name, target: others.map(target => target.name).join(', ')}), {userId});
@@ -22,14 +23,6 @@ async function use(activity, token, event, targets) {
     }
     await workflowUtils.completeActivityUse(activity, targets ?? (token ? [token] : []));
     return true;
-}
-function consumedIdentifiers(activity) {
-    return activity.consumption.targets.filter(target => target.type === 'itemUses').map(target => {
-        if (!target.target) return documentUtils.getIdentifier(activity.item);
-        if (target.target.includes(':')) return target.target.split(':')[1];
-        const item = activity.actor.items.get(target.target);
-        return item && documentUtils.getIdentifier(item);
-    });
 }
 async function itemUsed({document: activity, workflow}) {
     if (!workflow.activity || workflow.item === activity.item) return;
@@ -45,14 +38,19 @@ async function itemUsed({document: activity, workflow}) {
     const source = (cachedFor && fromUuidSync(cachedFor, {relative: workflow.actor, strict: false})) || workflow.activity;
     if (config.activationTypes.length && !config.activationTypes.includes(source.activation.type)) return;
     if (config.ownTurn && workflow.token && !combatUtils.isOwnTurn(workflow.token.document)) return;
-    if (config.consumedItems.length && !consumedIdentifiers(source).some(identifier => config.consumedItems.includes(identifier))) return;
+    if (config.consumedItems.length && !activityUtils.getConsumedIdentifiers(source).some(identifier => config.consumedItems.includes(identifier))) return;
     if (config.attackType && !workflowUtils.isAttackType(workflow, config.attackType)) return;
+    if (config.opportunityAttack && !workflowUtils.isOpportunityAttack(workflow)) return;
+    if (config.requireHit && !workflow.hitTargets.count) return;
     const movementId = config.chargeDistance ? tokenUtils.getChargeMovementId(workflow.token?.document, workflow.targets.count === 1 ? workflow.targets.documents[0] : undefined, config.chargeDistance, activity.item.flags['chris-premades']?.useOnEvent?.movementId) : undefined;
     if (config.chargeDistance && !movementId) return;
     if (config.maxTargetSize && !workflow.targets.documents.some(token => actorUtils.isWithinSize(token.actor, config.maxTargetSize))) return;
     if (activity.activation.type === 'bonus' && actorUtils.hasUsedBonusAction(activity.actor)) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(activity.item), `Use On Event skipped: bonus action already used. (activity) ${activity.uuid}`);
     if (movementId) await documentUtils.setFlag(activity.item, 'chris-premades', 'useOnEvent.movementId', movementId);
-    let targets = config.sameTargets ? workflow.targets.documents : activity.target?.affects?.type === 'self' ? undefined : Array.from(game.user.targets, token => token.document).filter(token => token.actor !== activity.actor);
+    const sameTargets = config.requireHit ? workflow.hitTargets : workflow.targets;
+    let targets;
+    if (config.sameTargets) targets = sameTargets.documents;
+    else if (activity.target?.affects?.type !== 'self') targets = Array.from(game.user.targets, token => token.document).filter(token => token.actor !== activity.actor);
     if (targets?.length > 1 && Number(activity.target?.affects?.count) === 1) {
         const selection = await dialogUtils.selectTargetDialog(activity.item.name, 'CHRISPREMADES.Generic.SelectTarget', targets, {userId: queryUtils.firstOwner(activity.actor, true), skipDeadAndUnconscious: false});
         if (!selection?.result) return;
@@ -60,6 +58,15 @@ async function itemUsed({document: activity, workflow}) {
     }
     const used = await use(activity, workflow.token?.document, 'itemUsed', targets);
     if (used && config.exclusive) workflowUtils.setWorkflowProperty(workflow, 'useOnEventExclusive', [...workflowUtils.getWorkflowProperty(workflow, 'useOnEventExclusive') ?? [], activity.item.id]);
+}
+async function attackAction({document: activity, workflow}) {
+    if (!workflow.token || workflow.item === activity.item || workflow.activity?.activation?.type !== 'action' || !workflowUtils.isAttackType(workflow, 'weaponAttack') || workflowUtils.isOpportunityAttack(workflow)) return;
+    if (!automationUtils.getGenericConfigValue(activity, 'chris-premades', 'useOnEvent', 'events')?.includes('attackAction')) return;
+    const combatData = tokenUtils.getCombatData(workflow.token.document);
+    const stamps = activity.item.flags['chris-premades']?.useOnEvent?.attackAction ?? [];
+    if (combatUtils.isStampedThisTurn(stamps, workflow.token.id, combatData)) return;
+    if (combatData.inCombat) await documentUtils.setFlag(activity.item, 'chris-premades', 'useOnEvent.attackAction', combatUtils.addTurnStamp(stamps, workflow.token.id, combatData));
+    await use(activity, workflow.token.document, 'attackAction', workflow.targets.documents);
 }
 async function short({document, token}) {
     await use(document, token, 'short');
@@ -93,15 +100,30 @@ async function turnEnd({document, token}) {
     if (targets && !targets.length) return;
     await use(document, undefined, 'turnEnd', targets);
 }
-async function nearbyTurnEnd({document: activity, macroClass: {identifier, source}, token}) {
-    const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'useOnEvent', configKeys);
-    if (!config.events.includes('nearbyTurnEnd') || !token?.actor) return;
+function nearbyOwner(activity, event, other) {
+    if (!other?.actor || !automationUtils.getGenericConfigValue(activity, 'chris-premades', 'useOnEvent', 'events')?.includes(event)) return;
     const owner = actorUtils.getFirstToken(activity.actor);
-    if (!owner || owner === token || owner.parent !== token.parent || activity.actor.statuses.has('incapacitated')) return;
-    if (config.disposition === 'enemy' && !tokenUtils.isEnemy(owner, token)) return;
-    if (config.disposition === 'ally' && tokenUtils.isEnemy(owner, token)) return;
-    if (config.canSee && !tokenUtils.canSee(owner, token)) return Logging.addMacroWarning(source, identifier, `Use On Event skipped a creature that could not be seen. (activity) ${activity.uuid} (self) ${owner.uuid} (target) ${token.uuid}`);
-    if (config.requireReaction && actorUtils.hasUsedReaction(activity.actor)) return Logging.addMacroWarning(source, identifier, `Use On Event skipped: reaction already used. (activity) ${activity.uuid} (target) ${token.uuid}`);
+    if (!owner || owner === other || owner.parent !== other.parent || activity.actor.statuses.has('incapacitated')) return;
+    return owner;
+}
+function nearbyAllowed(activity, config, owner, other, {identifier, source}) {
+    if (config.disposition === 'enemy' && !tokenUtils.isEnemy(owner, other)) return false;
+    if (config.disposition === 'ally' && tokenUtils.isEnemy(owner, other)) return false;
+    if (config.canSee && !tokenUtils.canSee(owner, other)) {
+        Logging.addMacroWarning(source, identifier, `Use On Event skipped a creature that could not be seen. (activity) ${activity.uuid} (self) ${owner.uuid} (target) ${other.uuid}`);
+        return false;
+    }
+    if (config.requireReaction && actorUtils.hasUsedReaction(activity.actor)) {
+        Logging.addMacroWarning(source, identifier, `Use On Event skipped: reaction already used. (activity) ${activity.uuid} (target) ${other.uuid}`);
+        return false;
+    }
+    return true;
+}
+async function nearbyTurnEnd({document: activity, macroClass, token}) {
+    const owner = nearbyOwner(activity, 'nearbyTurnEnd', token);
+    if (!owner) return;
+    const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'useOnEvent', configKeys);
+    if (!nearbyAllowed(activity, config, owner, token, macroClass)) return;
     await use(activity, owner, 'nearbyTurnEnd', [token]);
 }
 async function damaged({document: activity, macroClass: {identifier, source}, workflow}) {
@@ -121,17 +143,29 @@ async function damaged({document: activity, macroClass: {identifier, source}, wo
     if (activity.activation.type === 'reaction' && actorUtils.hasUsedReaction(actor)) return Logging.addMacroWarning(source, identifier, `Use On Event skipped: reaction already used. (activity) ${activity.uuid}`);
     await use(activity, token, 'damaged', [token]);
 }
+async function nearbyAttack({document: activity, macroClass, workflow}) {
+    if (!workflow.attackRoll || !workflow.token || workflow.actor === activity.actor) return;
+    const attacker = workflow.token.document;
+    const owner = nearbyOwner(activity, 'nearbyAttack', attacker);
+    if (!owner) return;
+    const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'useOnEvent', configKeys);
+    if (config.attackType && !workflowUtils.isAttackType(workflow, config.attackType)) return;
+    if (config.attackerEffects.length && !config.attackerEffects.some(effect => documentUtils.getEffectByIdentifier(attacker.actor, effect, {multiple: true, sourceActor: activity.actor}).length)) return;
+    if (config.range && !tokenUtils.isWithinDistance(owner, attacker, Number(config.range))) return;
+    if (!nearbyAllowed(activity, config, owner, attacker, macroClass)) return;
+    if (!canAttackWithWeapon(activity, owner, attacker)) return;
+    await use(activity, owner, 'nearbyAttack', [attacker]);
+}
 async function initiative({document, token}) {
     await use(document, token, 'initiative');
 }
 /**
- * Uses the activity after a rest, at the start or end of its owner's turn, on initiative, after its owner uses another
- * item, when a nearby creature ends its turn, or after its owner takes damage, optionally at least Damage Threshold without dropping to 0 hit points. Nothing happens when the activity's costs cannot be paid. Turn events
- * skip an incapacitated owner unless While Incapacitated is set.
+ * Uses the activity on the chosen events: rests, turn start or end, initiative, another item's use, a nearby creature's
+ * attack or turn end, or damage taken.
  */
 export const useOnEvent = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.2.1',
     category: 'uses',
     generic: true,
     documents: ['activity'],
@@ -149,6 +183,12 @@ export const useOnEvent = {
     ],
     roll: [
         {
+            pass: 'actorPreambleComplete',
+            macro: attackAction,
+            priority: 200,
+            canOverlap: true
+        },
+        {
             pass: 'actorRollFinished',
             macro: itemUsed,
             priority: 200,
@@ -157,6 +197,12 @@ export const useOnEvent = {
         {
             pass: 'targetRollFinished',
             macro: damaged,
+            priority: 200,
+            canOverlap: true
+        },
+        {
+            pass: 'sceneAttackRollComplete',
+            macro: nearbyAttack,
             priority: 200,
             canOverlap: true
         }
@@ -176,7 +222,8 @@ export const useOnEvent = {
             pass: 'nearbyTurnEnd',
             macro: nearbyTurnEnd,
             priority: 50,
-            configDistance: 'range'
+            configDistance: 'range',
+            canOverlap: true
         },
         {
             pass: 'actorPreInitiative',
@@ -199,7 +246,9 @@ export const useOnEvent = {
                 {label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.ItemUsed', value: 'itemUsed'},
                 {label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.Initiative', value: 'initiative'},
                 {label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.NearbyTurnEnd', value: 'nearbyTurnEnd'},
-                {label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.Damaged', value: 'damaged'}
+                {label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.Damaged', value: 'damaged'},
+                {label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.NearbyAttack', value: 'nearbyAttack'},
+                {label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.AttackAction', value: 'attackAction'}
             ]
         },
         poolCondition: {
@@ -334,6 +383,27 @@ export const useOnEvent = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.RequiredEffects.Label',
             hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.RequiredEffects.Hint'
+        },
+        opportunityAttack: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.OpportunityAttack.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.OpportunityAttack.Hint'
+        },
+        requireHit: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.RequireHit.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.RequireHit.Hint'
+        },
+        attackerEffects: {
+            default: [],
+            type: 'selectIdentifiers',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.AttackerEffects.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.UseOnEvent.AttackerEffects.Hint'
         },
         range: {
             default: 0,

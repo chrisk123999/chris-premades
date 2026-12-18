@@ -54,7 +54,7 @@ async function wrapsHeal({workflow}) {
 }
 async function wrapsRest({document: item}) {
     if (!itemUtils.getEquipmentState(item)) return;
-    const ki = actorUtils.getItemByIdentifier(item.actor, 'ki');
+    const ki = actorUtils.getItemByIdentifier(item.actor, 'monks-focus');
     const temp = Number(ki?.system.uses.max) || 0;
     if (temp > (item.actor.system.attributes.hp.temp ?? 0)) await documentUtils.update(item.actor, {'system.attributes.hp.temp': temp});
 }
@@ -78,7 +78,7 @@ export const eldritchClawTattoo = {
 };
 export const wrapsOfDyamak = {
     name: 'Wraps of Dyamak',
-    version: '2.1.9',
+    version: '2.2.1',
     rules: '2014',
     roll: [
         {pass: 'actorAttackRollBonuses', macro: wrapsAttack, priority: 50},

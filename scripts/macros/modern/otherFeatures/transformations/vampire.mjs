@@ -9,7 +9,7 @@ async function biteDamage({document: biteActivity, workflow}) {
     if (!workflow.hitTargets.count) return;
     const document = biteActivity.item;
     const activity = itemUtils.getActivityByIdentifier(document, 'blood');
-    if (!activity) return Logging.addMacroWarning('chris-premades', 'stage-1-boon-fanged-bite', 'Missing blood activity.');
+    if (!activity) return Logging.addMacroWarning('chris-premades', 'fanged-bite', 'Missing blood activity.');
     if (!await dialogUtils.confirm(document.name, 'CHRISPREMADES.Macros.Modern.Vampire.FangedBite.HasBlood', {userId: queryUtils.firstOwner(document.actor, true)})) return;
     const dc = 8 + document.actor.system.attributes.prof + transformationStage(document);
     const saveWorkflow = await workflowUtils.syntheticActivityDataRoll(activityUtils.getSaveDCModifiedActivityData(activity, dc), document, workflow.hitTargets.documents);
@@ -37,7 +37,7 @@ async function biteHeal({document: activity, workflow}) {
 }
 async function strigoiDamage({document, workflow}) {
     if (!workflow.advantage || workflow.disadvantage || !workflow.damageRolls?.length) return;
-    if (documentUtils.getIdentifier(workflow.item) !== 'stage-1-boon-fanged-bite' || workflow.activity.identifier !== 'bite') return;
+    if (documentUtils.getIdentifier(workflow.item) !== 'fanged-bite' || workflow.activity.identifier !== 'bite') return;
     const [first] = workflow.damageRolls;
     const dieIndex = first.terms.findIndex(term => term instanceof foundry.dice.terms.Die);
     const [base] = new Roll(automationUtils.getConfigValue(document, 'formula')).dice;
@@ -59,13 +59,13 @@ async function feed({document: activity, workflow}) {
     const exhaustion = Number(automationUtils.getConfigValue(document, 'exhaustion'));
     const canFeed = actor => !excludedTypes.includes(actorUtils.typeOrRace(actor)) && statuses.some(status => status === 'charmed' ? actorUtils.hasStatusFromActor(actor, ['charmed'], workflow.actor) : actor.statuses.has(status));
     const targets = workflow.targets.documents.filter(token => token.actor && canFeed(token.actor));
-    if (targets.length < workflow.targets.count) Logging.addMacroWarning('chris-premades', 'stage-1-flaw-the-sanguine-curse', 'CHRISPREMADES.Macros.Modern.Vampire.SanguineCurse.InvalidTarget', {notify: 'info'});
+    if (targets.length < workflow.targets.count) Logging.addMacroWarning('chris-premades', 'the-sanguine-curse', 'CHRISPREMADES.Macros.Modern.Vampire.SanguineCurse.InvalidTarget', {notify: 'info'});
     if (!exhaustion) return;
     for (const token of targets) await documentUtils.update(token.actor, {'system.attributes.exhaustion': Math.min((token.actor.system.attributes.exhaustion ?? 0) + exhaustion, CONFIG.DND5E.conditionTypes.exhaustion.levels)});
 }
 export const fangedBite = {
     name: 'Stage 1 Boon: Fanged Bite',
-    version: '2.1.12',
+    version: '2.2.1',
     rules: '2024',
     roll: [
         {
@@ -106,7 +106,7 @@ export const fangedBite = {
 };
 export const strigoiBloodline = {
     name: 'Stage 1 Boon: Strigoi Bloodline',
-    version: '2.1.12',
+    version: '2.2.1',
     rules: '2024',
     roll: [
         {
@@ -127,7 +127,7 @@ export const strigoiBloodline = {
 };
 export const sanguineCurse = {
     name: 'Stage 1 Flaw: The Sanguine Curse',
-    version: '2.1.12',
+    version: '2.2.1',
     rules: '2024',
     roll: [
         {

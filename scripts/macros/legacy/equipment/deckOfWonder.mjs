@@ -217,7 +217,7 @@ async function vultureEnded({document: effect}) {
 }
 export const deckOfWonder = {
     name: 'Deck of Wonder',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2014',
     roll: [
         {
@@ -283,7 +283,8 @@ const justiceTests = [
         pass: 'nearbyBonus',
         macro: justiceTest,
         priority: 900,
-        ...justiceNearby
+        ...justiceNearby,
+        canOverlap: true
     }
 ];
 export const deckOfWonderJustice = {
@@ -295,7 +296,8 @@ export const deckOfWonderJustice = {
             pass: 'nearbyAttackRollConfig',
             macro: justiceAttack,
             priority: 900,
-            ...justiceNearby
+            ...justiceNearby,
+            canOverlap: true
         }
     ],
     check: justiceTests,

@@ -1,0 +1,82 @@
+{
+  "_id": "sR8sNl48iGaWcxYC",
+  "name": "Improved Divine Smite",
+  "type": "feat",
+  "img": "icons/magic/light/beam-strike-orange-gold.webp",
+  "folder": "zPkRF8dbQaQ6ixi0",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "book": "SRD 5.1",
+      "page": "",
+      "custom": "",
+      "license": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "identifier": "radiant-strikes",
+    "activities": {},
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "",
+    "properties": [],
+    "prerequisites": {
+      "level": 11,
+      "repeatable": false
+    },
+    "enchant": {},
+    "advancement": [],
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.1"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "damageBonus"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "damageBonus": {
+            "bonus": "1d8",
+            "bonusDamageType": "radiant",
+            "attackType": "meleeWeaponAttack",
+            "weaponTypes": [
+              "simpleM",
+              "martialM",
+              "improv"
+            ],
+            "everyRoll": true,
+            "allowCritical": true,
+            "thrownRanged": true
+          }
+        }
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!items!sR8sNl48iGaWcxYC"
+}
