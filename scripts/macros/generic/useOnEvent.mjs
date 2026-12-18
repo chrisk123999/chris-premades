@@ -138,7 +138,7 @@ async function damaged({document: activity, macroClass: {identifier, source}, wo
     const threshold = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'useOnEvent', 'damageThreshold');
     if (threshold && (damage < threshold || !actor.system.attributes.hp.value)) return;
     const damageTypes = automationUtils.getGenericConfigValue(activity, 'chris-premades', 'useOnEvent', 'damageTypes');
-    if (damageTypes?.length && !ditem.damageDetail?.some(detail => damageTypes.includes(detail.type) && detail.value > 0)) return;
+    if (damageTypes?.length && !ditem.calculatedDamages?.some(detail => damageTypes.includes(detail.type) && detail.value > 0)) return;
     if (!activityUtils.checkCosts(activity)) return Logging.addMacroWarning(source, identifier, `Use On Event skipped: not enough uses or resources. (activity) ${activity.uuid}`);
     if (activity.activation.type === 'reaction' && actorUtils.hasUsedReaction(actor)) return Logging.addMacroWarning(source, identifier, `Use On Event skipped: reaction already used. (activity) ${activity.uuid}`);
     await use(activity, token, 'damaged', [token]);

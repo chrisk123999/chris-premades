@@ -37,7 +37,7 @@ async function cleanup({document: region}) {
 }
 async function ignited({document: effect, ditem, workflow, targetToken}) {
     if (!workflow.hitTargets.documents.includes(targetToken)) return;
-    if (!ditem.damageDetail?.some(damage => damage.type === 'fire' && damage.value > 0)) return;
+    if (!ditem.calculatedDamages?.some(damage => damage.type === 'fire' && damage.value > 0)) return;
     const bonus = automationUtils.getOriginConfigValue(effect, 'bonus');
     await documentUtils.deleteDocument(effect);
     if (bonus) workflowUtils.modifyDamageAppliedFlat(ditem, bonus, {type: 'fire', multiplier: 'auto'});
