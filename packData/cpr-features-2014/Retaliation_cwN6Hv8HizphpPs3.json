@@ -44,23 +44,31 @@
                 {
                   "source": "chris-premades",
                   "rules": "all",
-                  "identifier": "retaliation"
+                  "identifier": "attackWithWeapon"
                 }
               ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "attackWithWeapon": {
+                  "melee": true,
+                  "unarmed": true
+                }
+              }
             }
           }
         },
         "range": {
           "value": "5",
-          "units": "self",
+          "units": "ft",
           "special": "",
           "override": false
         },
         "target": {
           "prompt": true,
           "affects": {
-            "count": "",
-            "type": "",
+            "count": "1",
+            "type": "creature",
             "choice": false,
             "special": ""
           },
@@ -213,7 +221,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.4"
+        "version": "2.2.1"
       }
     }
   },

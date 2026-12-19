@@ -16,6 +16,7 @@ async function finished({workflow}) {
 }
 export const automaticMastery = {
     label: 'CHRISPREMADES.WeaponMasteries.Automatic.Label',
+    book: 'TGC',
     roll: [
         {pass: 'itemAttackRollConfig', macro: attack, priority: 50},
         {pass: 'itemRollFinished', macro: finished, priority: 300}

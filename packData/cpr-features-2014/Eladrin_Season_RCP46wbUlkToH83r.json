@@ -277,7 +277,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.1",
+        "aliases": [
+          "change-season"
+        ]
       }
     }
   },

@@ -5,6 +5,7 @@ function attack({workflow}) {
 }
 export const scatterVSoSMastery = {
     label: 'CHRISPREMADES.WeaponMasteries.ScatterVSoS.Label',
+    book: 'TGC',
     roll: [
         {pass: 'itemAttackRollConfig', macro: attack, priority: 50}
     ]

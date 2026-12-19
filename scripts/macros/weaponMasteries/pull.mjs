@@ -15,5 +15,6 @@ async function pull({workflow, hit}) {
 }
 export const pullMastery = {
     label: 'CHRISPREMADES.WeaponMasteries.Pull.Label',
+    book: 'NWB',
     macro: pull
 };

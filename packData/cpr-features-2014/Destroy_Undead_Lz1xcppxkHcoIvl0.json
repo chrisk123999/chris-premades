@@ -37,7 +37,7 @@
                 {
                   "source": "chris-premades",
                   "rules": "2014",
-                  "identifier": "destroy-undead"
+                  "identifier": "sear-undead"
                 }
               ]
             }
@@ -187,7 +187,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "destroy-undead",
+    "identifier": "sear-undead",
     "source": {
       "book": "PHB",
       "page": "",
@@ -214,7 +214,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.3"
+        "version": "2.2.1",
+        "aliases": [
+          "destroy-undead"
+        ]
       }
     }
   },

@@ -21,7 +21,7 @@
             {
               "type": "itemUses",
               "value": "-4",
-              "target": "feat:ki",
+              "target": "feat:monks-focus",
               "scaling": {}
             }
           ],
@@ -175,7 +175,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "perfect-self",
+    "identifier": "perfect-focus",
     "source": {
       "book": "PHB",
       "page": "",
@@ -202,7 +202,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.0"
+        "version": "2.2.1",
+        "aliases": [
+          "perfect-self"
+        ]
       },
       "macros": {
         "item": [
@@ -216,7 +219,7 @@
       "genericConfig": {
         "chris-premades": {
           "itemRecovery": {
-            "identifier": "ki",
+            "identifier": "monks-focus",
             "period": "initiative",
             "formula": "(1 - sign(@item.uses.value)) * 4"
           }

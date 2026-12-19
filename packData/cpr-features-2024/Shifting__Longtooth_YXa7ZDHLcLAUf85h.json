@@ -644,7 +644,7 @@
         }
       }
     },
-    "identifier": "shifting-longtooth",
+    "identifier": "longtooth",
     "enchant": {},
     "advancement": [],
     "crewed": false
@@ -694,7 +694,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13"
+        "version": "2.2.1",
+        "aliases": [
+          "shifting-longtooth"
+        ]
       }
     }
   },

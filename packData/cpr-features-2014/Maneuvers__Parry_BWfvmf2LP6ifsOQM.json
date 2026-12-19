@@ -41,7 +41,7 @@
           "targets": [
             {
               "type": "itemUses",
-              "target": "feat:superiority-dice",
+              "target": "feat:combat-superiority",
               "value": "1",
               "scaling": {}
             }
@@ -202,7 +202,7 @@
         "name": "Parry"
       }
     },
-    "identifier": "maneuvers-parry",
+    "identifier": "parry",
     "enchant": {},
     "advancement": {},
     "crewed": false
@@ -217,7 +217,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1",
+        "aliases": [
+          "maneuvers-parry"
+        ]
       },
       "macros": {
         "roll": [

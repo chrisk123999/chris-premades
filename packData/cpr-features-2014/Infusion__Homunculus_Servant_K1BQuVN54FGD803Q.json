@@ -203,7 +203,7 @@
                 {
                   "source": "chris-premades",
                   "rules": "2014",
-                  "identifier": "infusion-homunculus-servant"
+                  "identifier": "homunculus-servant"
                 }
               ]
             }
@@ -341,7 +341,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "infusion-homunculus-servant",
+    "identifier": "homunculus-servant",
     "source": {
       "book": "TCoE",
       "page": "",
@@ -372,7 +372,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.2.1",
+        "aliases": [
+          "infusion-homunculus-servant"
+        ]
       }
     }
   },

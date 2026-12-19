@@ -192,6 +192,9 @@ export {combo, comboEffect} from './modern/classFeatures/monk/warriorOfTheStreet
 /*           Devotion            */
 export {sacredWeapon as 'sacred-weapon'} from './modern/classFeatures/paladin/devotion/sacredWeapon.mjs';
 
+/*             Glory             */
+export {inspiringSmite as 'inspiring-smite'} from './legacy/classFeatures/paladin/oathOfGlory/inspiringSmite.mjs';
+
 /*         Noble Genies          */
 export {auraOfElementalShielding as 'aura-of-elemental-shielding'} from './modern/classFeatures/paladin/nobleGenies/auraOfElementalShielding.mjs';
 export {elementalRebuke as 'elemental-rebuke'} from './modern/classFeatures/paladin/nobleGenies/elementalRebuke.mjs';
@@ -357,8 +360,8 @@ export {incubusRestlessTouch as 'restless-touch|incubus'} from './modern/monster
 /*===============================*/
 /*        OTHER FEATURES         */
 /*===============================*/
-export {sangromancySpecialist as 'stage-3-boon-sangromancy-specialist'} from './modern/otherFeatures/transformations/sangromancySpecialist.mjs';
-export {fangedBite as 'stage-1-boon-fanged-bite', strigoiBloodline as 'stage-1-boon-strigoi-bloodline', sanguineCurse as 'stage-1-flaw-the-sanguine-curse'} from './modern/otherFeatures/transformations/vampire.mjs';
+export {sangromancySpecialist as 'sangromancy-specialist'} from './modern/otherFeatures/transformations/sangromancySpecialist.mjs';
+export {fangedBite as 'fanged-bite', strigoiBloodline as 'strigoi-bloodline', sanguineCurse as 'the-sanguine-curse'} from './modern/otherFeatures/transformations/vampire.mjs';
 
 /*         Dark Bargain          */
 export {handOfDeath as 'hand-of-death', handOfDeathClingToLife, handOfDeathDeathKnell} from './modern/otherFeatures/darkBargain/handOfDeath.mjs';
@@ -397,6 +400,7 @@ export {packHunter as 'pack-hunter'} from './modern/speciesFeatures/wulven/packH
 /*===============================*/
 
 export {aegirsBreath as 'aegirs-breath'} from './modern/spells/aegirsBreath.mjs';
+export {battleFamiliar as 'battle-familiar', battleFamiliarEmpowered as 'battle-familiar-empowered'} from './modern/spells/battleFamiliar.mjs';
 export {alterSelf as 'alter-self'} from './modern/spells/alterSelf.mjs';
 export {antilifeShell as 'antilife-shell'} from './modern/spells/antilifeShell.mjs';
 export {arcaneVigor as 'arcane-vigor'} from './modern/spells/arcaneVigor.mjs';

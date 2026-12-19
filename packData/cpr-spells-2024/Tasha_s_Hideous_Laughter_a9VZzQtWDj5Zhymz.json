@@ -182,7 +182,7 @@
         "forceDialog": false
       }
     },
-    "identifier": "hideous-laughter",
+    "identifier": "tashas-hideous-laughter",
     "method": "spell",
     "prepared": 0
   },
@@ -305,7 +305,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13"
+        "version": "2.2.1",
+        "aliases": [
+          "hideous-laughter"
+        ]
       },
       "macros": {
         "roll": [

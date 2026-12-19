@@ -31,7 +31,7 @@ function createBonus(document, settings, holder, identifier, roll, {targetActor,
         targetActor,
         actor: document.documentName === 'ActiveEffect' && !settings.useActivityCosts ? document.actor : undefined
     });
-    const rollSource = settings.rollItem || settings.rollActivity;
+    const rollSource = settings.rollItem || settings.rollActivity || settings.useActivityCosts;
     const removeEffect = settings.removeEffect && document.documentName === 'ActiveEffect';
     if (rollSource || removeEffect) bonus.withOnUse(async ({bonus}) => {
         if (rollSource) {
@@ -42,7 +42,8 @@ function createBonus(document, settings, holder, identifier, roll, {targetActor,
         if (removeEffect) await documentUtils.deleteDocument(document);
     });
     if (settings.useActivityCosts) {
-        bonus.withDefaultCosts().initialize();
+        const activity = settings.rollActivity ? item?.system?.activities?.get(settings.rollActivity) : undefined;
+        bonus.withDefaultCosts({activity}).withFormulaScaling(settings.bonus).initialize();
         if (!D20Bonus.CheckCost(bonus)) return Logging.addMacroWarning('chris-premades', identifier, `Roll Bonus skipped: not enough uses or resources. (document) ${document.uuid}`);
     }
     return bonus;
@@ -289,7 +290,7 @@ genericConfig.blockedAtZeroSpeed = {
 const configKeys = [...Object.keys(genericConfig), 'skill', 'tool', 'proficientOnly', 'identifiers', 'attackType', 'enemyRange', 'autoEffect', 'immuneCondition'];
 const base = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.0',
     category: 'behavior',
     generic: true,
     documents: ['activeeffect', 'activity', 'item'],

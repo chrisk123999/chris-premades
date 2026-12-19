@@ -23,19 +23,19 @@ export {disarm} from './legacy/actions/disarm.mjs';
 /*********************************/
 export {infuseItem as 'infuse-item'} from './legacy/classFeatures/artificer/infuseItem.mjs';
 export {
-    infusionArcanePropulsion as 'infusion-arcane-propulsion-armor',
-    infusionArmorOfMagicalStrength as 'infusion-armor-of-magical-strength', infusionBootsOfTheWindingPath as 'infusion-boots-of-the-winding-path',
-    infusionEnhancedArcaneFocus as 'infusion-enhanced-arcane-focus',
-    infusionEnhancedDefense as 'infusion-enhanced-defense',
-    infusionEnhancedWeapon as 'infusion-enhanced-weapon',
-    infusionHelmOfAwareness as 'infusion-helm-of-awareness',
-    infusionHomunculusServant as 'infusion-homunculus-servant', infusionMindSharpener as 'infusion-mind-sharpener',
-    infusionRadiantWeapon as 'infusion-radiant-weapon',
-    infusionRepeatingShot as 'infusion-repeating-shot',
-    infusionRepulsionShield as 'infusion-repulsion-shield',
-    infusionResistantArmor as 'infusion-resistant-armor',
-    infusionReturningWeapon as 'infusion-returning-weapon',
-    infusionSpellRefuelingRing as 'infusion-spell-refueling-ring', infusionArmorOfMagicalStrengthProne, infusionCollectAmmoWeapons, infusionCollectArmorRobes, infusionCollectArmors,
+    infusionArcanePropulsion as 'arcane-propulsion-armor',
+    infusionArmorOfMagicalStrength as 'armor-of-magical-strength', infusionBootsOfTheWindingPath as 'boots-of-the-winding-path',
+    infusionEnhancedArcaneFocus as 'enhanced-arcane-focus',
+    infusionEnhancedDefense as 'enhanced-defense',
+    infusionEnhancedWeapon as 'enhanced-weapon',
+    infusionHelmOfAwareness as 'helm-of-awareness',
+    infusionHomunculusServant as 'homunculus-servant', infusionMindSharpener as 'mind-sharpener',
+    infusionRadiantWeapon as 'radiant-weapon',
+    infusionRepeatingShot as 'repeating-shot',
+    infusionRepulsionShield as 'repulsion-shield',
+    infusionResistantArmor as 'resistant-armor',
+    infusionReturningWeapon as 'returning-weapon',
+    infusionSpellRefuelingRing as 'spell-refueling-ring', infusionArmorOfMagicalStrengthProne, infusionCollectAmmoWeapons, infusionCollectArmorRobes, infusionCollectArmors,
     infusionCollectArmorShield, infusionCollectFoci,
     infusionCollectShield, infusionCollectThrownWeapons, infusionCollectWeapons,
     infusionHomunculusServantDeath
@@ -118,9 +118,8 @@ export {exaltedMutation as 'exalted-mutation', mutagenNighteye as 'formulas-nigh
 /*            Cleric             */
 /*********************************/
 export {channelDivinity as 'channel-divinity|class:cleric', channelDivinityClericActivity, turnUndead} from './legacy/classFeatures/cleric/channelDivinity.mjs';
-export {destroyUndead as 'destroy-undead'} from './legacy/classFeatures/cleric/destroyUndead.mjs';
+export {destroyUndead as 'sear-undead'} from './legacy/classFeatures/cleric/destroyUndead.mjs';
 export {divineStrike as 'divine-strike', divineStrikeSubclassDamage} from './legacy/classFeatures/cleric/divineStrike.mjs';
-export {harnessDivinePower as 'harness-divine-power'} from './legacy/classFeatures/cleric/harnessDivinePower.mjs';
 
 /*            Arcana             */
 export {arcaneAbjuration as 'channel-divinity-arcane-abjuration'} from './legacy/classFeatures/cleric/arcana/arcaneAbjuration.mjs';
@@ -238,7 +237,7 @@ export {dispatersInterdictionTelekineticSeal as 'dispaters-interdiction-telekine
 /*********************************/
 export {dedicatedWeapon as 'dedicated-weapon'} from './legacy/classFeatures/monk/dedicatedWeapon.mjs';
 export {focusedAim as 'focused-aim'} from './legacy/classFeatures/monk/focusedAim.mjs';
-export {kiEmpoweredStrikes as 'ki-empowered-strikes'} from './legacy/classFeatures/monk/kiEmpoweredStrikes.mjs';
+export {kiEmpoweredStrikes as 'empowered-strikes'} from './legacy/classFeatures/monk/kiEmpoweredStrikes.mjs';
 export {tranquility} from './legacy/classFeatures/monk/wayOfTheOpenHand/tranquility.mjs';
 export {stunningStrike as 'stunning-strike'} from './legacy/classFeatures/monk/stunningStrike.mjs';
 
@@ -258,6 +257,7 @@ export {opportunist} from './legacy/classFeatures/monk/wayOfShadow/opportunist.m
 /*********************************/
 /*            Paladin            */
 /*********************************/
+export {cleansingTouch as 'restoring-touch'} from './legacy/classFeatures/paladin/cleansingTouch.mjs';
 export {divineSmite as 'divine-smite'} from './legacy/classFeatures/paladin/divineSmite.mjs';
 
 /*           Devotion            */
@@ -386,7 +386,7 @@ export {chronalShift as 'chronal-shift'} from './legacy/classFeatures/wizard/chr
 
 /*         Conjuration           */
 export {benignTransposition as 'benign-transposition'} from './legacy/classFeatures/wizard/schoolOfConjuration/benignTransposition.mjs';
-export {minorConjuration as 'minor-conjuration'} from './legacy/classFeatures/wizard/schoolOfConjuration/minorConjuration.mjs';
+export {minorConjuration as 'minor-conjuration', minorConjuredItem} from './legacy/classFeatures/wizard/schoolOfConjuration/minorConjuration.mjs';
 
 /*          Divination           */
 export {expertDivination as 'expert-divination'} from './legacy/classFeatures/wizard/schoolOfDivination/expertDivination.mjs';
@@ -460,7 +460,6 @@ export {healingMachine as 'healing-machine'} from './legacy/speciesFeatures/auto
 
 /*           Dragonborn          */
 export * from './legacy/speciesFeatures/dragonborn/breathWeapon.mjs';
-export {draconblood} from './legacy/speciesFeatures/dragonborn/draconblood.mjs';
 
 /*             Eladrin           */
 export {eladrinSeason as 'eladrin-season'} from './legacy/speciesFeatures/eladrin/eladrinSeason.mjs';
@@ -501,6 +500,7 @@ export {animateObjects as 'animate-objects'} from './legacy/spells/animateObject
 export {antagonize} from './legacy/spells/antagonize.mjs';
 export {bigbysHand as 'bigbys-hand', bigbysHandInterposed as 'bigbys-hand-interposed'} from './legacy/spells/bigbysHand.mjs';
 export {boomingBladeMoved as 'booming-blade-moved'} from './legacy/spells/boomingBlade.mjs';
+export {vengefulBladeAura as 'vengeful-blade-aura'} from './legacy/spells/vengefulBlade.mjs';
 export {chaosBolt as 'chaos-bolt'} from './legacy/spells/chaosBolt.mjs';
 export {chillTouch as 'chill-touch', chillTouchUndead as 'chill-touch-undead'} from './legacy/spells/chillTouch.mjs';
 export {crownOfStars as 'crown-of-stars'} from './legacy/spells/crownOfStars.mjs';

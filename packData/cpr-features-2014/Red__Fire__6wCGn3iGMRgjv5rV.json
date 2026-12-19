@@ -224,7 +224,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "fizban-breath-weapon-red",
+    "identifier": "breath-weapon-fire",
     "source": {
       "book": "FToD",
       "page": "",
@@ -278,7 +278,8 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.1",
+        "sourceType": "race:chromatic-dragonborn"
       }
     }
   },

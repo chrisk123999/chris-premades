@@ -21,7 +21,7 @@ async function allTargets({document: activity, workflow}) {
 async function someTargets({ditem, workflow}) {
     const data = workflowUtils.getWorkflowProperty(workflow, 'circleOfMortality');
     if (!data?.eligible || data.used || !data.targets.includes(ditem.targetUuid)) return;
-    const diff = ditem.damageDetail.reduce((acc, d) => acc + (d.type === 'healing') * d.value, data.max);
+    const diff = ditem.calculatedDamages.reduce((acc, d) => acc + (d.type === 'healing') * d.value, data.max);
     if (diff > 0) workflowUtils.modifyDamageAppliedFlat(ditem, diff, {type: 'healing', multiplier: 'auto'});
 }
 export const circleOfMortality = {

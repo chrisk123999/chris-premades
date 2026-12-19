@@ -220,7 +220,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.2.1",
         "aliases": [
           "maneuver-options-commanders-strike"
         ]
@@ -229,7 +229,7 @@
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "maneuvers-commanders-strike",
+            "identifier": "commanders-strike",
             "rules": "2024"
           }
         ]

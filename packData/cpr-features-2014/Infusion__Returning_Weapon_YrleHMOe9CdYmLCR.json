@@ -193,7 +193,7 @@
                 {
                   "source": "chris-premades",
                   "rules": "2014",
-                  "identifier": "infusion-returning-weapon"
+                  "identifier": "returning-weapon"
                 },
                 {
                   "source": "chris-premades",
@@ -340,7 +340,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "infusion-returning-weapon",
+    "identifier": "returning-weapon",
     "source": {
       "book": "TCoE",
       "page": "",
@@ -466,7 +466,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1",
+        "aliases": [
+          "infusion-returning-weapon"
+        ]
       }
     }
   },

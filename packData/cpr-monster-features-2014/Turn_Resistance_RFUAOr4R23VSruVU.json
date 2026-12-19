@@ -40,7 +40,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.1",
         "monsterIdentifier": "devkarin-lich"
       },
       "macros": {
@@ -57,7 +57,8 @@
           "conditionAutoSave": {
             "conditions": [],
             "activityIdentifiers": [
-              "turn-undead"
+              "turn-undead",
+              "turn-the-unholy"
             ],
             "mode": "advantage",
             "magical": false,

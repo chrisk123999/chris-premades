@@ -227,7 +227,7 @@
         }
       }
     },
-    "identifier": "maneuvers-trip-attack",
+    "identifier": "trip-attack",
     "enchant": {},
     "advancement": {},
     "crewed": false
@@ -242,7 +242,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1",
+        "aliases": [
+          "maneuvers-trip-attack"
+        ]
       },
       "macros": {
         "item": [

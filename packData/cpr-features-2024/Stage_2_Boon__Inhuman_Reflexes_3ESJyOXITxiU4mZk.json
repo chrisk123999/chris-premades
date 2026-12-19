@@ -55,7 +55,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "stage-2-boon-inhuman-reflexes",
+    "identifier": "inhuman-reflexes",
     "source": {
       "book": "GHPG",
       "page": "",
@@ -81,7 +81,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.1",
+        "aliases": [
+          "stage-2-boon-inhuman-reflexes"
+        ]
       }
     }
   },

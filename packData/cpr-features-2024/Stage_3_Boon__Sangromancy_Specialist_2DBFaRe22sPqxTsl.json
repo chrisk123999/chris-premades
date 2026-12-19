@@ -19,7 +19,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "stage-3-boon-sangromancy-specialist",
+    "identifier": "sangromancy-specialist",
     "source": {
       "book": "GHPG",
       "page": "",
@@ -45,14 +45,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.1",
+        "aliases": [
+          "stage-3-boon-sangromancy-specialist"
+        ]
       },
       "macros": {
         "called": [
           {
             "source": "chris-premades",
             "rules": "2024",
-            "identifier": "stage-3-boon-sangromancy-specialist"
+            "identifier": "sangromancy-specialist"
           }
         ]
       }

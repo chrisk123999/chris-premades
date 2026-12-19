@@ -1,14 +1,16 @@
-import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, Logging, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, documentUtils, Logging, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
 async function reroll({actor, config, dialog, document: item, message, roll, macroClass: {identifier, source}, checkId, saveId, skillId, toolId}, nearby = false) {
     const settings = automationUtils.getGenericConfigValues(item, 'chris-premades', identifier, configKeys);
     if (nearby !== !!settings.distance) return;
     if (settings.failedOnly && (roll.isSuccess || !Number.isNumeric(roll.options.target))) return;
     const activity = item.system.activities.get(settings.rollActivity);
+    if (activity?.activation?.type === 'reaction' && (actorUtils.hasUsedReaction(item.actor) || item.actor.statuses.has('incapacitated'))) return;
     const prompts = !!(activity && settings.consume);
     if ((settings.oncePerRoll || !prompts) && workflowUtils.getWorkflowProperty(config, identifier)) return;
     if (settings.ability?.length && !settings.ability.includes(config.ability)) return;
     if (settings.skill?.length && !settings.skill.includes(config.skill)) return;
     if (settings.tool?.length && !settings.tool.includes(config.tool)) return;
+    if (settings.requiredEffects?.length && !actorUtils.getEffects(item.actor).some(effect => settings.requiredEffects.includes(documentUtils.getIdentifier(effect)))) return;
     if (nearby && !activity) return Logging.addMacroWarning(source, identifier, `Reroll With Bonus skipped: no roll activity configured for nearby use. (item) ${item.uuid}`);
     if (activity && (settings.consume || nearby)) {
         if (!activityUtils.checkCosts(activity)) return Logging.addMacroWarning(source, identifier, `Reroll With Bonus skipped: not enough uses or resources. (activity) ${activity.uuid}`);
@@ -84,6 +86,13 @@ const genericConfig = {
         label: 'CHRISPREMADES.Macros.Generic.Common.RollActivity.Label',
         hint: 'CHRISPREMADES.Macros.Generic.Common.RollActivity.Hint'
     },
+    requiredEffects: {
+        default: [],
+        type: 'selectIdentifiers',
+        category: 'behavior',
+        label: 'CHRISPREMADES.Macros.Generic.UseOnEvent.RequiredEffects.Label',
+        hint: 'CHRISPREMADES.Macros.Generic.RerollWithBonus.RequiredEffects.Hint'
+    },
     rollItem: {
         default: true,
         type: 'checkbox',
@@ -126,7 +135,7 @@ async function nearbyReroll(data) {
 }
 const base = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.1',
     category: 'behavior',
     generic: true,
     documents: ['item'],
@@ -144,14 +153,12 @@ const pass = [
         priority: 300,
         configDistance: 'distance',
         dispositions: ['ally'],
-        disabled: ['incapacitated']
+        disabled: ['incapacitated'],
+        canOverlap: true
     }
 ];
 /**
- * Rerolls a d20 roll with an added bonus and keeps the new result, with one variant each for ability checks, saving
- * throws, skill checks and tool checks. The discarded roll stays visible on the chat card. When the reroll consumes the
- * roll activity's costs, the owner confirms first and the reroll is skipped if the costs can't be paid. With an Ally
- * Range, the reroll is offered on allies' rolls within that range instead of the owner's.
+ * Rerolls a d20 roll with a bonus and keeps the new result, for the owner or an ally within range.
  */
 export const rerollCheckWithBonus = {...base, check: pass};
 export const rerollSaveWithBonus = {...base, save: pass};

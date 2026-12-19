@@ -202,7 +202,7 @@
             {
               "type": "itemUses",
               "value": "4",
-              "target": "feat:ki",
+              "target": "feat:monks-focus",
               "scaling": {}
             }
           ],
@@ -375,7 +375,7 @@
             {
               "type": "itemUses",
               "value": "8",
-              "target": "feat:ki",
+              "target": "feat:monks-focus",
               "scaling": {}
             }
           ]
@@ -530,7 +530,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "empty-body",
+    "identifier": "superior-defense",
     "source": {
       "book": "PHB",
       "page": "",
@@ -564,7 +564,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.8"
+        "version": "2.2.1",
+        "aliases": [
+          "empty-body"
+        ]
       }
     }
   },

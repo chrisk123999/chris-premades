@@ -81,16 +81,16 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13"
+        "version": "2.2.1"
       },
       "genericConfig": {
         "chris-premades": {
           "chooseAutomationVariant": {
             "identifiers": [
-              "shifting-beasthide",
-              "shifting-longtooth",
-              "shifting-swiftstride",
-              "shifting-wildhunt"
+              "beasthide",
+              "longtooth",
+              "swiftstride",
+              "wildhunt"
             ]
           }
         }

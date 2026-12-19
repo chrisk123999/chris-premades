@@ -10,6 +10,7 @@ async function hit({workflow, hit}) {
 }
 export const scatterGHPGMastery = {
     label: 'CHRISPREMADES.WeaponMasteries.ScatterGHPG.Label',
+    book: 'GHPG',
     macro: hit,
     genericConfig: {
         range: {default: 5, type: 'number', label: 'CHRISPREMADES.WeaponMasteries.ScatterGHPG.Range', category: 'mechanics'}

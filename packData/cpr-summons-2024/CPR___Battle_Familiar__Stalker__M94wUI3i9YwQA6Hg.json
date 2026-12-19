@@ -1,0 +1,1558 @@
+{
+  "name": "CPR - Battle Familiar (Stalker)",
+  "type": "npc",
+  "_id": "M94wUI3i9YwQA6Hg",
+  "img": "systems/dnd5e/tokens/beast/Panther.webp",
+  "system": {
+    "currency": {
+      "pp": 0,
+      "gp": 0,
+      "ep": 0,
+      "sp": 0,
+      "cp": 0
+    },
+    "identifier": "battle-familiar-stalker",
+    "abilities": {
+      "str": {
+        "value": 16,
+        "proficient": 0,
+        "max": null,
+        "attack": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        }
+      },
+      "dex": {
+        "value": 16,
+        "proficient": 0,
+        "max": null,
+        "attack": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        }
+      },
+      "con": {
+        "value": 12,
+        "proficient": 0,
+        "max": null,
+        "attack": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        }
+      },
+      "int": {
+        "value": 8,
+        "proficient": 0,
+        "max": null,
+        "attack": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        }
+      },
+      "wis": {
+        "value": 13,
+        "proficient": 0,
+        "max": null,
+        "attack": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        }
+      },
+      "cha": {
+        "value": 10,
+        "proficient": 0,
+        "max": null,
+        "attack": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        },
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0,
+            "fail": null,
+            "success": null
+          }
+        }
+      }
+    },
+    "bonuses": {
+      "spell": {
+        "dc": ""
+      }
+    },
+    "rolls": {},
+    "skills": {
+      "acr": {
+        "ability": "dex",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "ani": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "arc": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "ath": {
+        "ability": "str",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "dec": {
+        "ability": "cha",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "his": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "ins": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "itm": {
+        "ability": "cha",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "inv": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "med": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "nat": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "prc": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "prf": {
+        "ability": "cha",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "per": {
+        "ability": "cha",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "rel": {
+        "ability": "int",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "slt": {
+        "ability": "dex",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "ste": {
+        "ability": "dex",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      },
+      "sur": {
+        "ability": "wis",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "bonuses": {
+          "passive": ""
+        },
+        "value": 0
+      }
+    },
+    "tools": {},
+    "spells": {
+      "spell1": {
+        "value": 0,
+        "override": null
+      },
+      "spell2": {
+        "value": 0,
+        "override": null
+      },
+      "spell3": {
+        "value": 0,
+        "override": null
+      },
+      "spell4": {
+        "value": 0,
+        "override": null
+      },
+      "spell5": {
+        "value": 0,
+        "override": null
+      },
+      "spell6": {
+        "value": 0,
+        "override": null
+      },
+      "spell7": {
+        "value": 0,
+        "override": null
+      },
+      "spell8": {
+        "value": 0,
+        "override": null
+      },
+      "spell9": {
+        "value": 0,
+        "override": null
+      },
+      "pact": {
+        "value": 0,
+        "override": null
+      }
+    },
+    "attributes": {
+      "ac": {
+        "calcs": [
+          "natural"
+        ],
+        "formulas": [],
+        "flat": 11,
+        "override": null
+      },
+      "init": {
+        "ability": "",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        }
+      },
+      "movement": {
+        "speeds": {
+          "walk": "40",
+          "swim": "30"
+        },
+        "units": null,
+        "hover": false,
+        "ignoredDifficultTerrain": []
+      },
+      "attunement": {
+        "max": 3
+      },
+      "senses": {
+        "ranges": {
+          "blindsight": null,
+          "darkvision": 60,
+          "tremorsense": null,
+          "truesight": null,
+          "devilsSight": null
+        },
+        "units": "ft",
+        "special": ""
+      },
+      "spell": {
+        "level": 0
+      },
+      "spellcasting": "",
+      "exhaustion": 0,
+      "concentration": {
+        "ability": "",
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "limit": 1
+      },
+      "loyalty": {},
+      "hd": {
+        "spent": 0
+      },
+      "hp": {
+        "max": 20,
+        "temp": 0,
+        "tempmax": 0,
+        "value": 20,
+        "formula": "20"
+      },
+      "death": {
+        "roll": {
+          "min": null,
+          "max": null,
+          "mode": 0,
+          "fail": null,
+          "success": null
+        },
+        "success": 0,
+        "failure": 0
+      },
+      "price": {
+        "value": null,
+        "denomination": "gp"
+      }
+    },
+    "details": {
+      "biography": {
+        "value": "",
+        "public": ""
+      },
+      "alignment": "Neutral",
+      "ideal": "",
+      "bond": "",
+      "flaw": "",
+      "race": null,
+      "type": {
+        "value": "celestial",
+        "subtype": "",
+        "swarm": "",
+        "custom": ""
+      },
+      "habitat": {
+        "value": [],
+        "custom": ""
+      },
+      "cr": 0,
+      "treasure": {
+        "value": []
+      }
+    },
+    "resources": {
+      "legact": {
+        "max": 0,
+        "spent": 0
+      },
+      "legres": {
+        "max": 0,
+        "spent": 0
+      },
+      "lair": {
+        "value": false,
+        "initiative": null,
+        "inside": false
+      }
+    },
+    "source": {
+      "book": "AU",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "traits": {
+      "size": "med",
+      "di": {
+        "value": [],
+        "bypasses": [],
+        "custom": ""
+      },
+      "dr": {
+        "value": [],
+        "custom": "",
+        "bypasses": []
+      },
+      "dv": {
+        "value": [],
+        "custom": "",
+        "bypasses": []
+      },
+      "dm": {
+        "amount": {},
+        "bypasses": []
+      },
+      "ci": {
+        "value": [
+          "charmed",
+          "frightened"
+        ],
+        "custom": ""
+      },
+      "languages": {
+        "value": [],
+        "custom": "Understands the languages you know",
+        "communication": {}
+      },
+      "important": false,
+      "da": {
+        "value": [],
+        "custom": "",
+        "bypasses": []
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Battle Familiar",
+    "displayName": 0,
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "systems/dnd5e/tokens/beast/Panther.webp",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "scaleX": 1,
+      "scaleY": 1,
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": 1,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 60,
+      "angle": 360,
+      "visionMode": "darkvision",
+      "attenuation": 0,
+      "brightness": 0,
+      "saturation": -1,
+      "contrast": 0,
+      "color": null
+    },
+    "detectionModes": {},
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false
+  },
+  "items": [
+    {
+      "_id": "cNAwWxesfszhiZam",
+      "name": "Talented",
+      "type": "feat",
+      "system": {
+        "activities": {},
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "advancement": {},
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "identifier": "talented",
+        "source": {
+          "book": "AU",
+          "page": "",
+          "license": "",
+          "custom": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": "",
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "cat": {
+          "automation": {
+            "source": "chris-premades",
+            "version": "2.2.1"
+          }
+        }
+      },
+      "img": "icons/magic/defensive/barrier-shield-dome-pink.webp",
+      "folder": null,
+      "_key": "!actors.items!M94wUI3i9YwQA6Hg.cNAwWxesfszhiZam"
+    },
+    {
+      "_id": "q05uUU02Y02cOGeL",
+      "name": "Rend",
+      "type": "weapon",
+      "system": {
+        "activities": {
+          "attackRendaction": {
+            "type": "attack",
+            "_id": "attackRendaction",
+            "img": null,
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "behaviors": [],
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "value": ""
+            },
+            "duration": {
+              "value": "",
+              "units": "inst",
+              "expiry": null,
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "value": "5",
+              "units": "ft",
+              "reach": 5,
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": "ft",
+                "stationary": false
+              },
+              "affects": {
+                "count": "1",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "attack": {
+              "ability": "",
+              "bonus": "",
+              "critical": {},
+              "flat": false,
+              "type": {
+                "value": "melee",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {},
+              "includeBase": false,
+              "parts": [
+                {
+                  "number": 1,
+                  "denomination": 8,
+                  "bonus": "3",
+                  "types": [
+                    "force"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": null,
+                    "formula": ""
+                  },
+                  "modifiers": []
+                }
+              ]
+            },
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "otherActivityId": null,
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "confirmTargets": "default",
+              "automationOnly": false,
+              "identifier": "",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "followUp": false,
+              "followUpTargets": "default",
+              "followUpCondition": "",
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "targetMustBeSeen": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default",
+              "statuses": []
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "regionBehavior": {
+              "enabled": false,
+              "dispositionFilter": -1,
+              "excludeSource": true,
+              "oncePerTurn": true,
+              "wallRestriction": "none",
+              "regionVisibility": 2,
+              "attachToken": "default",
+              "moveDistance": 0,
+              "moveDirection": "away",
+              "moveTiming": "start",
+              "templateOrigin": "default",
+              "rules": []
+            },
+            "regionLight": {
+              "enabled": false,
+              "dim": 0,
+              "bright": 0,
+              "color": null,
+              "alpha": 0.5,
+              "luminosity": 0.5,
+              "animationType": "",
+              "animationSpeed": 5,
+              "animationIntensity": 5
+            },
+            "otherActivityAsParentType": true,
+            "attackMode": "oneHanded",
+            "ammunition": "",
+            "otherActivityUuid": "",
+            "attackRollPerTarget": "default",
+            "ammunitionPerTarget": "default",
+            "fumbleThreshold": 1
+          }
+        },
+        "damage": {
+          "base": {
+            "number": 1,
+            "denomination": 8,
+            "bonus": "3",
+            "types": [
+              "force"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            },
+            "modifiers": []
+          },
+          "versatile": {
+            "types": [],
+            "custom": {
+              "enabled": false
+            },
+            "modifiers": [],
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "identifier": "rend",
+        "source": {
+          "book": "AU",
+          "page": "",
+          "license": "",
+          "custom": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "gp"
+        },
+        "rarities": [],
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "crew": {
+          "value": []
+        },
+        "ammunition": {},
+        "armor": {},
+        "properties": [],
+        "proficient": 1,
+        "range": {
+          "value": null,
+          "long": null,
+          "reach": 5,
+          "units": "ft"
+        },
+        "type": {
+          "value": "natural",
+          "baseItem": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "cat": {
+          "automation": {
+            "source": "chris-premades",
+            "version": "2.2.1"
+          }
+        }
+      },
+      "img": "icons/skills/melee/blood-slash-foam-red.webp",
+      "folder": null,
+      "_key": "!actors.items!M94wUI3i9YwQA6Hg.q05uUU02Y02cOGeL"
+    },
+    {
+      "_id": "FNxhq6YR7yhHydbf",
+      "name": "Prowl",
+      "type": "feat",
+      "system": {
+        "activities": {
+          "UpDkLg9Q2QJseD2J": {
+            "type": "utility",
+            "_id": "UpDkLg9Q2QJseD2J",
+            "img": null,
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "behaviors": [],
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "value": ""
+            },
+            "duration": {
+              "value": "",
+              "units": "inst",
+              "expiry": null,
+              "concentration": false,
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "ndoTsTosUiNztLIH"
+              }
+            ],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": "ft",
+                "stationary": false
+              },
+              "affects": {
+                "count": "",
+                "type": "self",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": false,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "roll": {
+              "prompt": false,
+              "visible": false
+            },
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "otherActivityId": null,
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "confirmTargets": "default",
+              "automationOnly": false,
+              "identifier": "prowl",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "followUp": false,
+              "followUpTargets": "default",
+              "followUpCondition": "",
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "targetMustBeSeen": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default",
+              "statuses": []
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "regionBehavior": {
+              "enabled": false,
+              "dispositionFilter": -1,
+              "excludeSource": true,
+              "oncePerTurn": true,
+              "wallRestriction": "none",
+              "regionVisibility": 2,
+              "attachToken": "default",
+              "moveDistance": 0,
+              "moveDirection": "away",
+              "moveTiming": "start",
+              "templateOrigin": "default",
+              "rules": []
+            },
+            "regionLight": {
+              "enabled": false,
+              "dim": 0,
+              "bright": 0,
+              "color": null,
+              "alpha": 0.5,
+              "luminosity": 0.5,
+              "animationType": "",
+              "animationSpeed": 5,
+              "animationIntensity": 5
+            },
+            "otherActivityAsParentType": true,
+            "name": "Prowl",
+            "identifier": "prowl"
+          },
+          "s3yNmiq77QVw4PwE": {
+            "name": "Hide",
+            "type": "check",
+            "_id": "s3yNmiq77QVw4PwE",
+            "img": "systems/dnd5e/icons/svg/action/hide.svg",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "behaviors": [],
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {
+              "value": ""
+            },
+            "duration": {
+              "value": "",
+              "units": "inst",
+              "expiry": null,
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "affects": {
+                "type": "self",
+                "count": "",
+                "choice": false,
+                "special": ""
+              },
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": "ft",
+                "stationary": false
+              },
+              "override": false,
+              "prompt": true
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "check": {
+              "associated": [
+                "ste"
+              ],
+              "ability": "dex",
+              "dc": {
+                "calculation": "",
+                "formula": "15"
+              }
+            },
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "otherActivityId": null,
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "confirmTargets": "default",
+              "automationOnly": false,
+              "identifier": "prowl-hide",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "followUp": false,
+              "followUpTargets": "default",
+              "followUpCondition": "",
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "targetMustBeSeen": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default",
+              "statuses": []
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "regionBehavior": {
+              "enabled": false,
+              "dispositionFilter": -1,
+              "excludeSource": true,
+              "oncePerTurn": true,
+              "wallRestriction": "none",
+              "regionVisibility": 2,
+              "attachToken": "default",
+              "moveDistance": 0,
+              "moveDirection": "away",
+              "moveTiming": "start",
+              "templateOrigin": "default",
+              "rules": []
+            },
+            "regionLight": {
+              "enabled": false,
+              "dim": 0,
+              "bright": 0,
+              "color": null,
+              "alpha": 0.5,
+              "luminosity": 0.5,
+              "animationType": "",
+              "animationSpeed": 5,
+              "animationIntensity": 5
+            },
+            "otherActivityAsParentType": true,
+            "damage": {
+              "onSave": "half",
+              "parts": [],
+              "critical": {
+                "allow": false
+              }
+            },
+            "friendlySave": "default",
+            "identifier": "prowl-hide"
+          }
+        },
+        "uses": {
+          "spent": null,
+          "recovery": []
+        },
+        "advancement": {},
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "identifier": "prowl-stalker-only",
+        "source": {
+          "book": "AU",
+          "page": "",
+          "license": "",
+          "custom": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": "",
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "effects": [
+        {
+          "_id": "ndoTsTosUiNztLIH",
+          "name": "Prowl",
+          "img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
+          "type": "base",
+          "transfer": false,
+          "disabled": false,
+          "statuses": [],
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": "turnEnd"
+          },
+          "system": {
+            "changes": [
+              {
+                "key": "flags.gambits-premades.oaImmunity",
+                "type": "override",
+                "value": "1",
+                "priority": 20,
+                "phase": "initial"
+              }
+            ]
+          },
+          "flags": {
+            "dae": {
+              "stackable": "noneName",
+              "specialDuration": [
+                "turnEnd"
+              ]
+            },
+            "cat": {
+              "identifier": "prowl"
+            }
+          },
+          "_key": "!actors.items.effects!M94wUI3i9YwQA6Hg.FNxhq6YR7yhHydbf.ndoTsTosUiNztLIH"
+        }
+      ],
+      "flags": {
+        "cat": {
+          "automation": {
+            "source": "chris-premades",
+            "version": "2.2.1"
+          }
+        }
+      },
+      "img": "icons/creatures/abilities/cougar-pounce-stalk-black.webp",
+      "folder": null,
+      "_key": "!actors.items!M94wUI3i9YwQA6Hg.FNxhq6YR7yhHydbf"
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "cat": {
+      "identifier": "battleFamiliarStalker",
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.1"
+      }
+    }
+  },
+  "folder": "tpSummonsFolder0",
+  "_key": "!actors!M94wUI3i9YwQA6Hg"
+}

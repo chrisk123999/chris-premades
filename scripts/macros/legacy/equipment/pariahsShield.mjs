@@ -24,21 +24,23 @@ async function protect({document: item, macroClass: {identifier, source}, target
 }
 export const pariahsShield = {
     name: 'Pariah\'s Shield',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2014',
     roll: [
         {
             pass: 'sceneDamageComplete',
             macro: protect,
             thirdParty: true,
-            priority: 150
+            priority: 150,
+            canOverlap: true
         }
     ],
     move: [
         {
             pass: 'sceneMoved',
             macro: updateBonus,
-            priority: 50
+            priority: 50,
+            canOverlap: true
         }
     ],
     item: [

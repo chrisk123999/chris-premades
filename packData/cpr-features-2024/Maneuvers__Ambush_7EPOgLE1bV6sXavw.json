@@ -246,7 +246,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.2.1",
         "aliases": [
           "maneuver-options-ambush"
         ]
@@ -255,7 +255,7 @@
         "combat": [
           {
             "source": "chris-premades",
-            "identifier": "maneuvers-ambush",
+            "identifier": "ambush",
             "rules": "2024"
           }
         ]

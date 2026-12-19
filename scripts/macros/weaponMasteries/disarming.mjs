@@ -31,5 +31,6 @@ async function hit({workflow, hit}) {
 }
 export const disarmingMastery = {
     label: 'CHRISPREMADES.WeaponMasteries.Disarming.Label',
+    book: 'GHPG',
     macro: hit
 };

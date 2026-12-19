@@ -30,6 +30,7 @@ async function damage({document: item, workflow}) {
 }
 export const swiftMastery = {
     label: 'CHRISPREMADES.WeaponMasteries.Swift.Label',
+    book: 'GHPG',
     macro: missed,
     roll: [
         {pass: 'itemAttackRollConfig', macro: attack, priority: 50},

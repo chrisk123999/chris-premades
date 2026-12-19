@@ -2,7 +2,7 @@
   "id": "chris-premades",
   "title": "Cauldron of Plentiful Resources",
   "description": "Premade items for high-automation Midi-Qol D&D games.",
-  "version": "#{VERSION}#",
+  "version": "9.9.9",
   "library": "false",
   "socket": true,
   "compatibility": {
@@ -109,7 +109,7 @@
         "id": "cat",
         "type": "module",
         "compatibility": {
-          "minimum": "1.0.0"
+          "minimum": "1.0.1"
         }
       }
     ]

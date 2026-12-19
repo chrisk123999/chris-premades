@@ -233,7 +233,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11",
+        "version": "2.2.1",
         "aliases": [
           "maneuver-options-maneuvering-attack"
         ]
@@ -242,7 +242,7 @@
         "roll": [
           {
             "source": "chris-premades",
-            "identifier": "maneuvers-maneuvering-attack",
+            "identifier": "maneuvering-attack",
             "rules": "2024"
           }
         ]

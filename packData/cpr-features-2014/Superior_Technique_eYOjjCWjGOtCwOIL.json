@@ -27,7 +27,7 @@
         }
       ]
     },
-    "identifier": "fighting-style-superior-technique",
+    "identifier": "superior-technique",
     "activities": {
       "BAH7OxCi9EdECdFp": {
         "_id": "BAH7OxCi9EdECdFp",
@@ -183,7 +183,7 @@
                   "attackType": "weaponAttack",
                   "useActivityCosts": true,
                   "suppressedBy": [
-                    "superiority-dice",
+                    "combat-superiority",
                     "martial-adept"
                   ]
                 }
@@ -305,8 +305,11 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11",
-        "sourceType": "class:fighter"
+        "version": "2.2.1",
+        "sourceType": "class:fighter",
+        "aliases": [
+          "fighting-style-superior-technique"
+        ]
       },
       "macros": {
         "item": [

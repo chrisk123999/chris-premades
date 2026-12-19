@@ -14,6 +14,7 @@ import {crimsonRiteHooks} from './macros/legacy/classFeatures/bloodHunter/crimso
 import {bg3Hooks} from './macros/legacy/homebrew/bg3WeaponActions.mjs';
 import {dmgCleaveHooks} from './macros/legacy/homebrew/dmgCleave.mjs';
 import {circleCastHooks} from './macros/modern/actions/circleCast.mjs';
+import {battleFamiliarHooks} from './macros/modern/spells/battleFamiliar.mjs';
 import {alertHooks} from './macros/modern/feats/alert.mjs';
 import {dirgeHooks} from './macros/modern/spells/dirge.mjs';
 import * as weaponMasteries from './macros/weaponMasteries.mjs';
@@ -38,6 +39,7 @@ Hooks.on('createActiveEffect', mountHooks.createActiveEffect);
 Hooks.on('preCreateRegion', circleCastHooks.preCreateRegion);
 Hooks.on('preDeleteActiveEffect', circleCastHooks.preDeleteActiveEffect);
 Hooks.on('deleteActiveEffect', circleCastHooks.deleteActiveEffect);
+Hooks.on('updateActor', battleFamiliarHooks.updateActor);
 Hooks.on('createToken', environmentHooks.createToken);
 Hooks.on('dnd5e.preRollDamageV2', selectDamageTypeHooks.preRollDamage);
 Hooks.on('updateCombatant', alertHooks.updateCombatant);
@@ -80,9 +82,17 @@ Hooks.once('setup', () => {
             });
         }
     });
-    if (game.settings.get('chris-premades', 'thirdPartyMasteries')) {
+
+    const masteriesBySourcebook = Object.groupBy(Object.entries(weaponMasteries), ([_key, data]) => data.book ?? 'other');
+    const deprecatedSetting = game.settings.get('chris-premades', 'thirdPartyMasteries');
+    if (deprecatedSetting && game.user.isGM) migrateMasterySettings(masteriesBySourcebook);
+    const thirdPartyMasteries = deprecatedSetting ? Object.keys(weaponMasteries) :
+        Object.keys(masteriesBySourcebook).flatMap(book => game.settings.get('chris-premades', 'tpm-' + book));
+    if (thirdPartyMasteries.length) {
         delete CONFIG.DND5E.weaponMasteries.strongDraw;
-        Object.entries(weaponMasteries).forEach(([mastery, value]) => api.registerMastery({...value, mastery}));
+        thirdPartyMasteries.forEach(mastery =>
+            weaponMasteries[mastery] && api.registerMastery({...weaponMasteries[mastery], mastery})
+        );
     }
 });
 Hooks.once('catReady', () => {
@@ -125,4 +135,13 @@ function getScale(macro, rules) {
         itemKey: i.itemKey,
         rules
     }));
+}
+
+function migrateMasterySettings(masteries) {
+    Hooks.once('ready', async () => {
+        await game.settings.set('chris-premades', 'thirdPartyMasteries', false);
+        await Promise.all(Object.entries(masteries).map(([book, list]) =>
+            game.settings.set('chris-premades', 'tpm-' + book, list.map(([key]) => key))
+        ));
+    });
 }

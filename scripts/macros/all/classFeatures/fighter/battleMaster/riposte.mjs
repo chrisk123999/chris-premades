@@ -1,13 +1,14 @@
-import {activityUtils, actorUtils, dialogUtils, documentUtils, effectUtils, itemUtils, Logging, queryUtils, rollUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {activityUtils, actorUtils, dialogUtils, documentUtils, effectUtils, Logging, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 async function strike({macroClass: {identifier, source}, workflow}) {
     const activity = workflow.activity;
     const target = workflow.targets.documents[0];
     const actor = activity.actor;
     if (!target?.actor || !actor) return;
-    const weapons = actor.items.filter(item => item.type === 'weapon' && itemUtils.getEquipmentState(item) && item.system.activities.getByType('attack').some(attack => attack.actionType === 'mwak'));
-    if (!weapons.length) return Logging.addMacroWarning(source, identifier, `${activity.item.name} skipped with no equipped melee weapon. (activity) ${activity.uuid}`);
+    const token = actorUtils.getFirstToken(actor);
+    const attacks = token ? tokenUtils.getWeaponAttacksInReach(token, target, {melee: true}) : [];
+    if (!attacks.length) return Logging.addMacroWarning(source, identifier, `${activity.item.name} skipped with no equipped melee weapon that reaches the target. (activity) ${activity.uuid}`);
     const userId = queryUtils.firstOwner(actor, true);
-    const weapon = weapons.length > 1 ? await dialogUtils.selectDocumentDialog(activity.item.name, 'CHRISPREMADES.Macros.Legacy.Maneuvers.Weapon', weapons, {userId}) : weapons[0];
+    const weapon = attacks.length > 1 ? await dialogUtils.selectDocumentDialog(activity.item.name, 'CHRISPREMADES.Macros.Legacy.Maneuvers.Weapon', attacks.map(attack => attack.item), {userId}) : attacks[0].item;
     if (!weapon) return;
     const amount = String(rollUtils.getRollsTotal(workflow.utilityRolls ?? []));
     const effectData = documentUtils.getBaseEffectData(activity, {
@@ -19,7 +20,7 @@ async function strike({macroClass: {identifier, source}, workflow}) {
         changes: [{key: 'system.rolls.damage.mwak.bonus', type: 'add', value: amount, phase: 'initial', priority: 20}]
     });
     const [effect] = await effectUtils.createEffects(actor, [effectData]) ?? [];
-    await workflowUtils.completeActivityUse(weapon.system.activities.getByType('attack').find(attack => attack.actionType === 'mwak'), [target], {userId});
+    await workflowUtils.completeActivityUse(attacks.find(attack => attack.item === weapon), [target], {userId, options: {workflowOptions: {notReaction: true}}});
     if (effect) await documentUtils.deleteDocument(effect);
 }
 async function missed({document: item, macroClass: {identifier, source}, workflow}) {
@@ -33,7 +34,7 @@ async function missed({document: item, macroClass: {identifier, source}, workflo
 }
 export const riposte = {
     name: 'Maneuvers: Riposte',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: 'all',
     roll: [
         {
@@ -50,7 +51,7 @@ export const riposte = {
 };
 export const brace = {
     name: 'Maneuvers: Brace',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2014',
     roll: [
         {

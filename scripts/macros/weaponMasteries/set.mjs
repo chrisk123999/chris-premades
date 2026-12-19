@@ -23,7 +23,8 @@ async function moved({document: item, macroClass: {identifier, source}, token, o
 }
 export const setMastery = {
     label: 'CHRISPREMADES.WeaponMasteries.Set.Label',
+    book: 'GHPG',
     move: [
-        {pass: 'nearbyMoved', macro: moved, priority: 50}
+        {pass: 'nearbyMoved', macro: moved, priority: 50, canOverlap: true}
     ]
 };

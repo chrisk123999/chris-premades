@@ -193,7 +193,7 @@
       "value": "",
       "chat": ""
     },
-    "identifier": "stage-1-boon-strigoi-bloodline",
+    "identifier": "strigoi-bloodline",
     "source": {
       "book": "GHPG",
       "page": "",
@@ -219,14 +219,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.1",
+        "aliases": [
+          "stage-1-boon-strigoi-bloodline"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2024",
-            "identifier": "stage-1-boon-strigoi-bloodline"
+            "identifier": "strigoi-bloodline"
           }
         ]
       }

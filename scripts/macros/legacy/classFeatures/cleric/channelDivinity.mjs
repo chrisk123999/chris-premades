@@ -28,7 +28,7 @@ async function postTurnUndead({macroClass: {identifier, source}, workflow}) {
     if (!workflow.failedSaves.count) return;
     const turnedEffect = (await workflow.activity.effects[0]?.getEffect()) ?? workflow.item.effects.contents[0];
     if (!turnedEffect) return Logging.addMacroWarning(source, identifier, `Turn Undead exited early without locating its active effect. (activity) ${workflow.activity.uuid}`);
-    const destroyUndead = actorUtils.getItemByIdentifier(workflow.actor, 'destroy-undead');
+    const destroyUndead = actorUtils.getItemByIdentifier(workflow.actor, 'sear-undead');
     if (destroyUndead) await workflowUtils.syntheticItemRoll(destroyUndead, workflow.failedSaves.documents);
     const turnData = documentUtils.getEffectData(workflow.activity, turnedEffect.id);
     await Promise.all(workflow.failedSaves.documents.map(t => {
@@ -38,7 +38,7 @@ async function postTurnUndead({macroClass: {identifier, source}, workflow}) {
 }
 export const channelDivinity = {
     name: 'Channel Divinity',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2014',
     notes: 'Use the "actorChannelDivinityCleric" called event (async) to add to the array of activities used as choices.\n\tData available: workflow.',
     roll: [

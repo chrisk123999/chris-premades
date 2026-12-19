@@ -12,6 +12,7 @@ async function attacked({document: item, macroClass: {identifier, source}, workf
 }
 export const defendingMastery = {
     label: 'CHRISPREMADES.WeaponMasteries.Defending.Label',
+    book: 'GHPG',
     roll: [
         {pass: 'targetAttackRoll', macro: attacked, priority: 50, unique: 'masteryDefending'}
     ]

@@ -18,13 +18,14 @@ async function attack({document: item, workflow, hitData}) {
 }
 export const runicShield = {
     name: 'Runic Shield',
-    version: '2.1.11',
+    version: '2.2.1',
     rules: '2014',
     roll: [
         {
             pass: 'sceneChangeHit',
             macro: attack,
-            priority: 50
+            priority: 50,
+            canOverlap: true
         }
     ]
 };

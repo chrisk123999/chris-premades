@@ -88,7 +88,7 @@ export const handOfDeathDeathKnell = {
 };
 export const handOfDeathClingToLife = {
     name: 'Hand of Death: Cling to Life',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: handOfDeath.rules,
     combat: [
         {
@@ -107,7 +107,8 @@ export const handOfDeathClingToLife = {
             pass: 'nearbyDoCreated',
             macro: nearbyDied,
             priority: 50,
-            distance: 30
+            distance: 30,
+            canOverlap: true
         }
     ],
     roll: [

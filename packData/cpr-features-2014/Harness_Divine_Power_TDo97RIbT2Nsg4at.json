@@ -20,6 +20,12 @@
             {
               "type": "itemUses",
               "value": "1",
+              "target": "",
+              "scaling": {}
+            },
+            {
+              "type": "itemUses",
+              "value": "1",
               "target": "feat:channel-divinity",
               "scaling": {}
             }
@@ -46,8 +52,8 @@
               "roll": [
                 {
                   "source": "chris-premades",
-                  "rules": "2014",
-                  "identifier": "harness-divine-power"
+                  "rules": "all",
+                  "identifier": "spellSlotRecovery"
                 }
               ],
               "called": [
@@ -57,6 +63,15 @@
                   "identifier": "channelDivinityClericActivity"
                 }
               ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "spellSlotRecovery": {
+                  "formula": "1",
+                  "mode": "count",
+                  "maxSlotLevel": "ceil(@prof / 2)"
+                }
+              }
             }
           }
         },
@@ -185,9 +200,14 @@
       }
     },
     "uses": {
-      "spent": null,
-      "max": "",
-      "recovery": []
+      "spent": 0,
+      "max": "@scale.cleric.channel-divinity",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
     },
     "advancement": {},
     "description": {
@@ -221,7 +241,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.1"
       }
     }
   },

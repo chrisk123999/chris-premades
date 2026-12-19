@@ -43,7 +43,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1"
       },
       "macros": {
         "item": [
@@ -57,7 +57,7 @@
       "genericConfig": {
         "chris-premades": {
           "itemRecovery": {
-            "identifier": "superiority-dice",
+            "identifier": "combat-superiority",
             "period": "initiative",
             "formula": "max(0, 1 - @item.uses.value)"
           }

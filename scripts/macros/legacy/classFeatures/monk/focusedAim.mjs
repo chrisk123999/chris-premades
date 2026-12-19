@@ -14,7 +14,7 @@ async function missed({document: activity, macroClass}) {
 }
 export const focusedAim = {
     name: 'Focused Aim',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2014',
     roll: [
         {
@@ -25,7 +25,7 @@ export const focusedAim = {
     ],
     config: {
         pointsItem: {
-            default: 'ki',
+            default: 'monks-focus',
             type: 'text',
             category: 'homebrew',
             label: 'CHRISPREMADES.Macros.Legacy.FocusedAim'

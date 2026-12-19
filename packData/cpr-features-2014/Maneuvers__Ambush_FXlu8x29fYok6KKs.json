@@ -41,7 +41,7 @@
           "targets": [
             {
               "type": "itemUses",
-              "target": "feat:superiority-dice",
+              "target": "feat:combat-superiority",
               "value": "1",
               "scaling": {}
             }
@@ -228,7 +228,7 @@
         "otherActivityAsParentType": true
       }
     },
-    "identifier": "maneuvers-ambush",
+    "identifier": "ambush",
     "enchant": {},
     "advancement": {},
     "crewed": false
@@ -243,7 +243,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1",
+        "aliases": [
+          "maneuvers-ambush"
+        ]
       },
       "macros": {
         "item": [
@@ -256,7 +259,7 @@
         "combat": [
           {
             "source": "chris-premades",
-            "identifier": "maneuvers-ambush",
+            "identifier": "ambush",
             "rules": "2014"
           }
         ]

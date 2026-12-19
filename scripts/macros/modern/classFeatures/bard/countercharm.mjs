@@ -18,14 +18,15 @@ async function reroll({config, dialog, document: item, macroClass: {identifier, 
 }
 export const countercharm = {
     name: 'Countercharm',
-    version: '2.1.14',
+    version: '2.2.1',
     rules: '2024',
     save: [
         {
             pass: 'nearbyBonus',
             macro: reroll,
             priority: 400,
-            configDistance: 'distance'
+            configDistance: 'distance',
+            canOverlap: true
         }
     ],
     config: {

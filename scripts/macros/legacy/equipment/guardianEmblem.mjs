@@ -18,13 +18,14 @@ async function protect({document: item, macroClass: {identifier, source}, workfl
 }
 export const guardianEmblem = {
     name: 'Guardian Emblem',
-    version: '2.1.13',
+    version: '2.2.1',
     rules: '2014',
     roll: [
         {
             pass: 'sceneAttackRollComplete',
             macro: protect,
-            priority: 100
+            priority: 100,
+            canOverlap: true
         }
     ]
 };

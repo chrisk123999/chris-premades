@@ -871,9 +871,6 @@
                 "CallLightning": {
                     "Storming": "Is it already storming where you cast the spell?"
                 },
-                "VampiricTouch": {
-                    "HealingMultiplier": "Healing Multiplier"
-                },
                 "WallOfFire": {
                     "Heat": "Heat",
                     "PreviewHeat": "{count} in the heat"
@@ -1119,7 +1116,6 @@
                     "Shapechanger": "Shapechanger",
                     "ShapechangerDisadvantage": "Moonbeam: Shapechanger"
                 },
-                "Retaliation": "Spend a reaction to make a counterattack?",
                 "SpellStoringItem": {
                     "NoItems": "You and your allies are not carrying any valid items for spell storing!",
                     "NoSpells": "No configured spell list is registered and no artificer spells are on your sheet.",
@@ -1407,6 +1403,18 @@
                         "Hint": "The attacker rolls only while the save activity has uses, and each roll spends one."
                     }
                 },
+                "AttackWithWeapon": {
+                    "Melee": {
+                        "Hint": "Only melee weapons can make the attack.",
+                        "Label": "Melee Only"
+                    },
+                    "Name": "Attack With Weapon",
+                    "Select": "Attack with which weapon?",
+                    "Unarmed": {
+                        "Hint": "The user's Unarmed Strike can also make the attack.",
+                        "Label": "Unarmed Strike"
+                    }
+                },
                 "AttackDisadvantage": {
                     "Against": {
                         "Label": "Disadvantage Against",
@@ -1443,6 +1451,43 @@
                     "None": "Doesn't need to breathe",
                     "Water": "Water and air",
                     "Name": "Breathing"
+                },
+                "DefensiveReaction": {
+                    "Bonus": {
+                        "Hint": "Formula added to the target's AC against the attack.",
+                        "Label": "AC Bonus"
+                    },
+                    "CanSee": {
+                        "Hint": "The owner must see a protected creature other than itself.",
+                        "Label": "Must See"
+                    },
+                    "IncludeSelf": {
+                        "Hint": "The owner can protect itself.",
+                        "Label": "Include Self"
+                    },
+                    "MissActivity": {
+                        "Hint": "Activity used against the attacker when the bonus makes the attack miss.",
+                        "Label": "Miss Activity"
+                    },
+                    "Name": "Parry (Defensive Reaction)",
+                    "Prompt": "{target} is hit by an attack roll of {total}. Use {item}?",
+                    "Range": {
+                        "Hint": "Distance in feet within which the owner protects creatures other than itself, or 0 for itself only."
+                    },
+                    "SeeAttacker": {
+                        "Label": "See Attacker",
+                        "Hint": "The owner must see the attacker."
+                    },
+                    "HeldWeapon": {
+                        "Label": "Held Weapon",
+                        "Hint": "Kind of weapon the owner must have equipped.",
+                        "Any": "Any Weapon",
+                        "Melee": "Melee Weapon"
+                    }
+                },
+                "CastAsBonusAction": {
+                    "Name": "Cast as Bonus Action",
+                    "Prompt": "Cast {spell} using a Bonus Action?"
                 },
                 "ContextualBonus": {
                     "DuergarResilience": "Against poison or an illusion"
@@ -1699,10 +1744,56 @@
                     "Smell": "Relies on smell"
                 },
                 "Lifesteal": {
+                    "Name": "Lifesteal",
                     "DamageTypes": {
                         "Hint": "Only damage of these types heals the attacker. Empty counts every type."
                     },
-                    "Name": "Lifesteal"
+                    "Percentage": {
+                        "Label": "Percentage",
+                        "Hint": "Percent of the damage or formula total that heals the attacker."
+                    },
+                    "Formula": {
+                        "Hint": "Formula rolled once and counted for each target, used instead of the damage dealt."
+                    },
+                    "DisplayFormulaRoll": {
+                        "Label": "Display Formula Roll",
+                        "Hint": "Show the formula roll in chat."
+                    },
+                    "HealingType": {
+                        "Label": "Healing Type",
+                        "Hint": "Whether the attacker regains hit points or gains temporary hit points."
+                    },
+                    "ExcessAsTemp": {
+                        "Label": "Excess Healing as Temp HP",
+                        "Hint": "Healing above the attacker's hit point maximum becomes temporary hit points."
+                    },
+                    "CriticalOnly": {
+                        "Label": "Critical Only",
+                        "Hint": "Only critical hits heal the attacker."
+                    },
+                    "CheckSaves": {
+                        "Label": "Check Saves",
+                        "Hint": "Only targets that failed the save count."
+                    },
+                    "IgnoredCreatureTypes": {
+                        "Hint": "Targets of these creature types do not count."
+                    },
+                    "ReduceMaxHP": {
+                        "Label": "Reduce Max HP",
+                        "Hint": "Reduce each target's hit point maximum by the damage it took, or by the formula."
+                    },
+                    "MaxHPCure": {
+                        "Label": "Max HP Reduction Recovery",
+                        "Hint": "Rest that ends the hit point maximum reduction."
+                    },
+                    "ValidItems": {
+                        "Label": "Valid Items",
+                        "Hint": "On an item or effect, which of the owner's uses heal it."
+                    },
+                    "ThisItem": "This Item",
+                    "Spells": "Spells",
+                    "Features": "Features",
+                    "Items": "Other Items"
                 },
                 "MovementBonusActivity": {
                     "Bonus": {
@@ -1814,13 +1905,54 @@
                         "Label": "Reroll"
                     }
                 },
+                "ForceHit": {
+                    "Name": "Force Hit",
+                    "OncePerTurn": {
+                        "Hint": "Usable once per turn in combat.",
+                        "Label": "Once Per Turn"
+                    },
+                    "OwnTurn": {
+                        "Hint": "Usable only on the owner's own turn in combat.",
+                        "Label": "Own Turn Only"
+                    },
+                    "Prompt": "Your attack misses {target}. Use {name} to hit instead?"
+                },
+                "SenseCreatures": {
+                    "CreatureTypes": {
+                        "Hint": "Creature types the user senses."
+                    },
+                    "Name": "Sense Creatures",
+                    "None": "You sense no such creatures nearby.",
+                    "Range": {
+                        "Hint": "Distance in feet the user senses creatures within."
+                    },
+                    "Sensed": "You sense these creatures nearby: {list}."
+                },
+                "SourceSaveDisadvantage": {
+                    "ChannelDivinity": {
+                        "Hint": "Saves against the source's Channel Divinity also have disadvantage.",
+                        "Label": "Channel Divinity"
+                    },
+                    "Name": "Source Save Disadvantage",
+                    "Persistent": {
+                        "Hint": "The effect stays after the first save it affects.",
+                        "Label": "Persistent"
+                    }
+                },
                 "SpellSlotRecovery": {
                     "Name": "Spell Slot Recovery",
+                    "CountContext": "You can recover {count} expended spell slots of level {level} or lower.",
                     "Formula": {
-                        "Hint": "Total spell slot levels that can be recovered."
+                        "Hint": "Total spell slot levels that can be recovered, or the number of slots in Slot Count mode."
                     },
                     "MaxSlotLevel": {
                         "Hint": "Highest spell slot level that can be recovered."
+                    },
+                    "Mode": {
+                        "Count": "Slot Count",
+                        "Hint": "Whether the formula limits the total slot levels or the number of slots recovered.",
+                        "Label": "Limit",
+                        "Level": "Slot Levels"
                     }
                 },
                 "SpellTurning": {
@@ -2310,7 +2442,7 @@
                     },
                     "Name": "Damage Bonus",
                     "Bonus": {
-                        "Hint": "Formula rolled and added to the matching damage or healing roll. @attackMod is the ability modifier of the attack."
+                        "Hint": "Formula rolled and added to the matching damage or healing roll. @attackMod is the ability modifier of the attack and @scaling is the chosen scaling."
                     },
                     "AttackModes": {
                         "Label": "Attack Modes",
@@ -2764,6 +2896,9 @@
                     "Tool": {
                         "Hint": "Only reroll checks with these tools. Leave empty to allow every tool."
                     },
+                    "RequiredEffects": {
+                        "Hint": "Only reroll while the owner has one of these effects."
+                    },
                     "Distance": {
                         "Label": "Ally Range",
                         "Hint": "Offer the reroll to allies within this distance instead of the owner. The owner confirms and the activity is used."
@@ -2816,10 +2951,10 @@
                         "Hint": "Limit this bonus to a list of skills."
                     },
                     "Costs": {
-                        "Hint": "Only offer this bonus when its costs can be paid."
+                        "Hint": "Pay the activity's costs when this bonus is used, and only offer it when they can be paid."
                     },
                     "Bonus": {
-                        "Hint": "Formula added to the roll when this bonus is taken."
+                        "Hint": "Formula added to the roll when this bonus is taken. @scaling is the chosen scaling."
                     },
                     "Tool": {
                         "Hint": "Limit this bonus to a list of tools."
@@ -3125,9 +3260,13 @@
                         "Label": "Excluded Statuses",
                         "Hint": "Remove targets that have any of these statuses."
                     },
+                    "ImmuneConditions": {
+                        "Label": "Immune Conditions",
+                        "Hint": "Remove targets immune to any of these conditions."
+                    },
                     "PromptWilling": {
                         "Label": "Prompt Willing",
-                        "Hint": "Keep a target without a required status if the user has it charmed or confirms it is willing."
+                        "Hint": "Asks whether each non-ally target, or each target without a required status, is willing unless the user has it charmed."
                     },
                     "Willing": "Is {name} willing?"
                 },
@@ -3218,9 +3357,30 @@
                     },
                     "Confirm": {
                         "Hint": "Prompt the owner before the item is used."
+                    },
+                    "Activity": {
+                        "Label": "Activity",
+                        "Hint": "On an effect, the origin item's activity offered to the creature that applied the effect."
+                    },
+                    "Transfer": "Choose a creature to move {name} to.",
+                    "ZeroHP": {
+                        "Label": "Zero Hit Points",
+                        "Hint": "Also triggers when damage drops the owner to 0 Hit Points."
                     }
                 },
                 "UseOnEvent": {
+                    "AttackerEffects": {
+                        "Hint": "With Nearby Creature Attacks, the attacker needs one of these effects applied by the owner.",
+                        "Label": "Attacker Effects"
+                    },
+                    "OpportunityAttack": {
+                        "Hint": "With Item Used, only opportunity attacks qualify.",
+                        "Label": "Opportunity Attacks Only"
+                    },
+                    "RequireHit": {
+                        "Hint": "With Item Used, the attack must hit, and Same Targets uses only the creatures it hit.",
+                        "Label": "Require Hit"
+                    },
                     "AreaTargets": {
                         "Hint": "Turn start and turn end use the activity on every creature within Range of the owner, filtered by Disposition.",
                         "Label": "Target Creatures in Range"
@@ -3256,6 +3416,8 @@
                     },
                     "ItemUsed": "Item Used",
                     "Initiative": "Initiative",
+                    "NearbyAttack": "Nearby Creature Attacks",
+                    "AttackAction": "Attack Action (Once per Turn)",
                     "NearbyTurnEnd": "Nearby Creature Turn End",
                     "Damaged": "Owner Takes Damage",
                     "Bloodied": "Bloodied",
@@ -3302,7 +3464,7 @@
                     },
                     "RequireReaction": {
                         "Label": "Requires Reaction",
-                        "Hint": "Nearby Creature Turn End only. Skip once the owner's reaction is used."
+                        "Hint": "Nearby Creature Turn End and Nearby Creature Attack only, skipped once the owner's reaction is used."
                     },
                     "SameTargets": {
                         "Label": "Use on the Same Targets",
@@ -3817,6 +3979,11 @@
                         "Label": "Damage Sound",
                         "Hint": "Sound played when the damage is rolled."
                     }
+                },
+                "ScalingPicker": {
+                    "Name": "Scaling Picker",
+                    "Select": "Choose a scaling value.",
+                    "SelectSlot": "Choose a spell slot."
                 }
             },
             "Legacy": {
@@ -3829,6 +3996,9 @@
                     "NothingHeld": "{target} isn't holding a weapon or shield.",
                     "Weapon": "Which weapon do you attack with?",
                     "Which": "Which item do you knock away?"
+                },
+                "CleansingTouch": {
+                    "Select": "End which spell?"
                 },
                 "WayOfShadow": {
                     "LightCheck": "Check Light Level"
@@ -4167,7 +4337,7 @@
                 },
                 "InspiringSmite": {
                     "Offer": "Use {item} to grant temporary hit points?",
-                    "Select": "Distribute {total} temporary hit points among allies within 30 feet."
+                    "Select": "Distribute {total} temporary hit points among creatures in range."
                 },
                 "InterdictBoon": {
                     "BonusActionOnly": "Bonus Action Placement Only",
@@ -5189,6 +5359,13 @@
                     "Select": "Choose the damage type your aura grants Resistance to.",
                     "DamageType": {
                         "Hint": "A fixed damage type skips the prompt when the item is added and at the start of each turn."
+                    },
+                    "PromptMode": {
+                        "Label": "Prompt",
+                        "Hint": "When the damage type prompt appears during combat.",
+                        "Turn": "Each Turn",
+                        "Combat": "Once per Combat",
+                        "Chat": "Chat Card Each Turn"
                     }
                 },
                 "BewitchedEffigy": {
@@ -5464,6 +5641,7 @@
                 "Name": "Spotlight Omnisearch: Summons"
             },
             "ThirdPartyMasteries": {
+                "Label": "Configure",
                 "Name": "Third-Party Weapon Masteries",
                 "Hint": "Adds third-party weapon masteries. Requires a reload."
             },
@@ -5518,6 +5696,9 @@
         },
         "Summons": {
             "CreatureNames": {
+                "BattleFamiliarBrute": "Battle Familiar (Brute)",
+                "BattleFamiliarFlyer": "Battle Familiar (Flyer)",
+                "BattleFamiliarStalker": "Battle Familiar (Stalker)",
                 "SteelDefender": "Steel Defender",
                 "WildfireSpirit": "Wildfire Spirit",
                 "DancingItem": "Dancing Item",
@@ -5584,6 +5765,12 @@
             }
         },
         "WeaponMasteries": {
+            "SourceBook": {
+                "GHPG": "Grim Hollow: Player’s Guide",
+                "NWB": "Northlands Worldbook",
+                "TGC": "The Gunslinger Class: Valda’s Spire of Secrets",
+                "other": "Other (No Source Specified)"
+            },
             "Automatic": {
                 "Label": "Automatic",
                 "Prompt": "Make two attacks with Disadvantage instead of one?"

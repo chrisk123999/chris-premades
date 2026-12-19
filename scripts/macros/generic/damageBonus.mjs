@@ -89,7 +89,7 @@ async function damage({document, macroClass: {identifier, source}, workflow}) {
     if (targets) bonus.targets = bonus.targetOptions = targets;
     if (config.useActivityCosts) {
         const activity = config.rollActivity ? document.system.activities?.get(config.rollActivity) : undefined;
-        bonus.withDefaultCosts({activity}).initialize(workflow);
+        bonus.withDefaultCosts({activity}).withFormulaScaling(config.bonus).initialize(workflow);
         if (!DamageBonus.CheckCost(bonus)) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(document), 'Not enough uses or resources.');
     }
     return bonus;

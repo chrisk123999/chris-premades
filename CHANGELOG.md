@@ -1,3 +1,31 @@
+# 2.2.1 Release:
+## Update Notes
+- Third party weapon masteries can now be enabled individually.
+- Feature identifiers now match official Foundry content, including the 2014 maneuvers, Ki, artificer infusions, Shifting and the vampire transformation. Automations still match the old identifiers.
+- Aura of Elemental Shielding can prompt once per combat or from the turn chat card, and its prompt can keep the current damage type.
+## Automated Class Features:
+- 2014 Paladin: Class features, Oath of Devotion, Oath of the Ancients and Oath of Vengeance.
+- 2024 Paladin: Class features, Oath of Devotion, Oath of Glory, Oath of the Ancients and Oath of Vengeance.
+## Automated Items:
+- 2014: Pearl of Power.
+- 2024: Pearl of Power.
+## Automated Spells:
+- 2014: Vengeful Blade.
+- 2024: Battle Familiar.
+## Generic Macros:
+- New `attackWithWeapon`, `castAsBonusAction`, `defensiveReaction` (parry), `forceHit`, `scalingPicker` and `senseCreatures` generics.
+- `lifesteal` has every v13 option again and can be added to items and effects.
+- `damageBonus` and the roll bonus generics scale with `@scaling` or the activity's damage scaling.
+- New options for `useOnEvent`, `useOnDeath`, `rerollWithBonus`, `targetCreatureTypes`, `sourceSaveDisadvantage` and `spellSlotRecovery`.
+- Spell-Refueling Ring, Harness Divine Power, Retaliation and Vampiric Touch now use generics.
+- Riposte and Brace only attack with a weapon that reaches the target.
+- Quickened Spell also changes the casting time of activities that set their own.
+## Bug Fixes:
+- Reactions that watch the whole scene prompt every creature that has them, not only one.
+- Help on an ally no longer gives advantage on saving throws.
+- Eladrin Season matches older items named Change Season again.
+- Eldritch Blast and Aegir's Breath cast by a monster now gain beams by its caster level or CR.
+
 # 2.2.0 Release:
 ## Automated Class Features:
 - 2014 Barbarian: Class features and Path of the Totem Warrior.
