@@ -6,10 +6,8 @@ async function initiative({document: item, actor, macroClass: {identifier, sourc
     if (!activity || !die || !activityUtils.checkCosts(activity)) return Logging.addMacroWarning(source, identifier, `Ambush skipped without a superiority die or uses. (item) ${item.uuid} (die) ${die}`);
     if (!await dialogUtils.confirmUseItem(item)) return;
     await workflowUtils.completeActivityUse(activity, [], {fast: true});
-    const effectData = documentUtils.getBaseEffectData(activity, {
-        name: item.name,
-        img: item.img,
-        origin: activity.uuid,
+    const effectData = documentUtils.getEffectData(activity, {
+        identifier: 'maneuversAmbush',
         duration: {value: 1, units: 'seconds', expiry: 'combatStart'},
         changes: [{key: 'system.attributes.init.roll.bonus', type: 'add', value: die, phase: 'initial', priority: 20}],
         specialDuration: ['isInitiative']
@@ -18,7 +16,7 @@ async function initiative({document: item, actor, macroClass: {identifier, sourc
 }
 export const ambush = {
     name: 'Maneuvers: Ambush',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: 'all',
     combat: [
         {

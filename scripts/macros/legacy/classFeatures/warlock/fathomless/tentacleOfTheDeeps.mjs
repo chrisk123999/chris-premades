@@ -2,21 +2,10 @@ import {cpr} from '../../../../../module.mjs';
 import {automationUtils, compendiumUtils, documentUtils, effectUtils, Logging, summonUtils} from '../../../../../proxy.mjs';
 const attackActivity = 'tentacle-of-the-deeps-attack';
 function rangeOverrideData(item, parent) {
-    return documentUtils.getBaseEffectData(item, {
-        name: item.name,
-        img: item.img,
-        origin: item.uuid,
+    return documentUtils.getEffectData(item, {
         identifier: 'tentacleOfTheDeepsAttack',
         duration: {value: 1, units: 'seconds'},
-        parentEntity: parent,
-        changes: [
-            {
-                key: 'flags.midi-qol.rangeOverride.attack.all',
-                type: 'custom',
-                value: 1,
-                priority: 20
-            }
-        ]
+        parentEntity: parent
     });
 }
 async function use({document, workflow}) {
@@ -25,12 +14,8 @@ async function use({document, workflow}) {
     if (existing) await documentUtils.deleteDocument(existing);
     const sourceActor = await compendiumUtils.getDocumentByIdentifier(cpr.packs.legacy.summons, 'spectralTentacle');
     if (!sourceActor) return Logging.addMacroWarning('chris-premades', 'tentacle-of-the-deeps', 'Spectral Tentacle summon actor not found.', {notify: 'warn'});
-    const markerEffectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    const markerEffectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'tentacleOfTheDeeps',
-        activityUuid: workflow.activity.uuid,
         unhideActivities: [attackActivity]
     });
     const [markerEffect] = await effectUtils.createEffects(workflow.actor, [markerEffectData]);
@@ -67,7 +52,7 @@ async function late({document, workflow}) {
 }
 export const tentacleOfTheDeeps = {
     name: 'Tentacle of the Deeps',
-    version: '2.1.12',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50},

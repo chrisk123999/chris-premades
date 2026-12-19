@@ -43,12 +43,8 @@ async function recast(spell, workflow, updates) {
 async function useMarked(document, workflow, identifier) {
     const selection = await selectSpell(document, getValidSpells(workflow.actor, spell => spell.hasSave));
     if (!selection) return;
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'metamagic',
-        activityUuid: workflow.activity.uuid,
         macros: [{type: 'roll', macros: [{source: 'chris-premades', rules: '2014', identifier}]}]
     });
     const [effect] = await effectUtils.createEffects(workflow.actor, [effectData]);
@@ -222,7 +218,7 @@ async function earlyTwinned({workflow}) {
 }
 export const carefulSpell = {
     name: 'Metamagic: Careful Spell',
-    version: '2.1.9',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: useCareful, priority: 50}

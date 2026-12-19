@@ -76,7 +76,7 @@ async function use({document: activity, macroClass: {identifier, source}, token,
             await target.move([destination], {constrainOptions: {ignoreTokens: true}});
         }
         if (target.sort <= token.sort) await documentUtils.update(target, {sort: token.sort + 1});
-        const effectData = documentUtils.getEffectData(activity, sourceEffect.id);
+        const effectData = documentUtils.getEffectData(activity, {id: sourceEffect.id});
         genericUtils.setProperty(effectData, 'flags.cat.follow', {leader: token.uuid, mode: 'ride'});
         await effectUtils.createEffects(target.actor, [effectData]);
     }

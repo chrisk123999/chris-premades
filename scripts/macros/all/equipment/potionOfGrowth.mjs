@@ -1,12 +1,12 @@
-import {automationUtils, effectUtils} from '../../../proxy.mjs';
+import {automationUtils, documentUtils, effectUtils} from '../../../proxy.mjs';
 async function drink({workflow}) {
     const actor = (workflow.targets.documents[0] ?? workflow.tokenDocument)?.actor ?? workflow.actor;
     const effect = workflow.item.effects.find(effect => !effect.transfer);
-    if (effect) await effectUtils.createItemEffect(actor, workflow.item, effect.id, {config: automationUtils.getConfigValues(workflow.item, configKeys)});
+    if (effect) await effectUtils.createEffects(actor, [documentUtils.getEffectData(workflow.item, {id: effect.id, copyConfigs: automationUtils.getConfigValues(workflow.item, configKeys)})]);
 }
 export const potionOfGrowth = {
     name: 'Potion of Growth',
-    version: '2.1.5',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

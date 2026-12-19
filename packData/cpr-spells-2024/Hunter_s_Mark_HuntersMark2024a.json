@@ -298,7 +298,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.0"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [
@@ -318,7 +318,104 @@
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Hunter's Mark",
+      "img": "icons/weapons/bows/shortbow-recurve-yellow.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "47ERq2AB0bQh9QsG",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "huntersMark",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!HuntersMark2024a.47ERq2AB0bQh9QsG"
+    },
+    {
+      "name": "Hunter's Mark: Marked",
+      "img": "icons/weapons/bows/shortbow-recurve-yellow.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "tyedCDYdmcCNxoVm",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "huntersMarkMarked",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!HuntersMark2024a.tyedCDYdmcCNxoVm"
+    }
+  ],
   "img": "icons/weapons/bows/shortbow-recurve-yellow.webp",
   "folder": "CVVxOC68UMmmK5zv",
   "_id": "HuntersMark2024a",

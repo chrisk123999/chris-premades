@@ -1,7 +1,104 @@
 {
   "name": "Eldritch Invocations: Gift of the Protectors",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Eldritch Invocations: Gift of the Protectors",
+      "img": "icons/sundries/books/book-symbol-skull-grey.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "ki3jLy8LwyqFFv2m",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "giftOfTheProtectorsSource",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!6ngXagQKqrpFgKk0.ki3jLy8LwyqFFv2m"
+    },
+    {
+      "name": "Eldritch Invocations: Gift of the Protectors",
+      "img": "icons/sundries/books/book-symbol-skull-grey.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "jMmeChH4CM9HnorM",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "giftOfTheProtectorsTarget",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!6ngXagQKqrpFgKk0.jMmeChH4CM9HnorM"
+    }
+  ],
   "system": {
     "activities": {
       "H68kWMQirH8Nv8bJ": {
@@ -175,7 +272,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.0"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

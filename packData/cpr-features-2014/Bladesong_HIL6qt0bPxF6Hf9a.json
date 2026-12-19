@@ -199,11 +199,73 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.2"
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Bladesong",
+      "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "gfeEkZAWhEHMiWTy",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.attributes.movement.speeds.walk",
+            "type": "add",
+            "value": "+10"
+          },
+          {
+            "priority": 20,
+            "key": "flags.midi-qol.advantage.skill.acr",
+            "type": "custom",
+            "value": "1"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "bladesong",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!HIL6qt0bPxF6Hf9a.gfeEkZAWhEHMiWTy"
+    }
+  ],
   "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
   "folder": "sH07KvkHrUmypHgu",
   "_id": "HIL6qt0bPxF6Hf9a",

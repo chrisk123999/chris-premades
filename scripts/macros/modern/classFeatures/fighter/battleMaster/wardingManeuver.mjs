@@ -29,18 +29,15 @@ async function ward({document: item, macroClass: {identifier, source}, workflow}
         await workflow.displayHits(workflow.whisperAttackCard);
         return;
     }
-    const effectData = documentUtils.getBaseEffectData(activity, {
-        name: item.name,
-        img: item.img,
-        origin: activity.uuid,
-        specialDuration: ['damaged'],
-        changes: [{key: 'system.traits.dr.value', type: 'add', value: 'ALL', phase: 'initial', priority: 20}]
+    const effectData = documentUtils.getEffectData(activity, {
+        identifier: 'wardingManeuver',
+        specialDuration: ['damaged']
     });
     await effectUtils.createEffects(target.actor, [effectData]);
 }
 export const wardingManeuver = {
     name: 'Maneuvers: Warding Maneuver',
-    version: '2.2.1',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

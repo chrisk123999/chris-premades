@@ -65,8 +65,7 @@ async function turnStart({document: effect, token}) {
     const effectId = activity?.applicableEffects?.[0]?._id;
     if (!effectId) return;
     const {duration, start} = effect.toObject();
-    const effectData = documentUtils.getEffectData(activity, effectId, {duration});
-    if (!effectData) return;
+    const effectData = documentUtils.getEffectData(activity, {id: effectId, duration});
     effectData.start = start;
     await documentUtils.deleteDocument(effect);
     await effectUtils.createEffects(token.actor, [effectData]);

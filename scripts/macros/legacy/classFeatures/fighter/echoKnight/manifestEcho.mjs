@@ -41,12 +41,7 @@ export async function attackFromEcho({macroClass: {identifier, source}, workflow
     }
     const weapon = weapons.length > 1 ? await dialogUtils.selectDocumentDialog(workflow.item.name, translations + 'Weapon', weapons) : weapons[0];
     if (!weapon) return;
-    const effectData = {
-        name: _loc(translations + 'RangeOverride'),
-        img: workflow.item.img,
-        origin: workflow.item.uuid,
-        system: {changes: [{key: 'flags.midi-qol.rangeOverride.attack.all', type: 'custom', value: '1', priority: 20}]}
-    };
+    const effectData = documentUtils.getEffectData(workflow.item, {identifier: 'echoRangeOverride'});
     const effects = (await Promise.all([workflow.actor, echo.actor].filter(Boolean).map(actor => effectUtils.createEffects(actor, [effectData])))).flat().filter(Boolean);
     try {
         await workflowUtils.syntheticItemRoll(weapon, workflow.targets.documents);
@@ -118,13 +113,12 @@ async function avatar({workflow}) {
         await documentUtils.deleteDocument(existing);
         return;
     }
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {name: workflow.item.name, img: workflow.item.img, origin: workflow.item.uuid, identifier: 'echoAvatar'});
-    effectData.statuses = ['blinded', 'deafened'];
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier: 'echoAvatar'});
     await effectUtils.createEffects(workflow.actor, [effectData]);
 }
 export const manifestEcho = {
     name: 'Manifest Echo',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}
@@ -139,7 +133,7 @@ export const manifestEcho = {
 };
 export const unleashIncarnation = {
     name: 'Unleash Incarnation',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: manifestEcho.rules,
     roll: [
         {pass: 'itemRollFinished', macro: unleash, priority: 50}

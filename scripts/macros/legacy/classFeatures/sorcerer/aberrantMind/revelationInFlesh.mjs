@@ -16,10 +16,12 @@ async function use({document, workflow}) {
     const chosen = selection.filter(entry => entry.amount).map(entry => entry.document);
     if (!chosen.length) return;
     await workflowUtils.spendScaledCost(document.item, 'revelation-in-flesh-cost', chosen.length);
-    const effectData = documentUtils.getEffectData(workflow.activity, chosen[0].id, {activityUuid: workflow.activity.uuid});
-    effectData.name = document.item.name;
-    effectData.img = document.item.img;
-    chosen.slice(1).forEach(effect => effectData.system.changes.push(...effect.toObject().system.changes));
+    const effectData = documentUtils.getEffectData(workflow.activity, {
+        id: chosen[0].id,
+        name: document.item.name,
+        img: document.item.img,
+        changes: chosen.slice(1).flatMap(effect => effect.toObject().system.changes)
+    });
     effectUtils.pushImageChanges(effectData, document);
     await effectUtils.createEffects(workflow.actor, [effectData]);
 }

@@ -6,7 +6,7 @@ async function begin({workflow}) {
         if (effect.origin !== sourceEffect.uuid && documentUtils.getIdentifier(effect) !== 'counterCharmEffect') continue;
         return await effectUtils.resetDuration(effect);
     }
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {duration: sourceEffect.duration});
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id, duration: sourceEffect.duration});
     await effectUtils.createEffects(workflow.actor, [effectData]);
 }
 export const countercharm = {

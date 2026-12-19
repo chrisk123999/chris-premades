@@ -9,13 +9,11 @@ async function use({document, macroClass: {identifier, source}, workflow}) {
         selection = await dialogUtils.buttonDialog(document.name, _loc('CHRISPREMADES.Macros.Legacy.FeyPresence.Select'), options.map(option => [option.label, option.value, {image: option.image}]));
         if (!selection) return;
     }
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
-        duration: {value: 1, units: 'rounds', expiry: 'sourceEnd'}
+    const effectData = documentUtils.getEffectData(workflow.activity, {
+        identifier: 'feyPresence',
+        duration: {value: 1, units: 'rounds', expiry: 'sourceEnd'},
+        statuses: [selection]
     });
-    effectData.statuses = [selection];
     for (const target of workflow.failedSaves.documents) {
         if (actorUtils.checkTrait(target.actor, 'ci', selection)) continue;
         await effectUtils.createEffects(target.actor, [effectData]);
@@ -23,7 +21,7 @@ async function use({document, macroClass: {identifier, source}, workflow}) {
 }
 export const feyPresence = {
     name: 'Fey Presence',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}

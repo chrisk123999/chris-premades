@@ -330,6 +330,54 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!3kzG1TMjk683v2bf.bgXW6xTbhGZrF1Pn"
+    },
+    {
+      "name": "Strike of the Giants: Cloud Strike",
+      "img": "icons/magic/air/air-wave-gust-blue.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "JODTtcE7zBDGFHH1",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "cloud-strike-invisible",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!3kzG1TMjk683v2bf.JODTtcE7zBDGFHH1"
     }
   ],
   "flags": {
@@ -374,7 +422,7 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14"
+        "version": "2.2.2"
       }
     }
   },

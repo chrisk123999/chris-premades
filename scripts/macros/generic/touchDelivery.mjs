@@ -12,11 +12,10 @@ async function prepare({document: activity, workflow}) {
         warn('NoSummon');
         return;
     }
-    const effectData = macros => documentUtils.getBaseEffectData(activity, {
+    const effectData = macros => documentUtils.getEffectData(activity, {
+        identifier: 'touchDelivery',
         name: activity.item.name + ': ' + activity.name,
         img: activity.item.img,
-        origin: activity.uuid,
-        identifier: 'touchDelivery',
         duration: {value: 1, units: 'seconds'},
         specialDuration: [config.specialDuration],
         macros,
@@ -62,7 +61,7 @@ async function deliver({document: effect, macroClass: {identifier, source}, work
  */
 export const touchDelivery = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.2',
     category: 'summons',
     generic: true,
     documents: ['activity'],

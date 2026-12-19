@@ -373,7 +373,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [
@@ -446,6 +446,109 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!LdXB6utEF0tc0qus.dGk56fiJYl8F4GNe"
+    },
+    {
+      "name": "Tentacle of the Deeps",
+      "img": "icons/commodities/biological/tentacle-purple-white.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "TJ3clhVxYB5nhzGT",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "flags.midi-qol.rangeOverride.attack.all",
+            "type": "custom",
+            "value": "1"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "tentacleOfTheDeepsAttack",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!LdXB6utEF0tc0qus.TJ3clhVxYB5nhzGT"
+    },
+    {
+      "name": "Tentacle of the Deeps",
+      "img": "icons/commodities/biological/tentacle-purple-white.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "HgwNDBwWe0TMnvFV",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "tentacleOfTheDeeps",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!LdXB6utEF0tc0qus.HgwNDBwWe0TMnvFV"
     }
   ],
   "img": "icons/commodities/biological/tentacle-purple-white.webp",

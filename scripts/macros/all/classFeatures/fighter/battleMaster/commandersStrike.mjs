@@ -17,10 +17,8 @@ async function command({macroClass: {identifier, source}, workflow}) {
     if (actorUtils.hasUsedReaction(ally.actor)) return Logging.addMacroWarning(source, identifier, `Commander's Strike skipped an ally with a spent reaction. (activity) ${activity.uuid} (ally) ${ally.uuid}`);
     if (!await dialogUtils.confirm(activity.item.name, 'CHRISPREMADES.Macros.Legacy.Maneuvers.CommanderConfirm', {userId: queryUtils.firstOwner(ally.actor, true)})) return;
     const amount = String(rollUtils.getRollsTotal(workflow.utilityRolls ?? []));
-    const effectData = documentUtils.getBaseEffectData(activity, {
-        name: activity.item.name,
-        img: activity.item.img,
-        origin: activity.uuid,
+    const effectData = documentUtils.getEffectData(activity, {
+        identifier: 'commandersStrike',
         duration: {value: 1, units: 'turns'},
         specialDuration: ['1Attack'],
         changes: ['mwak', 'rwak'].map(type => ({key: 'system.rolls.damage' + type + '.bonus', type: 'add', value: amount, phase: 'initial', priority: 20}))
@@ -30,7 +28,7 @@ async function command({macroClass: {identifier, source}, workflow}) {
 }
 export const commandersStrike = {
     name: 'Maneuvers: Commander\'s Strike',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

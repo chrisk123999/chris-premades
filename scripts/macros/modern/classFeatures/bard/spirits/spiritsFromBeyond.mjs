@@ -18,13 +18,12 @@ async function rollSpirit(item) {
     return chooseSpirit(item, spirits);
 }
 async function channel(item, spirit) {
-    const effectData = documentUtils.getBaseEffectData(item, {
-        name: `${item.name}: ${spirit.name}`,
-        img: spirit.img || item.img,
-        origin: item.uuid,
+    const effectData = documentUtils.getEffectData(item, {
         identifier: 'spiritsFromBeyondChanneled',
+        img: spirit.img,
         specialDuration: ['shortRest', 'longRest']
     });
+    effectData.name += ': ' + spirit.name;
     genericUtils.setProperty(effectData, 'flags.chris-premades.spiritsFromBeyond', spirit.identifier);
     await effectUtils.createEffects(item.actor, [effectData]);
 }
@@ -114,7 +113,7 @@ async function shadeEnded({document: effect, macroClass: {identifier, source}, o
 }
 export const spiritsFromBeyond = {
     name: 'Spirits from Beyond',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     called: [
         {

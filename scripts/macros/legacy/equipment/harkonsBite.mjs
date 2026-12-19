@@ -8,10 +8,10 @@ async function shapechange({document, workflow}) {
     const isHybrid = form === 'hybrid';
     const identifiers = isHybrid ? ['bite', 'claws', 'human'] : ['bite', 'human'];
     const activities = identifiers.map(identifier => itemUtils.getActivityByIdentifier(document, identifier)).filter(activity => activity);
-    const vae = activities.map(activity => ({type: 'use', name: activity.name, identifier: 'harkons-bite', activityIdentifier: activity.identifier}));
+    const vae = activities.map(activity => ({type: 'use', name: activity.name, itemIdentifier: 'harkons-bite', activityIdentifier: activity.identifier}));
     const config = automationUtils.getConfigValues(document, ['animation']);
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {
-        activityUuid: workflow.activity.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
+        id: sourceEffect.id,
         unhideActivities: identifiers,
         favoriteActivities: true,
         macros: [{type: 'effect', macros: [{source: 'chris-premades', rules: '2014', identifier: 'harkons-bite-effect'}]}],
@@ -76,7 +76,7 @@ export const harkonsBiteEffect = {
 };
 export const harkonsBite = {
     name: 'Harkon\'s Bite',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: shapechange, priority: 50},

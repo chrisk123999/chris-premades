@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, documentUtils, effectUtils, genericUtils, Logging, rollUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, constants, documentUtils, effectUtils, Logging, rollUtils} from '../../proxy.mjs';
 async function use({document: activity, macroClass: {identifier, source}, workflow}) {
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'abilityDrain', Object.keys(abilityDrain.genericConfig));
     const targets = (workflow.activity.hasAttack ? workflow.hitTargets : workflow.targets).documents.filter(token => token.actor && (!workflow.activity.save || workflow.failedSaves.has(token)));
@@ -13,15 +13,15 @@ async function use({document: activity, macroClass: {identifier, source}, workfl
         if (effect) {
             await documentUtils.update(effect, {'system.changes': [{key, type: 'add', value: parseInt(effect.system.changes[0].value) - drain, priority: 20}]});
         } else {
-            const effectData = {
+            const effectData = documentUtils.getEffectData(activity, {
+                identifier: 'abilityDrain',
                 name: activity.item.name,
                 img: activity.item.img,
-                origin: activity.uuid,
-                system: {changes: [{key, type: 'add', value: -drain, priority: 20}]},
                 showIcon: 2,
-                flags: {cat: {identifier: 'abilityDrain'}}
-            };
-            if (config.expire !== 'never') genericUtils.setProperty(effectData, 'flags.dae.specialDuration', config.expire === 'short' ? ['shortRest'] : ['longRest']);
+                duration: {value: null, units: 'seconds'},
+                changes: [{key, type: 'add', value: -drain, priority: 20}],
+                specialDuration: config.expire === 'never' ? undefined : [config.expire === 'short' ? 'shortRest' : 'longRest']
+            });
             await effectUtils.createEffects(token.actor, [effectData]);
         }
         if (token.actor.system.abilities[config.ability].value <= 0) await actorUtils.applyConditions(token.actor, ['dead'], {overlay: true});
@@ -33,7 +33,7 @@ async function use({document: activity, macroClass: {identifier, source}, workfl
  */
 export const abilityDrain = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.2',
     category: 'mechanics',
     generic: true,
     documents: ['activity'],

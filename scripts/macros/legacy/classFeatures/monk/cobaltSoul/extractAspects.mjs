@@ -4,12 +4,7 @@ async function use({document: item, workflow}) {
     const target = workflow.targets.documents[0]?.actor;
     if (!target) return;
     if (!analyzed(target, item)) {
-        await effectUtils.createEffects(target, [documentUtils.getBaseEffectData(item, {
-            name: item.name,
-            img: item.img,
-            origin: item.uuid,
-            identifier: 'extractAspectsAnalyzed'
-        })]);
+        await effectUtils.createEffects(target, [documentUtils.getEffectData(item, {identifier: 'extractAspectsAnalyzed'})]);
     }
     const content = traits.map(([key, config]) => {
         const label = CONFIG.DND5E.traits[key]?.labels?.title ?? key;
@@ -44,7 +39,7 @@ async function rested({document: item}) {
 }
 export const extractAspects = {
     name: 'Extract Aspects',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging} from '../../proxy.mjs';
+import {actorUtils, automationUtils, documentUtils, effectUtils, itemUtils, Logging} from '../../proxy.mjs';
 async function use({document: activity, workflow}) {
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'transform', configKeys);
     const sourceEffect = activity.item.effects.get(config.effect);
@@ -18,11 +18,11 @@ async function use({document: activity, workflow}) {
         delete itemData._id;
         return itemData;
     });
+    const changes = [];
+    if (config.avatarImg) changes.push({key: 'img', type: 'override', value: config.avatarImg, priority: config.imgPriority});
+    if (config.tokenImg) changes.push({key: 'token.texture.src', type: 'override', value: config.tokenImg, priority: config.imgPriority});
+    const effectData = documentUtils.getEffectData(activity, {id: sourceEffect.id, changes});
     for (const token of targets) {
-        const effectData = documentUtils.getEffectData(activity, sourceEffect.id);
-        genericUtils.setProperty(effectData, 'flags.cat.activityUuid', activity.uuid);
-        if (config.avatarImg) effectData.system.changes.push({key: 'img', type: 'override', value: config.avatarImg, priority: config.imgPriority});
-        if (config.tokenImg) effectData.system.changes.push({key: 'token.texture.src', type: 'override', value: config.tokenImg, priority: config.imgPriority});
         const [effect] = await effectUtils.createEffects(token.actor, [effectData]) ?? [];
         if (effect && itemDatas.length) await itemUtils.createItems(token.actor, itemDatas, {favorite: true, parentEntity: effect});
     }

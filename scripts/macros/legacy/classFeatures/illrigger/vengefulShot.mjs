@@ -10,7 +10,7 @@ async function attacked({document: item, macroClass: {identifier, source}, workf
     const activity = itemUtils.getActivityByIdentifier(item, 'shoot');
     if (!activity || !activityUtils.checkCosts(activity)) return Logging.addMacroWarning(source, identifier, `Vengeful Shot skipped without a shoot activity or remaining uses. (item) ${item.uuid}`);
     if (!await dialogUtils.confirmUseItem(item, {userId: queryUtils.firstOwner(item.actor, true)})) return;
-    const effectData = item.effects.contents[0] && documentUtils.getEffectData(item, item.effects.contents[0].id);
+    const effectData = item.effects.contents[0] && documentUtils.getEffectData(item, {id: item.effects.contents[0].id});
     const [effect] = effectData ? await effectUtils.createEffects(item.actor, [effectData]) ?? [] : [];
     await workflowUtils.completeActivityUse(activity, [workflow.token.document]);
     if (effect && item.actor.effects.has(effect.id)) await documentUtils.deleteDocument(effect);

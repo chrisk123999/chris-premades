@@ -11,10 +11,8 @@ async function strike({macroClass: {identifier, source}, workflow}) {
     const weapon = attacks.length > 1 ? await dialogUtils.selectDocumentDialog(activity.item.name, 'CHRISPREMADES.Macros.Legacy.Maneuvers.Weapon', attacks.map(attack => attack.item), {userId}) : attacks[0].item;
     if (!weapon) return;
     const amount = String(rollUtils.getRollsTotal(workflow.utilityRolls ?? []));
-    const effectData = documentUtils.getBaseEffectData(activity, {
-        name: activity.item.name,
-        img: activity.item.img,
-        origin: activity.uuid,
+    const effectData = documentUtils.getEffectData(activity, {
+        identifier: 'maneuverStrike',
         duration: {value: 1, units: 'turns'},
         specialDuration: ['1Attack'],
         changes: [{key: 'system.rolls.damage.mwak.bonus', type: 'add', value: amount, phase: 'initial', priority: 20}]
@@ -34,7 +32,7 @@ async function missed({document: item, macroClass: {identifier, source}, workflo
 }
 export const riposte = {
     name: 'Maneuvers: Riposte',
-    version: '2.2.1',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {
@@ -51,7 +49,7 @@ export const riposte = {
 };
 export const brace = {
     name: 'Maneuvers: Brace',
-    version: '2.2.1',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

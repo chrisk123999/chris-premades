@@ -7,7 +7,7 @@ async function use({document: item, macroClass: {identifier, source}, workflow})
     if (!berryData) return Logging.addMacroWarning(source, identifier, 'Goodberry Berry missing from the automation items compendium.', {notify: 'warn'});
     const {count, hours} = automationUtils.getConfigValues(item, ['count', 'hours']);
     berryData.system.quantity = count;
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {duration: {value: hours, units: 'hours'}});
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id, duration: {value: hours, units: 'hours'}});
     const [effect] = await effectUtils.createEffects(workflow.actor, [effectData]) ?? [];
     if (!effect) return;
     await itemUtils.createItems(workflow.actor, [berryData], {favorite: true, parentEntity: effect});

@@ -45,10 +45,10 @@ async function initiative({document, actor, token}) {
         const content = _loc('CHRISPREMADES.Macros.Generic.SunlightSensitivity.ConfirmInitiative', {name: label(settings, document)});
         if (!await dialogUtils.confirm(document.name, content, {userId: queryUtils.firstOwner(actor, true)})) return;
     }
-    const effectData = documentUtils.getBaseEffectData(document, {
+    const effectData = documentUtils.getEffectData(document, {
+        identifier: 'sunlightSensitivityInitiative',
         name: document.name,
         img: document.img,
-        origin: document.uuid,
         duration: {value: 1, units: 'seconds', expiry: 'combatStart'},
         changes: [{key: 'system.attributes.init.roll.mode', type: 'add', value: '-1', phase: 'initial', priority: 20}],
         specialDuration: ['isInitiative']
@@ -67,11 +67,10 @@ async function moved({document, token}) {
         return;
     }
     if (effect) return;
-    const effectData = documentUtils.getBaseEffectData(document, {
+    const effectData = documentUtils.getEffectData(document, {
+        identifier: 'sunlightSensitivityPassive',
         name: document.name,
         img: document.img,
-        origin: document.uuid,
-        identifier: 'sunlightSensitivityPassive',
         changes: skills.map(id => ({key: 'system.skills.' + id + '.bonuses.passive', type: 'add', value: '-5', phase: 'initial', priority: 20}))
     });
     await effectUtils.createEffects(actor, [effectData]);
@@ -94,7 +93,7 @@ const rollPass = [
  */
 export const sunlightSensitivity = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.2.2',
     category: 'rolls',
     generic: true,
     documents: ['activeeffect', 'item'],
