@@ -2,7 +2,8 @@ import {automationUtils, constants, documentUtils, effectUtils, Logging, rollUti
 async function drink({workflow}) {
     const actor = (workflow.targets.documents[0] ?? workflow.tokenDocument)?.actor ?? workflow.actor;
     const config = automationUtils.getConfigValues(workflow.item, configKeys);
-    await effectUtils.createItemEffect(actor, workflow.item, 'giantSizeEffect1', {config, changeValues: {'system.abilities.str.value': String(config.strength), 'system.traits.size': config.size}});
+    const effectData = documentUtils.getEffectData(workflow.item, {id: 'giantSizeEffect1', copyConfigs: config, changeValues: {'system.abilities.str.value': String(config.strength), 'system.traits.size': config.size}});
+    if (effectData) await effectUtils.createEffects(actor, [effectData]);
 }
 async function created({document: effect, macroClass: {identifier, source}}) {
     const actor = effectUtils.getActor(effect);
@@ -39,7 +40,7 @@ async function deleted({document: effect}) {
 }
 export const potionOfGiantSize = {
     name: 'Potion of Giant Size',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

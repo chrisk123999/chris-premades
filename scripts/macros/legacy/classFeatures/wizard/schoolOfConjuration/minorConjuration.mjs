@@ -13,8 +13,8 @@ async function createItem({macroClass: {identifier, source}, workflow}) {
     const item = (await compendiumUtils.selectFromCompendiumBrowser('physical', data))?.[0]?.toObject();
     if (!item) return;
     genericUtils.setProperty(item, 'flags.cat.macros.roll', [{identifier: 'minorConjuredItem', rules: minorConjuration.rules, source}]);
-    const effect = genericUtils.mergeObject(documentUtils.getBaseEffectData(workflow.activity, {identifier: 'minorConjuration'}), {
-        flags: {dae: {expiryMode: 'delete', stackable: 'noneName'}}, showIcon: 0
+    const effect = genericUtils.mergeObject(documentUtils.getEffectData(workflow.activity, {identifier: 'minorConjuration', showIcon: 0}), {
+        flags: {dae: {expiryMode: 'delete', stackable: 'noneName'}}
     });
     const parentEntity = (await effectUtils.createEffects(workflow.actor, [effect]))?.[0];
     if (!parentEntity) return Logging.addMacroWarning(source, identifier, `Minor Conjuration failed to create its parent effect. (activity) ${workflow.activity.uuid} (chosen item) ${item.uuid}`);
@@ -29,7 +29,7 @@ async function destroyOnDamageDealt({workflow}) {
 }
 export const minorConjuration = {
     name: 'Minor Conjuration',
-    version: '2.2.0',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

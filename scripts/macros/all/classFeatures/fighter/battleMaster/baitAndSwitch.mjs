@@ -11,10 +11,8 @@ async function swap({macroClass: {identifier, source}, workflow}) {
         ['CHRISPREMADES.Macros.Legacy.Maneuvers.Self', 'self'],
         [target.name, 'target']
     ]) === 'target' ? target.actor : token.actor;
-    const effectData = documentUtils.getBaseEffectData(activity, {
-        name: activity.item.name,
-        img: activity.item.img,
-        origin: activity.uuid,
+    const effectData = documentUtils.getEffectData(activity, {
+        identifier: 'baitAndSwitch',
         duration: {value: 1, units: 'rounds', expiry: 'sourceStart'},
         changes: [{key: 'system.attributes.ac.bonus', type: 'add', value: String(amount), phase: 'initial', priority: 20}]
     });
@@ -22,7 +20,7 @@ async function swap({macroClass: {identifier, source}, workflow}) {
 }
 export const baitAndSwitch = {
     name: 'Maneuvers: Bait and Switch',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

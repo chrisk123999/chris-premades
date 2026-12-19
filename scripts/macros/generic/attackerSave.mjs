@@ -12,7 +12,7 @@ async function attacked({document: effect, sourceToken, workflow, macroClass}) {
     if (config.consumeUses && activity.uses.max && !activity.uses.value) return;
     const saveWorkflow = await workflowUtils.syntheticActivityRoll(activity, [workflow.token.document], {consumeResources: config.consumeUses, spellSlot: false});
     if (!saveWorkflow?.failedSaves?.count) {
-        if (immunity) await effectUtils.createItemEffect(attacker, item, immunity.id);
+        if (immunity) await effectUtils.createEffects(attacker, [documentUtils.getEffectData(item, {id: immunity.id})]);
         return;
     }
     await MidiQOL.addCardNote(saveWorkflow, _loc('CHRISPREMADES.Macros.Generic.AttackerSave.Failed'));

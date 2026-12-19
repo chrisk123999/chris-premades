@@ -16,18 +16,12 @@ async function naturalWeapons({document, workflow}) {
     const selection = await dialogUtils.buttonDialog(document.name, _loc('CHRISPREMADES.Macros.Modern.AlterSelf.SelectGrowth'), buttons);
     if (!selection) return cancel();
     const damageType = growths.find(([growth]) => growth === selection)[1];
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name + ': ' + _loc('CHRISPREMADES.Macros.Modern.AlterSelf.' + selection),
-        img: workflow.activity.img,
-        origin: document.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'alterSelfNaturalWeapons',
-        activityUuid: workflow.activity.uuid,
         changes: [
-            {key: 'system.properties', type: 'add', value: 'mgc', priority: 20},
-            {key: 'system.damage.base.custom.enabled', type: 'override', value: false, priority: 20},
+            {key: 'name', type: 'override', value: '{} (' + _loc('CHRISPREMADES.Macros.Modern.AlterSelf.' + selection) + ')', phase: 'initial', priority: 50},
             {key: 'system.damage.base.number', type: 'override', value: automationUtils.getConfigValue(document, 'dieCount'), priority: 20},
             {key: 'system.damage.base.denomination', type: 'override', value: automationUtils.getConfigValue(document, 'denomination'), priority: 20},
-            {key: 'system.damage.base.bonus', type: 'override', value: '', priority: 20},
             {key: 'system.damage.base.types', type: 'override', value: [damageType], priority: 20},
             {key: 'activities[attack].attack.ability', type: 'override', value: workflow.activity.spellcastingAbility ?? 'spellcasting', priority: 20}
         ]
@@ -43,7 +37,7 @@ async function use({document, workflow}) {
 }
 export const alterSelf = {
     name: 'Alter Self',
-    version: '2.1.3',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

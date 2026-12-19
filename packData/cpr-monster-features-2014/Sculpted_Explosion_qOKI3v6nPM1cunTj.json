@@ -1,7 +1,64 @@
 {
   "name": "Sculpted Explosion",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Sculpted Explosion",
+      "img": "icons/magic/fire/explosion-fireball-large-red-orange.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "CibcTMSkvuOZJzX9",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "flags.midi-qol.superSaver.all",
+            "type": "custom",
+            "value": "1"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "noAnimation": true,
+          "identifier": "sculptSpells",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!qOKI3v6nPM1cunTj.CibcTMSkvuOZJzX9"
+    }
+  ],
   "system": {
     "activities": {
       "bYwerUfdkLNgSxKh": {
@@ -260,7 +317,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.2",
         "monsterIdentifier": "evoker-wizard"
       },
       "macros": {

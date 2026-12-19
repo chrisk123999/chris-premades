@@ -26,9 +26,9 @@ async function use({document, workflow}) {
     const identifiers = ['bite', 'claw'];
     if (levels >= 5) identifiers.push('dash', 'hide');
     const activities = identifiers.map(identifier => itemUtils.getActivityByIdentifier(document, identifier)).filter(activity => activity);
-    const vae = activities.map(activity => ({type: 'use', name: activity.name, identifier: 'form-of-the-beast-warlock', activityIdentifier: activity.identifier}));
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {
-        activityUuid: workflow.activity.uuid,
+    const vae = activities.map(activity => ({type: 'use', name: activity.name, itemIdentifier: 'form-of-the-beast-warlock', activityIdentifier: activity.identifier}));
+    const effectData = documentUtils.getEffectData(workflow.activity, {
+        id: sourceEffect.id,
         duration: levels >= 6 ? {value: 1, units: 'hours'} : undefined,
         unhideActivities: identifiers,
         vae,
@@ -60,7 +60,7 @@ async function attack({workflow}) {
 }
 export const formOfTheBeastWarlock = {
     name: 'Form of the Beast',
-    version: '2.1.7',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50},

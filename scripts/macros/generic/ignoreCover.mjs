@@ -26,10 +26,10 @@ async function fullCover({document, activity}) {
     const config = automationUtils.getGenericConfigValues(document, 'chris-premades', 'ignoreCover', Object.keys(ignoreCover.genericConfig));
     if (config.cover != 999) return;
     if (config.attack && !workflowUtils.isAttackType({activity}, config.attack)) return;
-    const effectData = documentUtils.getBaseEffectData(document, {
+    const effectData = documentUtils.getEffectData(document, {
+        identifier: 'ignoreCoverFull',
         name: document.name,
         img: constants.tempConditionIcon,
-        origin: document.uuid,
         changes: [{key: 'system.activities.' + activity.id + '.midiProperties.ignoreFullCover', type: 'override', value: true, priority: 20}],
         specialDuration: ['endOfWorkflow']
     });
@@ -42,7 +42,7 @@ async function fullCover({document, activity}) {
  */
 export const ignoreCover = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.2.2',
     category: 'mechanics',
     generic: true,
     documents: ['activeeffect', 'item'],

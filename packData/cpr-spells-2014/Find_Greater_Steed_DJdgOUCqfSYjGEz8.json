@@ -412,11 +412,60 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.4"
+        "version": "2.2.2"
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Find Greater Steed",
+      "img": "icons/environment/creatures/horse-white.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "xG2COBraGh1EX1kU",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "findGreaterSteed",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!DJdgOUCqfSYjGEz8.xG2COBraGh1EX1kU"
+    }
+  ],
   "img": "icons/environment/creatures/horse-white.webp",
   "folder": "CGiJKfw3RkosMaqN",
   "_id": "DJdgOUCqfSYjGEz8",

@@ -208,7 +208,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.0"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [
@@ -221,7 +221,58 @@
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Misty Escape",
+      "img": "icons/magic/control/debuff-energy-hold-levitate-pink.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "YoazkwvtYPxQUrTO",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "invisible"
+      ],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "mistyEscape",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!Z0QwtbldPBb3iDU9.YoazkwvtYPxQUrTO"
+    }
+  ],
   "img": "icons/magic/control/debuff-energy-hold-levitate-pink.webp",
   "folder": "25d631e9ae839bdd",
   "_id": "Z0QwtbldPBb3iDU9",

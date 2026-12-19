@@ -243,7 +243,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.1",
+        "version": "2.2.2",
         "aliases": [
           "maneuvers-ambush"
         ]
@@ -266,7 +266,56 @@
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Maneuvers: Ambush",
+      "img": "icons/skills/melee/weapons-crossed-swords-yellow.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "W1bsT7DRlhZnRGz5",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "maneuversAmbush",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!FXlu8x29fYok6KKs.W1bsT7DRlhZnRGz5"
+    }
+  ],
   "img": "icons/skills/melee/weapons-crossed-swords-yellow.webp",
   "folder": "D6f7JKP7GIgPb8sj",
   "_id": "FXlu8x29fYok6KKs",

@@ -6,7 +6,7 @@ function getRegionUuid(effect) {
     return effect.flags['chris-premades']?.sanctumOfTheShepherd?.region;
 }
 function getMarkerData(activity, effectId, regionUuid, parentEntity) {
-    const effectData = documentUtils.getEffectData(activity, effectId, {parentEntity, activityUuid: activity.uuid});
+    const effectData = documentUtils.getEffectData(activity, {id: effectId, parentEntity});
     genericUtils.setProperty(effectData, 'flags.chris-premades.sanctumOfTheShepherd.region', regionUuid);
     return effectData;
 }
@@ -43,7 +43,7 @@ async function longRest({document: effect, token}) {
     const sourceEffect = fromUuidSync(effect.flags.dnd5e?.dependentOn, {strict: false}) ?? effect;
     if (remaining > 0) {
         const actors = new Set(Array.from(region.tokens, regionToken => regionToken.actor).filter(actor => actor && actorUtils.getEffectByIdentifier(actor, 'sanctumOfTheShepherd', {multiple: true}).some(marker => getRegionUuid(marker) === regionUuid)));
-        const effectData = documentUtils.getEffectData(activity, wardEffect.id, {duration: {value: remaining, units: 'seconds'}, activityUuid: activity.uuid});
+        const effectData = documentUtils.getEffectData(activity, {id: wardEffect.id, duration: {value: remaining, units: 'seconds'}});
         await Promise.all(Array.from(actors, actor => effectUtils.createEffects(actor, [effectData])));
     }
     await documentUtils.deleteDocument(sourceEffect);

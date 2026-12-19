@@ -7,7 +7,7 @@ async function damaged({workflow}) {
         if (!actor) return;
         const exhaustion = actor.system.attributes.exhaustion ?? 0;
         if (!actorUtils.getEffectByIdentifier(actor, 'sickeningRadiance')) {
-            const effectData = documentUtils.getEffectData(workflow.activity, 'sickRadSickened1');
+            const effectData = documentUtils.getEffectData(workflow.activity, {id: 'sickRadSickened1'});
             genericUtils.setProperty(effectData, 'flags.chris-premades.sickeningRadiance.exhaustion', exhaustion);
             const [effect] = await effectUtils.createEffects(actor, [effectData]) ?? [];
             if (effect && concentration) await documentUtils.makeDependent(concentration, [effect]);

@@ -2,8 +2,8 @@ import {documentUtils, effectUtils, Logging} from '../../../../../proxy.mjs';
 async function use({document, workflow}) {
     const sourceEffect = documentUtils.getEffectByIdentifier(document.item, 'umbralFormEffect');
     if (!sourceEffect) return Logging.addMacroWarning('chris-premades', 'umbral-form', 'Umbral Form effect missing from item.', {notify: 'warn'});
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {
-        activityUuid: workflow.activity.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
+        id: sourceEffect.id,
         unhideActivities: ['dismiss'],
         favoriteActivities: true
     });

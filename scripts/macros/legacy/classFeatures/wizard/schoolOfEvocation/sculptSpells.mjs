@@ -1,13 +1,7 @@
-import {automationUtils, dialogUtils, effectUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {automationUtils, dialogUtils, documentUtils, effectUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 export async function sculptTargets(workflow, item, selection, key) {
     selection.forEach(target => workflowUtils.grantRollModifier(workflow, 'succeed', target.id, key, item.name));
-    const effectData = {
-        name: item.name,
-        img: item.img,
-        origin: item.uuid,
-        system: {changes: [{key: 'flags.midi-qol.superSaver.all', type: 'custom', value: 1, priority: 20}]},
-        flags: {cat: {noAnimation: true}}
-    };
+    const effectData = documentUtils.getEffectData(item, {identifier: 'sculptSpells'});
     await Promise.all(selection.map(target => effectUtils.createEffects(target.actor, [effectData], {specialDuration: ['endOfWorkflow']})));
 }
 async function early({document: item, workflow}) {
@@ -33,7 +27,7 @@ async function early({document: item, workflow}) {
 }
 export const sculptSpells = {
     name: 'Sculpt Spells',
-    version: '2.1.14',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

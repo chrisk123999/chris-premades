@@ -5,7 +5,7 @@ async function recovered({workflow}) {
     const temp = itemUtils.getActivityByIdentifier(workflow.item, 'bloodied-temp-hp');
     if (temp) {
         await workflowUtils.completeActivityUse(temp, [workflow.token.document]);
-        if (!actorUtils.getEffectByIdentifier(workflow.actor, 'bloodiedButUnbowedTemp')) await effectUtils.createEffects(workflow.actor, [documentUtils.getBaseEffectData(workflow.item, {name: workflow.item.name, img: workflow.item.img, origin: workflow.item.uuid, identifier: 'bloodiedButUnbowedTemp'})]);
+        if (!actorUtils.getEffectByIdentifier(workflow.actor, 'bloodiedButUnbowedTemp')) await effectUtils.createEffects(workflow.actor, [documentUtils.getEffectData(workflow.item, {identifier: 'bloodiedButUnbowedTemp'})]);
     }
     const downItem = actorUtils.getItemByIdentifier(workflow.actor, 'down-but-not-out');
     const down = downItem?.system.activities.contents[0];
@@ -25,7 +25,7 @@ async function longRest({document: item}) {
 }
 export const bloodiedButUnbowed = {
     name: 'Bloodied But Unbowed',
-    version: '2.1.11',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

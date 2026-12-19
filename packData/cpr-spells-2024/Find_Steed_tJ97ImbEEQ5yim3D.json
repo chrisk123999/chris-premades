@@ -266,7 +266,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.2"
       },
       "macros": {
         "move": [
@@ -486,7 +486,56 @@
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Find Steed",
+      "img": "icons/environment/creatures/horse-tan.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "F0TgXFrX26PHsc2V",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "findSteed",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!tJ97ImbEEQ5yim3D.F0TgXFrX26PHsc2V"
+    }
+  ],
   "img": "icons/environment/creatures/horse-tan.webp",
   "folder": "GPvmZmeZsEcVPYFH",
   "_id": "tJ97ImbEEQ5yim3D",

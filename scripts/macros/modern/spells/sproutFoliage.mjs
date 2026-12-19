@@ -8,8 +8,8 @@ async function use({document, workflow}) {
     if (!sourceEffect || !attack) return Logging.addMacroWarning('chris-premades', 'sprout-foliage', 'Sprout Foliage effect or attack activity missing from item.', {notify: 'warn'});
     const existingEffect = documentUtils.getEffectByIdentifier(workflow.actor, 'sproutFoliage');
     if (existingEffect) await documentUtils.deleteDocument(existingEffect);
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {
-        activityUuid: workflow.activity.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
+        id: sourceEffect.id,
         unhideActivities: ['sprout-foliage-attack'],
         favoriteActivities: true,
         vae: [{type: 'use', name: attack.name, itemIdentifier: documentUtils.getIdentifier(document), activityIdentifier: 'sprout-foliage-attack'}]

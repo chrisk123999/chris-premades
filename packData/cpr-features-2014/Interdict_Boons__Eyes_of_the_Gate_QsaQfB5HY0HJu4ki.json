@@ -330,13 +330,64 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!QsaQfB5HY0HJu4ki.8Kxo0nRVEsivUp6s"
+    },
+    {
+      "name": "Interdict Boons: Eyes of the Gate",
+      "img": "icons/skills/targeting/crosshair-triple-strike-orange.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "6ouoV7HYPeT8WBhX",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "blinded",
+        "deafened"
+      ],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "eyesOfTheGatePerceiving",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!QsaQfB5HY0HJu4ki.6ouoV7HYPeT8WBhX"
     }
   ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.10"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

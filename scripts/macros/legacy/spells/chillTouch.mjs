@@ -7,8 +7,7 @@ async function use({document, workflow}) {
     if (!affectedTargets.length) return;
     const sourceEffect = documentUtils.getEffectByIdentifier(document, 'chillTouchUndead');
     if (!sourceEffect) return Logging.addMacroWarning('chris-premades', 'chill-touch', 'Undead effect missing from item.', {notify: 'warn'});
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {activityUuid: workflow.activity.uuid});
-    if (!effectData) return;
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id});
     await Promise.all(affectedTargets.map(token => effectUtils.createEffects(token.actor, [effectData])));
 }
 function attack({document, workflow}) {

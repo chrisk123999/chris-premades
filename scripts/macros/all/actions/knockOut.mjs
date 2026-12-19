@@ -10,7 +10,7 @@ function knockOutTarget(ditem, workflow, rules) {
 async function early({document: activity, macroClass: {identifier, source}, workflow}) {
     const sourceEffect = activity.item.effects.find(effect => effect.flags.cat?.identifier === 'knockOutEffect');
     if (!sourceEffect) return Logging.addMacroWarning(source, identifier, `Knock Out exited early with a missing effect on the item. (item) ${activity.item.uuid} (effect identifier) knockOutEffect`);
-    const effectData = documentUtils.getEffectData(activity.item, sourceEffect.id, {duration: {value: 1, units: 'seconds'}});
+    const effectData = documentUtils.getEffectData(activity.item, {id: sourceEffect.id, duration: {value: 1, units: 'seconds'}});
     genericUtils.setProperty(effectData, 'flags.chris-premades.knockOut', {rules: documentUtils.getRules(activity.item), attackTypes: automationUtils.getConfigValue(activity.item, 'attackTypes')});
     await effectUtils.createEffects(workflow.actor, [effectData]);
 }

@@ -16,7 +16,7 @@ async function devour({document: item, macroClass: {identifier, source}, workflo
     const sourceEffect = documentUtils.getEffectByIdentifier(item, 'blackrazorDevoured');
     if (actorUtils.getEffectByIdentifier(workflow.actor, 'blackrazorDevoured')) return;
     if (!sourceEffect) return Logging.addMacroWarning(source, identifier, `Blackrazor skipped Devour Soul with a missing effect on the item. (item) ${item.uuid} (effect identifier) blackrazorDevoured`);
-    await effectUtils.createEffects(workflow.actor, [documentUtils.getEffectData(item, sourceEffect.id)]);
+    await effectUtils.createEffects(workflow.actor, [documentUtils.getEffectData(item, {id: sourceEffect.id})]);
 }
 async function faded({document: effect, ditem}) {
     if (!ditem.newTempHP) await documentUtils.deleteDocument(effect);

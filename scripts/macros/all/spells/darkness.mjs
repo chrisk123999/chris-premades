@@ -10,8 +10,8 @@ function getLightRadius(region, token) {
 }
 async function darkenToken(token, region, activity, animationType) {
     if (!token.actor) return;
-    const changes = Object.entries({negative: true, dim: getLightRadius(region, token), bright: 0, 'animation.type': animationType}).map(([key, value]) => ({key: 'token.light.' + key, type: 'override', value, priority: 20}));
-    const effectData = documentUtils.getBaseEffectData(activity, {name: activity.item.name, img: activity.item.img, origin: activity.uuid, changes});
+    const changes = Object.entries({dim: getLightRadius(region, token), 'animation.type': animationType}).map(([key, value]) => ({key: 'token.light.' + key, type: 'override', value, priority: 20}));
+    const effectData = documentUtils.getEffectData(activity, {identifier: 'darkness', changes});
     const [effect] = await effectUtils.createEffects(token.actor, [effectData]);
     if (effect) await documentUtils.makeDependent(region, [effect]);
 }
@@ -78,7 +78,7 @@ async function deleted({document: region}) {
 }
 export const darkness = {
     name: 'Darkness',
-    version: '2.2.0',
+    version: '2.2.2',
     rules: 'all',
     region: [
         {pass: 'created', macro: created, priority: 50},
