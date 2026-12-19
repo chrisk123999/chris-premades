@@ -97,7 +97,7 @@ export {blessingOfTheTrickster as 'blessing-of-the-trickster'} from './all/class
 export {invokeDuplicity, invokeDuplicityDistraction, invokeDuplicitySpell} from './all/classFeatures/cleric/trickery/invokeDuplicity.mjs';
 
 /*              War              */
-export {warGodsBlessing as 'channel-divinity-war-gods-blessing', warGodsBlessing as 'channel-divinity-guided-strike'} from './all/classFeatures/cleric/war/warGodsBlessing.mjs';
+export {warGodsBlessing as 'channel-divinity-guided-strike', warGodsBlessing as 'channel-divinity-war-gods-blessing'} from './all/classFeatures/cleric/war/warGodsBlessing.mjs';
 export {warPriest as 'war-priest'} from './all/classFeatures/cleric/war/warPriest.mjs';
 
 /*********************************/
@@ -132,8 +132,8 @@ export {sweepingAttack as 'sweeping-attack'} from './all/classFeatures/fighter/b
 /*             Monk              */
 /*********************************/
 export {stepOfTheWindJump} from './all/classFeatures/monk/flurryOfBlows.mjs';
-export {slowFall as 'slow-fall'} from './all/classFeatures/monk/slowFall.mjs';
 export {quiveringPalm as 'quivering-palm'} from './all/classFeatures/monk/quiveringPalm.mjs';
+export {slowFall as 'slow-fall'} from './all/classFeatures/monk/slowFall.mjs';
 
 /*********************************/
 /*            Paladin            */
@@ -194,11 +194,11 @@ export {
     dancingSword as 'dancing-shortsword',
     dancingSword as 'dancing-sword'
 } from './all/equipment/dancingSword.mjs';
-export {grinningSinner as 'grinning-sinner'} from './all/equipment/grinningSinner.mjs';
 export {gauntletsOfEldritchFerocity as 'gauntlets-of-eldritch-ferocity'} from './all/equipment/gauntletsOfEldritchFerocity.mjs';
+export {grinningSinner as 'grinning-sinner'} from './all/equipment/grinningSinner.mjs';
 export {javelinOfLightning as 'javelin-of-lightning'} from './all/equipment/javelinOfLightning.mjs';
 export {lanternOfRevealing as 'lantern-of-revealing'} from './all/equipment/lanternOfRevealing.mjs';
-export {lightSource as 'lamp', lightSource as 'lantern-hooded', lightSourceBullseye as 'lantern-bullseye', lightSourceBullseye as 'bullseye-lantern', lightSource as 'hooded-lantern', lightSourceEffect as 'light-source-effect', lightSourceSelf as 'candle', lightSourceSelf as torch} from './all/equipment/lightSource.mjs';
+export {lightSourceBullseye as 'bullseye-lantern', lightSourceSelf as 'candle', lightSource as 'hooded-lantern', lightSource as 'lamp', lightSourceBullseye as 'lantern-bullseye', lightSource as 'lantern-hooded', lightSourceEffect as 'light-source-effect', lightSourceSelf as torch} from './all/equipment/lightSource.mjs';
 export {mastersAmulet as 'masters-amulet'} from './all/equipment/mastersAmulet.mjs';
 export {meatHookshot as 'meat-hookshot'} from './all/equipment/meatHookshot.mjs';
 export {mindSharpener as 'mind-sharpener'} from './all/equipment/mindSharpener.mjs';
@@ -296,7 +296,6 @@ export {summonFeyFeyStep as 'fey-step|spell:summon-fey', summonFey as 'summon-fe
 export {summonFiend as 'summon-fiend'} from './all/spells/summonFiend.mjs';
 export {summonUndeadRottingClaw as 'summon-undead-rotting-claw'} from './all/spells/summonUndead.mjs';
 export {tollTheDead as 'toll-the-dead'} from './all/spells/tollTheDead.mjs';
-export {vampiricTouch as 'vampiric-touch'} from './all/spells/vampiricTouch.mjs';
 export {wallOfDeath as 'wall-of-death'} from './all/spells/wallOfDeath.mjs';
 export {wallOfFire as 'wall-of-fire'} from './all/spells/wallOfFire.mjs';
 export {wallOfForce as 'wall-of-force'} from './all/spells/wallOfForce.mjs';

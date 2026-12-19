@@ -1,4 +1,7 @@
 import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, Logging, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+function holdsWeapon(actor, type) {
+    return actorUtils.getEquippedWeapons(actor).some(weapon => type === 'any' || weapon.system.attackType === type);
+}
 function protects(config, owner, target) {
     if (target === owner) return config.includeSelf;
     if (!config.range || !target.actor) return false;
@@ -6,12 +9,16 @@ function protects(config, owner, target) {
     return !config.canSee || tokenUtils.canSee(owner, target);
 }
 async function bonusAC({document: activity, macroClass: {identifier, source}, workflow, hitData}) {
-    if (!hitData.isHit || hitData.hitOverriden || workflow.actor === activity.actor || !workflow.token) return;
+    if (!hitData.isHit || hitData.hitOverriden || workflow.isCritical || workflow.actor === activity.actor || !workflow.token) return;
     const config = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'defensiveReaction', configKeys);
     if (config.attackType && !workflowUtils.isAttackType(workflow, config.attackType)) return;
     const owner = actorUtils.getFirstToken(activity.actor);
     if (!owner || !protects(config, owner, hitData.target)) return;
-    if (actorUtils.hasUsedReaction(activity.actor) || activity.actor.statuses.has('incapacitated')) return Logging.addMacroWarning(source, identifier, `Defensive Reaction skipped with a spent reaction or while incapacitated. (activity) ${activity.uuid}`);
+    if (config.seeAttacker && !tokenUtils.canSee(owner, workflow.token.document)) return;
+    if (config.heldWeapon && !holdsWeapon(activity.actor, config.heldWeapon)) return;
+    if (actorUtils.hasUsedReaction(activity.actor) || activity.actor.statuses.has('incapacitated')) {
+        return Logging.addMacroWarning(source, identifier, `Defensive Reaction skipped with a spent reaction or while incapacitated. (activity) ${activity.uuid}`);
+    }
     if (!activityUtils.checkCosts(activity)) return Logging.addMacroWarning(source, identifier, `Defensive Reaction skipped without uses. (activity) ${activity.uuid}`);
     const userId = queryUtils.firstOwner(activity.actor, true);
     if (!await dialogUtils.confirm(activity.item.name, _loc('CHRISPREMADES.Macros.Generic.DefensiveReaction.Prompt', {item: activity.item.name, target: hitData.target.name, total: workflow.attackTotal}), {userId})) return;
@@ -84,6 +91,25 @@ export const defensiveReaction = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.DefensiveReaction.CanSee.Label',
             hint: 'CHRISPREMADES.Macros.Generic.DefensiveReaction.CanSee.Hint'
+        },
+        seeAttacker: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.DefensiveReaction.SeeAttacker.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.DefensiveReaction.SeeAttacker.Hint'
+        },
+        heldWeapon: {
+            default: '',
+            type: 'select',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.DefensiveReaction.HeldWeapon.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.DefensiveReaction.HeldWeapon.Hint',
+            options: [
+                {value: '', label: 'CHRISPREMADES.Config.None'},
+                {value: 'any', label: 'CHRISPREMADES.Macros.Generic.DefensiveReaction.HeldWeapon.Any'},
+                {value: 'melee', label: 'CHRISPREMADES.Macros.Generic.DefensiveReaction.HeldWeapon.Melee'}
+            ]
         },
         attackType: {
             default: '',

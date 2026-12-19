@@ -35,17 +35,30 @@
           "concentration": false,
           "override": false
         },
-        "effects": [
-          {
-            "_id": "H2o8Xi8fmKACb14X",
-            "level": {
-              "min": null,
-              "max": null
+        "effects": [],
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "defensiveReaction"
+                }
+              ]
             },
-            "uuid": null
+            "genericConfig": {
+              "chris-premades": {
+                "defensiveReaction": {
+                  "bonus": "3",
+                  "attackType": "meleeAttack",
+                  "heldWeapon": "melee",
+                  "seeAttacker": true
+                }
+              }
+            }
           }
-        ],
-        "flags": {},
+        },
         "range": {
           "units": "self",
           "override": false
@@ -84,7 +97,7 @@
           "prompt": false,
           "visible": false
         },
-        "useConditionText": "reaction === \"isHit\" && activity?.attack?.type?.value === \"melee\" && target.canSee && fromUuidSync(targetActorUuid)?.items.some(i => i.type === \"weapon\" && i.system.equipped && i.system.type?.value?.endsWith(\"M\"))",
+        "useConditionText": "false",
         "useConditionReason": "",
         "effectConditionText": "",
         "otherActivityId": null,
@@ -198,75 +211,12 @@
       "subtype": ""
     }
   },
-  "effects": [
-    {
-      "name": "Parry: Benefit",
-      "statuses": [],
-      "system": {
-        "changes": [
-          {
-            "key": "system.attributes.ac.bonus",
-            "value": 3,
-            "type": "add",
-            "priority": 20,
-            "phase": "initial",
-            "_id": "qIPbZJMJaHT9HnkT",
-            "conditions": "{}",
-            "replacement": ""
-          }
-        ],
-        "origin": {
-          "actor": null,
-          "behavior": null,
-          "effect": null,
-          "item": null,
-          "message": null
-        },
-        "conditions": "{}",
-        "magical": false,
-        "rider": {
-          "statuses": []
-        }
-      },
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": "sourceStart",
-        "expired": false
-      },
-      "tint": "#ffffff",
-      "transfer": false,
-      "disabled": false,
-      "showIcon": 1,
-      "flags": {
-        "dae": {
-          "transfer": false,
-          "stackable": "noneNameOnly",
-          "specialDuration": [
-            "isAttacked"
-          ]
-        }
-      },
-      "description": "",
-      "_id": "H2o8Xi8fmKACb14X",
-      "img": "icons/weapons/swords/swords-short.webp",
-      "type": "base",
-      "origin": null,
-      "folder": null,
-      "sort": 0,
-      "_stats": {
-        "coreVersion": "14.371",
-        "systemId": "dnd5e",
-        "systemVersion": "6.1.1"
-      },
-      "_key": "!items.effects!n0gFypqnNXRLLhr1.H2o8Xi8fmKACb14X"
-    }
-  ],
+  "effects": [],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
+        "version": "2.2.1",
         "monsterIdentifier": "hobgoblin-warlord"
       }
     }

@@ -500,6 +500,7 @@ export {animateObjects as 'animate-objects'} from './legacy/spells/animateObject
 export {antagonize} from './legacy/spells/antagonize.mjs';
 export {bigbysHand as 'bigbys-hand', bigbysHandInterposed as 'bigbys-hand-interposed'} from './legacy/spells/bigbysHand.mjs';
 export {boomingBladeMoved as 'booming-blade-moved'} from './legacy/spells/boomingBlade.mjs';
+export {vengefulBladeAura as 'vengeful-blade-aura'} from './legacy/spells/vengefulBlade.mjs';
 export {chaosBolt as 'chaos-bolt'} from './legacy/spells/chaosBolt.mjs';
 export {chillTouch as 'chill-touch', chillTouchUndead as 'chill-touch-undead'} from './legacy/spells/chillTouch.mjs';
 export {crownOfStars as 'crown-of-stars'} from './legacy/spells/crownOfStars.mjs';

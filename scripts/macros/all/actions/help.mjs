@@ -13,7 +13,7 @@ async function use({document: item, workflow}) {
         duration: {value: 1, units: 'rounds', expiry: 'turnStart'},
         changes: ally ? [
             {
-                key: 'flags.midi-qol.advantage.ability.all',
+                key: 'flags.midi-qol.advantage.check.all',
                 value: 1,
                 priority: 20,
                 type: 'custom'
@@ -36,7 +36,7 @@ async function consumed({document}) {
 }
 export const help = {
     name: 'Help',
-    version: '2.0.0',
+    version: '2.2.1',
     rules: 'all',
     roll: [
         {

@@ -1,9 +1,41 @@
 import {actorUtils, automationUtils, constants, documentUtils, effectUtils, genericUtils, rollUtils} from '../../proxy.mjs';
+function getReduction(document, token) {
+    const suffix = document.documentName === 'Activity' ? '.Item.' + document.item.id + '.Activity.' + document.id : document.uuid;
+    return documentUtils.getEffectByIdentifier(token.actor, 'reduceMaxHP', {multiple: true}).find(effect => effect.origin?.endsWith(suffix));
+}
+export async function applyReduction(document, token, amount, {cure, parentEffect} = {}) {
+    const totalMax = token.actor.system.attributes.hp.max;
+    const effect = getReduction(document, token);
+    const change = value => [{key: 'system.attributes.hp.tempmax', type: 'add', value, priority: 20}];
+    if (effect) {
+        await documentUtils.update(effect, {'system.changes': change(Math.max(-totalMax, parseInt(effect.system.changes[0].value) - amount))});
+    } else {
+        const item = document.item ?? document;
+        const effectData = {
+            name: item.name,
+            img: item.img,
+            origin: document.uuid,
+            system: {changes: change(-amount)},
+            showIcon: 2,
+            flags: {
+                cat: {
+                    identifier: 'reduceMaxHP'
+                }
+            }
+        };
+        if (cure) genericUtils.setProperty(effectData, 'flags.dae.specialDuration', [cure]);
+        const [created] = await effectUtils.createEffects(token.actor, [effectData]) ?? [];
+        const parentSource = parentEffect && item.effects.get(parentEffect);
+        const parent = parentSource && actorUtils.getEffects(token.actor).find(other => other.name === parentSource.name && other.origin?.includes('.Item.' + item.id + '.'));
+        if (created && parent) await documentUtils.makeDependent(parent, [created]);
+    }
+    if (Math.abs(token.actor.system.attributes.hp.tempmax) >= totalMax) await actorUtils.applyConditions(token.actor, ['dead'], {overlay: true});
+}
 async function use({document, workflow}) {
     if (!workflow.hitTargets.count) return;
     let rollDamage = 0;
-    const reduceByRoll = automationUtils.getGenericConfigValue(document, 'chris-premades', 'reduceMaxHP', 'reduceByRoll');
-    const halfDamage = automationUtils.getGenericConfigValue(document, 'chris-premades', 'reduceMaxHP', 'halfDamage');
+    const {reduceByRoll, halfDamage, checkSaves, removeOnSave, damageTypes, shortRestCures, longRestCures, parentEffect} = automationUtils.getGenericConfigValues(document, 'chris-premades', 'reduceMaxHP', configKeys);
+    const cure = (shortRestCures && 'shortRest') || (longRestCures && 'longRest');
     if (reduceByRoll.length) {
         const roll = await rollUtils.rollDice(reduceByRoll, {document});
         await roll.toMessage({
@@ -13,14 +45,11 @@ async function use({document, workflow}) {
         rollDamage = roll.total;
         if (halfDamage) rollDamage = Math.floor(rollDamage / 2);
     }
-    const checkSaves = automationUtils.getGenericConfigValue(document, 'chris-premades', 'reduceMaxHP', 'checkSaves');
-    const removeOnSave = automationUtils.getGenericConfigValue(document, 'chris-premades', 'reduceMaxHP', 'removeOnSave');
-    const damageTypes = automationUtils.getGenericConfigValue(document, 'chris-premades', 'reduceMaxHP', 'damageTypes');
     await Promise.all(workflow.hitTargets.documents.map(async token => {
         let targetDamage = rollDamage;
-        const effect = documentUtils.getEffectByIdentifier(token.actor, 'reduceMaxHP', {multiple: true}).find(effect => effect.origin?.endsWith('.Item.' + document.item.id + '.Activity.' + document.id));
         if (checkSaves && !workflow.failedSaves.has(token)) {
-            if (effect && removeOnSave) await documentUtils.deleteDocument(effect);
+            const effect = removeOnSave && getReduction(document, token);
+            if (effect) await documentUtils.deleteDocument(effect);
             return;
         }
         if (!reduceByRoll.length) {
@@ -36,54 +65,7 @@ async function use({document, workflow}) {
         }
         targetDamage = Math.floor(targetDamage);
         if (!targetDamage) return;
-        const totalMax = token.actor.system.attributes.hp.max;
-        if (effect) {
-            const currentReduction = parseInt(effect.system.changes[0].value);
-            await documentUtils.update(effect, {
-                'system.changes': [
-                    {
-                        key: 'system.attributes.hp.tempmax',
-                        type: 'add',
-                        value: Math.max(-totalMax, currentReduction - targetDamage),
-                        priority: 20
-                    }
-                ]
-            });
-        } else {
-            const effectData = {
-                name: document.item.name,
-                img: document.item.img,
-                origin: document.uuid,
-                system: {
-                    changes: [
-                        {
-                            key: 'system.attributes.hp.tempmax',
-                            type: 'add',
-                            value: -targetDamage,
-                            priority: 20
-                        }
-                    ]
-                },
-                showIcon: 2,
-                flags: {
-                    cat: {
-                        identifier: 'reduceMaxHP'
-                    }
-                }
-            };
-            const shortRestCures = automationUtils.getGenericConfigValue(document, 'chris-premades', 'reduceMaxHP', 'shortRestCures');
-            const longRestCures = automationUtils.getGenericConfigValue(document, 'chris-premades', 'reduceMaxHP', 'longRestCures');
-            if (shortRestCures) {
-                genericUtils.setProperty(effectData, 'flags.dae.specialDuration', ['shortRest']);
-            } else if (longRestCures) {
-                genericUtils.setProperty(effectData, 'flags.dae.specialDuration', ['longRest']);
-            }
-            const [created] = await effectUtils.createEffects(token.actor, [effectData]) ?? [];
-            const parentSource = document.item.effects.get(automationUtils.getGenericConfigValue(document, 'chris-premades', 'reduceMaxHP', 'parentEffect'));
-            const parent = parentSource && actorUtils.getEffects(token.actor).find(other => other.name === parentSource.name && other.origin?.includes('.Item.' + document.item.id + '.'));
-            if (created && parent) await documentUtils.makeDependent(parent, [created]);
-        }
-        if (Math.abs(token.actor.system.attributes.hp.tempmax) >= totalMax) await actorUtils.applyConditions(token.actor, ['dead'], {overlay: true});
+        await applyReduction(document, token, targetDamage, {cure, parentEffect});
     }));
 }
 /**
@@ -94,7 +76,7 @@ async function use({document, workflow}) {
  */
 export const reduceMaxHP = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.1',
     category: 'mechanics',
     generic: true,
     documents: ['activity'],
@@ -170,3 +152,4 @@ export const reduceMaxHP = {
         }
     }
 };
+const configKeys = Object.keys(reduceMaxHP.genericConfig);

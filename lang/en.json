@@ -871,9 +871,6 @@
                 "CallLightning": {
                     "Storming": "Is it already storming where you cast the spell?"
                 },
-                "VampiricTouch": {
-                    "HealingMultiplier": "Healing Multiplier"
-                },
                 "WallOfFire": {
                     "Heat": "Heat",
                     "PreviewHeat": "{count} in the heat"
@@ -1472,10 +1469,20 @@
                         "Hint": "Activity used against the attacker when the bonus makes the attack miss.",
                         "Label": "Miss Activity"
                     },
-                    "Name": "Defensive Reaction",
+                    "Name": "Parry (Defensive Reaction)",
                     "Prompt": "{target} is hit by an attack roll of {total}. Use {item}?",
                     "Range": {
                         "Hint": "Distance in feet within which the owner protects creatures other than itself, or 0 for itself only."
+                    },
+                    "SeeAttacker": {
+                        "Label": "See Attacker",
+                        "Hint": "The owner must see the attacker."
+                    },
+                    "HeldWeapon": {
+                        "Label": "Held Weapon",
+                        "Hint": "Kind of weapon the owner must have equipped.",
+                        "Any": "Any Weapon",
+                        "Melee": "Melee Weapon"
                     }
                 },
                 "CastAsBonusAction": {
@@ -1737,10 +1744,56 @@
                     "Smell": "Relies on smell"
                 },
                 "Lifesteal": {
+                    "Name": "Lifesteal",
                     "DamageTypes": {
                         "Hint": "Only damage of these types heals the attacker. Empty counts every type."
                     },
-                    "Name": "Lifesteal"
+                    "Percentage": {
+                        "Label": "Percentage",
+                        "Hint": "Percent of the damage or formula total that heals the attacker."
+                    },
+                    "Formula": {
+                        "Hint": "Formula rolled once and counted for each target, used instead of the damage dealt."
+                    },
+                    "DisplayFormulaRoll": {
+                        "Label": "Display Formula Roll",
+                        "Hint": "Show the formula roll in chat."
+                    },
+                    "HealingType": {
+                        "Label": "Healing Type",
+                        "Hint": "Whether the attacker regains hit points or gains temporary hit points."
+                    },
+                    "ExcessAsTemp": {
+                        "Label": "Excess Healing as Temp HP",
+                        "Hint": "Healing above the attacker's hit point maximum becomes temporary hit points."
+                    },
+                    "CriticalOnly": {
+                        "Label": "Critical Only",
+                        "Hint": "Only critical hits heal the attacker."
+                    },
+                    "CheckSaves": {
+                        "Label": "Check Saves",
+                        "Hint": "Only targets that failed the save count."
+                    },
+                    "IgnoredCreatureTypes": {
+                        "Hint": "Targets of these creature types do not count."
+                    },
+                    "ReduceMaxHP": {
+                        "Label": "Reduce Max HP",
+                        "Hint": "Reduce each target's hit point maximum by the damage it took, or by the formula."
+                    },
+                    "MaxHPCure": {
+                        "Label": "Max HP Reduction Recovery",
+                        "Hint": "Rest that ends the hit point maximum reduction."
+                    },
+                    "ValidItems": {
+                        "Label": "Valid Items",
+                        "Hint": "On an item or effect, which of the owner's uses heal it."
+                    },
+                    "ThisItem": "This Item",
+                    "Spells": "Spells",
+                    "Features": "Features",
+                    "Items": "Other Items"
                 },
                 "MovementBonusActivity": {
                     "Bonus": {
@@ -2389,7 +2442,7 @@
                     },
                     "Name": "Damage Bonus",
                     "Bonus": {
-                        "Hint": "Formula rolled and added to the matching damage or healing roll. @attackMod is the ability modifier of the attack."
+                        "Hint": "Formula rolled and added to the matching damage or healing roll. @attackMod is the ability modifier of the attack and @scaling is the chosen scaling."
                     },
                     "AttackModes": {
                         "Label": "Attack Modes",
@@ -2898,10 +2951,10 @@
                         "Hint": "Limit this bonus to a list of skills."
                     },
                     "Costs": {
-                        "Hint": "Only offer this bonus when its costs can be paid."
+                        "Hint": "Pay the activity's costs when this bonus is used, and only offer it when they can be paid."
                     },
                     "Bonus": {
-                        "Hint": "Formula added to the roll when this bonus is taken."
+                        "Hint": "Formula added to the roll when this bonus is taken. @scaling is the chosen scaling."
                     },
                     "Tool": {
                         "Hint": "Limit this bonus to a list of tools."
@@ -3926,6 +3979,11 @@
                         "Label": "Damage Sound",
                         "Hint": "Sound played when the damage is rolled."
                     }
+                },
+                "ScalingPicker": {
+                    "Name": "Scaling Picker",
+                    "Select": "Choose a scaling value.",
+                    "SelectSlot": "Choose a spell slot."
                 }
             },
             "Legacy": {

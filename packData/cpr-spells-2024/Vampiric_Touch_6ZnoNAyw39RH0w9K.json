@@ -373,11 +373,20 @@
                   "source": "chris-premades",
                   "rules": "all",
                   "identifier": "inheritCastLevel"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "lifesteal"
                 }
               ]
             },
             "genericConfig": {
-              "chris-premades": {}
+              "chris-premades": {
+                "lifesteal": {
+                  "percentage": 50
+                }
+              }
             }
           }
         },
@@ -455,15 +464,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.1"
       },
       "macros": {
         "roll": [
-          {
-            "source": "chris-premades",
-            "rules": "all",
-            "identifier": "vampiric-touch"
-          },
           {
             "source": "chris-premades",
             "rules": "all",

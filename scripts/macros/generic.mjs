@@ -144,13 +144,14 @@ export {useOnEvent} from './generic/useOnEvent.mjs';
 /*          UTILITY           */
 /*============================*/
 export {actionDismissal} from './generic/actionDismissal.mjs';
-export {chooseAutomationVariant} from './generic/chooseAutomationVariant.mjs';
-export {removeDDBIExtras} from './generic/removeDDBIExtras.mjs';
-export {removeRegion} from './generic/removeRegion.mjs';
-export {skillAbility} from './generic/skillAbility.mjs';
-export {uniqueEffect} from './generic/uniqueEffect.mjs';
-export {senseCreatures} from './generic/senseCreatures.mjs';
-export {castAsBonusAction} from './generic/castAsBonusAction.mjs';
 export {attackWithWeapon} from './generic/attackWithWeapon.mjs';
+export {castAsBonusAction} from './generic/castAsBonusAction.mjs';
+export {chooseAutomationVariant} from './generic/chooseAutomationVariant.mjs';
 export {defensiveReaction} from './generic/defensiveReaction.mjs';
 export {forceHit} from './generic/forceHit.mjs';
+export {removeDDBIExtras} from './generic/removeDDBIExtras.mjs';
+export {removeRegion} from './generic/removeRegion.mjs';
+export {scalingPicker} from './generic/scalingPicker.mjs';
+export {senseCreatures} from './generic/senseCreatures.mjs';
+export {skillAbility} from './generic/skillAbility.mjs';
+export {uniqueEffect} from './generic/uniqueEffect.mjs';

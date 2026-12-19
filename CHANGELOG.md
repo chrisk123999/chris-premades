@@ -10,16 +10,20 @@
 - 2014: Pearl of Power.
 - 2024: Pearl of Power.
 ## Automated Spells:
+- 2014: Vengeful Blade.
 - 2024: Battle Familiar.
 ## Generic Macros:
-- New `attackWithWeapon`, `castAsBonusAction`, `defensiveReaction`, `forceHit` and `senseCreatures` generics.
+- New `attackWithWeapon`, `castAsBonusAction`, `defensiveReaction` (parry), `forceHit`, `scalingPicker` and `senseCreatures` generics.
+- `lifesteal` has every v13 option again and can be added to items and effects.
+- `damageBonus` and the roll bonus generics scale with `@scaling` or the activity's damage scaling.
 - New options for `useOnEvent`, `useOnDeath`, `rerollWithBonus`, `targetCreatureTypes`, `sourceSaveDisadvantage` and `spellSlotRecovery`.
-- Spell-Refueling Ring, Harness Divine Power and Retaliation now use generics.
+- Spell-Refueling Ring, Harness Divine Power, Retaliation and Vampiric Touch now use generics.
 - Riposte and Brace only attack with a weapon that reaches the target.
 - Quickened Spell also changes the casting time of activities that set their own.
 ## Bug Fixes:
 - Reactions that watch the whole scene prompt every creature that has them, not only one.
-- Each active Avenging Angel forces its own save.
+- Help on an ally no longer gives advantage on saving throws.
+- Eladrin Season matches older items named Change Season again.
 - Eldritch Blast and Aegir's Breath cast by a monster now gain beams by its caster level or CR.
 
 # 2.2.0 Release:
