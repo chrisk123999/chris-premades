@@ -388,7 +388,9 @@
       "statuses": [],
       "duration": {
         "value": null,
-        "units": "seconds"
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
       },
       "system": {
         "changes": [
@@ -415,6 +417,17 @@
           "identifier": "battle-familiar-talented"
         }
       },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
       "_key": "!items.effects!Q0EGoIScfkT7aEZr.0j53A3jCh088km2j"
     }
   ],
@@ -422,7 +435,7 @@
   "folder": "G9WoHtmAjh1tVYzw",
   "_id": "Q0EGoIScfkT7aEZr",
   "_stats": {
-    "coreVersion": "14.369",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "6.0.6"
   },

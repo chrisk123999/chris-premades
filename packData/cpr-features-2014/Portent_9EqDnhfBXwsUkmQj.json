@@ -1,36 +1,102 @@
 {
-  "name": "Brass (Fire)",
+  "name": "Portent",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Portent",
+      "img": "icons/sundries/gaming/dice-runed-brown.webp",
+      "system": {
+        "magical": false,
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [
+          {
+            "key": "flags.chris-premades.greaterPortent",
+            "type": "override",
+            "value": 0,
+            "phase": "initial",
+            "_id": "HH6gbCXFCCGBFUL9",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "conditions": "{}",
+        "rider": {
+          "statuses": []
+        }
+      },
+      "type": "base",
+      "_id": "nbFeEn9Bu02IV4Xo",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": "Compendium.chris-premades.CPRFeatures2014.Item.9EqDnhfBXwsUkmQj",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "expiryMode": "delete",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!9EqDnhfBXwsUkmQj.nbFeEn9Bu02IV4Xo"
+    }
+  ],
   "system": {
     "activities": {
-      "savePoisBrWerNe0": {
-        "name": "",
-        "type": "save",
-        "_id": "savePoisBrWerNe0",
+      "addRollForeDice1": {
+        "name": "Roll Portents",
+        "type": "utility",
+        "_id": "addRollForeDice1",
         "img": "",
         "sort": 0,
         "activation": {
-          "type": "action",
+          "type": "longRest",
           "value": 1,
           "condition": "",
-          "override": false
+          "override": true
         },
         "behaviors": [],
         "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
           "targets": [
             {
               "type": "itemUses",
-              "value": "1",
+              "value": "-@item.uses.max",
               "target": "",
               "scaling": {}
             }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": true
+          ]
         },
         "description": {
           "value": "",
@@ -40,41 +106,87 @@
           "value": "",
           "units": "inst",
           "special": "",
+          "override": false,
           "expiry": null,
-          "concentration": false,
-          "override": false
+          "concentration": false
         },
         "effects": [],
-        "flags": {},
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "portent"
+                }
+              ],
+              "rest": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "portent"
+                }
+              ],
+              "check": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "portent"
+                }
+              ],
+              "skill": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "portent"
+                }
+              ],
+              "save": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "portent"
+                }
+              ],
+              "tool": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "portent"
+                }
+              ]
+            }
+          }
+        },
         "range": {
-          "value": "",
           "units": "self",
           "special": "",
           "override": false
         },
         "target": {
+          "prompt": true,
+          "affects": {
+            "count": "1",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
           "template": {
             "count": "",
             "contiguous": false,
-            "type": "cone",
-            "size": "15",
-            "width": "5",
+            "type": "",
+            "size": "",
+            "width": "",
             "height": "",
             "units": "ft",
             "stationary": false
           },
-          "affects": {
-            "count": "",
-            "type": "creature",
-            "choice": false,
-            "special": ""
-          },
-          "prompt": true,
           "override": false
         },
         "uses": {
-          "recovery": [],
           "spent": 0,
+          "recovery": [],
           "max": ""
         },
         "visibility": {
@@ -84,43 +196,14 @@
           },
           "requireAttunement": false,
           "requireIdentification": false,
-          "requireMagic": true,
+          "requireMagic": false,
           "identifier": ""
         },
-        "damage": {
-          "critical": {
-            "allow": false
-          },
-          "parts": [
-            {
-              "custom": {
-                "enabled": true,
-                "formula": "@scale.metallic-dragonborn.breath-weapon"
-              },
-              "number": null,
-              "denomination": null,
-              "bonus": "",
-              "modifiers": [],
-              "types": [
-                "fire"
-              ],
-              "scaling": {
-                "number": 1
-              }
-            }
-          ],
-          "onSave": "half"
-        },
-        "save": {
-          "ability": [
-            "dex"
-          ],
-          "dc": {
-            "calculation": "con",
-            "formula": ""
-          },
+        "roll": {
+          "prompt": false,
           "visible": true,
-          "bonus": ""
+          "formula": "(@item.uses.max)d20",
+          "name": "Portent Rolls"
         },
         "useConditionText": "",
         "useConditionReason": "",
@@ -152,7 +235,7 @@
           "followUpTargets": "default",
           "followUpCondition": "",
           "autoConsume": false,
-          "forceConsumeDialog": "default",
+          "forceConsumeDialog": "never",
           "forceRollDialog": "default",
           "forceDamageDialog": "default",
           "autoTargetType": "any",
@@ -205,28 +288,22 @@
           "animationSpeed": 5,
           "animationIntensity": 5
         },
-        "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "otherActivityAsParentType": true
       }
     },
     "uses": {
-      "max": "@prof",
-      "recovery": [
-        {
-          "period": "lr",
-          "type": "recoverAll"
-        }
-      ],
-      "spent": 0
+      "spent": 2,
+      "max": "2 + @flags.chris-premades.greaterPortent",
+      "recovery": []
     },
     "advancement": {},
     "description": {
       "value": "",
       "chat": ""
     },
-    "identifier": "breath-weapon-fire",
+    "identifier": "portent",
     "source": {
-      "book": "FToD",
+      "book": "PHB",
       "page": "",
       "license": "",
       "custom": "",
@@ -237,59 +314,31 @@
     "enchant": {},
     "prerequisites": {
       "items": [],
-      "repeatable": false,
-      "level": null
+      "level": 2,
+      "repeatable": false
     },
-    "properties": [
-      "mgc"
-    ],
+    "properties": [],
     "requirements": "",
     "type": {
-      "value": "race",
+      "value": "class",
       "subtype": ""
     }
   },
   "flags": {
     "cat": {
-      "genericConfig": {
-        "chris-premades": {
-          "spellAnimation": {
-            "animation": {
-              "source": "none",
-              "identifier": "none"
-            },
-            "includeSelf": false,
-            "areaAnimation": {
-              "source": "chris-premades",
-              "identifier": "castArea"
-            },
-            "areaOnly": true
-          }
-        }
-      },
-      "macros": {
-        "roll": [
-          {
-            "source": "chris-premades",
-            "identifier": "spellAnimation",
-            "rules": "all"
-          }
-        ]
-      },
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.1",
-        "sourceType": "race:metallic-dragonborn"
+        "version": "2.2.2"
       }
     }
   },
-  "img": "icons/creatures/abilities/dragon-fire-breath-orange.webp",
-  "folder": "QfQriX70fxnjQ3KG",
+  "img": "icons/sundries/gaming/dice-runed-brown.webp",
+  "folder": "5DW39pBNCPMriELR",
   "_stats": {
-    "coreVersion": "14.369",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.1.1"
+    "systemVersion": "6.1.2"
   },
-  "_id": "LH9qFYL7BGTnFN0O",
-  "_key": "!items!LH9qFYL7BGTnFN0O"
+  "_id": "9EqDnhfBXwsUkmQj",
+  "_key": "!items!9EqDnhfBXwsUkmQj"
 }

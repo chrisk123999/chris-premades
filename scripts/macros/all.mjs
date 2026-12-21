@@ -178,6 +178,10 @@ export {spellMastery as 'spell-mastery'} from './all/classFeatures/wizard/spellM
 export {arcaneWard as 'arcane-ward', arcaneWardAddHP} from './all/classFeatures/wizard/abjuration/arcaneWard.mjs';
 export {projectedWard as 'projected-ward'} from './all/classFeatures/wizard/abjuration/projectedWard.mjs';
 
+/*          Divination           */
+export {expertDivination as 'expert-divination'} from './all/classFeatures/wizard/divination/expertDivination.mjs';
+export {portent, usePortent} from './all/classFeatures/wizard/divination/portent.mjs';
+
 /*===============================*/
 /*           EQUIPMENT           */
 /*===============================*/

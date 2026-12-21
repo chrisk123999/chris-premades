@@ -997,6 +997,18 @@
                 "OneWithShadows": {
                     "Bright": "You can only use this in dim light or darkness."
                 },
+                "Portent": {
+                    "ActivityName": "Use Portent",
+                    "Ally": "Ally Threshold",
+                    "AllyHint": "Prompt on self or ally rolls only when you have a portent equal to or greater than this value.",
+                    "AllyType": "Ally Roll Types",
+                    "AllyTypeHint": "Prompt on self or ally rolls of these types.",
+                    "Enemy": "Enemy Threshold",
+                    "EnemyHint": "Prompt on enemy rolls only when you have a portent equal to or less than this value.",
+                    "EnemyType": "Enemy Roll Types",
+                    "EnemyTypeHint": "Prompt on enemy rolls of these types.",
+                    "PromptHint": "Disabling this option prevents all prompts."
+                },
                 "Protection": "Spend a reaction to protect {name}?",
                 "ProtectionFromEvilAndGood": {
                     "Conditions": {

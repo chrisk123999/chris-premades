@@ -24,7 +24,7 @@ async function late({document: item, workflow}) {
 export const expertDivination = {
     name: 'Expert Divination',
     version: '2.0.0',
-    rules: '2014',
+    rules: 'all',
     roll: [
         {
             pass: 'actorRollFinished',

@@ -824,6 +824,11 @@
       },
       "img": "icons/magic/defensive/barrier-shield-dome-pink.webp",
       "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null
+      },
       "_key": "!actors.items!YlvipGhy1ogMfrVU.uMpgktsNDBPLzcvH"
     },
     {
@@ -1120,6 +1125,11 @@
       },
       "img": "icons/skills/melee/blood-slash-foam-red.webp",
       "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null
+      },
       "_key": "!actors.items!YlvipGhy1ogMfrVU.As0Y1iwLTKoIX4aL"
     }
   ],
@@ -1134,5 +1144,10 @@
     }
   },
   "folder": "tpSummonsFolder0",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": null,
+    "systemVersion": null
+  },
   "_key": "!actors!YlvipGhy1ogMfrVU"
 }
