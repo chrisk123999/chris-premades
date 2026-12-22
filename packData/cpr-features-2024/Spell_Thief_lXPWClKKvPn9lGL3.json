@@ -54,6 +54,66 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!lXPWClKKvPn9lGL3.akHysaktJWTFC2QG"
+    },
+    {
+      "name": "Spell Thief",
+      "img": "icons/magic/unholy/silhouette-robe-evil-power.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "6kXQvA3ml4D7GFYZ",
+      "type": "enchantment",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.prepared",
+            "type": "override",
+            "value": "0"
+          },
+          {
+            "priority": 20,
+            "key": "system.method",
+            "type": "override",
+            "value": "spell"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "spellThiefEnchant",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!lXPWClKKvPn9lGL3.6kXQvA3ml4D7GFYZ"
     }
   ],
   "system": {
@@ -243,7 +303,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

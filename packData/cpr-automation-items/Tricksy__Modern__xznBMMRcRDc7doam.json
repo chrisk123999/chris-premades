@@ -219,7 +219,69 @@
     "cover": null,
     "crewed": false
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Tricksy",
+      "img": "icons/magic/control/debuff-energy-snare-green.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "yNbNRy74lBj4QYNK",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "token.light.negative",
+            "type": "override",
+            "value": "true"
+          },
+          {
+            "priority": 20,
+            "key": "token.light.bright",
+            "type": "override",
+            "value": "0"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "darkness",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!xznBMMRcRDc7doam.yNbNRy74lBj4QYNK"
+    }
+  ],
   "flags": {
     "midi-qol": {
       "effectActivation": false,
@@ -257,7 +319,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.2.2"
       },
       "config": {
         "spreadAroundCorners": true,

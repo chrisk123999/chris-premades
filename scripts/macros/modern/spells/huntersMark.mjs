@@ -6,12 +6,8 @@ function getDamageConfig(actor, document) {
 }
 function markedEffectData(activity, document, seconds) {
     const animation = automationUtils.getConfigValue(document, 'animation');
-    return documentUtils.getBaseEffectData(activity, {
-        name: _loc('CHRISPREMADES.Macros.Modern.HuntersMark.Marked'),
-        img: document.img,
-        origin: document.uuid,
+    return documentUtils.getEffectData(activity, {
         identifier: 'huntersMarkMarked',
-        activityUuid: activity.uuid,
         duration: {value: seconds, units: 'seconds'},
         createAnimation: animation,
         deleteAnimation: animation
@@ -25,12 +21,8 @@ async function use({document, macroClass: {identifier, source}, workflow}) {
     }
     const concentrationEffect = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);
     const seconds = workflowUtils.getScaledDuration(workflow);
-    const casterEffectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    const casterEffectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'huntersMark',
-        activityUuid: workflow.activity.uuid,
         duration: {value: seconds, units: 'seconds'},
         unhideActivities: ['hunters-mark-move'],
         favoriteActivities: true,
@@ -107,7 +99,7 @@ async function damage({document, workflow}) {
 }
 export const huntersMark = {
     name: 'Hunter\'s Mark',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50},

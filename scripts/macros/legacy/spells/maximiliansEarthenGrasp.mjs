@@ -27,18 +27,14 @@ async function aim({workflow}) {
     if (!target) return Logging.addMacroWarning('chris-premades', 'maximilians-earthen-grasp', 'CHRISPREMADES.Macros.Legacy.MaximiliansEarthenGrasp.NoTarget', {notify: true});
     await workflowUtils.updateTargets(workflow, [target]);
 }
-async function grasp({document, workflow}) {
+async function grasp({workflow}) {
     if (workflow.activity.identifier !== 'maximilians-earthen-grasp-grasp') return;
     const target = workflow.failedSaves.documents[0];
     if (!target) return;
     const targetEffect = documentUtils.getEffectByIdentifier(target.actor, 'maximiliansEarthenGraspRestrained', {multiple: true}).at(-1);
     if (!targetEffect) return Logging.addMacroWarning('chris-premades', 'maximilians-earthen-grasp', 'Restrained effect was not applied to the target.');
-    const casterEffectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: _loc('CHRISPREMADES.Macros.Legacy.MaximiliansEarthenGrasp.Grasping'),
-        img: document.img,
-        origin: document.uuid,
+    const casterEffectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'maximiliansEarthenGraspGrasping',
-        activityUuid: workflow.activity.uuid,
         duration: {value: targetEffect.duration.value, units: targetEffect.duration.units},
         unhideActivities: ['maximilians-earthen-grasp-crush'],
         favoriteActivities: true
@@ -65,7 +61,7 @@ async function move({workflow}) {
 }
 export const maximiliansEarthenGrasp = {
     name: 'Maximilian\'s Earthen Grasp',
-    version: '2.1.3',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemPreambleComplete', macro: reach, priority: 50},

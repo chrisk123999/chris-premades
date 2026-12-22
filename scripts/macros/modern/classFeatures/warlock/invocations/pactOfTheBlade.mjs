@@ -16,12 +16,8 @@ function bondData(document, workflow) {
             priority: 20
         }
     ];
-    return documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    return documentUtils.getEffectData(workflow.activity, {
         identifier: bondIdentifier,
-        macros: [{type: 'roll', macros: [{source: 'chris-premades', rules: '2024', identifier: 'pact-of-the-blade-attack'}]}],
         changes
     });
 }
@@ -51,12 +47,7 @@ async function conjure({document, workflow}) {
     const selection = await dialogUtils.selectDocumentDialog(document.name, _loc('CHRISPREMADES.Macros.Modern.PactOfTheBlade.Conjure'), documents, {sort: 'alphabetical'});
     if (!selection) return;
     await clearBonds(workflow.actor);
-    const markerEffectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
-        identifier: 'pactOfTheBladeSummonedWeapon'
-    });
+    const markerEffectData = documentUtils.getEffectData(workflow.activity, {identifier: 'pactOfTheBladeSummonedWeapon'});
     const [markerEffect] = await effectUtils.createEffects(workflow.actor, [markerEffectData]);
     if (!markerEffect) return;
     const itemData = selection.toObject();
@@ -83,7 +74,7 @@ async function damage({workflow}) {
 }
 export const pactOfTheBlade = {
     name: 'Eldritch Invocations: Pact of the Blade',
-    version: '2.1.9',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {pass: 'itemRollFinished', macro: bond, priority: 50},

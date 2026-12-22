@@ -2,10 +2,7 @@ import {actorUtils, documentUtils, effectUtils, workflowUtils} from '../../../pr
 async function vanish({document: activity, workflow}) {
     const targetEffects = workflow.failedSaves.documents.flatMap(token => token.actor ? actorUtils.getEffects(token.actor).filter(effect => effectUtils.getOriginActivitySync(effect)?.uuid === activity.uuid) : []);
     if (!targetEffects.length) return;
-    const effectData = documentUtils.getBaseEffectData(activity, {
-        name: activity.item.name,
-        img: activity.item.img,
-        origin: activity.item.uuid,
+    const effectData = documentUtils.getEffectData(activity, {
         identifier: 'cloud-strike-invisible',
         duration: {value: 1, units: 'rounds', expiry: 'turnStart'}
     });
@@ -19,7 +16,7 @@ async function reveal({workflow}) {
 }
 export const cloudStrike = {
     name: 'Strike of the Giants: Cloud Strike',
-    version: '2.1.9',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

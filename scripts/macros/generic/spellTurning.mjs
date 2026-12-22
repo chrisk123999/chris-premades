@@ -7,14 +7,12 @@ function singleSpell(workflow, sourceToken) {
 }
 async function early({document: item, sourceToken, workflow}) {
     if (!singleSpell(workflow, sourceToken) || !automationUtils.getGenericConfigValue(item, 'chris-premades', 'spellTurning', 'advantage')) return;
-    const effectData = documentUtils.getBaseEffectData(item, {
-        name: item.name,
-        img: item.img,
-        origin: item.uuid,
+    const effectData = documentUtils.getEffectData(item, {
+        identifier: 'spellTurningAdvantage',
+        showIcon: 0,
         changes: Object.keys(CONFIG.DND5E.abilities).map(ability => ({key: 'system.abilities.' + ability + '.save.roll.mode', type: 'add', value: '1', priority: 20})),
         specialDuration: ['endOfWorkflow']
     });
-    effectData.showIcon = 0;
     await effectUtils.createEffects(item.actor, [effectData]);
 }
 async function saved({document: item, sourceToken, workflow}) {
@@ -41,7 +39,7 @@ async function saved({document: item, sourceToken, workflow}) {
  */
 export const spellTurning = {
     rules: 'all',
-    version: '2.1.12',
+    version: '2.2.2',
     category: 'mechanics',
     generic: true,
     documents: ['item'],

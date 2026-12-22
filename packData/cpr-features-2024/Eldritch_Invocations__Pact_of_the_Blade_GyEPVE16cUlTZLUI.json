@@ -12,16 +12,6 @@
       "system": {
         "changes": [
           {
-            "key": "name",
-            "value": "{} (Pact of the Blade)",
-            "priority": 20,
-            "type": "override",
-            "phase": "initial",
-            "_id": "00QaqllggySNh65i",
-            "conditions": "{}",
-            "replacement": ""
-          },
-          {
             "key": "system.proficient",
             "value": 1,
             "priority": 20,
@@ -81,7 +71,8 @@
             "source": "chris-premades",
             "version": "2.0.0",
             "rules": "2024"
-          }
+          },
+          "hidden": true
         }
       },
       "showIcon": 1,
@@ -137,7 +128,8 @@
           "overlay": false
         },
         "cat": {
-          "identifier": "pactOfTheBladeSummonedWeapon"
+          "identifier": "pactOfTheBladeSummonedWeapon",
+          "hidden": true
         }
       },
       "showIcon": 2,
@@ -418,7 +410,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
+        "version": "2.2.2",
         "aliases": [
           "eldritch-invocations-pact-of-the-blade"
         ]

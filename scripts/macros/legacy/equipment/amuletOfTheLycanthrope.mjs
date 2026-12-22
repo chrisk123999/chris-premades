@@ -6,10 +6,10 @@ async function use({document, workflow}) {
     if (!sourceEffect) return Logging.addMacroWarning('chris-premades', 'amulet-of-the-lycanthrope', 'Lycanthrope effect missing from item.', {notify: 'warn'});
     const identifiers = ['claws', 'human'];
     const activities = identifiers.map(identifier => itemUtils.getActivityByIdentifier(document, identifier)).filter(activity => activity);
-    const vae = activities.map(activity => ({type: 'use', name: activity.name, identifier: 'amulet-of-the-lycanthrope', activityIdentifier: activity.identifier}));
+    const vae = activities.map(activity => ({type: 'use', name: activity.name, itemIdentifier: 'amulet-of-the-lycanthrope', activityIdentifier: activity.identifier}));
     const config = automationUtils.getConfigValues(document, ['animation']);
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {
-        activityUuid: workflow.activity.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
+        id: sourceEffect.id,
         unhideActivities: identifiers,
         vae,
         deleteAnimation: config.animation
@@ -49,7 +49,7 @@ async function damage({document, workflow}) {
 }
 export const amuletOfTheLycanthrope = {
     name: 'Amulet of the Lycanthrope',
-    version: '2.1.7',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50},

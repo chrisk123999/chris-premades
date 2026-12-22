@@ -32,7 +32,7 @@ async function heldCheck(document, targetToken, casterEffect, held) {
     }
     const heldEffect = documentUtils.getEffectByIdentifier(document, 'heatMetalHeld');
     if (!heldEffect) return Logging.addMacroWarning('chris-premades', 'heat-metal', 'Heat Metal: Held effect missing from item.', {notify: 'warn'});
-    const effectData = documentUtils.getEffectData(held, heldEffect.id, {parentEntity: casterEffect});
+    const effectData = documentUtils.getEffectData(held, {id: heldEffect.id, parentEntity: casterEffect});
     await effectUtils.createEffects(targetToken.actor, [effectData]);
 }
 async function use({document, workflow}) {
@@ -50,12 +50,8 @@ async function use({document, workflow}) {
         return;
     }
     const concentrationEffect = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);
-    const casterEffectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    const casterEffectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'heatMetal',
-        activityUuid: workflow.activity.uuid,
         unhideActivities: ['heat-metal-pulse'],
         favoriteActivities: true,
         vae: [{type: 'use', name: pulse.name, itemIdentifier: documentUtils.getIdentifier(document), activityIdentifier: 'heat-metal-pulse'}]
@@ -81,7 +77,7 @@ async function pulse({document, workflow}) {
 }
 export const heatMetal = {
     name: 'Heat Metal',
-    version: '2.1.12',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

@@ -9,12 +9,7 @@ async function preItemRoll({document: item, workflow}) {
     if (!await dialogUtils.confirmUseItem(item, {userId: queryUtils.firstOwner(item.actor, true)})) return;
     await documentUtils.update(dice, {'system.uses.spent': dice.system.uses.spent - 1});
     await documentUtils.update(item, {'system.uses.spent': item.system.uses.spent + 1});
-    const [effect] = await effectUtils.createEffects(item.actor, [documentUtils.getBaseEffectData(item, {
-        name: item.name,
-        img: item.img,
-        origin: item.uuid,
-        changes: [{key: 'flags.chris-premades.superiorityDie', type: 'override', value: '1d8', phase: 'initial', priority: 50}]
-    })]) ?? [];
+    const [effect] = await effectUtils.createEffects(item.actor, [documentUtils.getEffectData(item, {identifier: 'relentless'})]) ?? [];
     if (effect) workflowUtils.setWorkflowProperty(workflow, 'relentless', effect.uuid);
 }
 async function rollFinished({workflow}) {
@@ -23,7 +18,7 @@ async function rollFinished({workflow}) {
 }
 export const relentless = {
     name: 'Relentless',
-    version: '2.1.12',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

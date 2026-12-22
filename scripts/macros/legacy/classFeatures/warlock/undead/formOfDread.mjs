@@ -3,9 +3,7 @@ async function use({document, workflow}) {
     if (workflow.activity.identifier !== 'form-of-dread') return;
     const sourceEffect = documentUtils.getEffectByIdentifier(document, 'formOfDreadActive');
     if (!sourceEffect) return Logging.addMacroWarning('chris-premades', 'form-of-dread', 'Form of Dread effect missing from item.', {notify: 'warn'});
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {
-        activityUuid: workflow.activity.uuid
-    });
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id});
     effectUtils.pushImageChanges(effectData, document);
     const createEffect = async () => await effectUtils.createEffects(workflow.actor, [effectData]);
     const {animation, options} = automationUtils.getResolvedAnimation(document, 'animation');

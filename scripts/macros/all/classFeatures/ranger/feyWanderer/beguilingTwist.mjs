@@ -11,10 +11,7 @@ async function use({document: item, workflow}) {
         ? available[0][1]
         : await dialogUtils.buttonDialog(item.name, 'CHRISPREMADES.Macros.All.BeguilingTwist.Select', available);
     if (!selection) return;
-    const sourceEffect = documentUtils.getEffectByIdentifier(item, selection);
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {activityUuid: workflow.activity.uuid});
-    if (!effectData) return;
-    effectData.name = item.name;
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier: selection, name: item.name});
     await effectUtils.createEffects(workflow.failedSaves.documents[0].actor, [effectData]);
 }
 export const beguilingTwist = {

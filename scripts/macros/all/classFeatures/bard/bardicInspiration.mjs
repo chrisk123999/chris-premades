@@ -6,7 +6,7 @@ async function grantInspiration({workflow}) {
     const target = workflow.targets.documents[0];
     const rules = documentUtils.getRules(workflow.item);
     const formula = Roll.replaceFormulaData(automationUtils.getConfigValue(workflow.item, 'bonus'), workflow.activity.getRollData());
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {rules});
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id});
     genericUtils.setProperty(effectData, 'flags.chris-premades.bardicInspiration', formula);
     const calledData = {
         activity: workflow.activity,

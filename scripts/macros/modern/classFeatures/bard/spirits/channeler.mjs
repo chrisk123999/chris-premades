@@ -2,14 +2,10 @@ import {automationUtils, documentUtils, itemUtils} from '../../../../../proxy.mj
 async function guidingWhispers({document: item}) {
     const spells = item.actor.items.filter(spell => spell.type === 'spell' && documentUtils.getIdentifier(spell) === 'guidance' && !documentUtils.getEffectByIdentifier(spell, 'channeler'));
     if (!spells.length) return;
-    const effectData = documentUtils.getBaseEffectData(item, {
-        name: item.name,
-        img: item.img,
-        origin: item.uuid,
+    const effectData = documentUtils.getEffectData(item, {
         identifier: 'channeler',
         changes: [
-            {key: 'system.range.value', type: 'override', value: String(automationUtils.getConfigValue(item, 'range')), priority: 20},
-            {key: 'system.range.units', type: 'override', value: 'ft', priority: 20}
+            {key: 'system.range.value', type: 'override', value: String(automationUtils.getConfigValue(item, 'range')), priority: 20}
         ]
     });
     const enchantments = await Promise.all(spells.map(spell => itemUtils.enchantItem(spell, effectData)));
@@ -17,7 +13,7 @@ async function guidingWhispers({document: item}) {
 }
 export const channeler = {
     name: 'Channeler',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

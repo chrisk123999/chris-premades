@@ -234,12 +234,67 @@
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Repeating Shot Shortbow",
+      "img": "icons/magic/time/arrows-circling-green.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "dP3IBH0MTraoRkHP",
+      "type": "enchantment",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.properties",
+            "type": "subtract",
+            "value": "amm"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "repeatingShot",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!tchFtCOEwU1xJy4P.dP3IBH0MTraoRkHP"
+    }
+  ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

@@ -1,25 +1,17 @@
 import {automationUtils, DamageBonus, documentUtils, effectUtils, genericUtils, itemUtils, Logging, workflowUtils} from '../../../../proxy.mjs';
-async function use({document: item, workflow}) {
+async function use({workflow}) {
     if (workflow.targets.count !== 1) return;
     const targetToken = workflow.targets.documents[0];
     const concentrationEffect = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);
-    const sourceEffectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: item.name,
-        img: item.img,
-        origin: item.uuid,
+    const sourceEffectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'favoredFoe',
-        activityUuid: workflow.activity.uuid,
         specialDuration: ['zeroHP']
     });
     genericUtils.setProperty(sourceEffectData, 'flags.chris-premades.favoredFoe.target', targetToken.id);
     const [sourceEffect] = await effectUtils.createEffects(workflow.actor, [sourceEffectData], {parentEntity: concentrationEffect});
     if (!sourceEffect) return;
-    const targetEffectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: item.name,
-        img: item.img,
-        origin: item.uuid,
+    const targetEffectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'favoredFoeTarget',
-        activityUuid: workflow.activity.uuid,
         specialDuration: ['zeroHP']
     });
     await effectUtils.createEffects(targetToken.actor, [targetEffectData], {parentEntity: sourceEffect});
@@ -43,7 +35,7 @@ async function damage({document: item, macroClass: {identifier, source}, workflo
 }
 export const favoredFoe = {
     name: 'Favored Foe',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

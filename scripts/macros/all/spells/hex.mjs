@@ -2,13 +2,9 @@ import {automationUtils, constants, DamageBonus, dialogUtils, documentUtils, eff
 export function abilityOptions() {
     return Object.entries(CONFIG.DND5E.abilities).map(([key, {label}]) => [label, key]);
 }
-function hexedEffectData(activity, document, seconds, ability) {
-    return documentUtils.getBaseEffectData(activity, {
-        name: _loc('CHRISPREMADES.Macros.All.Hex.Hexed'),
-        img: document.img,
-        origin: document.uuid,
+function hexedEffectData(activity, seconds, ability) {
+    return documentUtils.getEffectData(activity, {
         identifier: 'hexed',
-        activityUuid: activity.uuid,
         duration: {value: seconds, units: 'seconds'},
         changes: [
             {
@@ -37,12 +33,9 @@ async function use({document, workflow}) {
     const ability = await dialogUtils.buttonDialog(document.name, _loc('CHRISPREMADES.Macros.All.Hex.SelectAbility'), abilityOptions());
     if (!ability) return await cancel();
     const seconds = workflowUtils.getScaledDuration(workflow);
-    const casterEffectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    const casterEffectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'hex',
-        activityUuid: workflow.activity.uuid,
+        origin: document.uuid,
         duration: {value: seconds, units: 'seconds'},
         unhideActivities: ['hex-move'],
         macros: [{type: 'roll', macros: [{source: 'chris-premades', rules: 'all', identifier: 'hex-attack'}]}]
@@ -55,9 +48,10 @@ async function use({document, workflow}) {
     });
     const [casterEffect] = await effectUtils.createEffects(workflow.actor, [casterEffectData], {parentEntity: concentrationEffect});
     if (!casterEffect) return;
+    const hexedData = hexedEffectData(workflow.activity, seconds, ability);
     for (const target of workflow.targets.documents) {
         playHex(document, workflow.token?.document, target);
-        await effectUtils.createEffects(target.actor, [hexedEffectData(workflow.activity, document, seconds, ability)], {parentEntity: casterEffect});
+        await effectUtils.createEffects(target.actor, [hexedData], {parentEntity: casterEffect});
     }
     if (concentrationEffect) await documentUtils.update(concentrationEffect, {'duration.value': seconds, 'duration.units': 'seconds'});
 }
@@ -81,7 +75,7 @@ async function move({document, workflow}) {
     const targets = hexData.targets.filter(uuid => uuid !== previous?.uuid);
     targets.push(newTarget.uuid);
     await documentUtils.setFlag(casterEffect, 'chris-premades', 'hex.targets', targets);
-    const effectData = hexedEffectData(workflow.activity, document, casterEffect.duration.secondsRemaining, hexData.ability);
+    const effectData = hexedEffectData(workflow.activity, casterEffect.duration.secondsRemaining, hexData.ability);
     await effectUtils.createEffects(newTarget.actor, [effectData], {parentEntity: casterEffect});
 }
 async function damage({document, workflow}) {
@@ -101,7 +95,7 @@ async function damage({document, workflow}) {
 }
 export const hex = {
     name: 'Hex',
-    version: '2.1.9',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50},

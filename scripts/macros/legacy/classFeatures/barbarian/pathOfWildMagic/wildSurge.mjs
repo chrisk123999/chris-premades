@@ -21,22 +21,9 @@ async function infuse(item, marker) {
     if (!weapons.length) return Logging.addMacroWarning('chris-premades', 'wild-surge-magicInfusion', 'CHRISPREMADES.Macros.Legacy.DedicatedWeapon.NoValid', {notify: true});
     const weapon = weapons.length > 1 ? await dialogUtils.selectDocumentDialog(item.name, translations + 'SelectWeapon', weapons) : weapons[0];
     if (!weapon) return;
-    const changes = [
-        {key: 'name', type: 'override', value: '{} (' + _loc(translations + 'MagicInfusion') + ')', priority: 20},
-        {key: 'system.damage.base.types', type: 'override', value: ['force'], priority: 20},
-        {key: 'system.properties', type: 'add', value: 'thr', priority: 20},
-        {key: 'system.properties', type: 'add', value: 'lgt', priority: 20},
-        {key: 'system.range.value', type: 'override', value: '20', priority: 20},
-        {key: 'system.range.long', type: 'override', value: '60', priority: 20}
-    ];
+    const changes = [{key: 'name', type: 'override', value: '{} (' + _loc(translations + 'MagicInfusion') + ')', priority: 20}];
     if (weapon.system.properties.has('ver')) changes.push({key: 'system.damage.versatile.types', type: 'override', value: ['force'], priority: 20});
-    await itemUtils.enchantItem(weapon, {
-        img: item.img,
-        name: item.name,
-        origin: item.uuid,
-        system: {changes},
-        flags: {dnd5e: {dependentOn: marker.uuid}}
-    });
+    await itemUtils.enchantItem(weapon, documentUtils.getEffectData(item, {identifier: 'wildSurgeMagicInfusion', changes, parentEntity: marker}));
 }
 async function surge({document: item, data: {effect: rage, token} = {}, macroClass: {identifier, source}}) {
     const activity = itemUtils.getActivityByIdentifier(item, 'wild-surge');
@@ -44,16 +31,13 @@ async function surge({document: item, data: {effect: rage, token} = {}, macroCla
     const previous = actorUtils.getEffectByIdentifier(item.actor, 'wildSurge');
     if (previous) await documentUtils.deleteDocument(previous);
     const result = await pickResult(item, token);
-    const markerData = documentUtils.getBaseEffectData(activity, {
-        name: item.name + ': ' + _loc(translations + result.capitalize()),
-        img: item.img,
-        origin: item.uuid,
+    const markerData = documentUtils.getEffectData(activity, {
         identifier: 'wildSurge',
-        activityUuid: activity.uuid,
         unhideActivities: repeatable[result] ? [repeatable[result]] : undefined,
         favoriteActivities: !!repeatable[result],
         macros: result === 'retribution' ? [{type: 'roll', macros: [{source: 'chris-premades', rules: '2014', identifier: 'wild-surge-retribution'}]}] : undefined
     });
+    markerData.name += ': ' + _loc(translations + result.capitalize());
     if (result === 'protectiveLights') genericUtils.mergeObject(markerData, {flags: {cat: aura(['ally'], 'protectiveLight1', '10')}});
     const [marker] = await effectUtils.createEffects(item.actor, [markerData], {parentEntity: rage}) ?? [];
     if (!marker) return;
@@ -123,7 +107,7 @@ async function flowers({document: region, workflow}) {
 }
 export const wildSurge = {
     name: 'Wild Surge',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2014',
     called: [{pass: 'actorRageBegin', macro: surge, priority: 50}],
     combat: [{pass: 'actorEveryTurn', macro: explode, priority: 50}]

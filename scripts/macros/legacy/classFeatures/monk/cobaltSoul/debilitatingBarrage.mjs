@@ -16,10 +16,10 @@ async function use({macroClass: {identifier, source}, workflow}) {
     const immune = workflow.item.effects.find(effect => documentUtils.getIdentifier(effect) === 'debilitatingBarrageImmune');
     if (!barrage || !immune) return Logging.addMacroWarning(source, identifier, `Debilitating Barrage exited early without its barrage or immunity effect. (item) ${workflow.item.uuid}`);
     const resistant = actorUtils.checkTrait(target, 'dr', type);
-    const barrageData = documentUtils.getEffectData(workflow.activity, barrage.id);
+    const barrageData = documentUtils.getEffectData(workflow.activity, {id: barrage.id});
     barrageData.system.changes = [{key: resistant ? 'system.traits.dr.value' : 'system.traits.dv.value', type: 'add', value: resistant ? '-' + type : type, priority: 20}];
     barrageData.flags['chris-premades'] = {...barrageData.flags['chris-premades'], debilitatingBarrage: type};
-    await effectUtils.createEffects(target, [barrageData, documentUtils.getEffectData(workflow.activity, immune.id)]);
+    await effectUtils.createEffects(target, [barrageData, documentUtils.getEffectData(workflow.activity, {id: immune.id})]);
 }
 async function hit({document: effect, workflow}) {
     const type = effect.flags['chris-premades']?.debilitatingBarrage;

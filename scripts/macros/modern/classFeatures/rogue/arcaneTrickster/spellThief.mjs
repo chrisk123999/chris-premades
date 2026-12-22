@@ -16,7 +16,7 @@ async function react({document: item, workflow, sourceToken}) {
     if (!actorUtils.hasSpellSlots(sourceToken.actor, workflow.item.system.level)) return Logging.addMacroWarning('chris-premades', 'spell-thief', 'No spell slot of that level to steal.');
     const sourceEffect = item.effects.contents[0];
     if (!sourceEffect) return Logging.addMacroWarning('chris-premades', 'spell-thief', 'Spell Thief effect missing from item.', {notify: 'warn'});
-    const effectData = documentUtils.getEffectData(activity, sourceEffect.id);
+    const effectData = documentUtils.getEffectData(activity, {id: sourceEffect.id});
     const effect = (await effectUtils.createEffects(sourceToken.actor, [effectData]))?.[0];
     if (!effect) return;
     const spellData = workflow.item.toObject();
@@ -24,15 +24,9 @@ async function react({document: item, workflow, sourceToken}) {
     spellData.system.method = 'spell';
     spellData.system.prepared = 1;
     await itemUtils.createItems(sourceToken.actor, [spellData], {favorite: true, parentEntity: effect});
-    const enchantData = documentUtils.getBaseEffectData(activity, {
-        name: item.name,
-        img: item.img,
-        origin: item.uuid,
-        changes: [
-            {key: 'system.prepared', type: 'override', value: 0, priority: 20},
-            {key: 'system.method', type: 'override', value: 'spell', priority: 20},
-            {key: 'name', type: 'override', value: '{} (' + _loc('CHRISPREMADES.Macros.Modern.SpellThief.Disabled') + ')', priority: 20}
-        ]
+    const enchantData = documentUtils.getEffectData(activity, {
+        identifier: 'spellThiefEnchant',
+        changes: [{key: 'name', type: 'override', value: '{} (' + _loc('CHRISPREMADES.Macros.Modern.SpellThief.Disabled') + ')', priority: 20}]
     });
     const casterItem = workflow.token.actor.items.get(workflow.item.id) ?? workflow.item;
     const enchantment = await itemUtils.enchantItem(casterItem, enchantData);
@@ -40,7 +34,7 @@ async function react({document: item, workflow, sourceToken}) {
 }
 export const spellThief = {
     name: 'Spell Thief',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

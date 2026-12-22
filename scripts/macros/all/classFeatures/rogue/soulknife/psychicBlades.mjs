@@ -18,7 +18,7 @@ async function late({document, actor, activity, macroClass: {identifier, source}
     if (isBonus || effect?.active || actorUtils.hasUsedBonusAction(actor) || (token && !combatUtils.isOwnTurn(token))) return;
     const sourceEffect = documentUtils.getEffectByIdentifier(document, 'psychicBladesBonus');
     if (!sourceEffect) return Logging.addMacroWarning(source, identifier, `Psychic Blades exited early with a missing bonus effect on the item. (item) ${document.uuid} (effect identifier) psychicBladesBonus`);
-    await effectUtils.createEffects(actor, [documentUtils.getEffectData(document, sourceEffect.id, {activityUuid: activity.uuid})]);
+    await effectUtils.createEffects(actor, [documentUtils.getEffectData(document, {id: sourceEffect.id, activityUuid: activity.uuid})]);
 }
 async function vex({document, workflow}) {
     if (!workflow.hitTargets.count || !workflowUtils.isAttackType(workflow, 'attack')) return;

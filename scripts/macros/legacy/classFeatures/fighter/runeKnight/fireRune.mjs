@@ -9,14 +9,14 @@ async function sync({document: item}) {
         return;
     }
     if (!changes.length) return;
-    const effectData = documentUtils.getBaseEffectData(item, {name: item.name, img: item.img, origin: item.uuid, identifier: 'fireRuneTools', changes});
+    const effectData = documentUtils.getEffectData(item, {identifier: 'fireRuneTools', changes});
     effectData.transfer = true;
     await documentUtils.createEmbeddedDocuments(item, 'ActiveEffect', [effectData]);
 }
 const passes = ['created', 'medkit', 'munched'].map(pass => ({pass, macro: sync, priority: 50}));
 export const fireRune = {
     name: 'Fire Rune',
-    version: '2.1.11',
+    version: '2.2.2',
     rules: '2014',
     item: passes,
     called: [

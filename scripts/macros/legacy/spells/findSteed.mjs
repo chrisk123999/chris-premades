@@ -38,12 +38,8 @@ async function summon({workflow}) {
         dismissAtZero: true
     });
     if (!steed) return;
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: workflow.item.name,
-        img: workflow.item.img,
-        origin: workflow.item.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
         identifier: effectIdentifiers[identifier] ?? 'findSteed',
-        activityUuid: workflow.activity.uuid,
         unhideActivities: ['find-steed-dismiss'],
         favoriteActivities: true,
         macros: [

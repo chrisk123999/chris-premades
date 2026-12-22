@@ -33,18 +33,15 @@ async function manifest({workflow, macroClass: {identifier}}) {
         {key: 'system.attributes.movement.fly', type: 'upgrade', value: '@attributes.movement.walk', phase: 'initial', priority: 20},
         ...automationUtils.getConfigValue(activity.item, 'stormbornDamageTypes').map(type => ({key: 'system.traits.dr.value', type: 'add', value: type, phase: 'initial', priority: 20}))
     ] : [];
+    const effectData = documentUtils.getEffectData(activity, {
+        identifier: 'wrath-of-the-sea',
+        duration: {value: 10, units: 'minutes'},
+        specialDuration: ['incapacitated'],
+        changes
+    });
     for (const target of await recipients(activity, token)) {
         const existing = documentUtils.getEffectByIdentifier(target.actor, 'wrath-of-the-sea', {multiple: true});
         await Promise.all(existing.map(effect => documentUtils.deleteDocument(effect)));
-        const effectData = documentUtils.getBaseEffectData(activity, {
-            name: activity.item.name,
-            img: activity.item.img,
-            origin: activity.uuid,
-            identifier: 'wrath-of-the-sea',
-            duration: {value: 10, units: 'minutes'},
-            specialDuration: ['incapacitated'],
-            changes
-        });
         const [effect] = await effectUtils.createEffects(target.actor, [effectData]) ?? [];
         if (!effect) continue;
         const [item] = await itemUtils.createItems(target.actor, [ongoing], {favorite: true, parentEntity: effect}) ?? [];
@@ -56,7 +53,7 @@ async function manifest({workflow, macroClass: {identifier}}) {
 }
 export const wrathOfTheSea = {
     name: 'Wrath of the Sea',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     config: {
         stormbornDamageTypes: {

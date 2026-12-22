@@ -1,29 +1,21 @@
-import {actorUtils, automationUtils, constants, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils, DamageBonus} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, queryUtils, tokenUtils, workflowUtils, DamageBonus} from '../../../../../proxy.mjs';
 function getCursedToken(effect, workflow) {
     const targetId = effect.flags['chris-premades']?.hexbladesCurse?.target;
     if (!targetId) return;
     return workflow.targets.documents.find(token => token.id === targetId);
 }
-async function use({document, workflow}) {
+async function use({workflow}) {
     if (workflow.activity.identifier !== 'hexblades-curse') return;
     if (workflow.targets.count !== 1) return Logging.addMacroWarning('chris-premades', 'hexblades-curse', 'Select exactly one target.');
     const targetToken = workflow.targets.documents[0];
-    const sourceEffectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    const sourceEffectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'hexbladesCurse',
-        activityUuid: workflow.activity.uuid,
         specialDuration: ['zeroHP'],
         macros: [{type: 'roll', macros: [{source: 'chris-premades', rules: '2014', identifier: 'hexblades-curse-source'}]}]
     });
     genericUtils.setProperty(sourceEffectData, 'flags.chris-premades.hexbladesCurse.target', targetToken.id);
-    const targetEffectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name + ': ' + _loc('DND5E.Target'),
-        img: document.img,
-        origin: document.uuid,
+    const targetEffectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'hexbladesCurseTarget',
-        activityUuid: workflow.activity.uuid,
         specialDuration: ['zeroHP'],
         macros: [{type: 'effect', macros: [{source: 'chris-premades', rules: '2014', identifier: 'hexblades-curse-target'}]}]
     });
@@ -36,10 +28,8 @@ async function early({document, workflow}) {
     const targetToken = getCursedToken(document, workflow);
     if (!targetToken) return;
     const originItem = (await effectUtils.getOriginActivity(document)).item;
-    const effectData = documentUtils.getBaseEffectData(document, {
-        name: _loc('CHRISPREMADES.GenericEffects.CriticalThreshold'),
-        img: constants.tempConditionIcon,
-        origin: document.origin,
+    const effectData = documentUtils.getEffectData(originItem, {
+        identifier: 'hexbladesCurseCriticalThreshold',
         activityUuid: document.flags.cat?.activityUuid,
         specialDuration: ['attackedBySource'],
         changes: [
@@ -87,12 +77,8 @@ async function remove({document: effect}) {
         if (sourceEffect) await documentUtils.deleteDocument(sourceEffect);
         return;
     }
-    const effectData = documentUtils.getBaseEffectData(originActivity, {
-        name: effect.name,
-        img: effect.img,
-        origin: effect.origin,
+    const effectData = documentUtils.getEffectData(originActivity, {
         identifier: 'hexbladesCurseTarget',
-        activityUuid: originActivity.uuid,
         duration: {value: effect.duration.secondsRemaining, units: 'seconds'},
         specialDuration: ['zeroHP'],
         macros: [{type: 'effect', macros: [{source: 'chris-premades', rules: '2014', identifier: 'hexblades-curse-target'}]}]
@@ -102,7 +88,7 @@ async function remove({document: effect}) {
 }
 export const hexbladesCurse = {
     name: 'Hexblade\'s Curse',
-    version: '2.0.0',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}
@@ -124,7 +110,7 @@ export const hexbladesCurse = {
 };
 export const hexbladesCurseSource = {
     name: 'Hexblade\'s Curse: Source',
-    version: '2.0.0',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'actorPreambleComplete', macro: early, priority: 50},
@@ -133,7 +119,7 @@ export const hexbladesCurseSource = {
 };
 export const hexbladesCurseTarget = {
     name: 'Hexblade\'s Curse: Target',
-    version: '2.0.0',
+    version: '2.2.2',
     rules: '2014',
     effect: [
         {pass: 'deleted', macro: remove, priority: 50}

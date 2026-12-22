@@ -37,9 +37,8 @@ async function transfer({document: item, macroClass: {identifier, source}, workf
     const buttons = Array.from({length: total}, (_, index) => [String(index + 1), index + 1]);
     const amount = await dialogUtils.buttonDialog(item.name, 'CHRISPREMADES.Macros.Modern.PerfectWeapon.Transfer', [...buttons, ['CHRISPREMADES.Config.None', false]], {displayAsRows: false, userId: queryUtils.firstOwner(workflow.actor, true)});
     if (!amount) return;
-    const effectData = documentUtils.getEffectData(item, 'sQNULfaQtW9uocvK');
+    const effectData = documentUtils.getEffectData(item, {id: 'sQNULfaQtW9uocvK', changeValues: {'system.attributes.ac.bonus': String(amount)}});
     if (!effectData) return Logging.addMacroWarning(source, identifier, `Perfect Weapon exited early without locating its AC effect. (item) ${item.uuid} (effect) sQNULfaQtW9uocvK`);
-    effectData.system.changes[0].value = String(amount);
     const acEffect = (await effectUtils.createEffects(workflow.actor, [effectData]))?.[0];
     if (!acEffect) return;
     const penalty = {name: item.name, img: item.img, system: {changes: [{key: 'system.magicalBonus', type: 'override', value: String(total - amount), priority: 50}]}};

@@ -11,7 +11,7 @@ async function use({document, macroClass: {identifier, source}, workflow}) {
     if (!damageType) return await cancel();
     const sourceEffect = documentUtils.getEffectByIdentifier(document, 'resistanceEffect');
     if (!sourceEffect) return Logging.addMacroWarning('chris-premades', 'resistance', 'Resistance effect missing from item.', {notify: 'warn'});
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {parentEntity: concentrationEffect});
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id, parentEntity: concentrationEffect});
     effectData.name = `${effectData.name}: ${CONFIG.DND5E.damageTypes[damageType]?.label ?? damageType}`;
     genericUtils.setProperty(effectData, 'flags.chris-premades.resistance', {
         damageType,

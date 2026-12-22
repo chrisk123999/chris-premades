@@ -8,11 +8,10 @@ async function attune({macroClass: {identifier, source}, workflow}) {
     const strikes = actorUtils.getItemByIdentifier(workflow.actor, 'unarmed-strike', {multiple: true}) ?? [];
     for (const strike of strikes) {
         const reach = (strike.system.range.reach ?? 5) + 10;
-        const enchantData = documentUtils.getBaseEffectData(workflow.activity, {
-            name: workflow.item.name,
-            img: workflow.item.img,
+        const enchantData = documentUtils.getEffectData(workflow.activity, {
+            identifier: 'elementalAttunementReach',
             origin: effect.uuid,
-            changes: [{key: 'system.range.reach', type: 'override', value: String(reach), priority: 20}, {key: 'flags.chris-premades.elementalAttunement', type: 'override', value: 'true', priority: 20}]
+            changes: [{key: 'system.range.reach', type: 'override', value: String(reach), priority: 20}]
         });
         const enchantment = await itemUtils.enchantItem(strike, enchantData);
         if (enchantment) await documentUtils.makeDependent(effect, [enchantment]);
@@ -38,7 +37,7 @@ async function shove({document: effect, workflow}) {
 }
 export const elementalAttunement = {
     name: 'Elemental Attunement',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {
