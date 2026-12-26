@@ -39,7 +39,7 @@
           "affects": {
             "choice": false
           },
-          "override": false,
+          "override": true,
           "prompt": true
         },
         "uses": {
@@ -183,7 +183,7 @@
     "chris-premades": {
       "info": {
         "identifier": "animateObjects",
-        "version": "1.5.35",
+        "version": "1.5.56",
         "source": "chris-premades",
         "rules": "modern"
       },

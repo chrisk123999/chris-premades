@@ -78,7 +78,7 @@
         "_id": "6igElbc7N9hZ0yyp",
         "sort": 0,
         "activation": {
-          "type": "action",
+          "type": "bonus",
           "value": null,
           "override": false,
           "condition": ""
@@ -237,7 +237,7 @@
         "identifier": "bardicInspiration",
         "source": "chris-premades",
         "rules": "modern",
-        "version": "1.3.57"
+        "version": "1.5.56"
       },
       "macros": {
         "midi": {

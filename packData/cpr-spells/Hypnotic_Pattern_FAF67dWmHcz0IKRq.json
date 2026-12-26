@@ -101,7 +101,7 @@
     "chris-premades": {
       "info": {
         "name": "Hypnotic Pattern",
-        "version": "1.1.0",
+        "version": "1.5.56",
         "identifier": "hypnoticPattern",
         "source": "chris-premades"
       },
@@ -245,7 +245,7 @@
         "sort": 0,
         "useConditionText": "",
         "forceDialog": false,
-        "effectConditionText": "",
+        "effectConditionText": "!target.traits.ci.value.has('charmed')",
         "useConditionReason": "",
         "macroData": {
           "name": "",

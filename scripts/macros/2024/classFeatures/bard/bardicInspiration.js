@@ -80,7 +80,7 @@ async function added({trigger: {entity: item}}) {
 }
 export let bardicInspiration = {
     name: 'Bardic Inspiration',
-    version: '1.3.57',
+    version: '1.5.56',
     rules: 'modern',
     midi: {
         item: [

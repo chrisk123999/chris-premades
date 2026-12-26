@@ -894,7 +894,8 @@
                 "Command": "Animate Dead: Command"
             },
             "AnimateObjects": {
-                "Attack": "Slam"
+                "Attack": "Slam",
+                "NoMod": "Your spellcasting modifier ({mod}) is too low to animate any objects!"
             },
             "AnimatingPerformance": {
                 "Command": "Animating Performance: Command",

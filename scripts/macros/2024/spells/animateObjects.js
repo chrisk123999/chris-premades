@@ -4,11 +4,14 @@ async function use({workflow}) {
     let scaling = workflow.castData.scaling ?? 0;
     let casterData = workflow.actor.getRollData();
     let mod = casterData.attributes.spell.mod;
-    if (mod < 1) return;
-    let prof = casterData.attributes.prof;
-    let flatAttack = [mod, prof, casterData.bonuses.msak.attack].filter(i => !!i).join(' + ');
     let concentrationEffect = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);
     let exit = async () => {if (concentrationEffect) await genericUtils.remove(concentrationEffect);};
+    if (mod < 1) {
+        genericUtils.notify(genericUtils.format('CHRISPREMADES.Macros.AnimateObjects.NoMod', {mod}), 'warn');
+        return await exit();
+    }
+    let prof = casterData.attributes.prof;
+    let flatAttack = [mod, prof, casterData.bonuses.msak.attack].filter(i => !!i).join(' + ');
     let actor = await compendiumUtils.getActorFromCompendium(constants.modernPacks.summons, 'CPR - Animated Object');
     if (!actor) return await exit();
     let attackData = await compendiumUtils.getItemFromCompendium(constants.modernFeaturePacks.summonFeatures, 'Slam (Animated Object)', {object: true, getDescription: true, translate: 'CHRISPREMADES.Macros.AnimateObjects.Attack', flatAttack});
@@ -123,7 +126,7 @@ function getDataForSize(size) {
 }
 export let animateObjects = {
     name: 'Animate Objects',
-    version: '1.5.35',
+    version: '1.5.56',
     rules: 'modern',
     hasAnimation: true,
     midi: {

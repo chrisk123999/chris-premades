@@ -1,4 +1,12 @@
-# 1.5.55
+# 1.5.56 Release
+## Update Notes
+This will be the final release for Foundry v13 and DND5e v5, barring the discovery of any game-stopper issues. Have a happy new year and a seamless update to v14!
+## Bug Fixes
+- Animate Objects (Modern)
+- Bardic Inspiration (Modern)
+- Hypnotic Pattern
+
+# 1.5.55 Release
 ## Bug Fixes
 - Arms of Hadar
 - Call the Hunt
