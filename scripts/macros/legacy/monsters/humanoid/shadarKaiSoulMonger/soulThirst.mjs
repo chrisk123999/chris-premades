@@ -10,11 +10,11 @@ async function thirst({document: item, macroClass: {identifier, source}, workflo
     if (actorUtils.getEffectByIdentifier(item.actor, 'soul-thirst')) return;
     const effect = documentUtils.getEffectByIdentifier(item, 'soul-thirst');
     if (!effect) return Logging.addMacroWarning(source, identifier, `Soul Thirst skipped its effect: soul-thirst effect not found. (item) ${item.uuid}`);
-    await effectUtils.createItemEffect(item.actor, item, effect.id);
+    await effectUtils.createEffects(item.actor, [documentUtils.getEffectData(item, {id: effect.id})]);
 }
 export const soulThirst = {
     name: 'Soul Thirst',
-    version: '2.1.14',
+    version: '2.2.2',
     rules: '2014',
     monsterIdentifier: 'shadar-kai-soul-monger',
     roll: [

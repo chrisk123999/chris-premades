@@ -24,12 +24,12 @@ async function applyTurnUndead({macroClass: {identifier, source}, workflow}) {
     if (!turnedEffect) return Logging.addMacroWarning(source, identifier, `Turn Undead exited early without locating its turned effect. (activity) ${workflow.activity.uuid}`);
     const casterEffect = workflow.item.effects.contents.find(e => e.id !== turnedEffect.id);
     if (!casterEffect) return Logging.addMacroWarning(source, identifier, `Turn Undead exited early without locating its caster effect. (item) ${workflow.item.uuid}`);
-    const sourceData = documentUtils.getEffectData(workflow.activity, casterEffect.id);
+    const sourceData = documentUtils.getEffectData(workflow.activity, {id: casterEffect.id});
     const sourceEffect = (await effectUtils.createEffects(workflow.actor, [sourceData]))?.[0];
     if (!sourceEffect) return;
     const searUndead = actorUtils.getItemByIdentifier(workflow.actor, 'sear-undead');
     if (searUndead) await workflowUtils.syntheticItemRoll(searUndead, workflow.failedSaves.documents);
-    const turnData = documentUtils.getEffectData(workflow.activity, turnedEffect.id, {parentEntity: sourceEffect});
+    const turnData = documentUtils.getEffectData(workflow.activity, {id: turnedEffect.id, parentEntity: sourceEffect});
     await Promise.all(workflow.failedSaves.documents.map(t => {
         if (t.actor?.system.attributes.hp.value === 0) return;
         return effectUtils.createEffects(t.actor, [turnData]);

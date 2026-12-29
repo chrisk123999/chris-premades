@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, documentUtils, effectUtils, genericUtils, rollUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, constants, documentUtils, effectUtils, rollUtils} from '../../proxy.mjs';
 function getReduction(document, token) {
     const suffix = document.documentName === 'Activity' ? '.Item.' + document.item.id + '.Activity.' + document.id : document.uuid;
     return documentUtils.getEffectByIdentifier(token.actor, 'reduceMaxHP', {multiple: true}).find(effect => effect.origin?.endsWith(suffix));
@@ -11,19 +11,15 @@ export async function applyReduction(document, token, amount, {cure, parentEffec
         await documentUtils.update(effect, {'system.changes': change(Math.max(-totalMax, parseInt(effect.system.changes[0].value) - amount))});
     } else {
         const item = document.item ?? document;
-        const effectData = {
+        const effectData = documentUtils.getEffectData(document, {
+            identifier: 'reduceMaxHP',
             name: item.name,
             img: item.img,
-            origin: document.uuid,
-            system: {changes: change(-amount)},
             showIcon: 2,
-            flags: {
-                cat: {
-                    identifier: 'reduceMaxHP'
-                }
-            }
-        };
-        if (cure) genericUtils.setProperty(effectData, 'flags.dae.specialDuration', [cure]);
+            changes: change(-amount),
+            duration: {value: null, units: 'seconds'},
+            specialDuration: cure ? [cure] : undefined
+        });
         const [created] = await effectUtils.createEffects(token.actor, [effectData]) ?? [];
         const parentSource = parentEffect && item.effects.get(parentEffect);
         const parent = parentSource && actorUtils.getEffects(token.actor).find(other => other.name === parentSource.name && other.origin?.includes('.Item.' + item.id + '.'));
@@ -76,7 +72,7 @@ async function use({document, workflow}) {
  */
 export const reduceMaxHP = {
     rules: 'all',
-    version: '2.2.1',
+    version: '2.2.2',
     category: 'mechanics',
     generic: true,
     documents: ['activity'],

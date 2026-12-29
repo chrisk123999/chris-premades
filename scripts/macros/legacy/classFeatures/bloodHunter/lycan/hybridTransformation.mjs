@@ -33,7 +33,7 @@ async function turnStart({document: effect, token}) {
     const voraciousItem = actorUtils.getItemByIdentifier(actor, 'brand-of-the-voracious');
     const change = concentrating ? {key: 'flags.midi-qol.fail.ability.save.wis', type: 'custom', value: '1'} : voraciousItem ? {key: 'system.abilities.wis.save.roll.mode', type: 'add', value: '1'} : undefined;
     let temporary;
-    if (change) [temporary] = await effectUtils.createEffects(actor, [{name: bloodlust.name, img: effect.img, system: {changes: [{...change, priority: 20}]}, flags: {cat: {noAnimation: true}, dae: {specialDuration: ['isSave']}}}]);
+    if (change) [temporary] = await effectUtils.createEffects(actor, [documentUtils.getEffectData(item, {identifier: 'bloodlustSave', changes: [{...change, priority: 20}], specialDuration: ['isSave']})]);
     await workflowUtils.completeActivityUse(bloodlust, [token]);
     if (temporary) await documentUtils.deleteDocument(temporary);
 }
@@ -45,7 +45,7 @@ function voracious({document: effect, workflow}) {
 }
 export const hybridTransformation = {
     name: 'Hybrid Transformation',
-    version: '2.1.14',
+    version: '2.2.2',
     rules: '2014',
     get config() {
         return effectUtils.getImageConfig();

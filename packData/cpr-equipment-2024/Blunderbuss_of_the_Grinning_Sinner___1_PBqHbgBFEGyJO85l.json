@@ -292,12 +292,98 @@
     "mastery": "slow",
     "identifier": "blunderbuss-of-the-grinning-sinner-1"
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Sinner's Jinx",
+      "img": "icons/weapons/guns/gun-blunderbuss-gold.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "Tz2ZXOGlElTxFNfA",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.rolls.ability.check.bonus",
+            "type": "add",
+            "value": "-1d4"
+          },
+          {
+            "priority": 20,
+            "key": "system.rolls.ability.save.bonus",
+            "type": "add",
+            "value": "-1d4"
+          },
+          {
+            "priority": 20,
+            "key": "system.rolls.attack.mwak.bonus",
+            "type": "add",
+            "value": "-1d4"
+          },
+          {
+            "priority": 20,
+            "key": "system.rolls.attack.rwak.bonus",
+            "type": "add",
+            "value": "-1d4"
+          },
+          {
+            "priority": 20,
+            "key": "system.rolls.attack.msak.bonus",
+            "type": "add",
+            "value": "-1d4"
+          },
+          {
+            "priority": 20,
+            "key": "system.rolls.attack.rsak.bonus",
+            "type": "add",
+            "value": "-1d4"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "grinningSinnerJinx",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!PBqHbgBFEGyJO85l.Tz2ZXOGlElTxFNfA"
+    }
+  ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

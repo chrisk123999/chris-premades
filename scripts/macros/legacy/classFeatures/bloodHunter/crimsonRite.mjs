@@ -27,7 +27,7 @@ async function dawn({document: enchantment, macroClass}) {
     if (!item || !actor) return;
     const source = documentUtils.getEffectByIdentifier(item, 'riteOfTheDawnWard');
     if (!source) return Logging.addMacroWarning(macroClass.source, macroClass.identifier, `Rite of the Dawn exited early due to a missing ward effect. (item) ${item.uuid} (identifier) riteOfTheDawnWard`);
-    const effectData = documentUtils.getEffectData(item, source.id);
+    const effectData = documentUtils.getEffectData(item, {id: source.id});
     await effectUtils.createEffects(actor, [effectData], {parentEntity: enchantment});
 }
 async function endRites(actor) {

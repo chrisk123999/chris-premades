@@ -22,7 +22,7 @@ async function use({document: item, workflow}) {
     const sourceEffect = documentUtils.getEffectByIdentifier(item, 'anchored');
     if (!token || !sourceEffect) return;
     if (existing) await documentUtils.deleteDocument(existing);
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id);
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id});
     genericUtils.setProperty(effectData, 'flags.chris-premades.climbersKit', {
         anchor: {scene: token.parent.id, x: token.x, y: token.y, elevation: token.elevation},
         limit: automationUtils.getConfigValue(item, 'distance')

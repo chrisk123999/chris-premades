@@ -75,11 +75,73 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.0"
+        "version": "2.2.2"
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Durable Magic",
+      "img": "icons/magic/defensive/shield-barrier-glowing-blue.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "4oTtxAWpyx3r5UjP",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.attributes.ac.bonus",
+            "type": "add",
+            "value": "2"
+          },
+          {
+            "priority": 20,
+            "key": "system.rolls.ability.save.bonus",
+            "type": "add",
+            "value": "2"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "durableMagic",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!pjnIxkf2oA9iFPkG.4oTtxAWpyx3r5UjP"
+    }
+  ],
   "img": "icons/magic/defensive/shield-barrier-glowing-blue.webp",
   "folder": "5TAFADodY0U9d5zv",
   "_id": "pjnIxkf2oA9iFPkG",

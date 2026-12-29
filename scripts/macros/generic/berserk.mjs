@@ -19,7 +19,7 @@ async function turnStart({document: item, token}) {
     }
     const workflow = await workflowUtils.completeActivityUse(activity, token ? [token] : []);
     if (!(workflow?.utilityRolls?.[0]?.total >= config.diceThreshold)) return;
-    await effectUtils.createEffects(actor, [documentUtils.getEffectData(item, sourceEffect.id)]);
+    await effectUtils.createEffects(actor, [documentUtils.getEffectData(item, {id: sourceEffect.id})]);
 }
 async function calm({document: item, workflow}) {
     const calmActivity = automationUtils.getGenericConfigValue(item, 'chris-premades', 'berserk', 'calmActivity');

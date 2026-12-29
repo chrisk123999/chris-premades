@@ -73,6 +73,61 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!VUnLXbMp2YdDpyYN.VGDnlPSEv4iJUaAC"
+    },
+    {
+      "name": "Cast Spell Through Illusion",
+      "img": "icons/magic/light/hand-sparks-glow-yellow.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "HLt4aMKC3MHD6oIN",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "flags.midi-qol.rangeOverride.attack.all",
+            "type": "custom",
+            "value": "1"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "invokeDuplicitySpell",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!VUnLXbMp2YdDpyYN.HLt4aMKC3MHD6oIN"
     }
   ],
   "system": {
@@ -739,7 +794,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.2"
       }
     }
   },

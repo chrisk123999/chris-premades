@@ -4,13 +4,9 @@ async function use({document: item, workflow}) {
         await endTurn(item);
         return;
     }
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: item.name,
-        img: item.img,
-        origin: item.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'strengthBeforeDeath',
-        unhideActivities: ['end-turn'],
-        activityUuid: workflow.activity.uuid
+        unhideActivities: ['end-turn']
     });
     await effectUtils.createEffects(workflow.actor, [effectData]);
 }
@@ -24,7 +20,7 @@ async function endTurn(item) {
 }
 export const strengthBeforeDeath = {
     name: 'Strength Before Death',
-    version: '2.1.11',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

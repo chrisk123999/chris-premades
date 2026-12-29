@@ -1,4 +1,4 @@
-import {dataUtils, dialogUtils, documentUtils, effectUtils, Logging, workflowUtils} from '../../../proxy.mjs';
+import {dialogUtils, documentUtils, effectUtils, Logging, workflowUtils} from '../../../proxy.mjs';
 async function checkCombatants({macroClass: {identifier, source}, workflow}) {
     const targets = workflow.targets.documents.filter(t => t.combatant);
     await  workflowUtils.updateTargets(workflow, targets);
@@ -10,8 +10,7 @@ async function applyEffect({macroClass: {identifier, source}, workflow}) {
     if (!workflow.failedSaves.count) return;
     const effect = documentUtils.getEffectByIdentifier(workflow.item, 'delay');
     if (!effect) return Logging.addMacroWarning(source, identifier, `Delay could not locate its active effect. (activity) ${workflow.activity.uuid} (effect identifier) delay`);
-    const data = documentUtils.getEffectData(workflow.activity, effect.id);
-    dataUtils.setOrigin(data, workflow.activity);
+    const data = documentUtils.getEffectData(workflow.activity, {id: effect.id});
     const hide = game.settings.get('cat', 'hideNames');
     await Promise.all(workflow.failedSaves.documents.map(async (t, value) => {
         if (!t.actor || !t.combatant) return;

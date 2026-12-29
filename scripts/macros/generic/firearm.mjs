@@ -9,13 +9,13 @@ function getMisfireScore(item, config) {
 }
 function statusData(item, status) {
     const label = _loc('CHRISPREMADES.Macros.Generic.Firearm.' + status.capitalize());
-    return {
+    const effectData = documentUtils.getEffectData(item, {
+        identifier: 'firearm' + status.capitalize(),
         name: label,
-        img: item.img,
-        origin: item.uuid,
-        system: {magical: false, changes: [{key: 'name', type: 'override', value: '{} (' + label + ')', phase: 'initial', priority: 50}]},
-        flags: {cat: {identifier: 'firearm' + status.capitalize()}}
-    };
+        changes: [{key: 'name', type: 'override', value: '{} (' + label + ')', phase: 'initial', priority: 50}]
+    });
+    effectData.system.magical = false;
+    return effectData;
 }
 function gate({document: item, activity}) {
     if (activity.identifier === 'repair') {
@@ -57,11 +57,9 @@ async function fired({document: item, workflow}) {
         await stamp;
         return;
     }
-    const effectData = documentUtils.getBaseEffectData(item, {
-        name: CONFIG.DND5E.itemProperties.blaring.label,
-        img: item.img,
-        origin: item.uuid,
+    const effectData = documentUtils.getEffectData(item, {
         identifier: 'firearmBlaring',
+        name: CONFIG.DND5E.itemProperties.blaring.label,
         duration: {value: 1, units: 'rounds', expiry: 'turnStart'},
         changes: [{key: 'system.skills.ste.roll.mode', value: '-1', priority: 20, type: 'add'}]
     });
@@ -107,7 +105,7 @@ async function repair({document: item, workflow}) {
  */
 export const firearm = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.2.2',
     category: 'mechanics',
     generic: true,
     documents: ['item'],

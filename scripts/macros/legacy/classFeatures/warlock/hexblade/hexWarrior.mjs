@@ -1,4 +1,4 @@
-import {automationUtils, constants, dialogUtils, documentUtils, genericUtils, itemUtils, Logging} from '../../../../../proxy.mjs';
+import {automationUtils, constants, dialogUtils, documentUtils, itemUtils, Logging} from '../../../../../proxy.mjs';
 async function use({document, workflow}) {
     const weapons = workflow.actor.items.filter(item => item.type === 'weapon' && !item.system.properties.has('two'));
     const existing = weapons.map(item => documentUtils.getEffectByIdentifier(item, 'hexWarriorWeapon')).find(effect => effect);
@@ -13,33 +13,28 @@ async function use({document, workflow}) {
         selection = await dialogUtils.selectDocumentDialog(document.name, _loc('CHRISPREMADES.Macros.Legacy.HexWarrior.SelectWeapon'), validWeapons, {sort: 'alphabetical'});
         if (!selection) return;
     }
-    const effectData = {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
-        system: {
-            changes: [
-                {
-                    key: 'name',
-                    type: 'override',
-                    value: '{} (' + document.name + ')',
-                    priority: 20
-                }
-            ]
-        }
-    };
-    genericUtils.setProperty(effectData, 'flags.cat.identifier', 'hexWarriorWeapon');
-    effectData.system.changes.push({
-        key: 'activities[attack].attack.abilities',
-        type: 'add',
-        value: automationUtils.getConfigValue(document, 'ability'),
-        priority: 20
+    const effectData = documentUtils.getEffectData(document, {
+        identifier: 'hexWarriorWeapon',
+        changes: [
+            {
+                key: 'name',
+                type: 'override',
+                value: '{} (' + document.name + ')',
+                priority: 20
+            },
+            {
+                key: 'activities[attack].attack.abilities',
+                type: 'add',
+                value: automationUtils.getConfigValue(document, 'ability'),
+                priority: 20
+            }
+        ]
     });
     await itemUtils.enchantItem(selection, effectData);
 }
 export const hexWarrior = {
     name: 'Hex Warrior',
-    version: '2.0.0',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

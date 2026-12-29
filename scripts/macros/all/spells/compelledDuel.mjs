@@ -21,11 +21,11 @@ async function use({document, workflow}) {
     const sourceEffect = documentUtils.getEffectByIdentifier(document, 'compelledDuelSource');
     const targetEffect = documentUtils.getEffectByIdentifier(document, 'compelledDuelTarget');
     if (!sourceEffect || !targetEffect) return Logging.addMacroWarning('chris-premades', 'compelled-duel', 'Compelled Duel effects missing from item.', {notify: 'warn'});
-    const sourceEffectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {parentEntity: concentrationEffect, activityUuid: workflow.activity.uuid});
+    const sourceEffectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id, parentEntity: concentrationEffect});
     genericUtils.setProperty(sourceEffectData, 'flags.chris-premades.compelledDuel.targets', workflow.failedSaves.uuids);
     const [casterEffect] = await effectUtils.createEffects(workflow.actor, [sourceEffectData]);
     if (!casterEffect) return;
-    const targetEffectData = documentUtils.getEffectData(workflow.activity, targetEffect.id, {parentEntity: casterEffect, activityUuid: workflow.activity.uuid});
+    const targetEffectData = documentUtils.getEffectData(workflow.activity, {id: targetEffect.id, parentEntity: casterEffect});
     genericUtils.setProperty(targetEffectData, 'flags.chris-premades.compelledDuel.sourceUuid', workflow.token?.document.uuid);
     await Promise.all(workflow.failedSaves.documents.map(token => effectUtils.createEffects(token.actor, [targetEffectData])));
 }

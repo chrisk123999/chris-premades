@@ -7,10 +7,7 @@ async function late({document: activity, token, workflow}) {
     const marker = markers.find(effect => !combat || (effect.start.round === combat.round && effect.start.turn === combat.turn));
     for (const stale of markers.filter(effect => effect !== marker)) await documentUtils.deleteDocument(stale);
     if (!marker) {
-        const effectData = documentUtils.getBaseEffectData(activity, {
-            name: activity.item.name,
-            img: activity.item.img,
-            origin: activity.uuid,
+        const effectData = documentUtils.getEffectData(activity, {
             identifier: 'shamblingMoundSlam',
             duration: {value: null, units: 'seconds', expiry: 'sourceEnd'}
         });
@@ -28,7 +25,7 @@ async function late({document: activity, token, workflow}) {
 }
 export const shamblingMoundSlam = {
     name: 'Slam',
-    version: '2.1.14',
+    version: '2.2.2',
     rules: '2014',
     monsterIdentifier: 'shambling-mound',
     roll: [

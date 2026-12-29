@@ -7,14 +7,10 @@ function hexWarriorChange(hexWarrior) {
         priority: 20
     };
 }
-async function pactEffect({document, workflow}) {
+async function pactEffect({workflow}) {
     await clearPactWeapon(workflow.actor);
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: _loc('CHRISPREMADES.Macros.Legacy.CreatePactWeapon.Weapon'),
-        img: document.img,
-        origin: document.uuid,
-        identifier: 'pactWeapon',
-        activityUuid: workflow.activity.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
+        identifier: 'pactWeaponSource',
         unhideActivities: ['dismiss-pact-weapon']
     });
     return (await effectUtils.createEffects(workflow.actor, [effectData]))[0];
@@ -33,12 +29,11 @@ async function conjure({document, workflow, improved, hexWarrior}) {
     weaponData.system.properties.push('mgc');
     if (improved) weaponData.system.magicalBonus = Math.max(1, weaponData.system.magicalBonus ?? 0);
     genericUtils.setProperty(weaponData, 'system.identifier', 'pact-weapon');
-    const effect = await pactEffect({document, workflow});
+    const effect = await pactEffect({workflow});
     const [weapon] = await itemUtils.createItems(workflow.actor, [weaponData], {parentEntity: effect, favorite: true});
     if (!weapon || !hexWarrior) return;
-    await itemUtils.enchantItem(weapon, documentUtils.getBaseEffectData(workflow.activity, {
-        name: hexWarrior.name,
-        img: hexWarrior.img,
+    await itemUtils.enchantItem(weapon, documentUtils.getEffectData(workflow.activity, {
+        identifier: 'pactWeaponHexWarrior',
         origin: hexWarrior.uuid,
         changes: [hexWarriorChange(hexWarrior)]
     }));
@@ -48,11 +43,8 @@ async function enchant({document, workflow, improved, hexWarrior, validWeapons})
     if (!weapon) return;
     const hexWeaponEffect = documentUtils.getEffectByIdentifier(weapon, 'hexWarriorWeapon');
     if (hexWeaponEffect) await documentUtils.deleteDocument(hexWeaponEffect);
-    const effect = await pactEffect({document, workflow});
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    const effect = await pactEffect({workflow});
+    const effectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'pactWeapon',
         parentEntity: effect,
         changes: [
@@ -89,7 +81,7 @@ async function use({document, workflow}) {
     await enchant({document, workflow, improved, hexWarrior, validWeapons});
 }
 async function clearPactWeapon(actor) {
-    const effect = documentUtils.getEffectByIdentifier(actor, 'pactWeapon');
+    const effect = documentUtils.getEffectByIdentifier(actor, 'pactWeaponSource');
     if (effect) await documentUtils.deleteDocument(effect);
 }
 async function dismiss({workflow}) {
@@ -98,7 +90,7 @@ async function dismiss({workflow}) {
 }
 export const createPactWeapon = {
     name: 'Create Pact Weapon',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50},

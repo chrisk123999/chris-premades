@@ -14,7 +14,7 @@ async function use({document: item, macroClass: {identifier, source}, workflow})
         initiative: (combatant.initiative ?? 0) - (index + 1) * 0.01
     }));
     const combatants = await documentUtils.createEmbeddedDocuments(combat, 'Combatant', combatantData) ?? [];
-    const effectData = documentUtils.getEffectData(item, sourceEffect.id);
+    const effectData = documentUtils.getEffectData(item, {id: sourceEffect.id});
     genericUtils.setProperty(effectData, 'flags.chris-premades.timeStop', {combatantUuids: combatants.map(i => i.uuid), tokenId: tokenDocument.id, origin: {x: tokenDocument.object.center.x, y: tokenDocument.object.center.y}});
     await effectUtils.createEffects(workflow.actor, [effectData]);
 }

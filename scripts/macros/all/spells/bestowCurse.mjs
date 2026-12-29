@@ -19,7 +19,7 @@ async function use({document: item, macroClass: {identifier, source}, workflow})
         await effectUtils.endConcentration(workflow.actor, item);
         concentration = undefined;
     } else if (concentration) await documentUtils.update(concentration, {duration});
-    const effectData = documentUtils.getEffectData(workflow.activity, effectId, {duration, parentEntity: concentration, activityUuid: workflow.activity.uuid});
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: effectId, duration, parentEntity: concentration});
     if (!effectData) return Logging.addMacroWarning(source, identifier, `Bestow Curse exited early with a missing effect. (activity) ${workflow.activity.uuid} (effect id) ${effectId}`);
     if (effectId === 'bestowCurseAbilE') {
         const ability = await dialogUtils.buttonDialog(item.name, 'CHRISPREMADES.Macros.All.BestowCurse.Ability', abilityOptions(), {userId: queryUtils.firstOwner(workflow.actor, true)});
@@ -27,7 +27,7 @@ async function use({document: item, macroClass: {identifier, source}, workflow})
         effectData.system.changes = ['check', 'save'].map(type => ({key: `flags.midi-qol.disadvantage.ability.${type}.${ability}`, type: 'custom', value: '1', priority: 20}));
     }
     if (effectId === 'bestowCurseDmgE1') {
-        const sourceData = documentUtils.getEffectData(workflow.activity, 'bestowCurseSrcE1', {duration, parentEntity: concentration, activityUuid: workflow.activity.uuid});
+        const sourceData = documentUtils.getEffectData(workflow.activity, {id: 'bestowCurseSrcE1', duration, parentEntity: concentration});
         if (sourceData) await effectUtils.createEffects(workflow.actor, [sourceData]);
     }
     await Promise.all(workflow.failedSaves.documents.map(token => effectUtils.createEffects(token.actor, [genericUtils.deepClone(effectData)])));

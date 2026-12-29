@@ -65,7 +65,7 @@ async function use({document: activity, macroClass: {identifier, source}, workfl
         const selection = await dialogUtils.selectDocumentDialog(activity.item.name, _loc('CHRISPREMADES.Macros.Generic.ProficiencyChoice.Prompt', {name: actor.name}), choices, dialogOptions);
         if (!selection) continue;
         const selections = config.count == 1 ? [selection] : selection.map(s => s.document);
-        const effectData = makeEffect(actor, documentUtils.getEffectData(activity, config.effect), selections);
+        const effectData = makeEffect(actor, documentUtils.getEffectData(activity, {id: config.effect}), selections);
         await effectUtils.createEffects(actor, [effectData], {parentEntity});
     }
 }

@@ -185,7 +185,7 @@ async function postWildShape({identifier, workflow}) {
     if (!newActor) return;
     const effectID = workflow.item.effects.contents[0]?.id;
     if (!effectID) return Logging.addMacroWarning('chris-premades', identifier, 'Wild Shape effect missing from item.', {notify: 'warn'});
-    const effectData = documentUtils.getEffectData(workflow.activity, effectID);
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: effectID});
     const keepItems = (workflow.workflowOptions['chris-premades']?.wildShapeItems ?? []).map(uuid => fromUuidSync(uuid, {strict: false})).filter(Boolean);
     const revertFeature = await compendiumUtils.getDocumentByIdentifier(cpr.packs.misc.automationItems, 'wild-shape-revert', {
         translate: 'CHRISPREMADES.Macros.All.WildShape.Revert',

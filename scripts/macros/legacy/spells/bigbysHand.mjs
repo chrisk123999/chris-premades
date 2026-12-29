@@ -25,11 +25,9 @@ async function interpose({workflow}) {
     if (!target?.actor) return;
     const previous = effectUtils.getSceneEffects(canvas.scene, 'bigbysHandInterposed', {origin: workflow.actor});
     await Promise.all(previous.map(effect => documentUtils.deleteDocument(effect)));
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: workflow.item.name,
-        img: workflow.item.img,
-        origin: workflow.item.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'bigbysHandInterposed',
+        origin: workflow.item.uuid,
         macros: [{type: 'roll', macros: [{source: 'chris-premades', rules: '2014', identifier: 'bigbys-hand-interposed'}]}]
     });
     await effectUtils.createEffects(target.actor, [effectData]);
@@ -58,14 +56,14 @@ function getSummoner(effect) {
 async function cover({document: effect, workflow}) {
     const target = workflow.targets.documents[0]?.actor;
     if (!target || target !== getSummoner(effect)) return;
-    const effectData = documentUtils.getBaseEffectData(null, {
+    const effectData = documentUtils.getEffectData(null, {
+        identifier: 'bigbysHandCover',
         name: _loc('CHRISPREMADES.Macros.Legacy.BigbysHand.HalfCover'),
         img: 'icons/environment/settlement/fence-wooden-picket.webp',
         origin: effect.uuid,
-        identifier: 'bigbysHandCover',
-        duration: {value: 6, units: 'seconds'}
+        duration: {value: 6, units: 'seconds'},
+        statuses: ['coverHalf']
     });
-    effectData.statuses = ['coverHalf'];
     await effectUtils.createEffects(target, [effectData]);
 }
 async function uncover({document: effect, workflow}) {
@@ -75,7 +73,7 @@ async function uncover({document: effect, workflow}) {
 }
 export const bigbysHand = {
     name: 'Bigby\'s Hand',
-    version: '2.1.3',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemPreItemRoll', macro: crush, priority: 50},

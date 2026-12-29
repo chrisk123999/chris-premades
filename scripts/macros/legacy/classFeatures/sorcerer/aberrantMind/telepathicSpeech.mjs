@@ -2,9 +2,9 @@ import {documentUtils, effectUtils, Logging} from '../../../../../proxy.mjs';
 async function use({document, workflow}) {
     const [casterEffect, targetEffect] = document.effects.filter(effect => !effect.transfer);
     if (!casterEffect || !targetEffect) return Logging.addMacroWarning('chris-premades', 'telepathic-speech', 'Telepathic Speech effects missing from item.', {notify: 'warn'});
-    const [effect] = await effectUtils.createEffects(workflow.actor, [documentUtils.getEffectData(workflow.activity, casterEffect.id, {activityUuid: workflow.activity.uuid})]);
+    const [effect] = await effectUtils.createEffects(workflow.actor, [documentUtils.getEffectData(workflow.activity, {id: casterEffect.id})]);
     if (!effect) return;
-    const targetEffectData = documentUtils.getEffectData(workflow.activity, targetEffect.id, {activityUuid: workflow.activity.uuid});
+    const targetEffectData = documentUtils.getEffectData(workflow.activity, {id: targetEffect.id});
     await Promise.all(workflow.targets.documents.map(async target => await effectUtils.createEffects(target.actor, [targetEffectData], {parentEntity: effect})));
 }
 export const telepathicSpeech = {

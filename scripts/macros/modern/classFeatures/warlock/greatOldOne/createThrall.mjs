@@ -33,10 +33,7 @@ function addThrallBonuses(summonData, actor, sourceActor) {
     const damageType = automationUtils.getConfigValue(feature, 'damageType');
     genericUtils.setProperty(summonData, 'system.attributes.hp.temp', levels + mod);
     summonData.effects ??= sourceActor.effects.map(effect => effect.toObject());
-    summonData.effects.push(documentUtils.getBaseEffectData(feature, {
-        name: feature.name,
-        img: feature.img,
-        origin: feature.uuid,
+    summonData.effects.push(documentUtils.getEffectData(feature, {
         identifier: 'thrallBonus',
         macros: [{type: 'roll', macros: [{source: 'chris-premades', rules: '2024', identifier: 'thrall-bonus'}]}],
         changes: [
@@ -75,7 +72,7 @@ async function hexBonus({document, workflow, token}) {
 }
 export const createThrall = {
     name: 'Create Thrall',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {pass: 'actorPreTargeting', macro: early, priority: 50}

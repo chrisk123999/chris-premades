@@ -1,4 +1,4 @@
-import {activityUtils, automationUtils, compendiumUtils, dataUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, rollUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {automationUtils, compendiumUtils, dataUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, rollUtils, workflowUtils} from '../../../../../proxy.mjs';
 import {cpr} from '../../../../../module.mjs';
 async function cook({macroClass: {identifier, source}, workflow}) {
     const meal = await compendiumUtils.getDocumentByIdentifier(cpr.packs.misc.automationItems, 'magnificent-feast', {
@@ -22,14 +22,8 @@ async function cook({macroClass: {identifier, source}, workflow}) {
         if (activity?.type !== 'heal') continue;
         activity.healing.custom = {enabled: true, formula: config.formula};
     }
-    const effectData = {
-        name: workflow.item.name,
-        img: workflow.item.img,
-        duration: activityUtils.getEffectDuration(workflow.activity)
-    };
-    genericUtils.setProperty(effectData, 'flags.dae.specialDuration', ['longRest', 'shortRest']);
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier: 'magnificentFeast', specialDuration: ['longRest', 'shortRest']});
     genericUtils.setProperty(effectData, 'flags.dae.expiryMode', 'delete');
-    dataUtils.setOrigin(effectData, workflow.activity);
     await automationUtils.calledEvent('preCreateMagnificentFeast', workflow.actor, {canOverlap: true, data: {workflow, itemData: meal}});
     await Promise.all(selection.result.map(async t => {
         if (!t.document?.actor) return;
@@ -43,7 +37,7 @@ async function cook({macroClass: {identifier, source}, workflow}) {
 }
 export const magnificentFeast = {
     name: 'Magnificent Feast',
-    version: '2.1.11',
+    version: '2.2.2',
     rules: '2014',
     notes: 'Use the "actorPreCreateMagnificentFeast" called event (async) to modify the food item.\n\tData available: itemData, workflow.',
     roll: [

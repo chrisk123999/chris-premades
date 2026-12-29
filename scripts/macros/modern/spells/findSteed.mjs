@@ -1,12 +1,8 @@
 import {activityUtils, automationUtils, documentUtils, effectUtils, Logging, summonUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
 async function created({document, summon}) {
     const activity = document.system.activities.find(activity => activity.type === 'summon');
-    const effectData = documentUtils.getBaseEffectData(activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    const effectData = documentUtils.getEffectData(activity, {
         identifier: 'findSteed',
-        activityUuid: activity.uuid,
         macros: [
             {
                 type: 'roll',
@@ -43,7 +39,7 @@ async function feyStep({document, workflow}) {
 }
 export const findSteed = {
     name: 'Find Steed',
-    version: '2.1.3',
+    version: '2.2.2',
     rules: '2024',
     summon: [
         {pass: 'create', macro: created, priority: 50}

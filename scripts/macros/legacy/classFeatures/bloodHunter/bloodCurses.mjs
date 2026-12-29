@@ -43,7 +43,7 @@ async function fallenPuppet({document: item, macroClass: {identifier, source}, w
     if (amplified) {
         const bonus = String(hemocraftModifier(owner));
         const changes = ['mwak', 'rwak', 'msak', 'rsak'].map(key => ({key: 'system.rolls.attack.' + key + '.bonus', type: 'add', value: bonus, priority: 20}));
-        const effectData = {name: item.name, img: item.img, system: {changes}, flags: {dae: {specialDuration: ['1Attack']}}};
+        const effectData = documentUtils.getEffectData(item, {identifier: 'fallenPuppetBonus', changes, specialDuration: ['1Attack']});
         [bonusEffect] = await effectUtils.createEffects(puppet.actor, [effectData]);
     }
     await workflowUtils.completeActivityUse(weapon.system.activities.find(entry => entry.type === 'attack'), [target], {userId: queryUtils.gmID()});
@@ -150,7 +150,7 @@ async function howl({document: item, workflow}) {
 }
 export const bloodCurseOfTheFallenPuppet = {
     name: 'Blood Curse of the Fallen Puppet',
-    version: '2.2.1',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

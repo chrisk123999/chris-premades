@@ -27,7 +27,7 @@ async function use({document: item, workflow}) {
         [target] = await itemUtils.createItems(actor, [ammunitionData]);
     }
     const sourceEffect = item.effects.find(effect => effect.type === 'enchantment');
-    const effectData = documentUtils.getEffectData(item, sourceEffect.id);
+    const effectData = documentUtils.getEffectData(item, {id: sourceEffect.id});
     await itemUtils.enchantItem(target, effectData);
 }
 export const oilOfSharpness = {

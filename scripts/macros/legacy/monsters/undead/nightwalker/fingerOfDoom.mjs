@@ -3,11 +3,12 @@ async function late({document: activity, macroClass: {identifier, source}, workf
     const paralyzed = documentUtils.getEffectByIdentifier(activity.item, 'fingerOfDoomParalyzed');
     if (!paralyzed) return Logging.addMacroWarning(source, identifier, `Finger of Doom skipped: paralyzed effect not found. (activity) ${activity.uuid}`);
     const targets = workflow.failedSaves.documents.filter(target => !actorUtils.checkTrait(target.actor, 'ci', 'frightened'));
-    await Promise.all(targets.map(target => effectUtils.createItemEffect(target.actor, activity.item, paralyzed.id)));
+    const effectData = documentUtils.getEffectData(activity.item, {id: paralyzed.id});
+    await Promise.all(targets.map(target => effectUtils.createEffects(target.actor, [effectData])));
 }
 export const nightwalkerFingerOfDoom = {
     name: 'Finger of Doom',
-    version: '2.1.14',
+    version: '2.2.2',
     rules: '2014',
     monsterIdentifier: 'nightwalker',
     roll: [

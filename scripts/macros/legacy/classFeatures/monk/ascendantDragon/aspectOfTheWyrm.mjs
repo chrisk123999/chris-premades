@@ -10,19 +10,15 @@ async function pick({activity, actor, macroClass: {identifier, source}}) {
 }
 async function presence({workflow}) {
     if (workflow.activity.identifier !== 'frightful') return;
-    await effectUtils.createEffects(workflow.actor, [documentUtils.getBaseEffectData(workflow.activity, {
-        name: workflow.activity.name,
-        img: workflow.item.img,
-        origin: workflow.item.uuid,
+    await effectUtils.createEffects(workflow.actor, [documentUtils.getEffectData(workflow.activity, {
         identifier: 'aspectOfTheWyrmPresence',
         duration: {value: 1, units: 'minutes'},
-        unhideActivities: ['frighten'],
-        activityUuid: workflow.activity.uuid
+        unhideActivities: ['frighten']
     })]);
 }
 export const aspectOfTheWyrm = {
     name: 'Aspect of the Wyrm',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

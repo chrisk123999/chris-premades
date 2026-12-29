@@ -1,7 +1,62 @@
 {
   "name": "Channeler",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Channeler",
+      "img": "icons/magic/death/skull-flames-white-blue.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "038ZUyKR5sxtFoLN",
+      "type": "enchantment",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.range.units",
+            "type": "override",
+            "value": "ft"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "channeler",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!Z6maiDL4WdAWAn5k.038ZUyKR5sxtFoLN"
+    }
+  ],
   "system": {
     "activities": {},
     "uses": {
@@ -41,7 +96,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

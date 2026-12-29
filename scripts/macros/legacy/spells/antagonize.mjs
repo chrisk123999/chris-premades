@@ -15,7 +15,7 @@ async function provoke({workflow}) {
                 continue;
             }
         }
-        await effectUtils.createEffects(actor, [documentUtils.getEffectData(workflow.activity, 'antagonizeDisadv')]);
+        await effectUtils.createEffects(actor, [documentUtils.getEffectData(workflow.activity, {id: 'antagonizeDisadv'})]);
     }
 }
 export const antagonize = {

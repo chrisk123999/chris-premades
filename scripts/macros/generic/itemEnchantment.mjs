@@ -1,11 +1,11 @@
 import {actorUtils, automationUtils, documentUtils, itemUtils, Logging} from '../../proxy.mjs';
-export async function addItemEnchantment(feature, target, identifier, {name = feature?.name, img = feature?.img, changes = []} = {}) {
+export async function addItemEnchantment(feature, target, identifier, {name, img, changes = []} = {}) {
     const existing = documentUtils.getEffectByIdentifier(target, identifier);
     const pairs = list => list.map(change => [change.key, change.value]);
     if (existing && foundry.utils.equals(pairs(existing.system.changes), pairs(changes))) return;
     if (existing) await documentUtils.deleteDocument(existing);
     if (!feature || !changes.length) return;
-    await itemUtils.enchantItem(target, documentUtils.getBaseEffectData(feature, {name, img, origin: feature.uuid, identifier, parentEntity: feature, changes}));
+    await itemUtils.enchantItem(target, documentUtils.getEffectData(feature, {identifier, name, img, parentEntity: feature, changes}));
 }
 async function added({document, macroClass}) {
     const {identifier, effect: effectId} = automationUtils.getGenericConfigValues(document, 'chris-premades', 'itemEnchantment', configKeys);

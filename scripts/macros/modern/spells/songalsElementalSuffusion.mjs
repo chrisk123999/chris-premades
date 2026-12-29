@@ -23,9 +23,8 @@ async function cast({macroClass: {identifier, source}, workflow}) {
     const resistance = await dialogUtils.selectDamageType(damageTypes, item.name, 'CHRISPREMADES.Macros.Modern.SongalsElementalSuffusion.Resistance', {userId});
     if (!resistance) return;
     const sourceEffect = documentUtils.getEffectByIdentifier(item, 'songalsElementalSuffusion');
-    const effectData = sourceEffect && documentUtils.getEffectData(workflow.activity, sourceEffect.id, {activityUuid: workflow.activity.uuid, concentrationItem: item, parentEntity: effectUtils.getConcentrationEffect(workflow.actor, item)});
-    if (!effectData) return Logging.addMacroWarning(source, identifier, `Songal's Elemental Suffusion exited early because the songalsElementalSuffusion effect is missing from the item. (item) ${item.uuid}`);
-    effectData.system.changes.find(change => change.key === 'system.traits.dr.value').value = resistance;
+    if (!sourceEffect) return Logging.addMacroWarning(source, identifier, `Songal's Elemental Suffusion exited early because the songalsElementalSuffusion effect is missing from the item. (item) ${item.uuid}`);
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id, concentrationItem: item, parentEntity: effectUtils.getConcentrationEffect(workflow.actor, item), changeValues: {'system.traits.dr.value': resistance}});
     const circle = workflow.activity.flags['chris-premades']?.circleSpell;
     const extra = (circle?.targets ?? []).map(uuid => fromUuidSync(uuid, {strict: false})).filter(token => token?.actor && token.actor !== workflow.actor).slice(0, Math.min(circle?.count ?? 0, 9));
     const tokens = [workflow.token.document, ...extra];

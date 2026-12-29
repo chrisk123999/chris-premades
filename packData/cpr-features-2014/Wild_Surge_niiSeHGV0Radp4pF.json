@@ -136,6 +136,132 @@
       "folder": null,
       "sort": 0,
       "_key": "!items.effects!niiSeHGV0Radp4pF.protectiveLight1"
+    },
+    {
+      "name": "Wild Surge",
+      "img": "icons/magic/fire/projectile-wave-arrow.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "LIk3zGlky1VqTYO7",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "wildSurge",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!niiSeHGV0Radp4pF.LIk3zGlky1VqTYO7"
+    },
+    {
+      "name": "Wild Surge",
+      "img": "icons/magic/fire/projectile-wave-arrow.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "AAG6HDvCQ4Dl8hn8",
+      "type": "enchantment",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.damage.base.types",
+            "type": "override",
+            "value": "force"
+          },
+          {
+            "priority": 20,
+            "key": "system.properties",
+            "type": "add",
+            "value": "thr"
+          },
+          {
+            "priority": 20,
+            "key": "system.properties",
+            "type": "add",
+            "value": "lgt"
+          },
+          {
+            "priority": 20,
+            "key": "system.range.value",
+            "type": "override",
+            "value": "20"
+          },
+          {
+            "priority": 20,
+            "key": "system.range.long",
+            "type": "override",
+            "value": "60"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "wildSurgeMagicInfusion",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!niiSeHGV0Radp4pF.AAG6HDvCQ4Dl8hn8"
     }
   ],
   "system": {
@@ -1764,7 +1890,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.2"
       },
       "macros": {
         "called": [

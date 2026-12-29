@@ -9,10 +9,7 @@ async function use({document: item, workflow}) {
     const avatarImg = automationUtils.getConfigValue(item, 'avatar') || undefined;
     const tokenImg = automationUtils.getConfigValue(item, 'token') || undefined;
     const animation = automationUtils.getConfigValue(item, 'animation');
-    const effectData = documentUtils.getBaseEffectData(item, {
-        name: item.name,
-        img: item.img,
-        origin: item.uuid,
+    const effectData = documentUtils.getEffectData(item, {
         identifier: 'manifestMind',
         activityUuid: workflow.activity.uuid,
         unhideActivities: mindActivities,
@@ -38,12 +35,9 @@ async function cast({document: item, workflow}) {
     const [summon] = summonUtils.getSummonsBySource(item);
     const mindToken = summon?.token;
     if (!mindToken) return Logging.addMacroWarning('chris-premades', 'manifest-mind', 'Spectral mind is not summoned.');
-    const effectData = documentUtils.getBaseEffectData(item, {
-        name: item.name,
-        img: item.img,
-        origin: item.uuid,
+    const effectData = documentUtils.getEffectData(item, {
+        identifier: 'manifestMindCast',
         duration: {value: 1, units: 'seconds'},
-        changes: [{key: 'flags.midi-qol.rangeOverride.attack.all', type: 'custom', value: 1, priority: 20}],
         macros: [{type: 'roll', macros: [{source: 'chris-premades', rules: '2014', identifier: 'manifest-mind-cast'}]}]
     });
     const [casterEffect] = await effectUtils.createEffects(workflow.actor, [effectData], {specialDuration: ['1Spell']});
@@ -86,7 +80,7 @@ async function early({activity, actor, macroClass: {identifier, source}}) {
 }
 export const manifestMind = {
     name: 'Manifest Mind: Summon',
-    version: '2.1.12',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50},

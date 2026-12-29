@@ -101,7 +101,7 @@ async function riders({document: activity, workflow}) {
     const source = await compendiumUtils.getDocumentByIdentifier(cpr.packs.legacy.misc, key);
     const sourceEffect = documentUtils.getEffectByIdentifier(source, key + '-rider');
     if (!sourceEffect) return;
-    const effectData = documentUtils.getEffectData(source, sourceEffect.id);
+    const effectData = documentUtils.getEffectData(source, {id: sourceEffect.id});
     const skip = unaffected[key];
     await Promise.all(workflow.failedSaves.documents.filter(token => token.actor && !skip?.(token.actor)).map(token => effectUtils.createEffects(token.actor, [effectData])));
 }

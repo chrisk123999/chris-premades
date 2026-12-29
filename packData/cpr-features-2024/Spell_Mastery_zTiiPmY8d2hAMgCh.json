@@ -1,7 +1,56 @@
 {
   "name": "Spell Mastery",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Spell Mastery",
+      "img": "icons/magic/unholy/beam-impact-purple.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "ssjoAGrVTIyTOLCt",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "spellMastery",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!zTiiPmY8d2hAMgCh.ssjoAGrVTIyTOLCt"
+    }
+  ],
   "system": {
     "activities": {
       "u7qjLNTPflquT4O8": {
@@ -516,7 +565,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0"
+        "version": "2.2.2"
       },
       "config": {
         "activation": [

@@ -16,11 +16,11 @@ async function use({document, workflow}) {
     if (!sourceEffect || !targetEffect) return Logging.addMacroWarning('chris-premades', 'warding-bond', 'Warding Bond effects missing from item.', {notify: 'warn'});
     const maxDistance = automationUtils.getConfigValue(document, 'maxDistance');
     for (const target of targets) await endExistingBonds(target.actor);
-    const sourceEffectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {activityUuid: workflow.activity.uuid});
+    const sourceEffectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id});
     genericUtils.setProperty(sourceEffectData, 'flags.chris-premades.wardingBond', {tokens: targets.map(token => token.uuid), maxDistance});
     const [casterEffect] = await effectUtils.createEffects(workflow.actor, [sourceEffectData]);
     if (!casterEffect) return;
-    const targetEffectData = documentUtils.getEffectData(workflow.activity, targetEffect.id, {parentEntity: casterEffect, activityUuid: workflow.activity.uuid});
+    const targetEffectData = documentUtils.getEffectData(workflow.activity, {id: targetEffect.id, parentEntity: casterEffect});
     genericUtils.setProperty(targetEffectData, 'flags.chris-premades.wardingBond', {tokens: [workflow.token.document.uuid], maxDistance});
     await Promise.all(targets.map(token => effectUtils.createEffects(token.actor, [targetEffectData])));
 }

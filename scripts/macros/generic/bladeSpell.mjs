@@ -64,7 +64,7 @@ async function use({document, macroClass: {identifier, source}, workflow}) {
     }
     if (!hitTarget) return;
     if (config.onHitEffect) {
-        const effectData = documentUtils.getEffectData(document, config.onHitEffect);
+        const effectData = documentUtils.getEffectData(document, {id: config.onHitEffect});
         if (effectData && hitTarget.actor) await effectUtils.createEffects(hitTarget.actor, [effectData]);
     }
     if (config.activityOnHit) {
@@ -72,7 +72,7 @@ async function use({document, macroClass: {identifier, source}, workflow}) {
         if (activity) await workflowUtils.completeActivityUse(activity, [hitTarget], {spellSlot: false});
     }
     if (config.effectNearby) {
-        const effectData = documentUtils.getEffectData(document, config.effectNearby);
+        const effectData = documentUtils.getEffectData(document, {id: config.effectNearby});
         const targets = effectData && hitTarget.object ? await selectNearby(document, tokenUtils.findNearby(hitTarget, config.effectNearbyRange).filter(token => token.id !== workflow.token.id), config.effectNearbyTargets) : [];
         await Promise.all(targets.filter(token => token.actor).map(token => effectUtils.createEffects(token.actor, [genericUtils.deepClone(effectData)])));
     }

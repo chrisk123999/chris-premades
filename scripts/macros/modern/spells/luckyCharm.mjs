@@ -7,7 +7,7 @@ async function use({document: item, workflow}) {
     const charmData = await compendiumUtils.getDocumentByIdentifier(cpr.packs.misc.automationItems, 'lucky-charm-object', {object: true});
     if (!charmData) return Logging.addMacroWarning('chris-premades', 'lucky-charm', 'CHRISPREMADES.Macros.Modern.LuckyCharm.MissingItem', {notify: 'warn'});
     const concentrationEffect = effectUtils.getConcentrationEffect(workflow.actor, item);
-    const effectData = documentUtils.getEffectData(workflow.activity, casterEffect.id, {parentEntity: concentrationEffect, activityUuid: workflow.activity.uuid});
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: casterEffect.id, parentEntity: concentrationEffect});
     const [sourceEffect] = await effectUtils.createEffects(workflow.actor, [effectData]) ?? [];
     if (!sourceEffect) return;
     await cprUtils.deleteCharms(workflow.actor, 'luckyCharm');

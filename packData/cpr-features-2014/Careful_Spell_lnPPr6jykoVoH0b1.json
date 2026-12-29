@@ -159,7 +159,56 @@
     "advancement": [],
     "crewed": false
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Careful Spell",
+      "img": "icons/magic/symbols/runes-star-blue.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "IGHBTHpCFYqFgnrx",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "metamagic",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!lnPPr6jykoVoH0b1.IGHBTHpCFYqFgnrx"
+    }
+  ],
   "flags": {
     "midi-qol": {
       "rollAttackPerTarget": "default",
@@ -198,7 +247,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.6"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

@@ -86,11 +86,68 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.0"
+        "version": "2.2.2"
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Sculpt Spells",
+      "img": "icons/sundries/books/book-worn-purple.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "BS8sVwyYZZZEavVC",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "flags.midi-qol.superSaver.all",
+            "type": "custom",
+            "value": "1"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "noAnimation": true,
+          "identifier": "sculptSpells",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!hijGGCJ38Rgk7Z7t.BS8sVwyYZZZEavVC"
+    }
+  ],
   "img": "icons/sundries/books/book-worn-purple.webp",
   "folder": "uosKFvpruT2UNHCY",
   "_id": "hijGGCJ38Rgk7Z7t",

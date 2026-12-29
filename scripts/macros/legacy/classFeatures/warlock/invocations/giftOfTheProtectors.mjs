@@ -1,22 +1,12 @@
 import {documentUtils, effectUtils, workflowUtils} from '../../../../../proxy.mjs';
-async function use({document, workflow}) {
+async function use({workflow}) {
     if (workflow.workflowOptions?.['chris-premades']?.giftOfTheProtectors) return;
     if (!workflow.targets.count) return;
-    const sourceEffectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
-        identifier: 'giftOfTheProtectorsSource',
-        activityUuid: workflow.activity.uuid
-    });
+    const sourceEffectData = documentUtils.getEffectData(workflow.activity, {identifier: 'giftOfTheProtectorsSource'});
     const [sourceEffect] = await effectUtils.createEffects(workflow.actor, [sourceEffectData]);
     if (!sourceEffect) return;
-    const targetEffectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    const targetEffectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'giftOfTheProtectorsTarget',
-        activityUuid: workflow.activity.uuid,
         macros: [{type: 'roll', macros: [{source: 'chris-premades', rules: '2014', identifier: 'gift-of-the-protectors-protected'}]}]
     });
     for (const target of workflow.targets.documents) {
@@ -40,7 +30,7 @@ async function damage({document, ditem, actor}) {
 }
 export const giftOfTheProtectors = {
     name: 'Eldritch Invocations: Gift of the Protectors',
-    version: '2.0.0',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}

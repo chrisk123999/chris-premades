@@ -22,7 +22,7 @@ async function begin(item, workflow, startBonus) {
     if (!activity || !sourceEffect || !activityUtils.checkCosts(activity)) return Logging.addMacroWarning('chris-premades', 'combo', `Combo skipped without its activity, effect or uses. (item) ${item.uuid}`);
     if (!await dialogUtils.confirmUseItem(item)) return;
     if (!await workflowUtils.completeActivityUse(activity)) return;
-    const effectData = documentUtils.getEffectData(item, sourceEffect.id);
+    const effectData = documentUtils.getEffectData(item, {id: sourceEffect.id});
     genericUtils.setProperty(effectData, 'flags.chris-premades.combo.bonus', startBonus);
     const effect = (await effectUtils.createEffects(workflow.actor, [effectData]))?.[0];
     if (effect) playAnimation(item, workflow, startBonus);

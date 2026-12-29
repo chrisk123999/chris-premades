@@ -8,7 +8,7 @@ async function vanish({document: effect, token}) {
     const modern = documentUtils.getRules(item) === '2024';
     const {roll} = await rollUtils.rollDice(modern ? '1d6' : '1d20', {message: true, flavor: item.name, speaker: ChatMessage.implementation.getSpeaker({token})});
     if (roll.total < (modern ? 4 : 11)) return;
-    const effectData = documentUtils.getEffectData(item, 'blinkAwayEffect1');
+    const effectData = documentUtils.getEffectData(item, {id: 'blinkAwayEffect1'});
     genericUtils.setProperty(effectData, 'flags.chris-premades.blinkItem', item.uuid);
     await effectUtils.createEffects(effect.parent, [effectData], {parentEntity: effect});
 }

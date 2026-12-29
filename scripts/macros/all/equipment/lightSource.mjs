@@ -42,7 +42,7 @@ async function light(item, workflow) {
     }
     const sourceEffect = documentUtils.getEffectByIdentifier(item, 'lightSource');
     if (!sourceEffect) return;
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {duration: remaining ? {value: remaining, units: 'seconds'} : undefined});
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id, duration: remaining ? {value: remaining, units: 'seconds'} : undefined});
     genericUtils.setProperty(effectData, 'flags.chris-premades.lightSource.item', item.uuid);
     await effectUtils.createEffects(item.actor, [effectData]);
     if (config.autoFace && isDirectional(effectData)) await faceLastMove(workflow.token?.document);
@@ -60,7 +60,7 @@ async function hood(item, workflow) {
     }
     const sourceEffect = documentUtils.getEffectByIdentifier(item, 'lightSourceHood');
     if (!sourceEffect) return;
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {parentEntity: lit});
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id, parentEntity: lit});
     genericUtils.setProperty(effectData, 'flags.chris-premades.lightSource', {item: item.uuid, hood: true});
     await effectUtils.createEffects(item.actor, [effectData]);
 }
