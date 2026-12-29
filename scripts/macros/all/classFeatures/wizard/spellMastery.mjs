@@ -47,7 +47,7 @@ async function chooseMastery({document: activity, macroClass: {identifier, sourc
     }, {});
     let parent, effect;
     if (config.alwaysPrepared) {
-        effect = documentUtils.getEffectData(activity, {identifier: 'spellMastery'});
+        effect = documentUtils.getEffectData(activity, {identifier: 'spellMastery', name: activity.item.name});
         genericUtils.setProperty(effect, 'flags.dae.stackable', 'noneName');
         parent = (await effectUtils.createEffects(activity.actor, [genericUtils.duplicate(effect)]))?.[0];
         if (!parent) return Logging.addMacroWarning(source, identifier, `Spell Mastery failed to create its parent effect. (activity) ${activity.uuid}`);

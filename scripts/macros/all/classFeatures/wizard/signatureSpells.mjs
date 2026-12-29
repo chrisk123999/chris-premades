@@ -24,7 +24,7 @@ async function chooseSignatures({document: activity, macroClass: {identifier, so
     );
     if (!selections?.length) return;
     const updates = {};
-    const effect = documentUtils.getEffectData(activity, {identifier: 'signatureSpells'});
+    const effect = documentUtils.getEffectData(activity, {identifier: 'signatureSpells', name: activity.item.name});
     genericUtils.setProperty(effect, 'flags.dae.stackable', 'noneName');
     const parent = (await effectUtils.createEffects(activity.actor, [genericUtils.duplicate(effect)]))?.[0];
     if (!parent) return Logging.addMacroWarning(source, identifier, `Signature Spells failed to create its parent effect. (activity) ${activity.uuid}`);

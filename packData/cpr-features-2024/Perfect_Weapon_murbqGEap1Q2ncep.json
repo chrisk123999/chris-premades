@@ -130,6 +130,9 @@
         "dae": {
           "stackable": "noneName",
           "specialDuration": []
+        },
+        "cat": {
+          "identifier": "perfectWeaponAC"
         }
       },
       "_stats": {
@@ -144,7 +147,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [
