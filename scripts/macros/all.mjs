@@ -182,6 +182,9 @@ export {projectedWard as 'projected-ward'} from './all/classFeatures/wizard/abju
 export {expertDivination as 'expert-divination'} from './all/classFeatures/wizard/divination/expertDivination.mjs';
 export {portent, usePortent} from './all/classFeatures/wizard/divination/portent.mjs';
 
+/*          Enchantment          */
+export {hypnoticGazeEndDistance, hypnoticGazeSourceEffect} from './all/classFeatures/wizard/enchantment/hypnoticGaze.mjs';
+
 /*===============================*/
 /*           EQUIPMENT           */
 /*===============================*/

@@ -1398,6 +1398,7 @@
                     }
                 },
                 "AttackerSave": {
+                    "Name": "Attacker Save",
                     "Failed": "The attacker failed the save. It must choose a different target, or the attack misses.",
                     "SaveActivity": {
                         "Label": "Save Activity",
@@ -1412,8 +1413,21 @@
                     },
                     "ConsumeUses": {
                         "Label": "Consume Uses",
-                        "Hint": "The attacker rolls only while the save activity has uses, and each roll spends one."
-                    }
+                        "Hint": "The attacker rolls the save only while the save activity has uses, and each roll spends one."
+                    },
+                    "CheckRange": {
+                        "Label": "Check Range",
+                        "Hint": "The attacker must be within the range configured on the save activity."
+                    },
+                    "RequireAltTarget": {
+                        "Label": "Require Another Target",
+                        "Hint": "The attacker rolls the save only if another target is within range of the attack."
+                    },
+                    "CanSee": {
+                        "Label": "Attacker Must Be Visible",
+                        "Hint": "The attacker rolls the save only if the target can see them."
+                    },
+                    "Disposition": "Creatures with this disposition toward the attacker are considered as alternate targets."
                 },
                 "AttackWithWeapon": {
                     "Melee": {
@@ -2008,7 +2022,7 @@
                         "Hint": "Which tokens can be added, judged against the token range is measured from."
                     },
                     "Range": {
-                        "Hint": "Distance in feet within which tokens can be added."
+                        "Hint": "Distance in feet within which tokens can be added. A blank or zero value for this setting uses the range from the original activity."
                     }
                 },
                 "AuraDesignation": {

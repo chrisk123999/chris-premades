@@ -27,11 +27,12 @@ async function resetPortents({document: activity}) {
         await documentUtils.update(activity.item, {'system.activities': updates});
 }
 async function promptPortent({config, document: activity, macroClass: {identifier, source}, checkId, saveId, skillId, toolId, options, token, workflow}) {
+    if (activity.actor.inCombat && !activity.item.system.uses.value) return;
     if (workflow && !workflow.activity.hasAttack) return;
     const settings = automationUtils.getConfigValues(activity.item, Object.keys(portent.config));
     if (!settings.prompt) return;
     const self = actorUtils.getFirstToken(activity.actor);
-    const type = rollType({checkId, saveId, skillId, toolId});
+    const type = config.saveType || rollType({checkId, saveId, skillId, toolId});
     const log = msg => Logging.addMacroWarning(source, identifier, msg);
     const portents = Array.from(activity.item.system.activities)
         .map(a => Number(a.roll?.formula))
@@ -68,7 +69,6 @@ async function portentUsed({document: activity}) {
 }
 function clearPortents(activity) {
     return Array.from(activity.item.system.activities).reduce((obj, a) => {
-        // eslint-disable-next-line no-undef
         if (a.id !== activity.id) obj[a.id] = _del;
         return obj;
     }, {});
@@ -86,17 +86,21 @@ function rollLabel(type, {ability, skill, tool} = {}) {
     switch(type) {
         case 'attack': return _loc('DND5E.AttackRoll');
         case 'check': return _loc('DND5E.AbilityPromptTitle', {ability: a});
+        case 'concentration': return _loc('DND5E.ToolPromptTitle', {tool: _loc('DND5E.Concentration')});
+        case 'death': return _loc('DND5E.DeathSavingThrow');
         case 'save': return _loc('DND5E.SavePromptTitle', {ability: a});
         case 'skill': return _loc('DND5E.SkillPromptTitle', {ability: a, skill: skills[skill]?.label ?? skill});
         case 'tool': return _loc('DND5E.ToolPromptTitle', {tool: constants.toolOptions.find(o => o.value === tool)?.label ?? tool});
     }
 }
 const rollTypes = [
-    {value: 'attack', label: 'DND5E.Attack'},
-    {value: 'check',  label: 'DND5E.ActionAbil'},
-    {value: 'save',   label: 'DND5E.SavingThrow'},
-    {value: 'skill',  label: 'CAT.Skill.Title'},
-    {value: 'tool',   label: 'DND5E.ToolCheck'}
+    {value: 'attack',        label: 'DND5E.Attack'},
+    {value: 'check',         label: 'DND5E.ActionAbil'},
+    {value: 'concentration', label: 'DND5E.Concentration'},
+    {value: 'death',         label: 'DND5E.DeathSave'},
+    {value: 'save',          label: 'DND5E.SavingThrow'},
+    {value: 'skill',         label: 'CAT.Skill.Title'},
+    {value: 'tool',          label: 'DND5E.ToolCheck'}
 ];
 export const portent = {
     name: 'Portent',
@@ -144,7 +148,7 @@ export const portent = {
             hint: 'CHRISPREMADES.Macros.All.Portent.AllyHint'
         },
         allyTypes: {
-            default: ['attack', 'check', 'save', 'skill', 'tool'],
+            default: ['attack', 'check', 'concentration', 'death', 'save', 'skill', 'tool'],
             type: 'select-many',
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.All.Portent.AllyType',
@@ -160,7 +164,7 @@ export const portent = {
             hint: 'CHRISPREMADES.Macros.All.Portent.EnemyHint'
         },
         enemyTypes: {
-            default: ['attack', 'check', 'save', 'skill', 'tool'],
+            default: ['attack', 'check', 'concentration', 'death', 'save', 'skill', 'tool'],
             type: 'select-many',
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.All.Portent.EnemyType',

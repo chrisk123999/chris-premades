@@ -3,6 +3,9 @@
 - Effects that automations create now ship on the item as hidden effects, so they can be customized with the CatKit.
 ## Bug Fixes:
 - Visual Active Effects buttons work for Harkon's Bite, Amulet of the Lycanthrope, Form of the Beast (Warlock) and Feline Form.
+## Automated Class Features:
+- 2014 Wizard: School of Divination and School of Enchantment.
+- 2024 Wizard: Diviner.
 
 # 2.2.1 Release:
 ## Update Notes

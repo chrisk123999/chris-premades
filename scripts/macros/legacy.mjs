@@ -388,6 +388,9 @@ export {chronalShift as 'chronal-shift'} from './legacy/classFeatures/wizard/chr
 export {benignTransposition as 'benign-transposition'} from './legacy/classFeatures/wizard/schoolOfConjuration/benignTransposition.mjs';
 export {minorConjuration as 'minor-conjuration', minorConjuredItem} from './legacy/classFeatures/wizard/schoolOfConjuration/minorConjuration.mjs';
 
+/*         Enchantment           */
+export {hypnoticGazeEffect, hypnoticGazeExtend} from './legacy/classFeatures/wizard/schoolOfEnchantment/hypnoticGaze.mjs';
+
 /*           Evocation           */
 export {overchannel as 'overchannel'} from './legacy/classFeatures/wizard/schoolOfEvocation/overchannel.mjs';
 export {sculptSpells as 'sculpt-spells'} from './legacy/classFeatures/wizard/schoolOfEvocation/sculptSpells.mjs';
