@@ -2,7 +2,7 @@ import {automationUtils, constants, documentUtils, effectUtils, Logging, rollUti
 async function drink({workflow}) {
     const actor = (workflow.targets.documents[0] ?? workflow.tokenDocument)?.actor ?? workflow.actor;
     const config = automationUtils.getConfigValues(workflow.item, configKeys);
-    const effectData = documentUtils.getEffectData(workflow.item, {id: 'giantSizeEffect1', copyConfigs: config, changeValues: {'system.abilities.str.value': String(config.strength), 'system.traits.size': config.size}});
+    const effectData = documentUtils.getEffectData(workflow.item, {identifier: 'potionOfGiantSize', copyConfigs: config, changeValues: {'system.abilities.str.value': String(config.strength), 'system.traits.size': config.size}});
     if (effectData) await effectUtils.createEffects(actor, [effectData]);
 }
 async function created({document: effect, macroClass: {identifier, source}}) {

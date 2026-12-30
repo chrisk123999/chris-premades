@@ -376,12 +376,129 @@
     "equipped": false,
     "mastery": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Damaged",
+      "img": "icons/weapons/guns/gun-pistol-flintlock-metal.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "2UOfWjYTqTjwyk0Y",
+      "type": "enchantment",
+      "system": {
+        "changes": [
+          {
+            "priority": 50,
+            "key": "name",
+            "type": "override",
+            "value": "{} (Damaged)",
+            "phase": "initial"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "activities": [],
+          "effects": [],
+          "items": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "firearmDamaged",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!pLDHC6XfYnxNMqPv.2UOfWjYTqTjwyk0Y"
+    },
+    {
+      "name": "Broken",
+      "img": "icons/weapons/guns/gun-pistol-flintlock-metal.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "ZyKbWCPBReWgCGoc",
+      "type": "enchantment",
+      "system": {
+        "changes": [
+          {
+            "priority": 50,
+            "key": "name",
+            "type": "override",
+            "value": "{} (Broken)",
+            "phase": "initial"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "activities": [],
+          "effects": [],
+          "items": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "firearmBroken",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!pLDHC6XfYnxNMqPv.ZyKbWCPBReWgCGoc"
+    }
+  ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.7"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

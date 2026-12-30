@@ -47,11 +47,13 @@ async function initiative({document, actor, token}) {
     }
     const effectData = documentUtils.getEffectData(document, {
         identifier: 'sunlightSensitivityInitiative',
-        name: document.name,
-        img: document.img,
-        duration: {value: 1, units: 'seconds', expiry: 'combatStart'},
-        changes: [{key: 'system.attributes.init.roll.mode', type: 'add', value: '-1', phase: 'initial', priority: 20}],
-        specialDuration: ['isInitiative']
+        defaults: {
+            name: document.name,
+            img: document.img,
+            duration: {value: 1, units: 'seconds', expiry: 'combatStart'},
+            changes: [{key: 'system.attributes.init.roll.mode', type: 'add', value: '-1', phase: 'initial', priority: 20}],
+            specialDuration: ['isInitiative']
+        }
     });
     await effectUtils.createEffects(actor, [effectData]);
 }
@@ -69,9 +71,8 @@ async function moved({document, token}) {
     if (effect) return;
     const effectData = documentUtils.getEffectData(document, {
         identifier: 'sunlightSensitivityPassive',
-        name: document.name,
-        img: document.img,
-        changes: skills.map(id => ({key: 'system.skills.' + id + '.bonuses.passive', type: 'add', value: '-5', phase: 'initial', priority: 20}))
+        changes: skills.map(id => ({key: 'system.skills.' + id + '.bonuses.passive', type: 'add', value: '-5', phase: 'initial', priority: 20})),
+        defaults: {name: document.name, img: document.img}
     });
     await effectUtils.createEffects(actor, [effectData]);
 }

@@ -34,7 +34,11 @@ async function indigo({document: effect, token}) {
         await documentUtils.setFlag(effect, 'chris-premades', 'indigo', counts);
         return;
     }
-    const petrified = {name: _loc('CHRISPREMADES.Macros.All.PrismaticWall.Petrified'), img: effect.img, statuses: ['petrified'], origin: effect.origin};
+    const petrified = documentUtils.getEffectData(effectUtils.getOriginActivitySync(effect)?.item, {
+        identifier: 'prismaticPetrified',
+        origin: effect.origin,
+        defaults: {name: _loc('CHRISPREMADES.Macros.All.PrismaticWall.Petrified'), img: effect.img, statuses: ['petrified']}
+    });
     await effectUtils.createEffects(token.actor, [petrified]);
     await documentUtils.deleteDocument(effect);
 }
@@ -46,7 +50,12 @@ async function violet({document: effect, token, combatant}) {
     const roll = await rollUtils.requestRoll(token.actor, 'save', 'wis', {rollDC: saveDC});
     await documentUtils.deleteDocument(effect);
     if (!roll || roll.total >= saveDC) return;
-    const shifted = {name: _loc('CHRISPREMADES.Macros.All.PrismaticWall.OtherPlane'), img: effect.img, origin: effect.origin, flags: {cat: {banish: {permanent: true}, macros: {effect: [{source: 'chris-premades', rules: 'all', identifier: 'banish'}]}}}};
+    const shifted = documentUtils.getEffectData(effectUtils.getOriginActivitySync(effect)?.item, {
+        identifier: 'prismaticOtherPlane',
+        origin: effect.origin,
+        defaults: {name: _loc('CHRISPREMADES.Macros.All.PrismaticWall.OtherPlane'), img: effect.img, macros: [{type: 'effect', macros: [{source: 'chris-premades', rules: 'all', identifier: 'banish'}]}]}
+    });
+    genericUtils.setProperty(shifted, 'flags.cat.banish.permanent', true);
     await effectUtils.createEffects(token.actor, [shifted]);
 }
 async function passThrough({document: item, macroClass: {identifier, source}, workflow}) {
@@ -76,7 +85,7 @@ async function destroyLayer({document: item, macroClass: {identifier, source}, w
 }
 export const prismaticWall = wallMacro({
     name: 'Prismatic Wall',
-    version: '2.1.13',
+    version: '2.2.2',
     roll: [
         {pass: 'itemPreambleComplete', macro: spare, priority: 40},
         {pass: 'itemRollFinished', macro: passThrough, priority: 50},

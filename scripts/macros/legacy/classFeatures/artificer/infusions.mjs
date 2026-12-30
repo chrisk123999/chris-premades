@@ -76,7 +76,7 @@ async function defaultGetDocuments(workflow, {effect, enchant = true, source, id
     if (!items?.length) return;
     let fetchedEffect, fetchedEnchant;
     if (effect) {
-        fetchedEffect = workflow.item.effects.find(e => e.type === 'base')?.toObject();
+        fetchedEffect = workflow.item.effects.find(e => e.type === 'base' && !e.flags.cat?.hidden)?.toObject();
         if (!fetchedEffect) return Logging.addMacroWarning(source, identifier, `${label} infusion failed due to a missing effect!`);
     }
     if (enchant) {
@@ -93,15 +93,8 @@ async function defaultGetDocuments(workflow, {effect, enchant = true, source, id
     return {effect: fetchedEffect, enchant: fetchedEnchant, item};
 }
 async function getParentEffect(infusion, createdDocument) {
-    return (await effectUtils.createEffects(infusion.actor, [{
-        name: infusion.name,
-        img: infusion.img,
-        origin: infusion.uuid,
-        flags: {
-            cat: {identifier: artificer.keys.createdEffectIdentifier},
-            dae: {stackable: 'noneName'}
-        }
-    }], {parentEntity: createdDocument}))?.[0];
+    const effectData = documentUtils.getEffectData(infusion, {identifier: artificer.keys.createdEffectIdentifier, parentEntity: createdDocument});
+    return (await effectUtils.createEffects(infusion.actor, [effectData]))?.[0];
 }
 /** @returns {Promise<undefined|foundry.documents.ActiveEffect>} */
 async function applyEnchant(enchant, targetItem, workflow, {effect, item, favoriteItems, source, identifier, label} = {}) {
@@ -357,7 +350,7 @@ async function resistantArmor({macroClass: {source, identifier}, workflow}) {
     const label = 'Resistant Armor';
     const items = (workflowUtils.getWorkflowProperty(workflow, artificer.keys.infusionOptionsMarker) ?? []).map(uuid => fromUuidSync(uuid, {strict: false})).filter(Boolean);
     if (!items?.length) return;
-    const effect = workflow.item.effects.find(e => e.type === 'base')?.toObject();
+    const effect = workflow.item.effects.find(e => e.type === 'base' && !e.flags.cat?.hidden)?.toObject();
     const enchant = workflow.item.effects.find(e => e.type === 'enchantment')?.toObject();
     if (!effect || !enchant) return Logging.addMacroWarning(source, identifier, `${label} infusion failed due to missing effects!`);
     const damages = automationUtils.getConfigValue(workflow.item, 'damage');
@@ -411,7 +404,7 @@ async function spellRing({macroClass: {source, identifier}, workflow}) {
     );
 }
 const metadata = {
-    version: '2.1.10',
+    version: '2.2.2',
     rules: '2014'
 };
 const bonusConfig = {

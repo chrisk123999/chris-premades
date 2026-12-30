@@ -6,19 +6,17 @@ function getReduction(document, token) {
 export async function applyReduction(document, token, amount, {cure, parentEffect} = {}) {
     const totalMax = token.actor.system.attributes.hp.max;
     const effect = getReduction(document, token);
-    const change = value => [{key: 'system.attributes.hp.tempmax', type: 'add', value, priority: 20}];
+    const key = 'system.attributes.hp.tempmax';
     if (effect) {
-        await documentUtils.update(effect, {'system.changes': change(Math.max(-totalMax, parseInt(effect.system.changes[0].value) - amount))});
+        await documentUtils.update(effect, {'system.changes': effect.system.toObject().changes.map(change => change.key === key ? {...change, value: Math.max(-totalMax, parseInt(change.value) - amount)} : change)});
     } else {
         const item = document.item ?? document;
-        const effectData = documentUtils.getEffectData(document, {
+        const effectData = documentUtils.getEffectData(item, {
             identifier: 'reduceMaxHP',
-            name: item.name,
-            img: item.img,
-            showIcon: 2,
-            changes: change(-amount),
-            duration: {value: null, units: 'seconds'},
-            specialDuration: cure ? [cure] : undefined
+            origin: document.uuid,
+            changes: [{key, type: 'add', value: -amount, priority: 20}],
+            specialDuration: cure ? [cure] : undefined,
+            defaults: {showIcon: 2}
         });
         const [created] = await effectUtils.createEffects(token.actor, [effectData]) ?? [];
         const parentSource = parentEffect && item.effects.get(parentEffect);

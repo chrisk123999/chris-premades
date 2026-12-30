@@ -35,7 +35,7 @@ async function use({macroClass: {identifier: macroIdentifier, source}, workflow}
     const rider = workflow.token?.document;
     if (!rider) return Logging.addMacroWarning(source, macroIdentifier, `Mount skipped with no placed token. (activity) ${workflow.activity.uuid}`);
     if (identifier === 'dismount') {
-        await dismount(rider, {cost: true});
+        await dismount(rider, {item: workflow.item});
         return;
     }
     if (identifier === 'fall-off') {
@@ -52,30 +52,20 @@ async function use({macroClass: {identifier: macroIdentifier, source}, workflow}
     if (queryUtils.hasPermission(rider, game.user.id)) await rider.move([destination], moveOptions);
     else await queryUtils.query('moveToken', queryUtils.gmUser(), {uuid: rider.uuid, waypoints: [destination], options: moveOptions});
     await documentUtils.update(rider, {sort: mount.sort + 1, rotation: mount.rotation});
-    const name = _loc('CHRISPREMADES.Macros.All.Mount.Mounted', {mount: mount.name});
-    const [riderEffect] = await effectUtils.createEffects(rider.actor, [{
-        name,
-        img: workflow.item.img,
-        origin: workflow.item.uuid,
-        flags: {
-            cat: {identifier: 'mounted', follow: {leader: mount.uuid, mode: 'ride'}, macros: {move: [{source: 'chris-premades', rules: 'all', identifier: 'mounted'}]}},
-            'chris-premades': {mount: {token: mount.uuid}}
-        }
-    }]) ?? [];
+    const riderData = documentUtils.getEffectData(workflow.item, {identifier: 'mounted'});
+    riderData.name += ': ' + mount.name;
+    genericUtils.setProperty(riderData, 'flags.cat.follow', {leader: mount.uuid, mode: 'ride'});
+    genericUtils.setProperty(riderData, 'flags.chris-premades.mount', {token: mount.uuid});
+    const [riderEffect] = await effectUtils.createEffects(rider.actor, [riderData]) ?? [];
     if (!riderEffect) return;
-    const [mountEffect] = await effectUtils.createEffects(mount.actor, [{
-        name: _loc('CHRISPREMADES.Macros.All.Mount.Ridden', {rider: rider.name}),
-        img: workflow.item.img,
-        origin: workflow.item.uuid,
-        flags: {
-            cat: {identifier: 'ridden', macros: {move: [{source: 'chris-premades', rules: 'all', identifier: 'ridden'}], effect: [{source: 'chris-premades', rules: 'all', identifier: 'ridden'}]}},
-            'chris-premades': {mount: {rider: rider.uuid, partner: riderEffect.uuid}}
-        }
-    }]) ?? [];
+    const mountData = documentUtils.getEffectData(workflow.item, {identifier: 'ridden'});
+    mountData.name += ': ' + rider.name;
+    genericUtils.setProperty(mountData, 'flags.chris-premades.mount', {rider: rider.uuid, partner: riderEffect.uuid});
+    const [mountEffect] = await effectUtils.createEffects(mount.actor, [mountData]) ?? [];
     if (mountEffect) await documentUtils.makeDependent(riderEffect, [mountEffect]);
-    await spendHalfSpeed(rider.actor, workflow.item.name, workflow.item.uuid);
+    await spendHalfSpeed(rider.actor, workflow.item);
 }
-async function dismount(rider, {cost, prone, choose = true} = {}) {
+async function dismount(rider, {item, prone, choose = true} = {}) {
     const effect = getEffect(rider.actor, 'mounted');
     if (!effect) return;
     const mount = fromUuidSync(effect.flags['chris-premades']?.mount?.token, {strict: false});
@@ -85,7 +75,7 @@ async function dismount(rider, {cost, prone, choose = true} = {}) {
         await tokenUtils.displaceToken(rider, {centerpoint: mount.getCenterPoint(), range, userId: queryUtils.firstOwner(rider, true)});
     }
     if (prone) await actorUtils.applyConditions(rider.actor, ['prone']);
-    if (cost) await spendHalfSpeed(rider.actor, _loc('CHRISPREMADES.Macros.All.Mount.Dismounted'), effect.origin);
+    if (item) await spendHalfSpeed(rider.actor, item);
 }
 async function fallSave(rider) {
     const roll = await rollUtils.requestRoll(rider.actor, 'save', 'dex', {rollDC: 10});
@@ -129,7 +119,7 @@ async function createActiveEffect(effect, _options, userId) {
 export const mountHooks = {createActiveEffect};
 export const mount = {
     name: 'Mount',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

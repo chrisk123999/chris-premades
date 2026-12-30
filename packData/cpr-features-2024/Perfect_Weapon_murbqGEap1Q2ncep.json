@@ -141,6 +141,63 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!murbqGEap1Q2ncep.sQNULfaQtW9uocvK"
+    },
+    {
+      "name": "Perfect Weapon",
+      "img": "icons/weapons/axes/axe-double-gold.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "A4rIQASPrkb7kZLf",
+      "type": "enchantment",
+      "system": {
+        "changes": [
+          {
+            "priority": 50,
+            "key": "system.magicalBonus",
+            "type": "override",
+            "value": "0"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "activities": [],
+          "effects": [],
+          "items": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "perfectWeaponPenalty",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!murbqGEap1Q2ncep.A4rIQASPrkb7kZLf"
     }
   ],
   "flags": {

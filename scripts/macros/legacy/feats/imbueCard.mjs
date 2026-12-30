@@ -13,7 +13,9 @@ async function imbue({document: item, workflow}) {
     if (!spell) return;
     const previous = actorUtils.getEffectByIdentifier(workflow.actor, 'imbueCard');
     if (previous) await documentUtils.deleteDocument(previous);
-    const [parent] = await effectUtils.createEffects(workflow.actor, [{name: item.name + ': ' + spell.name, img: item.img, origin: item.uuid, duration: {value: 28800, units: 'seconds'}, flags: {cat: {identifier: 'imbueCard'}}}]) ?? [];
+    const effectData = documentUtils.getEffectData(item, {identifier: 'imbueCard'});
+    effectData.name += ': ' + spell.name;
+    const [parent] = await effectUtils.createEffects(workflow.actor, [effectData]) ?? [];
     if (!parent) return;
     await itemUtils.attachCastActivity(item, template, spell, parent, {updates: {name: spell.name, img: spell.img}});
 }
@@ -26,7 +28,7 @@ async function flourish({document: item, workflow}) {
 }
 export const imbueCard = {
     name: 'Cartomancer: Hidden Ace - Imbue Card',
-    version: '2.1.9',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

@@ -761,9 +761,6 @@
                     "NoSpeed": "You have no speed to mount or dismount.",
                     "TooSmall": "{mount} must be at least one size larger than you.",
                     "Occupied": "{mount} already has a rider.",
-                    "Mounted": "Mounted: {mount}",
-                    "Ridden": "Ridden by {rider}",
-                    "Dismounted": "Dismounted",
                     "LandOnFeet": "{mount} falls prone. Use your reaction to dismount and land on your feet?"
                 },
                 "Piercer": {
@@ -772,8 +769,7 @@
                 "Prone": {
                     "CannotStand": "Something keeps you from standing up.",
                     "NoSpeed": "You can't stand up with a speed of 0.",
-                    "NotProne": "You aren't prone.",
-                    "StoodUp": "Stood Up"
+                    "NotProne": "You aren't prone."
                 },
                 "SavageAttacker": {
                     "Use": "Use {name}? (Weapon Damage: {total}; Average Damage: {average})"
@@ -845,9 +841,6 @@
                 "RobeOfUsefulItems": {
                     "Gold": "Bag of 100 GP",
                     "NoPatch": "The Patch item is missing from the CPR equipment compendium."
-                },
-                "WingsOfFlying": {
-                    "Recharging": "Recharging"
                 },
                 "GauntletsOfEldritchFerocity": {
                     "ExtraBeam": "Create an extra beam? Rolling a 1 or 2 on its attack deals 3d12 necrotic damage to you."
@@ -4625,8 +4618,7 @@
                     "GraspingHand": "Grasping Hand",
                     "InterposingHand": "Interposing Hand",
                     "Big": "The target is too large to grasp.",
-                    "NoGrapple": "The hand is not grappling a creature.",
-                    "HalfCover": "Half Cover (Bigby's Hand)"
+                    "NoGrapple": "The hand is not grappling a creature."
                 },
                 "PotionOfAdvantage": {
                     "Use": "Gain advantage on this roll?"

@@ -1,7 +1,167 @@
 {
   "name": "Eat Memories",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Eat Memories",
+      "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "g91JB2PmHAYb7U7o",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.rolls.attack.bonus",
+            "type": "add",
+            "value": "-1d4"
+          },
+          {
+            "priority": 20,
+            "key": "system.rolls.ability.check.bonus",
+            "type": "add",
+            "value": "-1d4"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": "shortRest",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "memory-drained",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!x3mWfVkiXQ0Tlo29.g91JB2PmHAYb7U7o"
+    },
+    {
+      "name": "Eat Memories",
+      "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "RD0YJ81wX7LUV1nO",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "eaten-memories",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!x3mWfVkiXQ0Tlo29.RD0YJ81wX7LUV1nO"
+    },
+    {
+      "name": "Eat Memories",
+      "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "4qGYVfGKZIBAAmDZ",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "unconscious"
+      ],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "eatMemoriesUnconscious",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!x3mWfVkiXQ0Tlo29.4qGYVfGKZIBAAmDZ"
+    }
+  ],
   "system": {
     "activities": {
       "D0vkDSgWrdnFp0xX": {
@@ -234,7 +394,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.2",
         "monsterIdentifier": "elder-oblex"
       }
     }

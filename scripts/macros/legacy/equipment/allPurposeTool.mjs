@@ -24,12 +24,12 @@ async function channel({document: item, macroClass: {identifier, source}, workfl
     spellData.system.sourceItem = 'class:artificer';
     const previous = actorUtils.getEffectByIdentifier(workflow.actor, 'allPurposeToolCantrip');
     if (previous) await documentUtils.deleteDocument(previous);
-    const [effect] = await effectUtils.createEffects(workflow.actor, [{name: item.name, img: item.img, origin: item.uuid, duration: {value: 28800, units: 'seconds'}, flags: {cat: {identifier: 'allPurposeToolCantrip'}}}]);
+    const [effect] = await effectUtils.createEffects(workflow.actor, [documentUtils.getEffectData(item, {identifier: 'allPurposeToolCantrip'})]);
     if (effect) await itemUtils.createItems(workflow.actor, [spellData], {parentEntity: effect});
 }
 export const allPurposeTool = {
     name: 'All-Purpose Tool',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

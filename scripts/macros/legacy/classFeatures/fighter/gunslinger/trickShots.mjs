@@ -36,12 +36,7 @@ async function piercingShots(workflow, {identifier, source}) {
     const firstWorkflow = await workflowUtils.syntheticActivityRoll(activity, [first], {options: {workflowOptions: {cat: {firearmMisfireBonus: 1}}}});
     if (!firstWorkflow) return;
     if (!firstWorkflow.hitTargets.count || !rest.length) return true;
-    const [effect] = await effectUtils.createEffects(workflow.actor, [{
-        name: workflow.item.name,
-        img: workflow.item.img,
-        origin: workflow.item.uuid,
-        system: {changes: [{key: 'flags.midi-qol.disadvantage.attack.all', type: 'custom', value: '1', priority: 20}]}
-    }]) ?? [];
+    const [effect] = await effectUtils.createEffects(workflow.actor, [documentUtils.getEffectData(workflow.item, {identifier: 'piercingShotDisadvantage'})]) ?? [];
     const ammo = workflow.actor.items.get(weapon.getFlag('dnd5e', 'last.' + activity.id + '.ammunition'));
     const quantity = ammo?.system.quantity;
     try {
@@ -70,7 +65,7 @@ async function violentFinished({document: effect, workflow}) {
 }
 export const piercingShot = {
     name: 'Piercing Shot',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

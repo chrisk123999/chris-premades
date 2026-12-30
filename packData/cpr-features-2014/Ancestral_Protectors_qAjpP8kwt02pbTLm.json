@@ -84,6 +84,68 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!qAjpP8kwt02pbTLm.K2Lvj7QTxFz86OJX"
+    },
+    {
+      "name": "Ancestral Protectors: Resistance",
+      "img": "icons/magic/time/arrows-circling-green.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "9luKuQ4iQzbyDz96",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.traits.dr.all",
+            "type": "custom",
+            "value": true
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "ancestralProtectorsResistance",
+          "hidden": true,
+          "noAnimation": true
+        },
+        "dae": {
+          "expiryMode": "delete",
+          "specialDuration": [
+            "isDamaged"
+          ]
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!qAjpP8kwt02pbTLm.9luKuQ4iQzbyDz96"
     }
   ],
   "system": {
@@ -314,7 +376,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.4"
+        "version": "2.2.2"
       }
     }
   },

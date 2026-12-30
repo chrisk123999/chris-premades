@@ -487,12 +487,68 @@
     "equipped": false,
     "mastery": "topple"
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Blaring",
+      "img": "icons/weapons/guns/gun-blunderbuss-worn-brown.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "n8tlhrp9iGxWXG94",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.skills.ste.roll.mode",
+            "type": "add",
+            "value": "-1"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "firearmBlaring",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!6E7HX15SzQib5Egh.n8tlhrp9iGxWXG94"
+    }
+  ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

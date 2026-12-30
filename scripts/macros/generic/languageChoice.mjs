@@ -22,20 +22,19 @@ async function use({document: activity, workflow}) {
     if (previous.filter(language => !languages.includes(language)).length > limit) return genericUtils.notify('CHRISPREMADES.Macros.Generic.LanguageChoice.TooMany', {type: 'warn', format: {count: limit}});
     if (effect && config.replace) await documentUtils.deleteDocument(effect);
     if (!languages.length) return;
-    await effectUtils.createEffects(actor, [{
-        name: activity.item.name,
-        img: activity.item.img,
-        origin: activity.item.uuid,
-        flags: {cat: {identifier}},
-        system: {changes: languages.map(value => ({key: 'system.traits.languages.value', type: 'add', value, priority: 20}))}
-    }]);
+    const effectData = documentUtils.getEffectData(activity.item, {
+        identifier: 'languageChoice',
+        changes: languages.map(value => ({key: 'system.traits.languages.value', type: 'add', value, priority: 20}))
+    });
+    genericUtils.setProperty(effectData, 'flags.cat.identifier', identifier);
+    await effectUtils.createEffects(actor, [effectData]);
 }
 /**
  * Prompts for languages the actor doesn't know and grants the chosen ones with an effect on the actor.
  */
 export const languageChoice = {
     rules: 'all',
-    version: '2.1.10',
+    version: '2.2.2',
     category: 'mechanics',
     generic: true,
     documents: ['activity'],

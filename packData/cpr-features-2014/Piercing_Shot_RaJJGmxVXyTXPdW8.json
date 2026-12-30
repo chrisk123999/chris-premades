@@ -112,12 +112,68 @@
     "advancement": [],
     "crewed": false
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Piercing Shot",
+      "img": "icons/weapons/guns/gun-topbarrel.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "p9dAhpoHmNo1U5mR",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "flags.midi-qol.disadvantage.attack.all",
+            "type": "custom",
+            "value": "1"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "piercingShotDisadvantage",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!RaJJGmxVXyTXPdW8.p9dAhpoHmNo1U5mR"
+    }
+  ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11",
+        "version": "2.2.2",
         "sourceType": "subclass:gunslinger"
       },
       "macros": {

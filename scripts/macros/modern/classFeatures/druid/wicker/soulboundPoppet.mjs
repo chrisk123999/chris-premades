@@ -7,9 +7,9 @@ async function use({document, workflow}) {
     if (workflow.activity.identifier !== 'soulbound-poppet') return;
     const targetToken = workflow.targets.documents[0];
     if (!targetToken?.actor) return Logging.addMacroWarning('chris-premades', 'soulbound-poppet', `Soulbound Poppet skipped without a target. (activity) ${workflow.activity.uuid}`);
-    const effect = documentUtils.getEffectByIdentifier(document, 'soulboundPoppet');
-    if (!effect) return Logging.addMacroWarning('chris-premades', 'soulbound-poppet', 'Soulbound Poppet effect missing from item.', {notify: 'warn'});
-    const [casterEffect] = await effectUtils.createEffects(workflow.actor, [documentUtils.getEffectData(workflow.activity, {id: effect.id})]) ?? [];
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier: 'soulboundPoppet', required: true});
+    if (!effectData) return;
+    const [casterEffect] = await effectUtils.createEffects(workflow.actor, [effectData]) ?? [];
     if (!casterEffect) return;
     const itemData = await compendiumUtils.getDocumentByIdentifier(cpr.packs.misc.automationItems, 'soulbound-poppet-doll', {object: true});
     if (!itemData) return Logging.addMacroWarning('chris-premades', 'soulbound-poppet', 'Soulbound Poppet doll missing from the automation items compendium.', {notify: 'warn'});
@@ -47,7 +47,7 @@ function damage({document: item, workflow}) {
 }
 export const soulboundPoppet = {
     name: 'Soulbound Poppet',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

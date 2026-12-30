@@ -30,17 +30,15 @@ async function makeMaps({document: activity, workflow}) {
     const item = activity.item;
     const oldSource = documentUtils.getEffectByIdentifier(workflow.actor, 'adventurersAtlasSource');
     if (oldSource) await documentUtils.deleteDocument(oldSource);
-    const sourceData = documentUtils.getEffectData(item, {id: sourceEffectId, activityUuid: activity.uuid});
+    const sourceData = documentUtils.getEffectData(item, {identifier: 'adventurersAtlasSource', activityUuid: activity.uuid});
     const source = (await effectUtils.createEffects(workflow.actor, [sourceData]))?.[0];
     if (!source) return;
-    const mapData = documentUtils.getEffectData(item, {id: mapEffectId, activityUuid: activity.uuid, parentEntity: source});
+    const mapData = documentUtils.getEffectData(item, {identifier: 'adventurersAtlas', activityUuid: activity.uuid, parentEntity: source});
     await Promise.all(targets.map(token => effectUtils.createEffects(token.actor, [mapData])));
 }
-const sourceEffectId = '1aeXrrgDEyUYJioQ';
-const mapEffectId = 'e1I05lHwVwzgFRWr';
 export const adventurersAtlas = {
     name: 'Adventurer\'s Atlas',
-    version: '2.1.4',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

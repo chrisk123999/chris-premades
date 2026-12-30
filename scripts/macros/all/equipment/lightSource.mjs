@@ -40,9 +40,8 @@ async function light(item, workflow) {
         }
         remaining = config.burnTime;
     }
-    const sourceEffect = documentUtils.getEffectByIdentifier(item, 'lightSource');
-    if (!sourceEffect) return;
-    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id, duration: remaining ? {value: remaining, units: 'seconds'} : undefined});
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier: 'lightSource', required: true, duration: remaining ? {value: remaining, units: 'seconds'} : undefined});
+    if (!effectData) return;
     genericUtils.setProperty(effectData, 'flags.chris-premades.lightSource.item', item.uuid);
     await effectUtils.createEffects(item.actor, [effectData]);
     if (config.autoFace && isDirectional(effectData)) await faceLastMove(workflow.token?.document);
@@ -58,9 +57,8 @@ async function hood(item, workflow) {
         await documentUtils.deleteDocument(hooded);
         return;
     }
-    const sourceEffect = documentUtils.getEffectByIdentifier(item, 'lightSourceHood');
-    if (!sourceEffect) return;
-    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id, parentEntity: lit});
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier: 'lightSourceHood', required: true, parentEntity: lit});
+    if (!effectData) return;
     genericUtils.setProperty(effectData, 'flags.chris-premades.lightSource', {item: item.uuid, hood: true});
     await effectUtils.createEffects(item.actor, [effectData]);
 }
@@ -117,7 +115,7 @@ function sourceConfig(fuel, burnTime) {
 }
 export const lightSource = {
     name: 'Light Source',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

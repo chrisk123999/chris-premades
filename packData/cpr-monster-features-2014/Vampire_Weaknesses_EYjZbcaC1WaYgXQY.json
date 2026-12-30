@@ -1,7 +1,117 @@
 {
   "name": "Vampire Weaknesses",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Vampire Weaknesses",
+      "img": "icons/magic/time/day-night-sunset-sunrise.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "6AyA478uK1bjTWfn",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.attributes.init.roll.mode",
+            "type": "add",
+            "value": "-1",
+            "phase": "initial"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": 1,
+        "units": "seconds",
+        "expiry": "combatStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "sunlightSensitivityInitiative",
+          "hidden": true
+        },
+        "dae": {
+          "specialDuration": [
+            "isInitiative"
+          ]
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!EYjZbcaC1WaYgXQY.6AyA478uK1bjTWfn"
+    },
+    {
+      "name": "Vampire Weaknesses",
+      "img": "icons/magic/time/day-night-sunset-sunrise.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "JHnrzOv6SotBfv4C",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "sunlightSensitivityPassive",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!EYjZbcaC1WaYgXQY.JHnrzOv6SotBfv4C"
+    }
+  ],
   "system": {
     "activities": {
       "rhE2q13KhzoHhc0v": {
@@ -461,7 +571,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.2",
         "monsterIdentifier": "vampire-spawn"
       },
       "macros": {

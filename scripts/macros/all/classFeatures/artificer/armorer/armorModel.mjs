@@ -18,13 +18,9 @@ async function gate({workflow}) {
     if (workflow.activity.identifier === 'defensive-field' && documentUtils.getRules(workflow.item) === '2024' && !actorUtils.isBloodied(workflow.actor)) return abort(workflow, 'CHRISPREMADES.Macros.All.ArmorModel.NotBloodied');
 }
 async function defensiveField({workflow}) {
-    const temp = workflow.actor.system.attributes.hp.temp ?? 0;
-    await effectUtils.createEffects(workflow.actor, [{
-        name: workflow.activity.name,
-        img: workflow.activity.img || workflow.item.img,
-        origin: workflow.activity.uuid,
-        flags: {dae: {stackable: 'noneNameOnly'}, cat: {identifier: 'defensiveField', specialDuration: ['tempHP']}, 'chris-premades': {defensiveField: temp}}
-    }]);
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier: 'defensiveField'});
+    genericUtils.setProperty(effectData, 'flags.chris-premades.defensiveField', workflow.actor.system.attributes.hp.temp ?? 0);
+    await effectUtils.createEffects(workflow.actor, [effectData]);
 }
 async function flight({workflow}) {
     const effect = actorUtils.getEffects(workflow.actor).find(effect => effectUtils.getOriginActivitySync(effect)?.uuid === workflow.activity.uuid);
@@ -99,7 +95,7 @@ async function pull({document: item, token}) {
 }
 export const armorModel = {
     name: 'Armor Model',
-    version: '2.2.1',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

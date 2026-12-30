@@ -39,19 +39,18 @@ async function getActionItem(actor, identifier) {
 }
 async function getUnderwaterData(actor, flags) {
     const item = await getActionItem(actor, 'underwater');
-    const effect = item && documentUtils.getEffectByIdentifier(item, 'underwater');
-    if (!effect) return Logging.addMacroWarning('chris-premades', 'environment', `Environment skipped underwater: Underwater action or its effect not found. (actor) ${actor.uuid}`, {notify: 'warn'});
+    if (!item) return Logging.addMacroWarning('chris-premades', 'environment', `Environment skipped underwater: Underwater action not found. (actor) ${actor.uuid}`, {notify: 'warn'});
     const {config} = documentUtils.getRules(item) === '2014' ? underwaterLegacy : underwaterModern;
-    const effectData = documentUtils.getEffectData(item, {id: effect.id, macros: effectMacros, copyConfigs: automationUtils.getConfigValues(item, Object.keys(config))});
+    const effectData = documentUtils.getEffectData(item, {identifier: 'underwater', required: true, macros: effectMacros, copyConfigs: automationUtils.getConfigValues(item, Object.keys(config))});
+    if (!effectData) return;
     genericUtils.mergeObject(effectData, {flags});
     return effectData;
 }
 function getExposureData(environment, area, flags) {
     const effectData = documentUtils.getEffectData(area, {
         identifier: 'environment' + environment.capitalize(),
-        name: _loc('CHRISPREMADES.Macros.Generic.Environment.' + environment.capitalize()),
-        img: exposureImages[environment],
-        macros: effectMacros
+        macros: effectMacros,
+        defaults: {name: _loc('CHRISPREMADES.Macros.Generic.Environment.' + environment.capitalize()), img: exposureImages[environment]}
     });
     genericUtils.mergeObject(effectData, {flags: {'chris-premades': {...flags['chris-premades'], environmentStart: game.time.worldTime}}});
     return effectData;

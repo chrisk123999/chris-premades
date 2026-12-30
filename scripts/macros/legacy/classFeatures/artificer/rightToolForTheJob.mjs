@@ -1,4 +1,4 @@
-import {applications, automationUtils, constants, effectUtils, itemUtils, Logging} from '../../../../proxy.mjs';
+import {applications, automationUtils, constants, documentUtils, effectUtils, genericUtils, itemUtils, Logging} from '../../../../proxy.mjs';
 async function make({macroClass: {identifier, source}, workflow}) {
     const tools = new Set(automationUtils.getConfigValue(workflow.item, 'tools'));
     if (!tools.size) return Logging.addMacroWarning(source, identifier, 'The Right Tool For The Job exited early without any tool choices.');
@@ -14,27 +14,16 @@ async function make({macroClass: {identifier, source}, workflow}) {
     );
     const item = await fromUuid(choices?.buttons);
     if (!item) return Logging.addMacroWarning(source, identifier, 'The Right Tool For The Job exited early due to a declined prompt.');
-    const parentEntity = (await effectUtils.createEffects(workflow.actor, [{
-        showIcon: 0,
-        img: workflow.item.img,
-        name: workflow.item.name,
-        origin: workflow.item.uuid,
-        flags: {
-            cat: {identifier},
-            dae: {
-                activity: workflow.activity.uuid,
-                stackable: 'noneName',
-                expiryMode: 'delete'
-            }
-        }
-    }]))?.[0];
+    const effectData = documentUtils.getEffectData(workflow.item, {identifier});
+    genericUtils.setProperty(effectData, 'flags.dae.activity', workflow.activity.uuid);
+    const parentEntity = (await effectUtils.createEffects(workflow.actor, [effectData]))?.[0];
     if (!parentEntity) return Logging.addMacroWarning(source, identifier, `The Right Tool For The Job failed to create the parent active effect!. (parent actor) ${workflow.actor.uuid}}`);
     const target = workflow.targets.documents[0]?.actor ?? workflow.actor;
     await itemUtils.createItems(target, [item.toObject()], {parentEntity});
 }
 export const rightToolForTheJob = {
     name: 'The Right Tool For The Job',
-    version: '2.1.3',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

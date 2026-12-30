@@ -2078,7 +2078,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [
@@ -2215,6 +2215,116 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!prismWallSpel014.prismVioletBlnd1"
+    },
+    {
+      "name": "Prismatic Wall: Petrified",
+      "img": "icons/magic/light/explosion-impact-purple.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "mUCGr33IWNA50nrR",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "petrified"
+      ],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "prismaticPetrified",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!prismWallSpel014.mUCGr33IWNA50nrR"
+    },
+    {
+      "name": "Prismatic Wall: Another Plane",
+      "img": "icons/magic/light/explosion-impact-purple.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "q5jxq5EKlN5hkrls",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "prismaticOtherPlane",
+          "hidden": true,
+          "banish": {
+            "permanent": true
+          },
+          "macros": {
+            "effect": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "banish"
+              }
+            ]
+          }
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!prismWallSpel014.q5jxq5EKlN5hkrls"
     }
   ],
   "folder": "6UpR6pN6U7mOR3Nh",

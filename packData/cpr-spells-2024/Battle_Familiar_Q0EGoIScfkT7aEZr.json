@@ -293,7 +293,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.1"
+        "version": "2.2.2"
       },
       "macros": {
         "move": [
@@ -429,6 +429,63 @@
       "folder": null,
       "sort": 0,
       "_key": "!items.effects!Q0EGoIScfkT7aEZr.0j53A3jCh088km2j"
+    },
+    {
+      "name": "Battle Familiar",
+      "img": "icons/creatures/mammals/wolf-shadow-black.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "bl5YTfV4RQc8dAeS",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "battleFamiliarEmpowered",
+          "hidden": true,
+          "macros": {
+            "effect": [
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "battle-familiar-empowered"
+              }
+            ]
+          }
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!Q0EGoIScfkT7aEZr.bl5YTfV4RQc8dAeS"
     }
   ],
   "img": "icons/creatures/mammals/wolf-shadow-black.webp",

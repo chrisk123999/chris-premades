@@ -1,6 +1,6 @@
 import {actorUtils, automationUtils, constants, documentUtils, effectUtils, genericUtils, Logging, workflowUtils} from '../../proxy.mjs';
 function stateEffect(item, identifier, name, showIcon) {
-    const effectData = documentUtils.getEffectData(item, {identifier, name: _loc(name), showIcon: showIcon ? 2 : 0});
+    const effectData = documentUtils.getEffectData(item, {identifier, showIcon: showIcon ? 2 : 0, defaults: {name: _loc(name)}});
     genericUtils.setProperty(effectData, 'flags.cat.specialDuration', ['turnStart']);
     return effectData;
 }
@@ -10,7 +10,10 @@ async function revive(item, token) {
     if (dead) await documentUtils.deleteDocument(dead);
     if (token.combatant.defeated) await documentUtils.update(token.combatant, {defeated: false});
     if (documentUtils.getEffectByIdentifier(actor, 'falseDead')) return;
-    const effectData = documentUtils.getEffectData(item, {identifier: 'falseDead', name: _loc('CHRISPREMADES.Macros.Generic.Regeneration.FalseDead'), img: 'systems/dnd5e/icons/svg/statuses/dead.svg', statuses: ['prone'], showIcon: 2});
+    const effectData = documentUtils.getEffectData(item, {
+        identifier: 'falseDead',
+        defaults: {name: _loc('CHRISPREMADES.Macros.Generic.Regeneration.FalseDead'), img: 'systems/dnd5e/icons/svg/statuses/dead.svg', statuses: ['prone'], showIcon: 2}
+    });
     genericUtils.setProperty(effectData, 'flags.core.overlay', true);
     await effectUtils.createEffects(actor, [effectData]);
 }

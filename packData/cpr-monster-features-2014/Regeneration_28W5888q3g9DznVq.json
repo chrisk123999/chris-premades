@@ -1,7 +1,157 @@
 {
   "name": "Regeneration",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Regeneration Blocked",
+      "img": "icons/magic/life/heart-cross-strong-flame-green.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "EvLgEFjyNvSR0Rde",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "regenerationBlocked",
+          "hidden": true
+        }
+      },
+      "showIcon": 0,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!28W5888q3g9DznVq.EvLgEFjyNvSR0Rde"
+    },
+    {
+      "name": "Regeneration Halved",
+      "img": "icons/magic/life/heart-cross-strong-flame-green.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "oVTyVr9bNmgNSr7q",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "regenerationReduced",
+          "hidden": true
+        }
+      },
+      "showIcon": 0,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!28W5888q3g9DznVq.oVTyVr9bNmgNSr7q"
+    },
+    {
+      "name": "Regenerating",
+      "img": "systems/dnd5e/icons/svg/statuses/dead.svg",
+      "origin": null,
+      "transfer": false,
+      "_id": "QWhKg4tEWsOpFeXO",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "prone"
+      ],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "falseDead",
+          "hidden": true
+        },
+        "core": {
+          "overlay": true
+        }
+      },
+      "showIcon": 2,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!28W5888q3g9DznVq.QWhKg4tEWsOpFeXO"
+    }
+  ],
   "system": {
     "activities": {
       "LeJROgRQkoEnd2IV": {
@@ -206,7 +356,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
+        "version": "2.2.2",
         "monsterIdentifier": "thorny-vegepygmy"
       },
       "macros": {

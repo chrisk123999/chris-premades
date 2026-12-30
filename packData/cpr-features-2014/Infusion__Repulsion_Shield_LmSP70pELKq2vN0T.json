@@ -484,13 +484,64 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!LmSP70pELKq2vN0T.SEol8nv7uXbBLGSx"
+    },
+    {
+      "name": "Infusion: Repulsion Shield",
+      "img": "icons/magic/defensive/shield-barrier-deflect-gold.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "8hx0Y9s3r8OwjTGo",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "createdArtificerPlan",
+          "hidden": true
+        },
+        "dae": {
+          "stackable": "noneName"
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!LmSP70pELKq2vN0T.8hx0Y9s3r8OwjTGo"
     }
   ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.1",
+        "version": "2.2.2",
         "aliases": [
           "infusion-repulsion-shield"
         ]

@@ -4,8 +4,8 @@ async function use({document: item, macroClass: {identifier, source}, workflow})
     const combat = game.combat;
     if (!tokenDocument?.inCombat || !combat) return Logging.addMacroWarning(source, identifier, `Time Stop skipped extra turns because the caster is not in combat. (activity) ${workflow.activity.uuid}, (token) ${tokenDocument?.uuid}`);
     const combatant = combat.getCombatantsByToken(tokenDocument)[0];
-    const sourceEffect = item.effects.contents[0];
-    if (!combatant || !sourceEffect) return Logging.addMacroWarning(source, identifier, `Time Stop exited early because the combatant or the item effect is missing. (item) ${item.uuid}, (token) ${tokenDocument.uuid}`);
+    const effectData = documentUtils.getEffectData(item, {identifier: 'timeStopEffect', required: true});
+    if (!combatant || !effectData) return Logging.addMacroWarning(source, identifier, `Time Stop exited early because the combatant or the item effect is missing. (item) ${item.uuid}, (token) ${tokenDocument.uuid}`);
     const turns = rollUtils.getRollsTotal(workflow.utilityRolls ?? []);
     const combatantData = Array.from({length: turns}, (_, index) => ({
         tokenId: tokenDocument.id,
@@ -14,7 +14,6 @@ async function use({document: item, macroClass: {identifier, source}, workflow})
         initiative: (combatant.initiative ?? 0) - (index + 1) * 0.01
     }));
     const combatants = await documentUtils.createEmbeddedDocuments(combat, 'Combatant', combatantData) ?? [];
-    const effectData = documentUtils.getEffectData(item, {id: sourceEffect.id});
     genericUtils.setProperty(effectData, 'flags.chris-premades.timeStop', {combatantUuids: combatants.map(i => i.uuid), tokenId: tokenDocument.id, origin: {x: tokenDocument.object.center.x, y: tokenDocument.object.center.y}});
     await effectUtils.createEffects(workflow.actor, [effectData]);
 }
@@ -40,7 +39,7 @@ async function turnEnd({document: effect}) {
 }
 export const timeStop = {
     name: 'Time Stop',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}
