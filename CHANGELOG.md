@@ -12,6 +12,9 @@
 - Ancestral Protectors no longer gives a marked creature Resistance when it heals itself.
 - All-Purpose Tool +2 and +3 have their correct rarity.
 - 2014 Bigby's Hand can be dismissed when the hand drops to 0 HP, and its Interposing Hand effect is removed when the spell ends.
+## Automated Class Features:
+- 2014 Wizard: School of Divination and School of Enchantment.
+- 2024 Wizard: Diviner.
 
 # 2.2.1 Release:
 ## Update Notes

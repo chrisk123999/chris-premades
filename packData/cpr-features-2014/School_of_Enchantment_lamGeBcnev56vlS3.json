@@ -1,0 +1,16 @@
+{
+  "type": "Item",
+  "folder": "joG9Natgk02teu09",
+  "name": "School of Enchantment",
+  "color": null,
+  "sorting": "a",
+  "_id": "lamGeBcnev56vlS3",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_key": "!folders!lamGeBcnev56vlS3"
+}

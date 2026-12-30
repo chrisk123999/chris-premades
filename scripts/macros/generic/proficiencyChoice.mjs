@@ -28,8 +28,8 @@ function makeEffect(actor, data, selections) {
             data.system.changes.push({key: 'system.traits.weaponProf.value', type: 'add', value: selection.key});
             continue;
         }
-        const change = data.system.changes.find(c => c.key.includes('{key}'));
-        if (change) change.key = change.key.replaceAll('{key}', selection.id);
+        const changes = data.system.changes.filter(c => c.key.includes('{key}'));
+        if (changes.length) changes.forEach(c => c.key = c.key.replaceAll('{key}', selection.id));
         else switch (selection.trait) {
             case 'skills':
             case 'tools': data.system.changes.push({key: `system.${selection.id}.value`, type: 'override', value: 1}); break;

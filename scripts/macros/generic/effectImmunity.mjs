@@ -32,6 +32,7 @@ async function track(activity, actors, immunity) {
         }
     });
     genericUtils.setProperty(effectData, 'flags.chris-premades.effectImmunity', {actors: uuids, immunity});
+    genericUtils.setProperty(effectData, 'flags.dae.expiryMode', 'delete');
     await effectUtils.createEffects(activity.actor, [effectData]);
 }
 function immuneTargets(activity, workflow, {effect: effectId, skipAffected, anySource}) {

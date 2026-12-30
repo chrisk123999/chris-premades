@@ -89,14 +89,7 @@
             "allowed": false
           },
           "spellSlot": true,
-          "targets": [
-            {
-              "type": "itemUses",
-              "value": "-@item.uses.max",
-              "target": "",
-              "scaling": {}
-            }
-          ]
+          "targets": []
         },
         "description": {
           "value": "",
@@ -202,7 +195,7 @@
         "roll": {
           "prompt": false,
           "visible": true,
-          "formula": "(@item.uses.max)d20",
+          "formula": "(2 + @flags.chris-premades.greaterPortent)d20",
           "name": "Portent Rolls"
         },
         "useConditionText": "",
@@ -292,9 +285,14 @@
       }
     },
     "uses": {
-      "spent": 2,
-      "max": "2 + @flags.chris-premades.greaterPortent",
-      "recovery": []
+      "spent": null,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "turn",
+          "type": "recoverAll"
+        }
+      ]
     },
     "advancement": {},
     "description": {
