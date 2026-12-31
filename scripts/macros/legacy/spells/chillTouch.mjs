@@ -1,13 +1,12 @@
-import {actorUtils, automationUtils, constants, documentUtils, effectUtils, Logging} from '../../../proxy.mjs';
+import {actorUtils, automationUtils, constants, documentUtils, effectUtils} from '../../../proxy.mjs';
 import {playTargetAnimations} from '../../generic/spellAnimation.mjs';
 async function use({document, workflow}) {
     playTargetAnimations(workflow, automationUtils.getResolvedAnimation(document, 'animation'));
     const creatureTypes = automationUtils.getConfigValue(document, 'creatureTypes');
     const affectedTargets = workflow.hitTargets.documents.filter(token => token.actor && creatureTypes.includes(actorUtils.typeOrRace(token.actor)));
     if (!affectedTargets.length) return;
-    const sourceEffect = documentUtils.getEffectByIdentifier(document, 'chillTouchUndead');
-    if (!sourceEffect) return Logging.addMacroWarning('chris-premades', 'chill-touch', 'Undead effect missing from item.', {notify: 'warn'});
-    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id});
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier: 'chillTouchUndead', required: true});
+    if (!effectData) return;
     await Promise.all(affectedTargets.map(token => effectUtils.createEffects(token.actor, [effectData])));
 }
 function attack({document, workflow}) {
@@ -18,7 +17,7 @@ function attack({document, workflow}) {
 }
 export const chillTouch = {
     name: 'Chill Touch',
-    version: '2.0.0',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

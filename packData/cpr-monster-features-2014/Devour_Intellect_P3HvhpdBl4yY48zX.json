@@ -220,12 +220,70 @@
   },
   "folder": "LtYgD79S4z5UBrKs",
   "img": "icons/skills/wounds/anatomy-organ-brain-pink-red.webp",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Devour Intellect",
+      "img": "icons/skills/wounds/anatomy-organ-brain-pink-red.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "6ZnJCmdpy5Yaas7R",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.abilities.int.value",
+            "type": "override",
+            "value": "0"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "stunned"
+      ],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "devourIntellect",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!P3HvhpdBl4yY48zX.6ZnJCmdpy5Yaas7R"
+    }
+  ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
+        "version": "2.2.2",
         "monsterIdentifier": "intellect-devourer"
       },
       "macros": {

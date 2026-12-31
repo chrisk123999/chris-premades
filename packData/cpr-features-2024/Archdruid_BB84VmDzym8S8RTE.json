@@ -181,7 +181,58 @@
       "subtype": ""
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Archdruid",
+      "img": "icons/magic/nature/root-vines-face-glow-green.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "xxtQTqbEkxPPl8vG",
+      "type": "enchantment",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "activities": [],
+          "effects": [],
+          "items": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "recovery-archdruid",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!BB84VmDzym8S8RTE.xxtQTqbEkxPPl8vG"
+    }
+  ],
   "flags": {
     "dnd5e": {
       "riders": {
@@ -190,7 +241,7 @@
     },
     "cat": {
       "automation": {
-        "version": "2.1.4",
+        "version": "2.2.2",
         "source": "chris-premades"
       },
       "macros": {

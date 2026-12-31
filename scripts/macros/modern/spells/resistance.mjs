@@ -9,9 +9,8 @@ async function use({document, macroClass: {identifier, source}, workflow}) {
     const damageTypes = automationUtils.getConfigValue(document, 'damageTypes');
     const damageType = await dialogUtils.selectDamageType(damageTypes, document.name, 'CHRISPREMADES.Generic.SelectDamageType');
     if (!damageType) return await cancel();
-    const sourceEffect = documentUtils.getEffectByIdentifier(document, 'resistanceEffect');
-    if (!sourceEffect) return Logging.addMacroWarning('chris-premades', 'resistance', 'Resistance effect missing from item.', {notify: 'warn'});
-    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id, parentEntity: concentrationEffect});
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier: 'resistanceEffect', required: true, parentEntity: concentrationEffect});
+    if (!effectData) return;
     effectData.name = `${effectData.name}: ${CONFIG.DND5E.damageTypes[damageType]?.label ?? damageType}`;
     genericUtils.setProperty(effectData, 'flags.chris-premades.resistance', {
         damageType,
@@ -37,7 +36,7 @@ async function reduce({document, ditem, targetToken, workflow}) {
 }
 export const resistance = {
     name: 'Resistance',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

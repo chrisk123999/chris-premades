@@ -1,7 +1,58 @@
 {
   "name": "Perfect Focus",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Perfect Focus",
+      "img": "icons/creatures/eyes/humanoid-single-blind.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "IfG9wJTdcyfjXCB5",
+      "type": "enchantment",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "activities": [],
+          "effects": [],
+          "items": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "recovery-perfect-focus",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!b5YXQHORw9vIKmaF.IfG9wJTdcyfjXCB5"
+    }
+  ],
   "system": {
     "activities": {
       "tbNTdwhUv40Go4io": {
@@ -163,7 +214,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "2.1.0",
+        "version": "2.2.2",
         "source": "chris-premades"
       },
       "macros": {

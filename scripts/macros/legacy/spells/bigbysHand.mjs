@@ -30,7 +30,8 @@ async function interpose({workflow}) {
         origin: workflow.item.uuid,
         macros: [{type: 'roll', macros: [{source: 'chris-premades', rules: '2014', identifier: 'bigbys-hand-interposed'}]}]
     });
-    await effectUtils.createEffects(target.actor, [effectData]);
+    const effects = await effectUtils.createEffects(target.actor, [effectData]);
+    if (effects) await summonUtils.makeDependentOnParent(workflow.actor, effects);
 }
 async function use({workflow}) {
     switch (workflow.activity.identifier) {
@@ -56,14 +57,7 @@ function getSummoner(effect) {
 async function cover({document: effect, workflow}) {
     const target = workflow.targets.documents[0]?.actor;
     if (!target || target !== getSummoner(effect)) return;
-    const effectData = documentUtils.getEffectData(null, {
-        identifier: 'bigbysHandCover',
-        name: _loc('CHRISPREMADES.Macros.Legacy.BigbysHand.HalfCover'),
-        img: 'icons/environment/settlement/fence-wooden-picket.webp',
-        origin: effect.uuid,
-        duration: {value: 6, units: 'seconds'},
-        statuses: ['coverHalf']
-    });
+    const effectData = documentUtils.getEffectData(effectUtils.getOriginActivitySync(effect)?.item, {identifier: 'bigbysHandCover', origin: effect.uuid});
     await effectUtils.createEffects(target, [effectData]);
 }
 async function uncover({document: effect, workflow}) {

@@ -11,18 +11,16 @@ async function use({document, workflow}) {
     if (!workflow.token) return Logging.addMacroWarning('chris-premades', 'warding-bond', 'CHRISPREMADES.Macros.All.WardingBond.NoToken', {notify: true});
     const targets = workflow.targets.documents.filter(token => token.actor && token.uuid !== workflow.tokenDocument.uuid);
     if (!targets.length) return Logging.addMacroWarning('chris-premades', 'warding-bond', 'No target selected.');
-    const sourceEffect = documentUtils.getEffectByIdentifier(document, 'wardingBondSource');
-    const targetEffect = documentUtils.getEffectByIdentifier(document, 'wardingBondTarget');
-    if (!sourceEffect || !targetEffect) return Logging.addMacroWarning('chris-premades', 'warding-bond', 'Warding Bond effects missing from item.', {notify: 'warn'});
+    const sourceEffectData = documentUtils.getEffectData(workflow.activity, {identifier: 'wardingBondSource', required: true});
+    const targetEffectData = documentUtils.getEffectData(workflow.activity, {identifier: 'wardingBondTarget', required: true});
+    if (!sourceEffectData || !targetEffectData) return;
     const maxDistance = automationUtils.getConfigValue(document, 'maxDistance');
     for (const target of targets) await endExistingBonds(target.actor);
-    const sourceEffectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id});
     genericUtils.setProperty(sourceEffectData, 'flags.chris-premades.wardingBond', {tokens: targets.map(token => token.uuid), maxDistance});
     const [casterEffect] = await effectUtils.createEffects(workflow.actor, [sourceEffectData]);
     if (!casterEffect) return;
-    const targetEffectData = documentUtils.getEffectData(workflow.activity, {id: targetEffect.id, parentEntity: casterEffect});
     genericUtils.setProperty(targetEffectData, 'flags.chris-premades.wardingBond', {tokens: [workflow.token.document.uuid], maxDistance});
-    await Promise.all(targets.map(token => effectUtils.createEffects(token.actor, [targetEffectData])));
+    await Promise.all(targets.map(token => effectUtils.createEffects(token.actor, [targetEffectData], {parentEntity: casterEffect})));
 }
 async function dismiss({workflow}) {
     if (workflow.activity.identifier !== 'dismiss') return;
@@ -56,7 +54,7 @@ async function removed({document: effect}) {
 }
 export const wardingBond = {
     name: 'Warding Bond',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

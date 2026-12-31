@@ -115,6 +115,9 @@
         },
         "core": {
           "overlay": false
+        },
+        "cat": {
+          "identifier": "wildSurgeProtectiveLights"
         }
       },
       "statuses": [],

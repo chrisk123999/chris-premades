@@ -30,9 +30,8 @@ async function heldCheck(document, targetToken, casterEffect, held) {
             return;
         }
     }
-    const heldEffect = documentUtils.getEffectByIdentifier(document, 'heatMetalHeld');
-    if (!heldEffect) return Logging.addMacroWarning('chris-premades', 'heat-metal', 'Heat Metal: Held effect missing from item.', {notify: 'warn'});
-    const effectData = documentUtils.getEffectData(held, {id: heldEffect.id, parentEntity: casterEffect});
+    const effectData = documentUtils.getEffectData(held, {identifier: 'heatMetalHeld', required: true, parentEntity: casterEffect});
+    if (!effectData) return;
     await effectUtils.createEffects(targetToken.actor, [effectData]);
 }
 async function use({document, workflow}) {

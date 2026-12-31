@@ -1,16 +1,12 @@
-import {documentUtils, effectUtils, itemUtils, rollUtils} from '../../../proxy.mjs';
+import {documentUtils, effectUtils, genericUtils, itemUtils, rollUtils} from '../../../proxy.mjs';
 async function landed({document: effect}) {
     const actor = effectUtils.getActor(effect);
     const item = effectUtils.getOriginActivitySync(effect)?.item;
     if (!actor || !item) return;
     const {roll} = await rollUtils.rollDice('1d12', {document: actor, message: true, flavor: item.name});
-    await effectUtils.createEffects(actor, [{
-        name: item.name + ': ' + _loc('CHRISPREMADES.Macros.All.WingsOfFlying.Recharging'),
-        img: item.img,
-        origin: item.uuid,
-        duration: {value: roll.total * 3600, units: 'seconds'},
-        flags: {cat: {identifier: 'wingsOfFlyingRecharge', wingsOfFlying: item.uuid, macros: {effect: [{source: 'chris-premades', rules: 'all', identifier: 'wings-of-flying-recharge'}]}}}
-    }]);
+    const effectData = documentUtils.getEffectData(item, {identifier: 'wingsOfFlyingRecharge', duration: {value: roll.total * 3600, units: 'seconds'}});
+    genericUtils.setProperty(effectData, 'flags.cat.wingsOfFlying', item.uuid);
+    await effectUtils.createEffects(actor, [effectData]);
 }
 async function recharged({document: effect}) {
     const item = await fromUuid(effect.flags.cat?.wingsOfFlying);
@@ -19,7 +15,7 @@ async function recharged({document: effect}) {
 }
 export const wingsOfFlying = {
     name: 'Wings of Flying',
-    version: '2.1.7',
+    version: '2.2.2',
     rules: 'all',
     effect: [
         {

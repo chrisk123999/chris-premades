@@ -38,7 +38,7 @@ async function surge({document: item, data: {effect: rage, token} = {}, macroCla
         macros: result === 'retribution' ? [{type: 'roll', macros: [{source: 'chris-premades', rules: '2014', identifier: 'wild-surge-retribution'}]}] : undefined
     });
     markerData.name += ': ' + _loc(translations + result.capitalize());
-    if (result === 'protectiveLights') genericUtils.mergeObject(markerData, {flags: {cat: aura(['ally'], 'protectiveLight1', '10')}});
+    if (result === 'protectiveLights') genericUtils.mergeObject(markerData, {flags: {cat: aura(['ally'], documentUtils.getEffectByIdentifier(item, 'wildSurgeProtectiveLights')?.id, '10')}});
     const [marker] = await effectUtils.createEffects(item.actor, [markerData], {parentEntity: rage}) ?? [];
     if (!marker) return;
     const use = (identifier, targets = []) => workflowUtils.syntheticActivityRoll(itemUtils.getActivityByIdentifier(item, identifier), targets, {consumeResources: false, spellSlot: false});

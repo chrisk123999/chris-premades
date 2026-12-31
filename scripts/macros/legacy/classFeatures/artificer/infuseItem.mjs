@@ -10,10 +10,10 @@ async function infusionFilter({document: item, data}) {
     const level = item.actor.classes[data.classIdentifier]?.system.levels ?? 0;
     if (!level) return;
     const pack = game.packs.get(cpr.packs.legacy.features);
-    await pack.getIndex({fields: ['system.identifier', 'system.prerequisites.level']});
+    await pack.getIndex({fields: ['system.identifier', 'system.prerequisites.level', 'flags.cat.automation.aliases']});
     const infusions = pack.index.filter(i =>
         level >= (i.system.prerequisites?.level ?? 0) &&
-        i.system.identifier.includes(swapArtificerPlan.keys.infusionIdentifier)
+        i.flags.cat?.automation?.aliases?.some(alias => alias.startsWith('infusion-'))
     ).map(i => i.system.identifier);
     const specificFilters = [];
     if (infusions.length) {
@@ -33,7 +33,7 @@ async function infusionFilter({document: item, data}) {
 }
 export const infuseItem = {
     name: 'Infuse Item',
-    version: '2.1.3',
+    version: '2.2.2',
     rules: '2014',
     notes: swapArtificerPlan.notes,
     config: swapArtificerPlan.config,

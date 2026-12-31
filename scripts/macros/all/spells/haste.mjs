@@ -6,13 +6,15 @@ async function ended({document: effect}) {
     const modern = lethargy === '2024';
     const effectData = documentUtils.getEffectData(effectUtils.getOriginActivitySync(effect), {
         identifier: 'hasteLethargy',
-        name: _loc('CHRISPREMADES.Macros.All.Haste.Lethargic'),
-        img: effect.img,
         origin: effect.origin,
-        duration: {value: null, units: 'seconds', expiry: 'targetEnd'},
-        statuses: modern ? ['incapacitated'] : undefined,
-        changes: [{key: 'system.attributes.movement.multiplier', type: 'override', value: '0', phase: 'initial', priority: 50}],
-        macros: modern ? undefined : [{type: 'roll', macros: [{source: 'chris-premades', rules: 'all', identifier: 'haste-lethargy'}]}]
+        defaults: {
+            name: _loc('CHRISPREMADES.Macros.All.Haste.Lethargic'),
+            img: effect.img,
+            duration: {value: null, units: 'seconds', expiry: 'targetEnd'},
+            statuses: modern ? ['incapacitated'] : undefined,
+            changes: [{key: 'system.attributes.movement.multiplier', type: 'override', value: '0', phase: 'initial', priority: 50}],
+            macros: modern ? undefined : [{type: 'roll', macros: [{source: 'chris-premades', rules: 'all', identifier: 'haste-lethargy'}]}]
+        }
     });
     await effectUtils.createEffects(actor, [effectData]);
 }

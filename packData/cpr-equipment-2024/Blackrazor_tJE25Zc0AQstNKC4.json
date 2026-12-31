@@ -521,13 +521,71 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!tJE25Zc0AQstNKC4.dK40Q7fr23qxFDZe"
+    },
+    {
+      "_id": "qpFSab99xiGM2TCo",
+      "name": "Blackrazor: Devoured",
+      "img": "icons/weapons/swords/greatsword-crossguard-blue.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "statuses": [],
+      "duration": {
+        "expiry": null,
+        "expired": false,
+        "value": 86400,
+        "units": "seconds"
+      },
+      "tint": "#ffffff",
+      "description": "",
+      "origin": null,
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "blackrazorDevoured",
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "blackrazor-devoured"
+              }
+            ]
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.advantage.attack.all",
+            "type": "override",
+            "value": "1",
+            "phase": "initial",
+            "priority": 20
+          },
+          {
+            "key": "flags.midi-qol.advantage.ability.all",
+            "type": "override",
+            "value": "1",
+            "phase": "initial",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!tJE25Zc0AQstNKC4.qpFSab99xiGM2TCo"
     }
   ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

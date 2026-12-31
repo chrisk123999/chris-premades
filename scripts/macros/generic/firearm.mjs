@@ -1,8 +1,8 @@
 import {cpr} from '../../module.mjs';
 import {actorUtils, automationUtils, combatUtils, compendiumUtils, documentUtils, effectUtils, genericUtils, itemUtils, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
 function getStatus(item) {
-    if (documentUtils.getEffectByIdentifier(item, 'firearmBroken')) return 'broken';
-    if (documentUtils.getEffectByIdentifier(item, 'firearmDamaged')) return 'damaged';
+    if (documentUtils.getEffectByIdentifier(item, 'firearmBroken', {excludeHidden: true})) return 'broken';
+    if (documentUtils.getEffectByIdentifier(item, 'firearmDamaged', {excludeHidden: true})) return 'damaged';
 }
 function getMisfireScore(item, config) {
     return Number(config.misfire) + (item.system.prof.hasProficiency ? 0 : Number(config.unproficientPenalty));
@@ -11,8 +11,7 @@ function statusData(item, status) {
     const label = _loc('CHRISPREMADES.Macros.Generic.Firearm.' + status.capitalize());
     const effectData = documentUtils.getEffectData(item, {
         identifier: 'firearm' + status.capitalize(),
-        name: label,
-        changes: [{key: 'name', type: 'override', value: '{} (' + label + ')', phase: 'initial', priority: 50}]
+        defaults: {name: label, changes: [{key: 'name', type: 'override', value: '{} (' + label + ')', phase: 'initial', priority: 50}]}
     });
     effectData.system.magical = false;
     return effectData;
@@ -59,9 +58,11 @@ async function fired({document: item, workflow}) {
     }
     const effectData = documentUtils.getEffectData(item, {
         identifier: 'firearmBlaring',
-        name: CONFIG.DND5E.itemProperties.blaring.label,
-        duration: {value: 1, units: 'rounds', expiry: 'turnStart'},
-        changes: [{key: 'system.skills.ste.roll.mode', value: '-1', priority: 20, type: 'add'}]
+        defaults: {
+            name: CONFIG.DND5E.itemProperties.blaring.label,
+            duration: {value: 1, units: 'rounds', expiry: 'turnStart'},
+            changes: [{key: 'system.skills.ste.roll.mode', value: '-1', priority: 20, type: 'add'}]
+        }
     });
     await Promise.all([stamp, effectUtils.createEffects(workflow.actor, [effectData])]);
 }
@@ -85,7 +86,7 @@ async function misfire({document: item, workflow}) {
 }
 async function repair({document: item, workflow}) {
     if (workflow.activity.identifier !== 'repair') return;
-    const damaged = documentUtils.getEffectByIdentifier(item, 'firearmDamaged');
+    const damaged = documentUtils.getEffectByIdentifier(item, 'firearmDamaged', {excludeHidden: true});
     if (!damaged) return;
     const config = automationUtils.getGenericConfigValues(item, 'chris-premades', 'firearm', configKeys);
     const dc = 8 + getMisfireScore(item, config);

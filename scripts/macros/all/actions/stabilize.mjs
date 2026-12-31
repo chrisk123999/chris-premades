@@ -32,18 +32,9 @@ async function use({document: item, macroClass: {identifier, source}, workflow})
 export async function stabilizeActor(actor, item, roller) {
     await documentUtils.update(actor, {'system.attributes.death.success': 0, 'system.attributes.death.failure': 0});
     const {roll} = await rollUtils.rollDice('1d4', {document: roller, message: true, flavor: _loc('CHRISPREMADES.Macros.All.Stabilize.WakeUp'), mode: 'blind'});
-    const status = CONFIG.statusEffects.find(entry => entry.id === 'stable');
-    await effectUtils.createEffects(actor, [{
-        _id: status?._id,
-        name: _loc(status?.name ?? 'EFFECT.DND5E.StatusStable'),
-        img: 'systems/dnd5e/icons/svg/statuses/stable.svg',
-        origin: item.uuid,
-        statuses: ['stable', ...(status?.statuses ?? [])],
-        duration: {value: roll.total * 3600, units: 'seconds'},
-        flags: {
-            cat: {identifier: 'stabilized', specialDuration: ['aboveZeroHP'], macros: {effect: [{source: 'chris-premades', rules: 'all', identifier: 'stabilized'}], roll: [{source: 'chris-premades', rules: 'all', identifier: 'stabilized'}]}}
-        }
-    }], {effectOptions: {keepId: true}});
+    const effectData = documentUtils.getEffectData(item, {identifier: 'stabilized', duration: {value: roll.total * 3600, units: 'seconds'}});
+    effectData._id = CONFIG.statusEffects.find(entry => entry.id === 'stable')?._id;
+    await effectUtils.createEffects(actor, [effectData], {effectOptions: {keepId: true}});
 }
 async function damaged({document: effect, ditem}) {
     if (ditem.totalDamage > 0) await documentUtils.deleteDocument(effect);
@@ -55,7 +46,7 @@ async function wake({document: effect}) {
 }
 export const stabilize = {
     name: 'Stabilize',
-    version: '2.1.14',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

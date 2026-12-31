@@ -19,10 +19,10 @@ async function use({document: item, workflow}) {
         if (existing) await documentUtils.deleteDocument(existing);
         return;
     }
-    const sourceEffect = documentUtils.getEffectByIdentifier(item, 'anchored');
-    if (!token || !sourceEffect) return;
+    if (!token) return;
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier: 'anchored', required: true});
+    if (!effectData) return;
     if (existing) await documentUtils.deleteDocument(existing);
-    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id});
     genericUtils.setProperty(effectData, 'flags.chris-premades.climbersKit', {
         anchor: {scene: token.parent.id, x: token.x, y: token.y, elevation: token.elevation},
         limit: automationUtils.getConfigValue(item, 'distance')
@@ -70,7 +70,7 @@ async function moved({document: effect, token}) {
 }
 export const climbersKit = {
     name: 'Climber\'s Kit',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

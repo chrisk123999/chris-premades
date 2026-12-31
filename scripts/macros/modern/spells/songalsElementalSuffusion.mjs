@@ -16,15 +16,14 @@ async function pulse(item, token, atLevel) {
     const activityData = activityUtils.getDamageModifiedActivityData(activity, '2d6', {types: [damageType]});
     await workflowUtils.syntheticActivityDataRoll(activityData, item, targets, {atLevel, userId, consumeResources: false, spellSlot: false});
 }
-async function cast({macroClass: {identifier, source}, workflow}) {
+async function cast({workflow}) {
     if (workflow.activity.identifier === 'songals-elemental-suffusion-pulse' || !workflow.token) return;
     const item = workflow.item;
     const userId = queryUtils.firstOwner(workflow.actor, true);
     const resistance = await dialogUtils.selectDamageType(damageTypes, item.name, 'CHRISPREMADES.Macros.Modern.SongalsElementalSuffusion.Resistance', {userId});
     if (!resistance) return;
-    const sourceEffect = documentUtils.getEffectByIdentifier(item, 'songalsElementalSuffusion');
-    if (!sourceEffect) return Logging.addMacroWarning(source, identifier, `Songal's Elemental Suffusion exited early because the songalsElementalSuffusion effect is missing from the item. (item) ${item.uuid}`);
-    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id, concentrationItem: item, parentEntity: effectUtils.getConcentrationEffect(workflow.actor, item), changeValues: {'system.traits.dr.value': resistance}});
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier: 'songalsElementalSuffusion', required: true, concentrationItem: item, parentEntity: effectUtils.getConcentrationEffect(workflow.actor, item), changeValues: {'system.traits.dr.value': resistance}});
+    if (!effectData) return;
     const circle = workflow.activity.flags['chris-premades']?.circleSpell;
     const extra = (circle?.targets ?? []).map(uuid => fromUuidSync(uuid, {strict: false})).filter(token => token?.actor && token.actor !== workflow.actor).slice(0, Math.min(circle?.count ?? 0, 9));
     const tokens = [workflow.token.document, ...extra];
@@ -38,7 +37,7 @@ async function turnStart({document: effect, token}) {
 }
 export const songalsElementalSuffusion = {
     name: 'Songal\'s Elemental Suffusion',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {pass: 'itemRollFinished', macro: cast, priority: 50}

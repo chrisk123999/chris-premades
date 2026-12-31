@@ -153,13 +153,9 @@ async function join({workflow}) {
         await actorUtils.spendSpellSlots(workflow.actor, slot);
     }
     if (circle.long) {
-        const [concentration] = await effectUtils.createEffects(workflow.actor, [{
-            name: effect.name,
-            img: workflow.item.img,
-            origin: effect.uuid,
-            statuses: ['concentrating'],
-            flags: {'chris-premades': {circleCastParticipant: effect.uuid}}
-        }]) ?? [];
+        const effectData = documentUtils.getEffectData(workflow.item, {identifier: 'circleCastParticipant', name: effect.name, origin: effect.uuid});
+        genericUtils.setProperty(effectData, 'flags.chris-premades.circleCastParticipant', effect.uuid);
+        const [concentration] = await effectUtils.createEffects(workflow.actor, [effectData]) ?? [];
         if (concentration) {
             await documentUtils.makeDependent(effect, [concentration]);
             await documentUtils.makeDependent(concentration, [effect]);
@@ -262,15 +258,11 @@ async function complete({macroClass: {identifier, source}, workflow}) {
     const spellConcentration = effectUtils.getConcentrationEffect(workflow.actor, spell);
     if (!spellWorkflow || !spellConcentration) return;
     const participants = circle.participants.map(uuid => fromUuidSync(uuid, {strict: false})?.actor).filter(Boolean);
+    const effectData = documentUtils.getEffectData(workflow.item, {identifier: 'circleCastDistributed', name: spellConcentration.name, img: spellConcentration.img, origin: spellConcentration.uuid});
+    genericUtils.setProperty(effectData, 'flags.chris-premades.circleCastDistributed', spellConcentration.uuid);
     const shared = [];
     for (const actor of participants) {
-        const [created] = await effectUtils.createEffects(actor, [{
-            name: spellConcentration.name,
-            img: spellConcentration.img,
-            origin: spellConcentration.uuid,
-            statuses: ['concentrating'],
-            flags: {'chris-premades': {circleCastDistributed: spellConcentration.uuid}}
-        }]) ?? [];
+        const [created] = await effectUtils.createEffects(actor, [effectData]) ?? [];
         if (created) shared.push(created.uuid);
     }
     await documentUtils.setFlag(spellConcentration, 'chris-premades', 'circleCastDistributed', {shared});
@@ -367,7 +359,7 @@ async function safeguardEnd({workflow}) {
 export const circleCastHooks = {preCreateRegion, preDeleteActiveEffect, deleteActiveEffect};
 export const circleCast = {
     name: 'Circle Cast',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {pass: 'activityPreItemRoll', macro: initiate, priority: 50},

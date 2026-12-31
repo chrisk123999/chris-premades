@@ -3,6 +3,15 @@
 - Effects that automations create now ship on the item as hidden effects, so they can be customized with the CatKit.
 ## Bug Fixes:
 - Visual Active Effects buttons work for Harkon's Bite, Amulet of the Lycanthrope, Form of the Beast (Warlock) and Feline Form.
+- Infuse Item finds artificer infusions again.
+- Dedicated Weapon enchants the chosen weapon.
+- Deleting Martial Adept or Superior Technique no longer loses the other's superiority die.
+- The 2024 Blackrazor grants its devoured soul benefits again.
+- `ignoreCover` set to ignore total cover works on the first use.
+- Spell-Storing Item no longer offers cantrips.
+- Ancestral Protectors no longer gives a marked creature Resistance when it heals itself.
+- All-Purpose Tool +2 and +3 have their correct rarity.
+- 2014 Bigby's Hand can be dismissed when the hand drops to 0 HP, and its Interposing Hand effect is removed when the spell ends.
 ## Automated Class Features:
 - 2014 Wizard: School of Divination and School of Enchantment.
 - 2024 Wizard: Diviner.

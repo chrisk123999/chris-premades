@@ -6,26 +6,22 @@ function launch({document: item, workflow}) {
     const {animation, options} = automationUtils.getResolvedAnimation(item, 'animation', {source: 'chris-premades', identifier: 'weaponAnimation'});
     playTargetAnimations(workflow, {animation, options: {...options, style: 'thrown', projectile: 'dagger'}});
 }
-async function transform(item, activity) {
-    const transformed = documentUtils.getEffectByIdentifier(item, 'meatHookshotTransformed');
+async function transform(item) {
+    const transformed = documentUtils.getEffectByIdentifier(item, 'meatHookshotTransformed', {excludeHidden: true});
     if (transformed) {
         await documentUtils.deleteDocument(transformed);
         return;
     }
     const hidden = {sickle: true, battleaxe: false, hookshot: false};
     const changes = Object.entries(hidden).map(([identifier, value]) => ({key: 'system.activities.' + itemUtils.getActivityByIdentifier(item, identifier).id + '.flags.cat.hidden', type: 'override', value, phase: 'initial', priority: 20}));
-    await itemUtils.enchantItem(item, {
-        name: activity.name,
-        img: item.img,
-        origin: item.uuid,
-        system: {magical: false, changes},
-        flags: {cat: {identifier: 'meatHookshotTransformed', noAnimation: true}}
-    });
+    const effectData = documentUtils.getEffectData(item, {identifier: 'meatHookshotTransformed', changes});
+    effectData.system.magical = false;
+    await itemUtils.enchantItem(item, effectData);
 }
 async function used({document: item, workflow}) {
     const identifier = workflow.activity.identifier;
     if (identifier === 'transform') {
-        await transform(item, workflow.activity);
+        await transform(item);
         return;
     }
     if (identifier !== 'hookshot' || !workflow.token) return;
@@ -44,7 +40,7 @@ async function used({document: item, workflow}) {
 }
 export const meatHookshot = {
     name: 'Meat Hookshot',
-    version: '2.1.7',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

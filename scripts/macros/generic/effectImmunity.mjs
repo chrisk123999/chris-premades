@@ -23,10 +23,17 @@ async function track(activity, actors, immunity) {
         await documentUtils.setFlag(tracker, 'chris-premades', 'effectImmunity.actors', [...tracked]);
         return;
     }
-    const effectData = documentUtils.getEffectData(activity, {identifier: 'effectImmunityTracker', name: activity.item.name, img: activity.item.img, duration: {value: null, units: 'seconds'}});
+    const effectData = documentUtils.getEffectData(activity.item, {
+        identifier: 'effectImmunityTracker',
+        origin: activity.uuid,
+        defaults: {
+            specialDuration: ['longRest'],
+            macros: [{type: 'effect', macros: [{source: 'chris-premades', rules: 'all', identifier: 'effectImmunityTracker'}]}]
+        }
+    });
     genericUtils.setProperty(effectData, 'flags.chris-premades.effectImmunity', {actors: uuids, immunity});
     genericUtils.setProperty(effectData, 'flags.dae.expiryMode', 'delete');
-    await effectUtils.createEffects(activity.actor, [effectData], {specialDuration: ['longRest'], macros: [{type: 'effect', macros: [{source: 'chris-premades', rules: 'all', identifier: 'effectImmunityTracker'}]}]});
+    await effectUtils.createEffects(activity.actor, [effectData]);
 }
 function immuneTargets(activity, workflow, {effect: effectId, skipAffected, anySource}) {
     const immunityUuid = activity.item.effects.get(effectId)?.uuid;

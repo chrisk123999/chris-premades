@@ -26,7 +26,7 @@ async function wielding({workflow}) {
     workflow.aborted = true;
     return true;
 }
-async function transfer({document: item, macroClass: {identifier, source}, workflow}) {
+async function transfer({document: item, workflow}) {
     if (!isGhaalShaarat(workflow.item) || !workflow.token || !combatUtils.isOwnTurn(workflow.token.document)) return;
     const combatData = tokenUtils.getCombatData(workflow.token.document);
     const stamps = item.flags['chris-premades']?.perfectWeapon?.stamps ?? [];
@@ -38,11 +38,9 @@ async function transfer({document: item, macroClass: {identifier, source}, workf
     const amount = await dialogUtils.buttonDialog(item.name, 'CHRISPREMADES.Macros.Modern.PerfectWeapon.Transfer', [...buttons, ['CHRISPREMADES.Config.None', false]], {displayAsRows: false, userId: queryUtils.firstOwner(workflow.actor, true)});
     if (!amount) return;
     const effectData = documentUtils.getEffectData(item, {identifier: 'perfectWeaponAC', changeValues: {'system.attributes.ac.bonus': String(amount)}});
-    if (!effectData) return Logging.addMacroWarning(source, identifier, `Perfect Weapon exited early without locating its AC effect. (item) ${item.uuid} (effect identifier) perfectWeaponAC`);
     const acEffect = (await effectUtils.createEffects(workflow.actor, [effectData]))?.[0];
     if (!acEffect) return;
-    const penalty = {name: item.name, img: item.img, system: {changes: [{key: 'system.magicalBonus', type: 'override', value: String(total - amount), priority: 50}]}};
-    dataUtils.setOrigin(penalty, item);
+    const penalty = documentUtils.getEffectData(item, {identifier: 'perfectWeaponPenalty', changeValues: {'system.magicalBonus': String(total - amount)}});
     const weapon = workflow.actor.items.get(workflow.item.id) ?? workflow.item;
     const enchantment = await itemUtils.enchantItem(weapon, penalty);
     if (enchantment) await documentUtils.makeDependent(acEffect, [enchantment]);
@@ -96,7 +94,7 @@ export const runesOfWar = {
 };
 export const perfectWeapon = {
     name: 'Perfect Weapon',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

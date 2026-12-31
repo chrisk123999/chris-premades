@@ -289,12 +289,61 @@
       "subtype": ""
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Bite (Bat or Vampire Form Only)",
+      "img": "icons/creatures/abilities/fangs-teeth-bite.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "zHScexsANP58xebs",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "reduceMaxHP",
+          "hidden": true
+        }
+      },
+      "showIcon": 2,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!Tg98q643fCflGwUk.zHScexsANP58xebs"
+    }
+  ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0",
+        "version": "2.2.2",
         "monsterIdentifier": "vampire",
         "aliases": [
           "bite-bat-or-vampire-form-only"

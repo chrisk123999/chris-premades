@@ -28,12 +28,9 @@ async function suppress({document: item, workflow}) {
     const selection = fromUuidSync(workflowUtils.getWorkflowProperty(workflow, 'strangeMetabolism'), {strict: false});
     if (!selection) return;
     await documentUtils.update(selection, {disabled: true});
-    await effectUtils.createEffects(workflow.actor, [{
-        name: item.name,
-        img: item.img,
-        duration: {value: 1, units: 'minutes'},
-        flags: {'chris-premades': {strangeMetabolism: selection.uuid}, cat: {macros: {effect: [{source: 'chris-premades', rules: '2014', identifier: 'strange-metabolism'}]}}}
-    }]);
+    const effectData = documentUtils.getEffectData(item, {identifier: 'strangeMetabolism'});
+    genericUtils.setProperty(effectData, 'flags.chris-premades.strangeMetabolism', selection.uuid);
+    await effectUtils.createEffects(workflow.actor, [effectData]);
 }
 async function restore({document: effect}) {
     const suppressed = fromUuidSync(effect.flags['chris-premades']?.strangeMetabolism, {strict: false});
@@ -78,7 +75,7 @@ async function reconstruction({document: effect, token}) {
 }
 export const mutagencraft = {
     name: 'Mutagencraft',
-    version: '2.1.11',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

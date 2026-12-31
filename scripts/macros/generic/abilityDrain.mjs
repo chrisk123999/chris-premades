@@ -11,16 +11,14 @@ async function use({document: activity, macroClass: {identifier, source}, workfl
         const effect = documentUtils.getEffectByIdentifier(token.actor, 'abilityDrain', {multiple: true}).find(effect => effect.origin === activity.uuid);
         const key = 'system.abilities.' + config.ability + '.value';
         if (effect) {
-            await documentUtils.update(effect, {'system.changes': [{key, type: 'add', value: parseInt(effect.system.changes[0].value) - drain, priority: 20}]});
+            await documentUtils.update(effect, {'system.changes': effect.system.toObject().changes.map(change => change.key === key ? {...change, value: parseInt(change.value) - drain} : change)});
         } else {
-            const effectData = documentUtils.getEffectData(activity, {
+            const effectData = documentUtils.getEffectData(activity.item, {
                 identifier: 'abilityDrain',
-                name: activity.item.name,
-                img: activity.item.img,
-                showIcon: 2,
-                duration: {value: null, units: 'seconds'},
+                origin: activity.uuid,
                 changes: [{key, type: 'add', value: -drain, priority: 20}],
-                specialDuration: config.expire === 'never' ? undefined : [config.expire === 'short' ? 'shortRest' : 'longRest']
+                specialDuration: config.expire === 'never' ? undefined : [config.expire === 'short' ? 'shortRest' : 'longRest'],
+                defaults: {showIcon: 2}
             });
             await effectUtils.createEffects(token.actor, [effectData]);
         }

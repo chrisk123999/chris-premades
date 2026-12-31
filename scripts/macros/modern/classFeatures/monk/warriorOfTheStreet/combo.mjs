@@ -18,11 +18,10 @@ function playAnimation(item, workflow, bonus) {
 }
 async function begin(item, workflow, startBonus) {
     const activity = itemUtils.getActivityByIdentifier(item, 'begin-combo');
-    const sourceEffect = documentUtils.getEffectByIdentifier(item, 'combo');
-    if (!activity || !sourceEffect || !activityUtils.checkCosts(activity)) return Logging.addMacroWarning('chris-premades', 'combo', `Combo skipped without its activity, effect or uses. (item) ${item.uuid}`);
+    const effectData = documentUtils.getEffectData(item, {identifier: 'combo', required: true});
+    if (!activity || !effectData || !activityUtils.checkCosts(activity)) return Logging.addMacroWarning('chris-premades', 'combo', `Combo skipped without its activity, effect or uses. (item) ${item.uuid}`);
     if (!await dialogUtils.confirmUseItem(item)) return;
     if (!await workflowUtils.completeActivityUse(activity)) return;
-    const effectData = documentUtils.getEffectData(item, {id: sourceEffect.id});
     genericUtils.setProperty(effectData, 'flags.chris-premades.combo.bonus', startBonus);
     const effect = (await effectUtils.createEffects(workflow.actor, [effectData]))?.[0];
     if (effect) playAnimation(item, workflow, startBonus);
@@ -70,7 +69,7 @@ async function damaged({document: effect, ditem}) {
 }
 export const combo = {
     name: 'Combo',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

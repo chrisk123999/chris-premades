@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, compendiumUtils, constants, effectUtils, genericUtils, itemUtils} from '../../../../proxy.mjs';
+import {actorUtils, automationUtils, compendiumUtils, constants, documentUtils, effectUtils, genericUtils, itemUtils} from '../../../../proxy.mjs';
 const itemIDs = new Set([
     'ball-bearings', 'basket', 'bedroll', 'bell', 'blanket', 'block-and-tackle', 'bottle-glass', 'bucket',
     'caltrops', 'candle', 
@@ -42,28 +42,18 @@ async function use({workflow}) {
     const item = (await compendiumUtils.selectFromCompendiumBrowser('physical', options))?.[0];
     if (!item) return;
     let parentEntity = actorUtils.getEffectByIdentifier(workflow.actor, 'tinkersMagic');
-    parentEntity ??= (await effectUtils.createEffects(workflow.actor, [{
-        showIcon: 0,
-        img: workflow.item.img,
-        name: workflow.item.name,
-        origin: workflow.item.uuid,
-        duration: {expiry: 'updateWorldTime'},
-        flags: {
-            cat: {identifier: 'tinkersMagic'},
-            dae: {
-                activity: workflow.activity.uuid,
-                specialDuration: ['longRest'],
-                expiryMode: 'delete'
-            }
-        }
-    }]))?.[0];
+    if (!parentEntity) {
+        const effectData = documentUtils.getEffectData(workflow.item, {identifier: 'tinkersMagic'});
+        genericUtils.setProperty(effectData, 'flags.dae.activity', workflow.activity.uuid);
+        parentEntity = (await effectUtils.createEffects(workflow.actor, [effectData]))?.[0];
+    }
     if (!parentEntity) return;
     const target = workflow.targets.documents[0]?.actor ?? workflow.actor;
     await itemUtils.createItems(target, [item.toObject()], {parentEntity});
 }
 export const tinkersMagic = {
     name: 'Tinker\'s Magic',
-    version: '2.1.4',
+    version: '2.2.2',
     rules: '2024',
     notes: 'Target a willing creature to create an item in their inventory. The item is otherwise made on this character.',
     roll: [

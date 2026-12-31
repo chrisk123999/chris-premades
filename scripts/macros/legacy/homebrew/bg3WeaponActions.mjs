@@ -99,9 +99,8 @@ async function riders({document: activity, workflow}) {
     }
     if (!workflow.failedSaves.count) return;
     const source = await compendiumUtils.getDocumentByIdentifier(cpr.packs.legacy.misc, key);
-    const sourceEffect = documentUtils.getEffectByIdentifier(source, key + '-rider');
-    if (!sourceEffect) return;
-    const effectData = documentUtils.getEffectData(source, {id: sourceEffect.id});
+    const effectData = documentUtils.getEffectData(source, {identifier: key + '-rider', required: true});
+    if (!effectData) return;
     const skip = unaffected[key];
     await Promise.all(workflow.failedSaves.documents.filter(token => token.actor && !skip?.(token.actor)).map(token => effectUtils.createEffects(token.actor, [effectData])));
 }
@@ -118,7 +117,7 @@ async function gapingWounds({workflow}) {
 export const bg3Hooks = {equipped, rest};
 export const bg3WeaponAction = {
     name: 'BG3 Weapon Action',
-    version: '2.1.9',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

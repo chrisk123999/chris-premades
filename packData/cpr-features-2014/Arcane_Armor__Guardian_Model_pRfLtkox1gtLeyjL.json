@@ -283,13 +283,67 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!pRfLtkox1gtLeyjL.7pGvTWoCokMv2wyO"
+    },
+    {
+      "name": "Defensive Field",
+      "img": "icons/magic/defensive/shield-barrier-glowing-triangle-green.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "DVu89tKhsAqUKyj9",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "defensiveField",
+          "hidden": true,
+          "specialDuration": [
+            "tempHP"
+          ]
+        },
+        "dae": {
+          "stackable": "noneNameOnly"
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!pRfLtkox1gtLeyjL.DVu89tKhsAqUKyj9"
     }
   ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [
