@@ -13,7 +13,6 @@ export const incubusNightmare = {
     name: 'Nightmare',
     version: '2.1.14',
     rules: '2024',
-    monsterIdentifier: 'incubus',
     roll: [
         {
             pass: 'activityRollFinished',

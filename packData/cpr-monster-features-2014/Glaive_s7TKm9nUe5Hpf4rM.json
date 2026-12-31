@@ -541,7 +541,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.12",
-        "monsterIdentifier": "bearded-devil"
+        "sourceType": [
+          "npc:bearded-devil"
+        ]
       }
     }
   },

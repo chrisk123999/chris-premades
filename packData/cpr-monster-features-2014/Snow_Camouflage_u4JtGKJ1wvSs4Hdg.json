@@ -47,7 +47,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "winter-wolf"
+        "sourceType": [
+          "npc:winter-wolf"
+        ]
       },
       "macros": {
         "skill": [

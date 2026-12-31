@@ -19,7 +19,6 @@ export const armyArcana = {
     name: 'Army Arcana',
     version: '2.2.2',
     rules: '2014',
-    monsterIdentifier: 'hobgoblin-devastator',
     roll: [
         {
             pass: 'actorPreambleComplete',

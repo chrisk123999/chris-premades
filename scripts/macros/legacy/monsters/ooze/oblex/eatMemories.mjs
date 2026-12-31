@@ -50,7 +50,5 @@ export const adultOblexEatMemories = {
     name: 'Eat Memories',
     version: '2.2.2',
     rules: '2014',
-    monsterIdentifier: 'adult-oblex',
     roll
 };
-export const elderOblexEatMemories = {...adultOblexEatMemories, monsterIdentifier: 'elder-oblex'};

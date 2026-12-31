@@ -241,7 +241,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "gnome-squidling"
+        "sourceType": [
+          "npc:gnome-squidling"
+        ]
       }
     }
   },

@@ -493,7 +493,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "duergar-mind-master"
+        "sourceType": [
+          "npc:duergar-mind-master"
+        ]
       }
     }
   },

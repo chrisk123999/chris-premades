@@ -56,9 +56,11 @@
         ]
       },
       "automation": {
-        "sourceType": "race:loxodon",
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.1.12",
+        "sourceType": [
+          "race:loxodon"
+        ]
       }
     }
   },

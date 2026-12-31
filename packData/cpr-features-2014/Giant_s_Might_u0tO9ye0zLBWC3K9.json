@@ -258,7 +258,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "sourceType": "subclass:rune-knight"
+        "sourceType": [
+          "subclass:rune-knight"
+        ]
       }
     }
   },

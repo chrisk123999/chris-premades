@@ -226,7 +226,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "shadow-demon"
+        "sourceType": [
+          "npc:shadow-demon"
+        ]
       }
     }
   },

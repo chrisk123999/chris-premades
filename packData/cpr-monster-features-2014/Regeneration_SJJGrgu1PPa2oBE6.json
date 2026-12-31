@@ -357,7 +357,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "wood-woad"
+        "sourceType": [
+          "npc:wood-woad"
+        ]
       },
       "macros": {
         "roll": [

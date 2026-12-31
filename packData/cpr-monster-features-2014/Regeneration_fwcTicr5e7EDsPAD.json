@@ -357,7 +357,11 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "revenant"
+        "sourceType": [
+          "npc:devkarin-lich",
+          "npc:lynx-creatlach",
+          "npc:revenant"
+        ]
       },
       "macros": {
         "roll": [

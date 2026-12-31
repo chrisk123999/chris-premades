@@ -299,7 +299,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "fire-giant-of-evil-fire"
+        "sourceType": [
+          "npc:fire-giant-of-evil-fire"
+        ]
       }
     }
   },

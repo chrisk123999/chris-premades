@@ -265,7 +265,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "piercer-(ice-variant)"
+        "sourceType": [
+          "npc:piercer-(ice-variant)"
+        ]
       }
     }
   },

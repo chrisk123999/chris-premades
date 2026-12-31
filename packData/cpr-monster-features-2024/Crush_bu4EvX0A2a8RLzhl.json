@@ -454,7 +454,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "darkmantle"
+        "sourceType": [
+          "npc:darkmantle"
+        ]
       }
     }
   },

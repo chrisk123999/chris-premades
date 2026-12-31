@@ -40,7 +40,7 @@
                 {
                   "source": "chris-premades",
                   "rules": "2014",
-                  "identifier": "suffering-echoes|gallows-speaker"
+                  "identifier": "suffering-echoes|npc:gallows-speaker"
                 }
               ]
             }
@@ -411,8 +411,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
-        "monsterIdentifier": "gallows-speaker"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:gallows-speaker"
+        ]
       }
     }
   },

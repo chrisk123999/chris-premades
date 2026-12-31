@@ -230,7 +230,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "swarm-of-rats"
+        "sourceType": [
+          "npc:swarm-of-rats"
+        ]
       }
     }
   },

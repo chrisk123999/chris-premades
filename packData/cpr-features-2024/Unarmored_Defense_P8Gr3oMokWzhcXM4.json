@@ -86,9 +86,11 @@
   "flags": {
     "cat": {
       "automation": {
-        "sourceType": "class:monk",
         "source": "chris-premades",
-        "version": "2.1.0"
+        "version": "2.1.0",
+        "sourceType": [
+          "class:monk"
+        ]
       }
     }
   },

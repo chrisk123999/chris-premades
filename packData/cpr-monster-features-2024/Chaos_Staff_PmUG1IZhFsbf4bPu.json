@@ -1263,7 +1263,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.12",
-        "monsterIdentifier": "green-slaad"
+        "sourceType": [
+          "npc:green-slaad"
+        ]
       }
     }
   },

@@ -307,7 +307,10 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "succubus"
+        "sourceType": [
+          "npc:incubus",
+          "npc:succubus"
+        ]
       }
     }
   },

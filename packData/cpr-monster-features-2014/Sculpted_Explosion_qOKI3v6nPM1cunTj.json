@@ -109,7 +109,7 @@
                 {
                   "source": "chris-premades",
                   "rules": "2014",
-                  "identifier": "sculpted-explosion|evoker-wizard"
+                  "identifier": "sculpted-explosion|npc:evoker-wizard"
                 }
               ]
             },
@@ -318,7 +318,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "evoker-wizard"
+        "sourceType": [
+          "npc:evoker-wizard"
+        ]
       },
       "macros": {
         "roll": [

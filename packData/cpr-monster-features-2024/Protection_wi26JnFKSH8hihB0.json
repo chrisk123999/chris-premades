@@ -234,15 +234,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.8",
-        "sourceType": "shield-guardian"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:shield-guardian"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2024",
-            "identifier": "protection|shield-guardian"
+            "identifier": "protection|npc:shield-guardian"
           }
         ]
       }

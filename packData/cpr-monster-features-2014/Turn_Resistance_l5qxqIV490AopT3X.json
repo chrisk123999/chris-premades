@@ -41,7 +41,11 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.1",
-        "monsterIdentifier": "lich"
+        "sourceType": [
+          "npc:devkarin-lich",
+          "npc:jarad-vod-savo",
+          "npc:lich"
+        ]
       },
       "macros": {
         "save": [

@@ -421,7 +421,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "hobgoblin-warlord"
+        "sourceType": [
+          "npc:hobgoblin-warlord"
+        ]
       }
     }
   },

@@ -553,7 +553,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "medusa"
+        "sourceType": [
+          "npc:medusa"
+        ]
       },
       "macros": {
         "combat": [

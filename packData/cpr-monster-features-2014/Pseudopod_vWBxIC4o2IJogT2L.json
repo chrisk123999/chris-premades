@@ -250,7 +250,10 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "mimic"
+        "sourceType": [
+          "npc:giant-mimic",
+          "npc:mimic"
+        ]
       }
     }
   },

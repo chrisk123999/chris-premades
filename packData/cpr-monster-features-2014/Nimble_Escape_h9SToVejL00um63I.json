@@ -219,7 +219,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.13",
-        "monsterIdentifier": "goblin-boss"
+        "sourceType": [
+          "npc:goblin-boss"
+        ]
       }
     }
   },

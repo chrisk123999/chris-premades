@@ -294,7 +294,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "bodak"
+        "sourceType": [
+          "npc:bodak"
+        ]
       },
       "macros": {
         "combat": [

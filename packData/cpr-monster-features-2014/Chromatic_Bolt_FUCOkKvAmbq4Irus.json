@@ -234,7 +234,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "kobold-scale-sorcerer"
+        "sourceType": [
+          "npc:kobold-scale-sorcerer"
+        ]
       },
       "macros": {
         "roll": [

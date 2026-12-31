@@ -128,7 +128,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.11",
-        "sourceType": "subclass:echo-knight"
+        "sourceType": [
+          "subclass:echo-knight"
+        ]
       },
       "macros": {
         "roll": [

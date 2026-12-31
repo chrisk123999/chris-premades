@@ -322,7 +322,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "sourceType": "subclass:rune-knight"
+        "sourceType": [
+          "subclass:rune-knight"
+        ]
       },
       "macros": {
         "item": [

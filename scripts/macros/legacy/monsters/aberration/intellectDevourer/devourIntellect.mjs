@@ -11,7 +11,6 @@ export const devourIntellect = {
     name: 'Devour Intellect',
     version: '2.2.2',
     rules: '2014',
-    monsterIdentifier: 'intellect-devourer',
     roll: [
         {
             pass: 'itemRollFinished',

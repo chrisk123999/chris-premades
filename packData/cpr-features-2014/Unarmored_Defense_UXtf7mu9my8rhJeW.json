@@ -87,8 +87,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "sourceType": "class:barbarian",
-        "version": "2.1.0"
+        "version": "2.1.0",
+        "sourceType": [
+          "class:barbarian"
+        ]
       }
     }
   },

@@ -398,7 +398,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.12",
-        "monsterIdentifier": "harpy"
+        "sourceType": [
+          "npc:harpy"
+        ]
       }
     }
   },

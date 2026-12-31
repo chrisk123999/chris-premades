@@ -633,7 +633,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.1",
-        "monsterIdentifier": "dream-eater"
+        "sourceType": [
+          "npc:dream-eater"
+        ]
       }
     }
   },

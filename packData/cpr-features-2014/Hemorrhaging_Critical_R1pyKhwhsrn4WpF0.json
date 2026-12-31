@@ -93,7 +93,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "sourceType": "subclass:gunslinger"
+        "sourceType": [
+          "subclass:gunslinger"
+        ]
       },
       "macros": {
         "roll": [

@@ -300,7 +300,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "shadow"
+        "sourceType": [
+          "npc:shadow"
+        ]
       }
     }
   },

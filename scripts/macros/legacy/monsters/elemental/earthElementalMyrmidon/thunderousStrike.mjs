@@ -15,7 +15,6 @@ export const earthElementalMyrmidonThunderousStrike = {
     name: 'Thunderous Strike',
     version: '2.1.14',
     rules: '2014',
-    monsterIdentifier: 'earth-elemental-myrmidon',
     roll: [
         {
             pass: 'actorDamageRollComplete',

@@ -16,7 +16,6 @@ export const soulThirst = {
     name: 'Soul Thirst',
     version: '2.2.2',
     rules: '2014',
-    monsterIdentifier: 'shadar-kai-soul-monger',
     roll: [
         {
             pass: 'actorRollFinished',

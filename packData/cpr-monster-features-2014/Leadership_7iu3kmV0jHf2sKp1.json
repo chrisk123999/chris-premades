@@ -345,7 +345,15 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "knight"
+        "sourceType": [
+          "npc:alagarthas",
+          "npc:ashen-knight",
+          "npc:hobgoblin-captain",
+          "npc:hobgoblin-warlord",
+          "npc:horgar-steelshadow-v",
+          "npc:knight",
+          "npc:knight-of-the-mithral-shield"
+        ]
       }
     }
   },

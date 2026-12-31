@@ -27,7 +27,6 @@ export const shamblingMoundSlam = {
     name: 'Slam',
     version: '2.2.2',
     rules: '2014',
-    monsterIdentifier: 'shambling-mound',
     roll: [
         {
             pass: 'activityRollFinished',

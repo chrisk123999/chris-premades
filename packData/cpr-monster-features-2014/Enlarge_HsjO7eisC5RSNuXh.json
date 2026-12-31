@@ -273,8 +273,11 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
-        "monsterIdentifier": "duergar"
+        "version": "2.1.14",
+        "sourceType": [
+          "npc:duergar",
+          "npc:horgar-steelshadow-v"
+        ]
       },
       "config": {
         "sizeSteps": 1

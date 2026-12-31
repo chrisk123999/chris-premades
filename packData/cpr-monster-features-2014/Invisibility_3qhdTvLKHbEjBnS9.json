@@ -250,7 +250,10 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "duergar"
+        "sourceType": [
+          "npc:duergar",
+          "npc:horgar-steelshadow-v"
+        ]
       }
     }
   },

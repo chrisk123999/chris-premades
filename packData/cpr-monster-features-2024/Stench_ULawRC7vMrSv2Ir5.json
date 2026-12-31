@@ -254,7 +254,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "hezrou"
+        "sourceType": [
+          "npc:hezrou"
+        ]
       },
       "macros": {
         "aura": [

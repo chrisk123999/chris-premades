@@ -9,7 +9,6 @@ export const nightwalkerFingerOfDoom = {
     name: 'Finger of Doom',
     version: '2.2.2',
     rules: '2014',
-    monsterIdentifier: 'nightwalker',
     roll: [
         {
             pass: 'activityRollFinished',

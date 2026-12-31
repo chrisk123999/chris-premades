@@ -110,7 +110,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.1",
-        "monsterIdentifier": "ghast"
+        "sourceType": [
+          "npc:ghast"
+        ]
       },
       "macros": {
         "aura": [

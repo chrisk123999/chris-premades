@@ -284,14 +284,16 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "intellect-devourer"
+        "sourceType": [
+          "npc:intellect-devourer"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2014",
-            "identifier": "devour-intellect|intellect-devourer"
+            "identifier": "devour-intellect|npc:intellect-devourer"
           }
         ]
       }

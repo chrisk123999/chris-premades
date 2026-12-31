@@ -166,7 +166,7 @@
                 {
                   "source": "chris-premades",
                   "rules": "2014",
-                  "identifier": "finger-of-doom|nightwalker"
+                  "identifier": "finger-of-doom|npc:nightwalker"
                 },
                 {
                   "source": "chris-premades",
@@ -385,8 +385,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
-        "monsterIdentifier": "nightwalker"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:nightwalker"
+        ]
       }
     }
   },

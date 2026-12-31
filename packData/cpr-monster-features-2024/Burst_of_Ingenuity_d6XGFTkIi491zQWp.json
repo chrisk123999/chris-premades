@@ -208,7 +208,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "sphinx-of-wonder"
+        "sourceType": [
+          "npc:sphinx-of-wonder"
+        ]
       },
       "macros": {
         "check": [

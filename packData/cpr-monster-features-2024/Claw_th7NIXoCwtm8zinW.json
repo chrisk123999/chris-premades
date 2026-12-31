@@ -429,7 +429,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "ghast-gravecaller"
+        "sourceType": [
+          "npc:ghast-gravecaller"
+        ]
       }
     }
   },

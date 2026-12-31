@@ -293,7 +293,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "centaur-warden"
+        "sourceType": [
+          "npc:centaur-warden"
+        ]
       }
     }
   },

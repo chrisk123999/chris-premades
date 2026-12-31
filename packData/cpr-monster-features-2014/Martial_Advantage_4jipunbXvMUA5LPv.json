@@ -37,7 +37,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "hobgoblin-captain"
+        "sourceType": [
+          "npc:hobgoblin-captain"
+        ]
       },
       "macros": {
         "roll": [

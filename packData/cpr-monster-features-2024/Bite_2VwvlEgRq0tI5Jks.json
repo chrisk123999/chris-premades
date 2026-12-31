@@ -248,7 +248,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "mimic"
+        "sourceType": [
+          "npc:mimic"
+        ]
       },
       "macros": {
         "roll": [

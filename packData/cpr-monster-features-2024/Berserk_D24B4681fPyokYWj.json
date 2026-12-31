@@ -404,7 +404,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.12",
-        "monsterIdentifier": "flesh-golem"
+        "sourceType": [
+          "npc:flesh-golem"
+        ]
       },
       "macros": {
         "combat": [

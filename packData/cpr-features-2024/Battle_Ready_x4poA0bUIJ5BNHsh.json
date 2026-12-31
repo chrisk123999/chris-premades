@@ -88,8 +88,11 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11",
-        "sourceType": "subclass:battle-smith"
+        "version": "2.2.0",
+        "sourceType": [
+          "subclass:battle-smith",
+          "subclass:forge-adept"
+        ]
       },
       "alternateAttributes": {
         "Ability": [

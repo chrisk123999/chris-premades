@@ -356,7 +356,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "sourceType": "class:fighter",
+        "sourceType": [
+          "class:fighter"
+        ],
         "aliases": [
           "fighting-style-superior-technique"
         ]

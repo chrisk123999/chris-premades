@@ -357,7 +357,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "vegepygmy"
+        "sourceType": [
+          "npc:vegepygmy"
+        ]
       },
       "macros": {
         "roll": [

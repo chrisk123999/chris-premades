@@ -1251,7 +1251,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "gray-slaad"
+        "sourceType": [
+          "npc:gray-slaad"
+        ]
       }
     }
   },

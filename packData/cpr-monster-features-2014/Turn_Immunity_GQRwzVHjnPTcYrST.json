@@ -41,7 +41,13 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.1",
-        "monsterIdentifier": "revenant"
+        "sourceType": [
+          "npc:crawling-claw",
+          "npc:giant-skeleton",
+          "npc:lynx-creatlach",
+          "npc:revenant",
+          "npc:stomping-foot"
+        ]
       },
       "macros": {
         "save": [

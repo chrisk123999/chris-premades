@@ -255,7 +255,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "mind-flayer"
+        "sourceType": [
+          "npc:mind-flayer"
+        ]
       }
     }
   },

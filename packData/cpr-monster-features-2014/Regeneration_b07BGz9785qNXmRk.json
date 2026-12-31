@@ -304,7 +304,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "vampire-spawn"
+        "sourceType": [
+          "npc:vampire-spawn"
+        ]
       },
       "macros": {
         "roll": [

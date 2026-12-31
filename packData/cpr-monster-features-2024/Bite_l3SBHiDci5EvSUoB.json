@@ -272,7 +272,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "worg"
+        "sourceType": [
+          "npc:worg"
+        ]
       }
     }
   },

@@ -41,7 +41,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.1",
-        "monsterIdentifier": "avatar-of-death"
+        "sourceType": [
+          "npc:avatar-of-death"
+        ]
       },
       "macros": {
         "save": [
