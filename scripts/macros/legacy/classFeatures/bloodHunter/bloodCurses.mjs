@@ -28,7 +28,7 @@ async function fallenPuppet({document: item, macroClass: {identifier, source}, w
     const amplified = activity.identifier === 'amplify';
     if (amplified) {
         const speed = Math.floor((puppet.actor.system.attributes.movement.speeds.walk ?? 0) / 2);
-        if (speed) await tokenUtils.displaceToken(puppet, {sourceToken: puppet, range: speed, action: 'walk'});
+        if (speed) await tokenUtils.displaceToken(puppet, {sourceToken: puppet, range: speed, action: 'walk', userId});
     }
     const weapons = puppet.actor.items.filter(weapon => weapon.type === 'weapon' && weapon.system.equipped && weapon.system.activities.some(entry => entry.type === 'attack'));
     if (!weapons.length) return Logging.addMacroWarning(source, identifier, `Blood Curse of the Fallen Puppet skipped the attack, puppet has no equipped weapon. (item) ${item.uuid}, (target) ${puppet.uuid}`);

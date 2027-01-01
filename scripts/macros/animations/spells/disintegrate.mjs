@@ -60,7 +60,7 @@ async function play(sourceToken, targetToken, {killed} = {}) {
     const isPatreon = tier === 'patreon';
     const circle = animationUtils.pickFile('jb2a.magic_signs.circle.02.transmutation.loop.dark_green', 'jb2a.magic_signs.circle.02.transmutation.loop.dark_yellow');
     /* eslint-disable indent */
-    const sequence = new Sequence()
+    const sequence = new Sequence({softFail: true})
         .effect()
             .atLocation(sourceToken)
             .file(circle)

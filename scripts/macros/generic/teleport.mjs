@@ -88,12 +88,14 @@ async function use({document, macroClass: {identifier, source}, workflow}) {
         if (!placement) return;
         const userId = queryUtils.firstOwner(workflow.actor, true);
         for (const follower of followers) {
-            await tokenUtils.teleportToken(follower, {...teleportOptions, range: placement, centerpoint: token.getCenterPoint(), sightToken: token, userId});
+            await tokenUtils.teleportToken(follower, {...teleportOptions, range: placement, rangeToken: token, sightToken: token, userId});
         }
         return;
     }
     for (const target of workflow.failedSaves.tokens) {
-        await tokenUtils.teleportToken(target.document, {...teleportOptions, range, centerpoint: workflow.token.center});
+        const spaces = Math.max(0, (target.document.width + workflow.token.document.width) / 2 - 1);
+        const reach = config.rangeFromTarget ? range : range + distanceUtils.fromGridSpaces(target.document.parent, spaces);
+        await tokenUtils.teleportToken(target.document, {...teleportOptions, range: reach, centerpoint: (config.rangeFromTarget ? target : workflow.token).center});
     }
 }
 /**
@@ -103,7 +105,7 @@ async function use({document, macroClass: {identifier, source}, workflow}) {
  */
 export const teleport = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.2',
     category: 'movement',
     generic: true,
     documents: ['activity'],
@@ -147,6 +149,13 @@ export const teleport = {
             category: 'behavior',
             label: 'CHRISPREMADES.Macros.Generic.Teleport.RangeFromRoll.Label',
             hint: 'CHRISPREMADES.Macros.Generic.Teleport.RangeFromRoll.Hint'
+        },
+        rangeFromTarget: {
+            default: false,
+            type: 'checkbox',
+            category: 'behavior',
+            label: 'CHRISPREMADES.Macros.Generic.Teleport.RangeFromTarget.Label',
+            hint: 'CHRISPREMADES.Macros.Generic.Teleport.RangeFromTarget.Hint'
         },
         requireSight: {
             default: true,

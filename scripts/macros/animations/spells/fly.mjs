@@ -4,7 +4,7 @@ async function create(effect, targetToken) {
     const isPatreon = animationUtils.jb2aCheck() === 'patreon';
     const hasAse = animationUtils.aseCheck();
     /* eslint-disable indent */
-    await new Sequence()
+    await new Sequence({softFail: true})
         .effect()
             .file('jb2a.magic_signs.circle.02.conjuration.loop.yellow')
             .atLocation(targetToken)

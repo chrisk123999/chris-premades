@@ -11,7 +11,7 @@ export const wallOfSnow = wallMacro({name: 'Wall of Snow'}, {
         sectionLength: 10,
         push: true,
         color: '#e8f4ff',
-        panels: wallPanel(item.name, {hp: 10, ac: 10, immune: ['cold', 'poison', 'psychic'], vulnerable: ['fire', 'radiant']}),
-        draw: {summary: wallSummary('CHRISPREMADES.Macros.Generic.Wall.PreviewPushed')}
+        panels: wallPanel(item.name, {hp: 10, ac: 10, immune: ['cold', 'poison', 'psychic'], vulnerable: ['fire', 'radiant'], img: 'icons/magic/water/barrier-ice-wall-snow.webp'}),
+        draw: {summary: wallSummary('CHRISPREMADES.Macros.Generic.Wall.PreviewPushed', undefined, 1)}
     })
 });

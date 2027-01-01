@@ -69,7 +69,7 @@ async function selfAttack({document: item, workflow}) {
     const selfToken = actorUtils.getFirstToken(item.actor);
     await workflowUtils.syntheticItemRoll(item, selfToken ? [selfToken] : []);
     const newRoll = await workflow.attackRoll.reroll();
-    if (newRoll) await workflow.setAttackRoll(newRoll);
+    if (newRoll) await workflowUtils.setAttackRoll(workflow, newRoll);
 }
 async function thirdPartyAttack({document: item, workflow}) {
     if (!workflow.attackRoll) return;
@@ -90,14 +90,14 @@ async function thirdPartyAttack({document: item, workflow}) {
         await workflowUtils.syntheticItemRoll(feature, [token], {userId});
         const newRoll = await workflow.attackRoll.reroll();
         if (newRoll) {
-            await workflow.setAttackRoll(newRoll);
+            await workflowUtils.setAttackRoll(workflow, newRoll);
             break;
         }
     }
 }
 export const chronalShift = {
     name: 'Chronal Shift',
-    version: '2.1.10',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'actorAttackRoll', macro: selfAttack, priority: 800},

@@ -2,7 +2,7 @@ import {animationUtils} from '../../../proxy.mjs';
 async function attack(sourceToken, targetToken, {missed, strike} = {}) {
     const strikeDuration = missed ? 3000 : 6000;
     /* eslint-disable indent */
-    await new Sequence()
+    await new Sequence({softFail: true})
         .effect()
             .file(animationUtils.pickFile('jb2a.ward.star.yellow.02', 'jb2a.ward.star.yellow'))
             .atLocation(sourceToken)

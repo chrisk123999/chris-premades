@@ -140,7 +140,20 @@
         "otherActivityId": "none",
         "otherActivityAsParentType": true,
         "img": "",
-        "appliedEffects": []
+        "appliedEffects": [],
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
+                }
+              ]
+            }
+          }
+        }
       }
     },
     "uses": {

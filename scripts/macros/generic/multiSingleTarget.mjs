@@ -1,13 +1,20 @@
 import {activityUtils, actorUtils, automationUtils, dialogUtils, documentUtils, Logging, queryUtils, rollUtils, workflowUtils} from '../../proxy.mjs';
+const castAnimations = new Map();
 export function resolveCastFormula(formula, castData) {
     if (castData?.castLevel) formula = formula.replaceAll('@item.level', castData.castLevel);
     if (castData?.scaling) formula = formula.replaceAll('@scaling', castData.scaling);
     return formula;
 }
+function getCantripIncrease({actor, item}) {
+    const level = actor.system.cantripLevel?.(item) || actorUtils.getLevelOrCR(actor);
+    return Math.floor((level + 1) / 6);
+}
 async function use({document, workflow}) {
     const activityId = automationUtils.getGenericConfigValue(document, 'chris-premades', 'multiSingleTarget', 'activityId');
     if (activityId != workflow.activity.id || !workflow.targets.count) return;
-    const formula = resolveCastFormula(automationUtils.getGenericConfigValue(document, 'chris-premades', 'multiSingleTarget', 'formula'), workflow.castData);
+    const configFormula = automationUtils.getGenericConfigValue(document, 'chris-premades', 'multiSingleTarget', 'formula');
+    const isCantrip = workflow.item.type === 'spell' && workflow.item.system.level === 0;
+    const formula = resolveCastFormula(isCantrip ? configFormula.replaceAll('@scaling.increase', getCantripIncrease(workflow)) : configFormula, workflow.castData);
     const bonusKey = 'flags.chris-premades.multiSingleTarget.' + documentUtils.getIdentifier(workflow.item);
     const bonus = actorUtils.getEffects(workflow.actor).filter(effect => effect.active).flatMap(effect => effect.system.changes ?? []).filter(change => change.key === bonusKey).reduce((total, change) => total + (Number(change.value) || 0), 0);
     const totalTargets = (await rollUtils.rollDice(formula, {document: workflow.activity})).total + bonus;
@@ -34,14 +41,14 @@ async function use({document, workflow}) {
         attackActivity = activityUtils.syntheticActivity(activityData, workflow.item);
     }
     const combineAttacks = automationUtils.getGenericConfigValue(document, 'chris-premades', 'multiSingleTarget', 'combineAttacks');
+    const rollID = document.uuid + '|' + workflow.id;
+    const attackData = {rollID, remainingAttacks};
     const options = {
         spellSlot: false,
         atLevel: workflow.castData?.castLevel,
-        options: {workflowOptions: {'chris-premades': {multiSingleTarget: {
-            rollID: document.uuid + '|' + workflow.id,
-            remainingAttacks
-        }}}}
+        options: {workflowOptions: {'chris-premades': {multiSingleTarget: attackData}}}
     };
+    if (animation?.macros?.attack) castAnimations.set(rollID, {animation, options: animationOptions});
     while (remainingAttacks > 0 && validTargets.size > 0) {
         const dialogResult = validTargets.size === 1
             ? {result: [{document: validTargets.first(), value: remainingAttacks}], skip: skipDeadAndUnconscious}
@@ -81,14 +88,12 @@ async function use({document, workflow}) {
                     if (reactionEffect) reacted = true;
                 }
             }
+            Object.assign(attackData, {reacted, shots: combineAttacks ? attacks : 1});
             if (combineAttacks) {
-                options.options.workflowOptions['chris-premades'].multiSingleTarget.remainingAttacks = remainingAttacks;
+                attackData.remainingAttacks = remainingAttacks;
                 const part = attackActivity.damage.parts[0];
                 const activityData = activityUtils.getDamageModifiedActivityData(attackActivity, {number: attacks, denomination: part?.denomination, bonus: part?.bonus});
-                const attackWorkflow = await workflowUtils.syntheticActivityDataRoll(activityData, workflow.item, [targetDoc], options);
-                for (let i = 0; i < attacks; i++) {
-                    if (animation?.macros?.attack && targetDoc.object) await animation.macros.attack(workflow.token.document, targetDoc, {missed: reacted || !attackWorkflow?.hitTargets.count, ...animationOptions});
-                }
+                await workflowUtils.syntheticActivityDataRoll(activityData, workflow.item, [targetDoc], options);
                 remainingAttacks -= attacks;
                 if (currentSkip && targetDoc.actor.system.attributes.hp.value <= 0) validTargets = validTargets.filter(t => t.id !== targetDoc.id);
                 continue;
@@ -98,11 +103,9 @@ async function use({document, workflow}) {
                     validTargets = validTargets.filter(t => t.id !== targetDoc.id);
                     break;
                 }
-                options.options.workflowOptions['chris-premades'].multiSingleTarget.remainingAttacks = remainingAttacks;
-                const attackWorkflow = utilityRollAsDamage
-                    ? await workflowUtils.syntheticActivityRoll(attackActivity, [targetDoc], options)
-                    : await workflowUtils.completeActivityUse(attackActivity, [targetDoc], {autoDamage: true, ...options});
-                if (animation?.macros?.attack && targetDoc.object) await animation.macros.attack(workflow.token.document, targetDoc, {missed: reacted || !attackWorkflow?.hitTargets.count, ...animationOptions});
+                attackData.remainingAttacks = remainingAttacks;
+                if (utilityRollAsDamage) await workflowUtils.syntheticActivityRoll(attackActivity, [targetDoc], options);
+                else await workflowUtils.completeActivityUse(attackActivity, [targetDoc], {autoDamage: true, ...options});
                 remainingAttacks--;
                 if (currentSkip && targetDoc.actor.system.attributes.hp.value <= 0) {
                     validTargets = validTargets.filter(t => t.id !== targetDoc.id);
@@ -111,7 +114,24 @@ async function use({document, workflow}) {
             }
         }
     }
+    castAnimations.delete(rollID);
     if (animation?.macros?.end) animation.macros.end(workflow.token.document);
+}
+async function shoot({workflow}) {
+    const {rollID, reacted, shots} = workflow.workflowOptions['chris-premades']?.multiSingleTarget ?? {};
+    const cast = castAnimations.get(rollID);
+    const targetToken = workflow.targets.documents[0];
+    if (!cast || !targetToken?.object) return;
+    const missed = reacted || (!!workflow.attackRoll && !workflow.hitTargets.count);
+    await targetToken.object.movementAnimationPromise;
+    const impacts = Array.from({length: shots}, () => cast.animation.macros.attack(workflow.token.document, targetToken, {missed, waitForImpact: true, ...cast.options}));
+    workflowUtils.setWorkflowProperty(workflow, 'multiSingleTargetImpact', Promise.all(impacts));
+}
+async function shootWithoutAttack({workflow}) {
+    if (!workflow.activity.attack) await shoot({workflow});
+}
+async function impact({workflow}) {
+    await workflowUtils.getWorkflowProperty(workflow, 'multiSingleTargetImpact');
 }
 /**
  * Splits a rolled number of single-target attacks among the activity's targets and rolls the attack activity once per
@@ -119,14 +139,31 @@ async function use({document, workflow}) {
  * number of attacks.
  * Each target can be offered a reaction spell before its attacks. The rolled attacks carry the
  * `chris-premades.multiSingleTarget` workflow option with the number of attacks remaining.
+ * The attack animation starts once the attack roll is final, or right away without one, and the damage waits until the
+ * promise of the animation's `attack` macro resolves. That macro receives `waitForImpact`.
  */
 export const multiSingleTarget = {
     rules: 'all',
-    version: '2.1.14',
+    version: '2.2.2',
     category: 'targeting',
     generic: true,
     documents: ['item'],
     roll: [
+        {
+            pass: 'itemPreambleComplete',
+            macro: shootWithoutAttack,
+            priority: 90
+        },
+        {
+            pass: 'itemAttackRollComplete',
+            macro: shoot,
+            priority: 50
+        },
+        {
+            pass: 'itemDamageRollComplete',
+            macro: impact,
+            priority: 90
+        },
         {
             pass: 'itemRollFinished',
             macro: use,

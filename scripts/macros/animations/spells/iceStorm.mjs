@@ -11,7 +11,7 @@ async function play(sourceToken, region, {cast = true, impact = true, targets = 
     const center = {x: area.x, y: area.y};
     const isPatreon = animationUtils.jb2aCheck() === 'patreon';
     const drop = 7 * region.parent.grid.size;
-    const sequence = new Sequence();
+    const sequence = new Sequence({softFail: true});
     if (cast && sourceToken) addCast(sequence, sourceToken, center, {file: getPalette(casts, 'blue'), wait: -750});
     /* eslint-disable indent */
     sequence

@@ -12,13 +12,13 @@ async function attack({document: item, workflow, hitData}) {
     await workflowUtils.completeActivityUse(activity, [workflow.token.document], {userId});
     const newRoll = await workflow.attackRoll.reroll();
     if (!newRoll) return;
-    await workflow.setAttackRoll(newRoll);
+    await workflowUtils.setAttackRoll(workflow, newRoll);
     const hit = workflow.isCritical || (!workflow.isFumble && newRoll.total >= hitData.ac);
     workflowUtils.changeHit(workflow, hitData, hit, {document: item});
 }
 export const runicShield = {
     name: 'Runic Shield',
-    version: '2.2.1',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

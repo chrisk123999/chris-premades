@@ -1,12 +1,17 @@
+const {Die, ParentheticalTerm} = foundry.dice.terms;
+async function explode(roll) {
+    for (const term of roll.terms) {
+        if (term instanceof ParentheticalTerm) await explode(term.roll);
+        if (!(term instanceof Die) || term.modifiers.some(modifier => modifier.toLowerCase().startsWith('x'))) continue;
+        await term.explode('x');
+        term.modifiers.push('x');
+    }
+    roll.resetFormula();
+    roll._total = roll._evaluateTotal();
+}
 async function damageRollComplete(workflow) {
     if (!game.settings.get('chris-premades', 'explodingHeals') || !workflow.damageRolls?.some(roll => roll.options.type === 'healing')) return;
-    const damageRolls = await Promise.all(workflow.damageRolls.map(async roll => {
-        if (roll.options.type !== 'healing') return roll;
-        const explodingRoll = roll.clone();
-        explodingRoll.dice.filter(die => !die.modifiers.some(modifier => modifier.toLowerCase().startsWith('x'))).forEach(die => die.modifiers.push('x'));
-        explodingRoll.resetFormula();
-        return await explodingRoll.evaluate();
-    }));
-    await workflow.setDamageRolls(damageRolls);
+    for (const roll of workflow.damageRolls) if (roll.options.type === 'healing') await explode(roll);
+    await workflow.setDamageRolls(workflow.damageRolls);
 }
 export const explodingHealsHooks = {damageRollComplete};

@@ -437,7 +437,19 @@
           "override": false
         },
         "effects": [],
-        "flags": {},
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
+                }
+              ]
+            }
+          }
+        },
         "range": {
           "units": "self",
           "special": "",
@@ -634,7 +646,7 @@
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.1"
+        "version": "2.2.2"
       },
       "config": {
         "spellSlot": "6"

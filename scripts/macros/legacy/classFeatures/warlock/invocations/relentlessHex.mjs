@@ -23,7 +23,7 @@ async function use({document, workflow}) {
 }
 export const relentlessHex = {
     name: 'Eldritch Invocations: Relentless Hex',
-    version: '2.1.5',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}
@@ -36,7 +36,7 @@ export const relentlessHex = {
             category: 'homebrew'
         },
         identifiers: {
-            default: ['hex', 'hexbladesCurseTarget', 'signOfIllOmen'],
+            default: ['hexed', 'hexbladesCurseTarget', 'signOfIllOmen'],
             type: 'selectIdentifiers',
             label: 'CHRISPREMADES.Macros.Legacy.RelentlessHex.Identifiers',
             category: 'homebrew'

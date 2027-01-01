@@ -190,6 +190,19 @@
             "number": null,
             "formula": ""
           }
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
+                }
+              ]
+            }
+          }
         }
       }
     },
@@ -243,7 +256,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.8"
+        "version": "2.2.2"
       }
     }
   },

@@ -3,7 +3,7 @@ async function select(token, range, {dark = false, displayHint = true, spendMove
     if (displayHint) genericUtils.notify('CHRISPREMADES.Animations.SelectLocations.Message');
     const positions = [];
     let centerpoint = token.getCenterPoint();
-    const fade = dark ? 'jb2a.particles.outward.blue.01.03' : 'jb2a.particles.outward.purple.01.03';
+    const fade = animationUtils.pickFile('jb2a.particles.outward.' + (dark ? 'blue' : 'purple') + '.01.03', 'jb2a.particles.outward.greenyellow.01.03');
     const offset = {x: token.object.w / 2, y: token.object.h / 2};
     while (range > 0) {
         const point = await crosshairUtils.aimCrosshair({token, maxRange: range, centerpoint});
@@ -56,7 +56,7 @@ export const selectLocations = {
     macros: {
         select
     },
-    requirements: ['animated-spell-effects-cartoon', 'jb2a_patreon'],
+    requirements: ['JB2A_DnD5e'],
     inputs: ['token', 'range', 'options'],
     category: 'generic',
     config: {

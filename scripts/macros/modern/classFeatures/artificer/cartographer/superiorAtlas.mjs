@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, dialogUtils, documentUtils, itemUtils, Logging, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+import {actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, itemUtils, Logging, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
 import {getMap, getMapHolders} from './adventurersAtlas.mjs';
 async function unerringPath({document: item, workflow}) {
     if (workflow.item.system.linkedActivity?.item?.id !== item.id) return;
@@ -12,7 +12,7 @@ async function safeHaven({document: effect, ditem, targetToken}) {
     if (!(ditem.oldHP > 0)) return;
     const resultingHP = ditem.oldHP + (ditem.oldTempHP ?? 0) - ditem.totalDamage;
     if (resultingHP > 0 || resultingHP <= -holder.system.attributes.hp.effectiveMax) return;
-    const atlas = fromUuidSync(effect.origin, {strict: false})?.parent;
+    const atlas = effectUtils.getOriginActivitySync(effect)?.item;
     const creator = atlas?.actor;
     const feature = creator ? actorUtils.getItemByIdentifier(creator, 'superior-atlas') : undefined;
     if (!feature) return;
@@ -35,11 +35,11 @@ async function safeHaven({document: effect, ditem, targetToken}) {
     if (activity) await workflowUtils.completeActivityUse(activity, [token], {consumeResources: false});
     if (!destination?.object) return;
     const {animation, options} = automationUtils.getResolvedAnimation(feature, 'animation');
-    await tokenUtils.teleportToken(token, {animation, options, range: config.range, centerpoint: destination.object.center, userId});
+    await tokenUtils.teleportToken(token, {animation, options, range: config.range, rangeToken: destination, userId});
 }
 export const superiorAtlas = {
     name: 'Superior Atlas',
-    version: '2.1.9',
+    version: '2.2.2',
     rules: '2024',
     notes: 'Safe Haven runs from the superiorAtlasSafeHaven macro on the map effects created by Adventurer\'s Atlas.',
     roll: [

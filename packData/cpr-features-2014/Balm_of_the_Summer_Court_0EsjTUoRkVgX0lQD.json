@@ -104,7 +104,19 @@
           "autoTargetType": "any",
           "autoTargetAction": "default"
         },
-        "flags": {},
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
+                }
+              ]
+            }
+          }
+        },
         "healing": {
           "number": 1,
           "denomination": 6,
@@ -143,7 +155,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

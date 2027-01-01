@@ -36,6 +36,7 @@ async function rollFinished(workflow) {
     const next = selection?.result;
     if (!next) return;
     const itemData = await compendiumUtils.getDocumentByIdentifier(cpr.packs.legacy.misc, 'dmg-cleave', {object: true});
+    Object.values(itemData.system.activities)[0].range.value = String(range);
     if (workflow.item.system.properties.has('mgc')) itemData.system.properties.push('mgc');
     const options = {};
     workflowUtils.setWorkflowProperty(options, 'dmgCleave', {attack: workflow.attackRoll.toJSON(), damage});
@@ -43,7 +44,7 @@ async function rollFinished(workflow) {
 }
 async function attack({workflow}) {
     const data = workflowUtils.getWorkflowProperty(workflow, 'dmgCleave');
-    if (data) await workflow.setAttackRoll(CONFIG.Dice.D20Roll.fromData(data.attack));
+    if (data) await workflowUtils.setAttackRoll(workflow, CONFIG.Dice.D20Roll.fromData(data.attack));
 }
 async function damage({workflow}) {
     const data = workflowUtils.getWorkflowProperty(workflow, 'dmgCleave');
@@ -53,7 +54,7 @@ async function damage({workflow}) {
 }
 export const dmgCleave = {
     name: 'DMG Cleave',
-    version: '2.1.9',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

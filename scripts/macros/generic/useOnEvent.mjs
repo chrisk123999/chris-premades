@@ -48,10 +48,18 @@ async function itemUsed({document: activity, workflow}) {
     if (activity.activation.type === 'bonus' && actorUtils.hasUsedBonusAction(activity.actor)) return Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(activity.item), `Use On Event skipped: bonus action already used. (activity) ${activity.uuid}`);
     if (movementId) await documentUtils.setFlag(activity.item, 'chris-premades', 'useOnEvent.movementId', movementId);
     const sameTargets = config.requireHit ? workflow.hitTargets : workflow.targets;
+    const isSingleTarget = Number(activity.target?.affects?.count) === 1;
     let targets;
     if (config.sameTargets) targets = sameTargets.documents;
-    else if (activity.target?.affects?.type !== 'self') targets = Array.from(game.user.targets, token => token.document).filter(token => token.actor !== activity.actor);
-    if (targets?.length > 1 && Number(activity.target?.affects?.count) === 1) {
+    else if (activity.target?.affects?.type !== 'self') {
+        targets = Array.from(game.user.targets, token => token.document).filter(token => token.actor !== activity.actor);
+        const range = activityUtils.getRange(activity);
+        if (!targets.length && range && workflow.token && isSingleTarget) {
+            targets = tokenUtils.findNearby(workflow.token.document, range, {disposition: 'enemy'});
+            if (!targets.length) return;
+        }
+    }
+    if (targets?.length > 1 && isSingleTarget) {
         const selection = await dialogUtils.selectTargetDialog(activity.item.name, 'CHRISPREMADES.Generic.SelectTarget', targets, {userId: queryUtils.firstOwner(activity.actor, true), skipDeadAndUnconscious: false});
         if (!selection?.result) return;
         targets = [selection.result];
@@ -165,7 +173,7 @@ async function initiative({document, token}) {
  */
 export const useOnEvent = {
     rules: 'all',
-    version: '2.2.1',
+    version: '2.2.2',
     category: 'uses',
     generic: true,
     documents: ['activity'],

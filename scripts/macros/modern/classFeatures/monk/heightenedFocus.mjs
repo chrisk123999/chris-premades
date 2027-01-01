@@ -19,11 +19,11 @@ async function carryAlly({token, workflow}) {
     // users without the movement animation will have to manually move their token while the selectTargetDialog is open
     await genericUtils.sleep(200);
     const ally = workflowUtils.getWorkflowProperty(workflow, 'heightenedFocusCarry');
-    if (ally) await tokenUtils.displaceToken(ally, {centerpoint: token.object.center, sourceToken: token, range: 5});
+    if (ally) await tokenUtils.displaceToken(ally, {rangeToken: token, sourceToken: token, range: 5});
 }
 export const heightenedFocus = {
     name: 'Heightened Focus',
-    version: '2.1.4',
+    version: '2.2.2',
     rules: '2024',
     called: [
         {

@@ -1,4 +1,7 @@
 import {animationUtils} from '../../../proxy.mjs';
+function getPuff() {
+    return animationUtils.pickFile('animated-spell-effects-cartoon.air.portal', 'jb2a.smoke.puff.ring.01.white');
+}
 export function leapSequence(token, from, to) {
     /* eslint-disable indent */
     return new Sequence()
@@ -7,7 +10,7 @@ export function leapSequence(token, from, to) {
             .opacity(0)
             .waitUntilFinished(-100)
         .effect()
-            .file('animated-spell-effects-cartoon.air.portal')
+            .file(getPuff())
             .atLocation(from)
             .scaleToObject(1.75)
             .belowTokens()
@@ -36,7 +39,7 @@ export function leapSequence(token, from, to) {
     /* eslint-enable indent */
 }
 function landing(token, at) {
-    return new Sequence().effect().file('animated-spell-effects-cartoon.air.portal').atLocation(at).scaleToObject(1.75 * token.width).belowTokens();
+    return new Sequence().effect().file(getPuff()).atLocation(at).scaleToObject(1.75 * token.width).belowTokens();
 }
 async function pounce(token, positions) {
     positions = positions.map(i => ({x: i.x + token.object.w / 2, y: i.y + token.object.h / 2}));
@@ -61,7 +64,7 @@ export const instinctivePounce = {
         move: pounce
     },
     inputs: ['token', 'positions'],
-    requirements: ['animated-spell-effects-cartoon'],
+    requirements: ['JB2A_DnD5e'],
     category: 'classFeature',
     get credits() {
         return [animationUtils.getCredits('eskie')];

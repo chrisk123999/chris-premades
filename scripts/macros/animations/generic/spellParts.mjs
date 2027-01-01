@@ -154,6 +154,20 @@ export function addImpact(sequence, targetToken, color, {scale = 1, playIf = tru
             .playIf(playIf);
     /* eslint-enable indent */
 }
+export function addReturnTrip(sequence, token, from, {duration = 400, ease = 'linear'} = {}) {
+    const center = token.getCenterPoint(token._source);
+    const gridSize = token.parent.grid.size;
+    /* eslint-disable indent */
+    return sequence
+        .effect()
+            .copySprite(token)
+            .atLocation(token)
+            .scaleToObject(1, {considerTokenScale: true})
+            .animateProperty('spriteContainer', 'position.x', {from: (from.x - center.x) / gridSize, to: 0, duration, gridUnits: true, ease})
+            .animateProperty('spriteContainer', 'position.y', {from: (from.y - center.y) / gridSize, to: 0, duration, gridUnits: true, ease})
+            .duration(duration);
+    /* eslint-enable indent */
+}
 export async function slideWithCopy(targetToken, move, {travel} = {}) {
     if (targetToken.width > 2) return move();
     const origin = targetToken.getCenterPoint();

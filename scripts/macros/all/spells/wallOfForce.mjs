@@ -10,6 +10,6 @@ export const wallOfForce = wallMacro({name: 'Wall of Force'}, {
         walls: 'clear',
         push: true,
         color: '#8fd3ff',
-        draw: {summary: wallSummary('CHRISPREMADES.Macros.Generic.Wall.PreviewPushed')}
+        draw: {summary: wallSummary('CHRISPREMADES.Macros.Generic.Wall.PreviewPushed', undefined, 1)}
     })
 });

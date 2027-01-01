@@ -86,7 +86,8 @@ async function drain({document: activity, macroClass: {source, identifier}, toke
     );
     if (!choices?.buttons) return log(source, identifier, 'Magic Item Tinker: Drain exited early due to a declined prompt.');
     const item = items.find(i => i.uuid === choices.buttons);
-    const slot = actorUtils.getSpellSlotKey(activity.actor, settings[item?.system.rarity]);
+    const level = settings[item?.system.rarity];
+    const slot = level > 0 ? `spell${level}` : undefined;
     if (!slot) return log(source, identifier, `Magic Item Tinker: Drain exited early due to an invalid choice: (item) ${item?.uuid} (rarity) ${item?.system.rarity} (slot gained) ${slot}`);
     if (settings.verify && !await dialogUtils.confirm(
         activity.item.name,
@@ -120,7 +121,7 @@ async function transmute({document: activity, macroClass: {source, identifier}, 
 const spellsPlusNone = () => [{label: _loc('COMMON.None'), value: ''}, ...constants.spellSlotOptions.filter(o => o.value > 0)];
 export const magicItemTinker = {
     name: 'Magic Item Tinker',
-    version: '2.1.2',
+    version: '2.2.2',
     rules: '2024',
     config: {
         verify: {

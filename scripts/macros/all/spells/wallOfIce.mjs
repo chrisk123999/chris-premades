@@ -21,7 +21,7 @@ async function broken({document: region, macroClass: {identifier, source}, optio
 }
 export const wallOfIce = wallMacro({
     name: 'Wall of Ice',
-    version: '2.1.13',
+    version: '2.2.2',
     region: [
         {pass: 'panelBroken', macro: broken, priority: 50}
     ]
@@ -37,7 +37,7 @@ export const wallOfIce = wallMacro({
         sectionLength: 10,
         push: true,
         color: '#bfe6ff',
-        panels: wallPanel(item.name, {hp: 30, ac: 12, immune: ['cold', 'poison', 'psychic'], vulnerable: ['fire']}),
+        panels: wallPanel(item.name, {hp: 30, ac: 12, immune: ['cold', 'poison', 'psychic'], vulnerable: ['fire'], img: 'icons/magic/water/barrier-ice-crystal-wall-jagged-blue.webp'}),
         draw: {summary: wallSummary('CHRISPREMADES.Macros.Generic.Wall.PreviewSaves')}
     })
 });

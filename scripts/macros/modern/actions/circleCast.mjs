@@ -232,8 +232,7 @@ async function complete({macroClass: {identifier, source}, workflow}) {
     const atLevel = workflow.actor.system.spells[slots[0].key].level;
     await documentUtils.setFlag(effect, 'chris-premades', 'circleCast.complete', true);
     const concentration = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);
-    if (concentration) await documentUtils.deleteDocument(concentration);
-    if (workflow.actor.effects.has(effect.id)) await documentUtils.deleteDocument(effect);
+    await documentUtils.deleteDocument(concentration ?? effect);
     if (circleSpell) {
         const actors = [workflow.actor.uuid, ...circle.participants.map(uuid => fromUuidSync(uuid, {strict: false})?.actor?.uuid).filter(Boolean)];
         if (circleSpell.exclusive) await endCircles(spell.system.identifier, actors);

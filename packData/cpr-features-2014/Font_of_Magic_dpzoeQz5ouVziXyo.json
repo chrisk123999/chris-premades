@@ -110,7 +110,19 @@
           "name": "",
           "formula": ""
         },
-        "flags": {}
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
+                }
+              ]
+            }
+          }
+        }
       },
       "72ZtIT83h5t5iHHC": {
         "_id": "72ZtIT83h5t5iHHC",
@@ -145,7 +157,7 @@
               "value": "0 - @scaling",
               "target": "",
               "scaling": {
-                "mode": "amount",
+                "mode": "",
                 "formula": ""
               }
             }
@@ -190,7 +202,19 @@
           "name": "",
           "formula": ""
         },
-        "flags": {}
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
+                }
+              ]
+            }
+          }
+        }
       }
     },
     "identifier": "font-of-magic",
@@ -242,7 +266,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.0"
+        "version": "2.2.2"
       }
     }
   },
