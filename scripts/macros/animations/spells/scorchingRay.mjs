@@ -65,6 +65,7 @@ async function attack(sourceToken, targetToken, {missed, sound, color = 'orange'
         color = dynamicColors[lastColor];
         lastColor = (lastColor + 1) % dynamicColors.length;
     }
+    if (!Sequencer.Database.entryExists('jb2a.scorching_ray.01.' + color)) color = 'orange';
     if (type === 'simple') {
         const simplePath = 'jb2a.scorching_ray.01.' + color;
         return await animationUtils.simpleAttack(sourceToken, targetToken, simplePath, {sound, missed});
@@ -169,6 +170,7 @@ export const scorchingRay = {
                 hint: 'CHRISPREMADES.Animations.ScorchingRayColor.Hint',
                 options: animationUtils.buildColorOptions(colorMap, {
                     freeColors: ['orange'],
+                    requirements: ['jb2a_patreon'],
                     labelPrefix: 'CHRISPREMADES.Config.Colors.'
                 })
             },

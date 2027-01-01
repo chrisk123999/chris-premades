@@ -6,8 +6,12 @@
 - 2014 Wizard: School of Divination and School of Enchantment.
 - 2024 Wizard: Diviner.
 ## Bug Fixes:
-- Fixed 2014 Ancestral Protectors, Bigby's Hand, Dedicated Weapon, Infuse Item, Martial Adept, Spell-Storing Item and Superior Technique.
-- Fixed 2024 Blackrazor, Psionic Power (Soulknife), Spell-Storing Item and Vampiric Bite.
+- Fixed 2014 Ancestral Protectors, Bigby's Hand, Dedicated Weapon, Distant Spell, Extended Spell, Font of Magic, Infuse Item, Martial Adept, Mighty Impel, One with Shadows, Psychic Defenses, Relentless Hex, Seeking Spell, Spell-Storing Item, Superior Technique and Twinned Spell.
+- Fixed 2024 Blackrazor, Branches of the Tree, Circle Cast, Fey Reinforcements, Hunger of Hadar, Invoke Duplicity, Know Your Enemy, Noble Scion, Psionic Power (Soulknife), Psychic Veil, Shadowy Dodge, Spell-Storing Item, Stroke of Luck, Tasha's Hideous Laughter and Vampiric Bite.
+- Fixed Aegir's Breath, Animate Dead, Banishment, Blood Curse of the Fallen Puppet, Cleave (DMG), Commander's Strike, Deflect Attacks, Destructive Stride, Detect Magic, Eldritch Blast, Exploding Heals, Find Familiar, Improved Shadow Step, Oil, Primal Bond, Slow Fall and Telekinetic Thrust.
+- Fixed the panels, trapped creatures and animations of the wall spells.
+- Spell animations work with the free JB2A, and play before the damage or push they cause.
+- Lay on Hands and other features where you choose how much to spend always show a slider.
 - Knock Out's options show in the CatKit.
 - Visual Active Effects buttons work for Harkon's Bite, Amulet of the Lycanthrope, Form of the Beast (Warlock) and Feline Form.
 - `ignoreCover` works on the first use when set to ignore total cover.

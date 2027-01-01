@@ -25,7 +25,7 @@ function addPortal(sequence, targetToken, {delay = 0} = {}) {
     /* eslint-enable indent */
 }
 async function banish(targetToken) {
-    const sequence = new Sequence();
+    const sequence = new Sequence({softFail: true});
     /* eslint-disable indent */
     sequence
         .effect()
@@ -87,7 +87,7 @@ async function banish(targetToken) {
     await sequence.play();
 }
 async function banishReturn(targetToken) {
-    const sequence = new Sequence();
+    const sequence = new Sequence({softFail: true});
     addPortal(sequence, targetToken);
     /* eslint-disable indent */
     sequence

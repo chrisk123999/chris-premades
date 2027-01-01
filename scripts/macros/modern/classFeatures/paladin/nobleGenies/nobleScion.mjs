@@ -25,7 +25,7 @@ async function attack({document: item, workflow}) {
     if (armorClass === undefined) return;
     if (workflow.attackRoll.total >= armorClass && !workflow.attackRoll.isFumble) return;
     if (!await useWish(item, workflow.token.document, workflow.item.name, workflow.attackRoll.total)) return;
-    await workflow.setAttackRoll(await succeed(workflow.attackRoll, armorClass));
+    await workflowUtils.setAttackRoll(workflow, await succeed(workflow.attackRoll, armorClass));
 }
 const bonusPass = [
     {
@@ -39,7 +39,7 @@ const bonusPass = [
 ];
 export const nobleScion = {
     name: 'Noble Scion',
-    version: '2.2.1',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

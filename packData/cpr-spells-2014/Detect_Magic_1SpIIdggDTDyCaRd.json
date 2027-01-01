@@ -41,7 +41,7 @@
       "spent": 0,
       "recovery": []
     },
-    "ability": "wis",
+    "ability": "",
     "level": 1,
     "school": "div",
     "materials": {
@@ -212,7 +212,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.2"
       }
     }
   },

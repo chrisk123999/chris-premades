@@ -1,5 +1,6 @@
 import {animationUtils} from '../../../proxy.mjs';
 import {getAreaGeometry} from '../generic/castArea.mjs';
+import {addReturnTrip} from '../generic/spellParts.mjs';
 function getPullPoint(sourceToken, targetToken) {
     const origin = targetToken.getCenterPoint();
     const destination = sourceToken.getCenterPoint();
@@ -12,7 +13,8 @@ async function pull(sourceToken, targetToken) {
     const pullPoint = getPullPoint(sourceToken, targetToken);
     const alpha = targetToken.alpha;
     /* eslint-disable indent */
-    await new Sequence()
+    const sequence = new Sequence({softFail: true});
+    sequence
         .effect()
             .file('animated-spell-effects-cartoon.energy.tentacles')
             .atLocation(targetToken)
@@ -37,25 +39,20 @@ async function pull(sourceToken, targetToken) {
             .moveTowards(pullPoint, {rotate: false, ease: 'easeOutBack'})
             .scaleToObject(1, {considerTokenScale: true})
             .duration(750)
-            .waitUntilFinished(-50)
-        .effect()
-            .copySprite(targetToken)
-            .atLocation(pullPoint)
-            .moveTowards(targetToken, {rotate: false})
-            .scaleToObject(1, {considerTokenScale: true})
-            .duration(1500)
+            .waitUntilFinished(-50);
+    addReturnTrip(sequence, targetToken, pullPoint, {duration: 1500})
             .waitUntilFinished(-50)
         .animation()
             .on(targetToken)
-            .opacity(alpha)
-        .play();
+            .opacity(alpha);
     /* eslint-enable indent */
+    await sequence.play();
 }
 async function play(sourceToken, region, {pull: pullTargets = true, targets = [], radius} = {}) {
     const geometry = getAreaGeometry(sourceToken, region, {radius});
     const isPatreon = animationUtils.jb2aCheck() === 'patreon';
     /* eslint-disable indent */
-    await new Sequence()
+    await new Sequence({softFail: true})
         .effect()
             .file('jb2a.ward.rune.dark_purple.01')
             .atLocation(sourceToken)

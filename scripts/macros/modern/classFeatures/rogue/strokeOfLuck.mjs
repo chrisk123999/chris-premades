@@ -14,11 +14,11 @@ async function attack({document: item, workflow}) {
     if (!workflowUtils.isAttackType(workflow, 'attack')) return;
     if (workflow.targets.count !== 1) return;
     const targetActor = workflow.targets.documents[0].actor;
-    if ((targetActor?.system.attributes.ac.value ?? Infinity) <= workflow.attackRoll.total) return;
+    if (!workflow.isFumble && (targetActor?.system.attributes.ac.value ?? Infinity) <= workflow.attackRoll.total) return;
     const selection = await dialogUtils.confirmUseForRollTotal(item, workflow.item.name, workflow.attackRoll.total);
     if (!selection) return;
     await workflowUtils.completeItemUse(item, [], {fast: true});
-    await workflow.setAttackRoll(rollUtils.replaceD20(workflow.attackRoll, 20));
+    await workflowUtils.setAttackRoll(workflow, rollUtils.replaceD20(workflow.attackRoll, 20));
 }
 const bonusPass = [
     {
@@ -29,7 +29,7 @@ const bonusPass = [
 ];
 export const strokeOfLuck = {
     name: 'Stroke of Luck',
-    version: '2.0.0',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

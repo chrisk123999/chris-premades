@@ -136,7 +136,7 @@
       "_key": "!items.effects!OYVvksrojxipYLuq.3eBjosEKEuLEYNmn"
     },
     {
-      "name": "Cast Spell Through Ilusion",
+      "name": "Cast Spell Through Illusion",
       "img": "icons/magic/light/hand-sparks-glow-yellow.webp",
       "origin": null,
       "transfer": false,
@@ -259,7 +259,7 @@
                       }
                     }
                   ],
-                  "range": 0,
+                  "range": 30,
                   "acBonus": "",
                   "hpBonus": "",
                   "hdBonus": "",
@@ -385,7 +385,7 @@
         "profiles": [
           {
             "count": "1",
-            "name": "Illusion",
+            "name": "",
             "_id": "rHAA0uDWUzIxtb7c",
             "uuid": "Compendium.chris-premades.CPRSummons2024.Actor.MH1ldZ2JL4qjQ899",
             "level": {
@@ -818,7 +818,7 @@
       },
       "6ANNhzvT0I72XXci": {
         "type": "utility",
-        "name": "Cast Spell Through Ilusion",
+        "name": "Cast Spell Through Illusion",
         "_id": "6ANNhzvT0I72XXci",
         "img": "icons/magic/light/hand-sparks-glow-yellow.webp",
         "sort": 200000,

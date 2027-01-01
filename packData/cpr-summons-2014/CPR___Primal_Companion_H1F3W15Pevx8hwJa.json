@@ -287,7 +287,7 @@
     },
     "skills": {
       "acr": {
-        "value": 1,
+        "value": 0,
         "ability": "dex",
         "bonuses": {
           "check": "",
@@ -300,7 +300,7 @@
         }
       },
       "ani": {
-        "value": 1,
+        "value": 0,
         "ability": "wis",
         "bonuses": {
           "check": "",
@@ -313,7 +313,7 @@
         }
       },
       "arc": {
-        "value": 1,
+        "value": 0,
         "ability": "int",
         "bonuses": {
           "check": "",
@@ -326,7 +326,7 @@
         }
       },
       "ath": {
-        "value": 1,
+        "value": 0,
         "ability": "str",
         "bonuses": {
           "check": "",
@@ -339,7 +339,7 @@
         }
       },
       "dec": {
-        "value": 1,
+        "value": 0,
         "ability": "cha",
         "bonuses": {
           "check": "",
@@ -352,7 +352,7 @@
         }
       },
       "his": {
-        "value": 1,
+        "value": 0,
         "ability": "int",
         "bonuses": {
           "check": "",
@@ -365,7 +365,7 @@
         }
       },
       "ins": {
-        "value": 1,
+        "value": 0,
         "ability": "wis",
         "bonuses": {
           "check": "",
@@ -378,7 +378,7 @@
         }
       },
       "itm": {
-        "value": 1,
+        "value": 0,
         "ability": "cha",
         "bonuses": {
           "check": "",
@@ -391,7 +391,7 @@
         }
       },
       "inv": {
-        "value": 1,
+        "value": 0,
         "ability": "int",
         "bonuses": {
           "check": "",
@@ -404,7 +404,7 @@
         }
       },
       "med": {
-        "value": 1,
+        "value": 0,
         "ability": "wis",
         "bonuses": {
           "check": "",
@@ -417,7 +417,7 @@
         }
       },
       "nat": {
-        "value": 1,
+        "value": 0,
         "ability": "int",
         "bonuses": {
           "check": "",
@@ -430,7 +430,7 @@
         }
       },
       "prc": {
-        "value": 1,
+        "value": 0,
         "ability": "wis",
         "bonuses": {
           "check": "",
@@ -443,7 +443,7 @@
         }
       },
       "prf": {
-        "value": 1,
+        "value": 0,
         "ability": "cha",
         "bonuses": {
           "check": "",
@@ -456,7 +456,7 @@
         }
       },
       "per": {
-        "value": 1,
+        "value": 0,
         "ability": "cha",
         "bonuses": {
           "check": "",
@@ -469,7 +469,7 @@
         }
       },
       "rel": {
-        "value": 1,
+        "value": 0,
         "ability": "int",
         "bonuses": {
           "check": "",
@@ -482,7 +482,7 @@
         }
       },
       "slt": {
-        "value": 1,
+        "value": 0,
         "ability": "dex",
         "bonuses": {
           "check": "",
@@ -495,7 +495,7 @@
         }
       },
       "ste": {
-        "value": 1,
+        "value": 0,
         "ability": "dex",
         "bonuses": {
           "check": "",
@@ -508,7 +508,7 @@
         }
       },
       "sur": {
-        "value": 1,
+        "value": 0,
         "ability": "wis",
         "bonuses": {
           "check": "",

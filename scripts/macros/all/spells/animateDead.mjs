@@ -79,7 +79,7 @@ async function use({document, workflow, castData, macroClass: {identifier, sourc
         ]
     };
     const summons = await Promise.all(summonsData.map(async summonData => {
-        const {sourceActorUuid, name, avatarImg, tokenImg, animation, sounds, items, initiative} = summonData;
+        const {sourceActorUuid, name, avatarImg, tokenImg, animation, sounds, items, initiative = 'standard'} = summonData;
         const sourceActor = await fromUuid(sourceActorUuid);
         if (!sourceActor) return Logging.addMacroWarning(source, identifier, `Animate Dead skipped a summon with a missing source actor. (activity) ${document.uuid} (actor uuid) ${sourceActorUuid}`);
         return await summonUtils.createSummon(workflow.actor, sourceActor, {avatarImg, tokenImg, name, animation: animation ?? {source: 'chris-premades', identifier: 'animateDeadSummon'}, sounds, sourceDocument: document, items, initiative, disposition: workflow.token.document.disposition * -1, updates, dismissAtZero: true});
@@ -209,7 +209,7 @@ export const animateDeadEffectDeleted = {
     ]
 };
 export const animateDead = {
-    version: '2.1.13',
+    version: '2.2.2',
     rules,
     config: {
         baseMaxSummons: {

@@ -12,11 +12,11 @@ async function attacked({document: item, macroClass: {identifier, source}, workf
 async function late({document: item, workflow, sourceToken}) {
     if (!sourceToken || !workflowUtils.getWorkflowProperty(workflow, 'shadowyDodge.used')) return;
     const {animation, options} = automationUtils.getResolvedAnimation(item, 'animation');
-    await tokenUtils.teleportToken(sourceToken, {animation, options, range: automationUtils.getConfigValue(item, 'range')});
+    await tokenUtils.teleportToken(sourceToken, {animation, options, range: automationUtils.getConfigValue(item, 'range'), userId: queryUtils.firstOwner(sourceToken.actor, true)});
 }
 export const shadowyDodge = {
     name: 'Shadowy Dodge',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

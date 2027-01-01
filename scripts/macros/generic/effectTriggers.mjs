@@ -116,7 +116,7 @@ async function damaged({document: effect, macroClass: {identifier, source}, work
     if (config.saveDC) activityData.save.dc = {calculation: '', formula: String(config.saveDC)};
     const options = {};
     if (config.advantage) workflowUtils.grantRollModifier(options, 'adv', token.id, 'reroll-save-on-damage', effect.name);
-    const saveWorkflow = await workflowUtils.syntheticActivityDataRoll(activityData, activity.item, [token], {consumeResources: false, options});
+    const saveWorkflow = await workflowUtils.syntheticActivityDataRoll(activityData, activity.item, [token], {consumeResources: false, spellSlot: false, options});
     if (!saveWorkflow || saveWorkflow.failedSaves.count) return;
     await documentUtils.deleteDocument(effect);
 }
@@ -354,7 +354,7 @@ export const timeTrigger = {
  */
 export const rerollSaveOnDamage = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.2',
     category: 'conditions',
     generic: true,
     documents: ['activeeffect'],

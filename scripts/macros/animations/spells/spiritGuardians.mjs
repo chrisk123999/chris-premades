@@ -21,7 +21,7 @@ async function create(effect, token, {color = 'auto'} = {}) {
     if (color === 'auto') color = damageColors[getCastDamageType(activity?.item)] ?? 'blueyellow';
     const size = auraSize(token, (activity && activityUtils.getTemplateSize(activity)) || 15);
     /* eslint-disable indent */
-    await new Sequence()
+    await new Sequence({softFail: true})
         .effect()
             .name(persistName('spiritGuardians', effect))
             .file(animationUtils.pickFile('jb2a.spirit_guardians.' + color + '.ring', 'jb2a.spirit_guardians.blueyellow.ring', 'jb2a.template_circle.aura.01.loop.large.bluepurple'))
@@ -34,7 +34,7 @@ async function create(effect, token, {color = 'auto'} = {}) {
             .tieToDocuments(effect)
         .effect()
             .name(persistName('spiritGuardians', effect))
-            .file(animationUtils.pickFile('jb2a.spirit_guardians.' + color + '.spirits', 'jb2a.spirit_guardians.blueyellow.spirits'))
+            .file(animationUtils.pickFile('jb2a.spirit_guardians.' + color + '.spirits') ?? 'jb2a.spirit_guardians.blueyellow.spirits')
             .attachTo(token)
             .size(size, {gridUnits: true})
             .fadeIn(1000)

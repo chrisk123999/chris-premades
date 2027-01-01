@@ -116,6 +116,19 @@
         "identifier": "draw",
         "visibility": {
           "requireMagic": true
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
+                }
+              ]
+            }
+          }
         }
       },
       "1OTE2K1oxe7rsTMz": {
@@ -3806,7 +3819,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

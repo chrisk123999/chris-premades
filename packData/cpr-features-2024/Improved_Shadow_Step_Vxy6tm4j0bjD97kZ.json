@@ -191,7 +191,8 @@
           }
         },
         "range": {
-          "units": "self",
+          "value": "5",
+          "units": "ft",
           "special": "",
           "override": false
         },
@@ -361,7 +362,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0"
+        "version": "2.2.2"
       }
     }
   },

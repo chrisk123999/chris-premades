@@ -127,6 +127,11 @@
                   "source": "chris-premades",
                   "identifier": "willingFail",
                   "rules": "all"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
                 }
               ]
             }

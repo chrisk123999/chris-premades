@@ -120,6 +120,11 @@
                   "source": "chris-premades",
                   "identifier": "willingFail",
                   "rules": "all"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
                 }
               ]
             }
@@ -245,6 +250,11 @@
                   "source": "chris-premades",
                   "identifier": "willingFail",
                   "rules": "all"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
                 }
               ]
             }
@@ -293,7 +303,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.10"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

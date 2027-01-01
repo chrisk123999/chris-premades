@@ -314,7 +314,7 @@
         "profiles": [
           {
             "count": "1 + @flags.chris-premades.duplicity",
-            "name": "Illusion",
+            "name": "",
             "_id": "IhPTdxlbAz1HSCn4",
             "uuid": "Compendium.chris-premades.CPRSummons2024.Actor.MH1ldZ2JL4qjQ899",
             "level": {

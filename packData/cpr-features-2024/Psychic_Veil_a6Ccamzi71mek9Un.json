@@ -117,7 +117,7 @@
           },
           "affects": {
             "choice": false,
-            "type": "",
+            "type": "self",
             "special": "",
             "count": ""
           },
@@ -357,7 +357,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

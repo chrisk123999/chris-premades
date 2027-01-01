@@ -1,4 +1,5 @@
 import {actorUtils, dialogUtils, documentUtils, effectUtils, queryUtils, workflowUtils} from '../../../proxy.mjs';
+import {hungerOfHadar as hungerOfHadarLegacy} from '../../legacy/spells/hungerOfHadar.mjs';
 const damageActivities = {'hunger-of-hadar-cold': 'cold', 'hunger-of-hadar-tentacles': 'acid'};
 async function cast({workflow}) {
     if (damageActivities[workflow.activity.identifier] || workflowUtils.getCastLevel(workflow) <= 3) return;
@@ -16,10 +17,12 @@ function capUpcast({activity, config}) {
 }
 export const hungerOfHadar = {
     name: 'Hunger of Hadar',
-    version: '2.1.3',
+    version: hungerOfHadarLegacy.version,
     rules: '2024',
     roll: [
         {pass: 'itemPreTargeting', macro: capUpcast, priority: 50},
         {pass: 'itemRollFinished', macro: cast, priority: 50}
-    ]
+    ],
+    region: hungerOfHadarLegacy.region,
+    config: hungerOfHadarLegacy.config
 };

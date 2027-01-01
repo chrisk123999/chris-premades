@@ -6,14 +6,21 @@ function getTokens(effect, hidden) {
 function getAnimation(effect) {
     return automationUtils.getResolvedAnimation(effect, 'animation', {source: 'chris-premades', identifier: 'banish'}).animation;
 }
+function isPermanent(effect) {
+    return effect.flags.cat?.banish?.permanent && !(effect.duration?.remaining > 0);
+}
 async function created({document}) {
     const tokens = getTokens(document, true);
     const animation = getAnimation(document);
     if (animation?.macros?.banish) await Promise.all(tokens.map(token => animation.macros.banish(token)));
+    if (!fromUuidSync(document.uuid, {strict: false}) && !isPermanent(document)) {
+        if (animation?.macros?.return) await Promise.all(tokens.map(token => animation.macros.return(token)));
+        return;
+    }
     await Promise.all(tokens.map(token => documentUtils.update(token, {hidden: true})));
 }
 async function deleted({document}) {
-    if (document.flags.cat?.banish?.permanent && !(document.duration?.remaining > 0)) return;
+    if (isPermanent(document)) return;
     const tokens = getTokens(document, false);
     await Promise.all(tokens.map(token => documentUtils.update(token, {hidden: false})));
     const animation = getAnimation(document);
@@ -25,7 +32,7 @@ async function deleted({document}) {
  */
 export const banish = {
     rules: 'all',
-    version: '2.1.3',
+    version: '2.2.2',
     category: 'mechanics',
     generic: true,
     documents: ['activeeffect'],

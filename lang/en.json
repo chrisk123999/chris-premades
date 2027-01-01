@@ -941,6 +941,7 @@
                     "Water": "Into Water"
                 },
                 "FindFamiliar": {
+                    "AlreadySummoned": "You already have a familiar.",
                     "Ask": "Ask Each Time",
                     "Choose": "Choose a familiar.",
                     "CreatureType": {
@@ -3315,6 +3316,10 @@
                     "RangeFromRoll": {
                         "Label": "Range From Utility Roll",
                         "Hint": "Use the activity's utility roll total as the maximum teleport distance. Falls back to Range, then the activity's own range, when nothing was rolled."
+                    },
+                    "RangeFromTarget": {
+                        "Label": "Range From Target",
+                        "Hint": "Measure the distance from each target that failed its save instead of from the user."
                     },
                     "RequireSight": {
                         "Label": "Require Sight",

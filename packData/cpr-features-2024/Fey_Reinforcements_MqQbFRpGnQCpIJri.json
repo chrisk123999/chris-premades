@@ -55,7 +55,8 @@
               "value": "1",
               "target": "3",
               "scaling": {
-                "mode": ""
+                "mode": "level",
+                "formula": ""
               }
             }
           ]
@@ -153,7 +154,16 @@
         "name": "Summon Fey",
         "flags": {
           "cat": {
-            "spellIdentifier": "summon-fey"
+            "spellIdentifier": "summon-fey",
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
+                }
+              ]
+            }
           }
         }
       },
@@ -256,7 +266,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.2.2"
       }
     }
   },

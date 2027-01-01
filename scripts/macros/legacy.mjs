@@ -509,6 +509,7 @@ export {findGreaterSteed as 'find-greater-steed', findSteed as 'find-steed', fin
 export {flockOfFamiliars as 'flock-of-familiars'} from './legacy/spells/flockOfFamiliars.mjs';
 export {healingSpiritHeal as 'healing-spirit-heal'} from './legacy/spells/healingSpirit.mjs';
 export {holyWeapon as 'holy-weapon'} from './legacy/spells/holyWeapon.mjs';
+export {hungerOfHadar as 'hunger-of-hadar'} from './legacy/spells/hungerOfHadar.mjs';
 export {huntersMark as 'hunters-mark', huntersMarkAttack as 'hunters-mark-attack'} from './legacy/spells/huntersMark.mjs';
 export {lifeTransference as 'life-transference'} from './legacy/spells/lifeTransference.mjs';
 export {lightningLure as 'lightning-lure'} from './legacy/spells/lightningLure.mjs';

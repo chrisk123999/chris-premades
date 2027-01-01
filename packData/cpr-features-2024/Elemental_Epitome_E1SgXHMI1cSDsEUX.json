@@ -280,10 +280,9 @@
         },
         "effects": [],
         "range": {
-          "units": "ft",
+          "units": "any",
           "special": "",
-          "override": false,
-          "value": "5"
+          "override": false
         },
         "target": {
           "template": {
@@ -577,7 +576,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

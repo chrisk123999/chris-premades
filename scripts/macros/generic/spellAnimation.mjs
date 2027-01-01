@@ -35,12 +35,24 @@ function playArea(document, workflow) {
     const ownRegion = placed && regionUtils.getActivity(placed)?.uuid === workflow.activity?.uuid ? placed : undefined;
     if (!workflow.template && placed && !ownRegion) return;
     const region = workflow.template ?? ownRegion;
-    playAreaAnimation(workflow, automationUtils.getResolvedAnimation(document, 'areaAnimation', {source: 'chris-premades', identifier: 'spellAnimation'}), {region});
+    return playAreaAnimation(workflow, automationUtils.getResolvedAnimation(document, 'areaAnimation', {source: 'chris-premades', identifier: 'spellAnimation'}), {region});
+}
+function playAnimations(document, workflow) {
+    const includeSelf = automationUtils.getGenericConfigValue(document, 'chris-premades', 'spellAnimation', 'includeSelf');
+    return Promise.all([
+        playTargetAnimations(workflow, automationUtils.getResolvedAnimation(document, 'animation', {source: 'chris-premades', identifier: 'spellAnimation'}), {includeSelf}),
+        playArea(document, workflow)
+    ]);
+}
+export async function playSpellAnimationFirst(workflow) {
+    if (!workflow.item.flags.cat?.macros?.roll?.some(macro => macro.identifier === 'spellAnimation')) return;
+    if (workflowUtils.getWorkflowProperty(workflow, 'spellAnimationPlayed')) return;
+    workflowUtils.setWorkflowProperty(workflow, 'spellAnimationPlayed', true);
+    await playAnimations(workflow.item, workflow);
 }
 function late({document, workflow}) {
-    const includeSelf = automationUtils.getGenericConfigValue(document, 'chris-premades', 'spellAnimation', 'includeSelf');
-    playTargetAnimations(workflow, automationUtils.getResolvedAnimation(document, 'animation', {source: 'chris-premades', identifier: 'spellAnimation'}), {includeSelf});
-    playArea(document, workflow);
+    if (workflowUtils.getWorkflowProperty(workflow, 'spellAnimationPlayed')) return;
+    playAnimations(document, workflow);
 }
 /**
  * Plays an animation at each target and an animation over the placed area once the item's roll finishes. Both

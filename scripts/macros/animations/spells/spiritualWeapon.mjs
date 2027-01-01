@@ -1,5 +1,5 @@
 import {animationUtils} from '../../../proxy.mjs';
-import {addImpact, addShake, colorOption, getColor, partOption} from '../generic/spellParts.mjs';
+import {addImpact, addReturnTrip, addShake, colorOption, getColor, partOption} from '../generic/spellParts.mjs';
 const colorMap = {
     blue: 'Blue',
     green: 'Green',
@@ -30,13 +30,7 @@ async function play(sourceToken, targetToken, {color = 'auto', shake = true, dam
             .waitUntilFinished(-50);
     addImpact(sequence, targetToken, color, {scale: 1.25, playIf: landed});
     addShake(sequence, targetToken, {playIf: shake && landed});
-    sequence
-        .effect()
-            .copySprite(sourceToken)
-            .atLocation(targetToken)
-            .scaleToObject(1, {considerTokenScale: true})
-            .moveTowards(sourceToken, {ease: 'easeOutCubic', rotate: false})
-            .duration(400)
+    addReturnTrip(sequence, sourceToken, targetToken.getCenterPoint(targetToken._source), {ease: 'easeOutCubic'})
             .zIndex(2)
             .waitUntilFinished(-50)
         .animation()

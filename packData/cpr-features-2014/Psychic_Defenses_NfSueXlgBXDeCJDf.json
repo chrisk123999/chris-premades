@@ -56,20 +56,20 @@
             "replacement": ""
           },
           {
-            "key": "system.traits.ci.value",
-            "value": "charmed",
-            "priority": 20,
-            "type": "add",
+            "key": "flags.cat.CR.charmed",
+            "value": true,
+            "priority": null,
+            "type": "custom",
             "phase": "initial",
             "_id": "6c7NVEQluc1D0FKm",
             "conditions": "{}",
             "replacement": ""
           },
           {
-            "key": "system.traits.ci.value",
-            "value": "frightened",
-            "priority": 20,
-            "type": "add",
+            "key": "flags.cat.CR.frightened",
+            "value": true,
+            "priority": null,
+            "type": "custom",
             "phase": "initial",
             "_id": "V4CZaIqpJE9aiV0j",
             "conditions": "{}",
@@ -142,7 +142,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.0"
+        "version": "2.2.2"
       }
     }
   },

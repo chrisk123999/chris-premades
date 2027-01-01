@@ -68,7 +68,7 @@ async function play(sourceToken, region, {cast = true, impact = true, targets = 
     const area = regionUtils.getArea(region);
     const center = {x: area.x, y: area.y};
     const concentration = effectUtils.getConcentrationEffect(activity.actor, activity.item);
-    const sequence = new Sequence();
+    const sequence = new Sequence({softFail: true});
     if (concentration && !Sequencer.EffectManager.getEffects({name: persistName('callLightning', concentration)}).length) addStorm(sequence, sourceToken, center, concentration, {cast, size: distanceUtils.toPixels(region.parent, 120)});
     addBolt(sequence, center, region.parent.grid.size, {impact, targets, impactSound, soundVolume});
     await sequence.play();

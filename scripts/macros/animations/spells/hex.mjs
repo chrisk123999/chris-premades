@@ -34,7 +34,7 @@ function addCurse(sequence, targetToken) {
 }
 // Curses the target with a dark rune.
 async function play(sourceToken, targetToken) {
-    const sequence = new Sequence();
+    const sequence = new Sequence({softFail: true});
     addCurse(sequence, targetToken);
     /* eslint-disable indent */
     await sequence

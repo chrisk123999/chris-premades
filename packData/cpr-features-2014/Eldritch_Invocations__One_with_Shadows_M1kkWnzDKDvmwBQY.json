@@ -197,7 +197,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [
@@ -251,7 +251,9 @@
       "description": "",
       "tint": "#ffffff",
       "transfer": false,
-      "statuses": [],
+      "statuses": [
+        "invisible"
+      ],
       "sort": 0,
       "showIcon": 1,
       "folder": null,

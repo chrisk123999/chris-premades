@@ -135,6 +135,19 @@
           "saveRemoves": true,
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
+        },
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
+                }
+              ]
+            }
+          }
         }
       },
       "B464OQA5wyQ7stjL": {
@@ -389,6 +402,11 @@
                   "source": "chris-premades",
                   "rules": "all",
                   "identifier": "choiceRemoveCondition"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
                 }
               ]
             },
@@ -458,7 +476,7 @@
     },
     "cat": {
       "automation": {
-        "version": "2.1.4",
+        "version": "2.2.2",
         "source": "chris-premades"
       },
       "macros": {
