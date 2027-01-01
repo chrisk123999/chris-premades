@@ -12,6 +12,7 @@
 - Visual Active Effects buttons work for Harkon's Bite, Amulet of the Lycanthrope, Form of the Beast (Warlock) and Feline Form.
 - `ignoreCover` works on the first use when set to ignore total cover.
 - All-Purpose Tool +2 and +3 have the right rarity.
+- The chat card names Feature Resistance as the source of advantage from Turn Resistance and Turning Defiance.
 
 # 2.2.1 Release:
 ## Update Notes

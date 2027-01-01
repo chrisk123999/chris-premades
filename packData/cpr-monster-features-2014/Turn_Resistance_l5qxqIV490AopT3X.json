@@ -1,7 +1,72 @@
 {
   "name": "Turn Resistance",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "jjvkytFa8gJjyImD",
+      "name": "Turn Resistance",
+      "img": "icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp",
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "flags.cat.FR.turn-undead",
+            "type": "custom",
+            "value": true,
+            "phase": "initial",
+            "_id": "H1g4ydCa1fGc7CiT",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.cat.FR.turn-the-unholy",
+            "type": "custom",
+            "value": true,
+            "phase": "initial",
+            "_id": "JFcRfFOaqxWfRoEs",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "type": "base",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!l5qxqIV490AopT3X.jjvkytFa8gJjyImD"
+    }
+  ],
   "system": {
     "activities": {},
     "uses": {
@@ -40,35 +105,12 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.1",
+        "version": "2.2.2",
         "sourceType": [
           "npc:devkarin-lich",
           "npc:jarad-vod-savo",
           "npc:lich"
         ]
-      },
-      "macros": {
-        "save": [
-          {
-            "source": "chris-premades",
-            "rules": "all",
-            "identifier": "conditionAutoSave"
-          }
-        ]
-      },
-      "genericConfig": {
-        "chris-premades": {
-          "conditionAutoSave": {
-            "conditions": [],
-            "activityIdentifiers": [
-              "turn-undead",
-              "turn-the-unholy"
-            ],
-            "mode": "advantage",
-            "magical": false,
-            "display": false
-          }
-        }
       }
     }
   },
