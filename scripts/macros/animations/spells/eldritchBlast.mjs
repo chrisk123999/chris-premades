@@ -1,4 +1,4 @@
-import {animationUtils} from '../../../proxy.mjs';
+import {animationUtils, genericUtils} from '../../../proxy.mjs';
 const colorMap = {
     purple: 'Purple',
     dark_green: 'DarkGreen',
@@ -15,7 +15,7 @@ const colorMap = {
 };
 const dynamicColors = Object.keys(colorMap).filter(c => c !== 'rainbow');
 let lastColor = Math.floor(Math.random() * dynamicColors.length);
-async function attack(sourceToken, targetToken, {missed, sound, color = 'purple'} = {}) {
+async function attack(sourceToken, targetToken, {missed, sound, color = 'purple', waitForImpact = false} = {}) {
     await animationUtils.preloadAnimations('jb2a.eldritch_blast');
     if (color === 'random') {
         color = dynamicColors[Math.floor(Math.random() * dynamicColors.length)];
@@ -23,8 +23,9 @@ async function attack(sourceToken, targetToken, {missed, sound, color = 'purple'
         color = dynamicColors[lastColor];
         lastColor = (lastColor + 1) % dynamicColors.length; 
     }
-    const path = 'jb2a.eldritch_blast.' + color;
-    return animationUtils.simpleAttack(sourceToken, targetToken, path, {missed, sound});
+    const path = animationUtils.pickFile('jb2a.eldritch_blast.' + color, 'jb2a.eldritch_blast.purple');
+    animationUtils.simpleAttack(sourceToken, targetToken, path, {missed, sound});
+    if (waitForImpact) await genericUtils.sleep(1200);
 }
 export const eldritchBlast = {
     name: 'CHRISPREMADES.Animations.EldritchBlast',
@@ -43,6 +44,7 @@ export const eldritchBlast = {
                 hint: 'CHRISPREMADES.Animations.EldritchBlastColor.Hint',
                 options: animationUtils.buildColorOptions(colorMap, {
                     freeColors: ['purple'],
+                    requirements: ['jb2a_patreon'],
                     labelPrefix: 'CHRISPREMADES.Config.Colors.',
                     random: true,
                     cycle: true

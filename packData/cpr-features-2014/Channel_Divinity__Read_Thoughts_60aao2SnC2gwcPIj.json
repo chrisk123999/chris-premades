@@ -467,13 +467,75 @@
         "systemVersion": "6.1.1"
       },
       "_key": "!items.effects!60aao2SnC2gwcPIj.fjED6HZG697rYUKK"
+    },
+    {
+      "name": "Channel Divinity: Read Thoughts",
+      "img": "icons/magic/perception/third-eye-blue-red.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "lKUInRDI4on7fSEK",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "effectImmunityTracker",
+          "hidden": true,
+          "macros": {
+            "effect": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "effectImmunityTracker"
+              }
+            ]
+          }
+        },
+        "dae": {
+          "specialDuration": [
+            "longRest"
+          ]
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!60aao2SnC2gwcPIj.lKUInRDI4on7fSEK"
     }
   ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.1",
+        "version": "2.2.2",
         "aliases": [
           "channel-divinity-read-thoughts"
         ]

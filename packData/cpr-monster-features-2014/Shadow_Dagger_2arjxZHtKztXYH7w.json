@@ -517,7 +517,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "shadar-kai-soul-monger"
+        "sourceType": [
+          "npc:shadar-kai-soul-monger"
+        ]
       }
     }
   },

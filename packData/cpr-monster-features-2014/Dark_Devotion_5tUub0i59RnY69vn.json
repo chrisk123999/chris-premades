@@ -89,7 +89,12 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "cultist"
+        "sourceType": [
+          "npc:cult-fanatic",
+          "npc:cult-fanatic-knights-of-the-black-sword",
+          "npc:cultist",
+          "npc:cultist-knights-of-the-black-sword"
+        ]
       }
     }
   },

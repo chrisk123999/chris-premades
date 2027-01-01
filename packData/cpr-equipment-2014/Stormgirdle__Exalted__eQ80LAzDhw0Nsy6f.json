@@ -579,13 +579,63 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!eQ80LAzDhw0Nsy6f.stormAvatarExalt"
+    },
+    {
+      "name": "Stormgirdle (Exalted): Storm Avatar",
+      "img": "icons/equipment/waist/belt-thick-gemmed-steel-grey.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "X1JoK46pNM1FzTWH",
+      "type": "enchantment",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "activities": [],
+          "effects": [],
+          "items": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "stormAvatarEnchantment",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!eQ80LAzDhw0Nsy6f.X1JoK46pNM1FzTWH"
     }
   ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.2"
       }
     }
   },

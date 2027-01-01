@@ -29,7 +29,7 @@ async function beginRage({workflow}) {
         }];
         unhideActivities = [secondActivity.identifier];
     }
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {createAnimation: config.animation, deleteAnimation: config.animation, unhideActivities, rules, specialDuration, vae});
+    const effectData = documentUtils.getEffectData(workflow.activity, {id: sourceEffect.id, createAnimation: config.animation, deleteAnimation: config.animation, unhideActivities, rules, specialDuration, vae});
     genericUtils.setProperty(effectData, 'flags.chris-premades.rage', config);
     const calledData = {
         activity: workflow.activity,

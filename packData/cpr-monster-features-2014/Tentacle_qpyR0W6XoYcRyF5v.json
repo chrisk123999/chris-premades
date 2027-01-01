@@ -513,7 +513,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "elder-brain"
+        "sourceType": [
+          "npc:elder-brain"
+        ]
       }
     }
   },

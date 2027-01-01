@@ -428,7 +428,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "minotaur"
+        "sourceType": [
+          "npc:minotaur"
+        ]
       }
     }
   },

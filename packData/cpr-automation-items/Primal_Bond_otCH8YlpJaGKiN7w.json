@@ -37,7 +37,54 @@
     "advancement": {},
     "crewed": false
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "UO13rtKQdsb0AiMh",
+      "name": "Primal Bond",
+      "img": "icons/creatures/abilities/paw-glowing-yellow.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "statuses": [],
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.abilities.check",
+            "type": "add",
+            "value": "@prof",
+            "priority": 20,
+            "phase": "initial"
+          },
+          {
+            "key": "system.bonuses.abilities.save",
+            "type": "add",
+            "value": "@prof",
+            "priority": 20,
+            "phase": "initial"
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!otCH8YlpJaGKiN7w.UO13rtKQdsb0AiMh"
+    }
+  ],
   "flags": {
     "midi-qol": {
       "effectActivation": false,
@@ -82,7 +129,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.0.0"
+        "version": "2.2.2"
       }
     }
   },

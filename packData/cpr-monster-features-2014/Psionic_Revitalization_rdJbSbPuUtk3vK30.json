@@ -384,15 +384,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
-        "monsterIdentifier": "fragment-of-krokulmar"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:fragment-of-krokulmar"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2014",
-            "identifier": "psionic-revitalization|fragment-of-krokulmar"
+            "identifier": "psionic-revitalization|npc:fragment-of-krokulmar"
           }
         ]
       }

@@ -31,15 +31,13 @@ async function empower({document: item, macroClass: {identifier, source}, workfl
     }
     const strengthenWorkflow = await workflowUtils.completeActivityUse(activity, [workflow.token.document]);
     if (!strengthenWorkflow) return;
-    const effect = documentUtils.getEffectByIdentifier(item, 'vampiricBiteStrengthen');
-    if (!effect) return Logging.addMacroWarning(source, identifier, `Vampiric Bite skipped Strengthen because the vampiricBiteStrengthen effect is missing from the item. (item) ${item.uuid}`);
-    const effectData = documentUtils.getEffectData(item, effect.id);
-    effectData.system.changes.forEach(change => change.value = String(dealt));
+    const effectData = documentUtils.getEffectData(item, {identifier: 'vampiricBiteStrengthen', required: true, changeValues: {'system.rolls.attack.bonus': String(dealt), 'system.rolls.ability.check.bonus': String(dealt)}});
+    if (!effectData) return;
     await effectUtils.createEffects(workflow.actor, [effectData]);
 }
 export const vampiricBite = {
     name: 'Vampiric Bite',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

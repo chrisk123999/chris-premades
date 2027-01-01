@@ -213,7 +213,16 @@
                     "disposition": "all",
                     "oncePerTurn": false
                   }
-                ]
+                ],
+                "macros": {
+                  "region": [
+                    {
+                      "source": "chris-premades",
+                      "rules": "2014",
+                      "identifier": "hunger-of-hadar"
+                    }
+                  ]
+                }
               }
             }
           }
@@ -653,7 +662,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

@@ -245,13 +245,64 @@
       "subtype": ""
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Draining Swipe",
+      "img": "icons/magic/unholy/hand-claw-fire-blue.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "U5bQe10ObWecLw6A",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "abilityDrain",
+          "hidden": true
+        }
+      },
+      "showIcon": 2,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!xOtL2vkDe5U8cIC0.U5bQe10ObWecLw6A"
+    }
+  ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0",
-        "monsterIdentifier": "shadow"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:shadow"
+        ]
       }
     }
   },

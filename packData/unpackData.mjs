@@ -104,7 +104,7 @@ for (const pack of [...itemPacks, ...actorPacks]) {
 for (const [id, files] of ids) if (files.length > 1) printWarn(`Duplicate ID! Pack documents must not share an ID: ${id}`, ...files);
 for (const duplicates of context.duplicates.values()) {
     if (duplicates.length > 1) printWarn(
-        `Duplicate Identifier! These automations may need sourceType or monsterIdentifier.`,
+        `Duplicate Identifier! These automations may need a sourceType.`,
         ...duplicates.map(d => `${d.name} (${d.rules}) > ${d.identifier} | Pack: ${d.pack} | ID: ${d._id}`)
     );
 }

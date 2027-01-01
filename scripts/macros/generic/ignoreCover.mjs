@@ -1,4 +1,4 @@
-import {automationUtils, constants, documentUtils, genericUtils, itemUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {automationUtils, constants, genericUtils, itemUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
 async function coverBonus({document, identifier, workflow}) {
     if (workflow.targets.count !== 1) return;
     if (!itemUtils.getEquipmentState(document)) return;
@@ -20,20 +20,13 @@ async function coverBonus({document, identifier, workflow}) {
         if (!ignored) await workflowUtils.bonusAttack(workflow, cover);
     }
 }
-// Midi refuses a total cover target before the attack bonus pass, so the item is enchanted for the use.
+// Midi refuses a total cover target before the attack bonus pass, so the copy of the activity it uses is changed.
 async function fullCover({document, activity}) {
-    if (!itemUtils.getEquipmentState(document)) return;
+    if (activity.type === 'cast' || !itemUtils.getEquipmentState(document)) return;
     const config = automationUtils.getGenericConfigValues(document, 'chris-premades', 'ignoreCover', Object.keys(ignoreCover.genericConfig));
     if (config.cover != 999) return;
     if (config.attack && !workflowUtils.isAttackType({activity}, config.attack)) return;
-    const effectData = documentUtils.getBaseEffectData(document, {
-        name: document.name,
-        img: constants.tempConditionIcon,
-        origin: document.uuid,
-        changes: [{key: 'system.activities.' + activity.id + '.midiProperties.ignoreFullCover', type: 'override', value: true, priority: 20}],
-        specialDuration: ['endOfWorkflow']
-    });
-    await itemUtils.enchantItem(activity.actor.items.get(activity.item.id), effectData);
+    activity.updateSource({'midiProperties.ignoreFullCover': true});
 }
 /**
  * Lets the actor's single-target attacks ignore cover up to the chosen level by adding an attack bonus equal to the
@@ -42,7 +35,7 @@ async function fullCover({document, activity}) {
  */
 export const ignoreCover = {
     rules: 'all',
-    version: '2.1.11',
+    version: '2.2.2',
     category: 'mechanics',
     generic: true,
     documents: ['activeeffect', 'item'],

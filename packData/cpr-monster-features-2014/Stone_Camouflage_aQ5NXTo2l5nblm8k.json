@@ -41,7 +41,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "deep-gnome-svirfneblin"
+        "sourceType": [
+          "npc:deep-gnome-svirfneblin"
+        ]
       },
       "macros": {
         "check": [

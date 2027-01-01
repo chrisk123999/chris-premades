@@ -5,7 +5,7 @@ async function play(sourceToken, region, {cast = true, persist = true} = {}) {
     if (!region) return;
     const geometry = getAreaGeometry(sourceToken, region);
     const isPatreon = animationUtils.jb2aCheck() === 'patreon';
-    const sequence = new Sequence();
+    const sequence = new Sequence({softFail: true});
     /* eslint-disable indent */
     if (cast && sourceToken) {
         sequence

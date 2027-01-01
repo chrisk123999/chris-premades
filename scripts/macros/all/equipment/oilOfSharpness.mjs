@@ -26,13 +26,13 @@ async function use({document: item, workflow}) {
         ammunitionData.system.quantity = config.ammunition;
         [target] = await itemUtils.createItems(actor, [ammunitionData]);
     }
-    const sourceEffect = item.effects.find(effect => effect.type === 'enchantment');
-    const effectData = documentUtils.getEffectData(item, sourceEffect.id);
+    const effectData = documentUtils.getEffectData(item, {identifier: 'oilOfSharpness', required: true});
+    if (!effectData) return;
     await itemUtils.enchantItem(target, effectData);
 }
 export const oilOfSharpness = {
     name: 'Oil of Sharpness',
-    version: '2.1.5',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

@@ -83,16 +83,9 @@ async function empower({macroClass: {identifier, source}, workflow}) {
     await documentUtils.deleteEmbeddedDocuments(familiar, 'Item', familiar.items.map(item => item.id));
     items.forEach(itemData => genericUtils.setProperty(itemData, 'flags.cat.summonItem', true));
     await documentUtils.createEmbeddedDocuments(familiar, 'Item', items);
-    const [effect] = await effectUtils.createEffects(familiar, [{
-        name: workflow.item.name,
-        img: workflow.item.img,
-        origin: workflow.item.uuid,
-        duration: {value: 3600, units: 'seconds'},
-        flags: {
-            'chris-premades': {battleFamiliar: stash},
-            cat: {identifier: 'battleFamiliarEmpowered', macros: {effect: [{source: 'chris-premades', rules: '2024', identifier: 'battle-familiar-empowered'}]}}
-        }
-    }]) ?? [];
+    const empoweredData = documentUtils.getEffectData(workflow.item, {identifier: 'battleFamiliarEmpowered'});
+    genericUtils.setProperty(empoweredData, 'flags.chris-premades.battleFamiliar', stash);
+    const [effect] = await effectUtils.createEffects(familiar, [empoweredData]) ?? [];
     if (!effect) return;
     const created = await effectUtils.createEffects(familiar, effects.map(effectData => ({...effectData, origin: effect.uuid}))) ?? [];
     if (created.length) await documentUtils.makeDependent(effect, created);
@@ -120,7 +113,7 @@ function updateActor(actor, changes) {
 export const battleFamiliarHooks = {updateActor};
 export const battleFamiliar = {
     name: 'Battle Familiar',
-    version: '2.2.1',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {pass: 'activityPreambleComplete', macro: claim, priority: 50},

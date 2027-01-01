@@ -2,12 +2,11 @@ import {actorUtils, compendiumUtils, documentUtils, effectUtils, Logging} from '
 import {cpr, cprUtils} from '../../../module.mjs';
 async function use({document: item, workflow}) {
     if (workflow.activity.identifier !== 'lucky-charm') return;
-    const casterEffect = documentUtils.getEffectByIdentifier(item, 'luckyCharmCaster');
-    if (!casterEffect) return Logging.addMacroWarning('chris-premades', 'lucky-charm', 'CHRISPREMADES.Macros.Modern.LuckyCharm.MissingEffect', {notify: 'warn'});
     const charmData = await compendiumUtils.getDocumentByIdentifier(cpr.packs.misc.automationItems, 'lucky-charm-object', {object: true});
     if (!charmData) return Logging.addMacroWarning('chris-premades', 'lucky-charm', 'CHRISPREMADES.Macros.Modern.LuckyCharm.MissingItem', {notify: 'warn'});
     const concentrationEffect = effectUtils.getConcentrationEffect(workflow.actor, item);
-    const effectData = documentUtils.getEffectData(workflow.activity, casterEffect.id, {parentEntity: concentrationEffect, activityUuid: workflow.activity.uuid});
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier: 'luckyCharmCaster', required: true, parentEntity: concentrationEffect});
+    if (!effectData) return;
     const [sourceEffect] = await effectUtils.createEffects(workflow.actor, [effectData]) ?? [];
     if (!sourceEffect) return;
     await cprUtils.deleteCharms(workflow.actor, 'luckyCharm');
@@ -42,7 +41,7 @@ async function ended({document: effect}) {
 }
 export const luckyCharm = {
     name: 'Lucky Charm',
-    version: '2.1.4',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

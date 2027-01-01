@@ -16,7 +16,6 @@ export const shieldGuardianShield = {
     name: 'Shield',
     version: '2.2.1',
     rules: '2014',
-    monsterIdentifier: 'shield-guardian',
     roll: [
         {
             pass: 'sceneAttackRoll',

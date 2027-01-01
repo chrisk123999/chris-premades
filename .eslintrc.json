@@ -97,6 +97,7 @@
 		"Token": "writable",
 		"dnd5e": "writable",
 		"_loc": "writable",
-		"process": "readonly"
+		"process": "readonly",
+		"_del": "readonly"
 	}
 }

@@ -232,7 +232,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.8",
-        "sourceType": "action:hide"
+        "sourceType": [
+          "action:hide"
+        ]
       }
     }
   },

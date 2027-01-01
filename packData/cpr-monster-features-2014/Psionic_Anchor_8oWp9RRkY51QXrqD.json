@@ -286,7 +286,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.13",
-        "monsterIdentifier": "elder-brain"
+        "sourceType": [
+          "npc:elder-brain"
+        ]
       }
     }
   },

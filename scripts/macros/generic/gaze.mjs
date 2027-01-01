@@ -2,14 +2,11 @@ import {actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, ge
 async function avert(activity, token, config) {
     const macros = [{source: 'chris-premades', rules: 'all', identifier: 'attackDisadvantage'}];
     if (config.avertGrantsAdvantage) macros.push({source: 'chris-premades', rules: 'all', identifier: 'gazeEffect'});
-    const effectData = documentUtils.getBaseEffectData(activity, {
-        name: _loc('CHRISPREMADES.Macros.Generic.Gaze.Averted'),
-        img: 'icons/creatures/eyes/humanoid-single-blue.webp',
-        origin: activity.uuid,
+    const effectData = documentUtils.getEffectData(activity.item, {
         identifier: 'gazeAverted',
-        duration: {value: 12, units: 'seconds'},
-        activityUuid: activity.uuid,
-        macros: [{type: 'roll', macros}]
+        origin: activity.uuid,
+        macros: [{type: 'roll', macros}],
+        defaults: {name: _loc('CHRISPREMADES.Macros.Generic.Gaze.Averted'), img: 'icons/creatures/eyes/humanoid-single-blue.webp', duration: {value: 12, units: 'seconds'}}
     });
     genericUtils.setProperty(effectData, 'flags.cat.specialDuration', ['turnStart']);
     genericUtils.setProperty(effectData, 'flags.cat.genericConfig.chris-premades.attackDisadvantage.against', 'source');
@@ -53,7 +50,7 @@ function averted({document: effect, workflow}) {
  */
 export const gaze = {
     rules: 'all',
-    version: '2.2.1',
+    version: '2.2.2',
     category: 'mechanics',
     generic: true,
     documents: ['item'],

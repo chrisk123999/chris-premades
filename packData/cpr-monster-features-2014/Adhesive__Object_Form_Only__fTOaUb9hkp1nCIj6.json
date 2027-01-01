@@ -213,8 +213,11 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12",
-        "monsterIdentifier": "mimic"
+        "version": "2.1.14",
+        "sourceType": [
+          "npc:giant-mimic",
+          "npc:mimic"
+        ]
       }
     }
   },

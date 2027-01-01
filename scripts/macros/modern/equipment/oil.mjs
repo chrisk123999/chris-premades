@@ -1,7 +1,7 @@
 import {automationUtils, documentUtils, genericUtils, itemUtils, regionUtils, workflowUtils} from '../../../proxy.mjs';
 import {playTargetAnimations} from '../../generic/spellAnimation.mjs';
 async function preTargeting({document: item, activity}) {
-    if (activity.identifier === 'ignite' || item.system.quantity > 0) return;
+    if (['ignite', 'burn'].includes(activity.identifier) || item.system.quantity > 0) return;
     genericUtils.notify('CHRISPREMADES.Macros.Modern.Oil.Empty', {type: 'warn', format: {item: item.name}});
     return true;
 }
@@ -44,7 +44,7 @@ async function ignited({document: effect, ditem, workflow, targetToken}) {
 }
 export const oil = {
     name: 'Oil',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

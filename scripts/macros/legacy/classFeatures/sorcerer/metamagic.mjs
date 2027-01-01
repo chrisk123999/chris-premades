@@ -43,12 +43,8 @@ async function recast(spell, workflow, updates) {
 async function useMarked(document, workflow, identifier) {
     const selection = await selectSpell(document, getValidSpells(workflow.actor, spell => spell.hasSave));
     if (!selection) return;
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'metamagic',
-        activityUuid: workflow.activity.uuid,
         macros: [{type: 'roll', macros: [{source: 'chris-premades', rules: '2014', identifier}]}]
     });
     const [effect] = await effectUtils.createEffects(workflow.actor, [effectData]);
@@ -76,7 +72,7 @@ async function earlyCareful({document: effect, macroClass: {identifier, source},
     selection.result.forEach(target => workflowUtils.grantRollModifier(workflow, 'succeed', target.id, 'careful-spell', effect.name));
 }
 async function useDistant({document, workflow}) {
-    const selection = await selectSpell(document, getValidSpells(workflow.actor, spell => (spell.system.range.units === 'touch' || spell.system.range.units in CONFIG.DND5E.movementUnits) && spell.system.target.affects.type && spell.system.target.affects.type !== 'self'));
+    const selection = await selectSpell(document, getValidSpells(workflow.actor, spell => (spell.system.range.units === 'touch' || spell.system.range.units in CONFIG.DND5E.movementUnits) && spell.system.target.affects.type !== 'self'));
     if (!selection) return;
     const updates = selection.system.range.units === 'touch' ? {'system.range': {units: 'ft', value: '30'}} : {'system.range.value': String(selection.system.range.value * 2)};
     await recast(selection, workflow, updates);
@@ -100,7 +96,7 @@ async function useExtended({document, workflow}) {
     const castWorkflow = await recast(selection, workflow, {'system.duration': {value: String(newSeconds / 60), units: 'minute'}});
     const actors = new Set([workflow.actor, ...(castWorkflow?.targets?.documents ?? []).map(token => token.actor)].filter(actor => actor));
     await Promise.all(Array.from(actors, async actor => {
-        const effects = actor.effects.filter(effect => effect.origin?.startsWith(selection.uuid) && effectUtils.durationToSeconds(effect.duration) === oldSeconds);
+        const effects = actor.effects.filter(effect => effectUtils.isFromItem(effect, selection) && effectUtils.durationToSeconds(effect.duration) === oldSeconds);
         await Promise.all(effects.map(async effect => await documentUtils.update(effect, {'duration.value': newSeconds, 'duration.units': 'seconds'})));
     }));
 }
@@ -122,14 +118,14 @@ async function useQuickened({document, workflow}) {
 }
 async function attackSeeking({document, workflow}) {
     if (!workflow.attackRoll || !workflow.targets.count || workflow.item.type !== 'spell') return;
-    if (workflow.targets.documents.every(target => (target.actor?.system.attributes.ac.value ?? Infinity) <= workflow.attackRoll.total)) return;
+    if (!workflow.isFumble && workflow.targets.documents.every(target => (target.actor?.system.attributes.ac.value ?? Infinity) <= workflow.attackRoll.total)) return;
     const activity = getMetamagicActivity(document);
     if (getAvailablePoints(workflow.actor) < getCost(activity)) return Logging.addMacroWarning('chris-premades', 'seeking-spell', 'Not enough sorcery points.');
     const selection = await dialogUtils.confirmUseForRollTotal(document, workflow.item.name, workflow.attackRoll.total);
     if (!selection) return;
     await workflowUtils.completeActivityUse(activity, []);
     const newRoll = await workflow.attackRoll.reroll();
-    if (newRoll) await workflow.setAttackRoll(newRoll);
+    if (newRoll) await workflowUtils.setAttackRoll(workflow, newRoll);
 }
 async function useSubtle({document, workflow}) {
     const selection = await selectSpell(document, getValidSpells(workflow.actor, spell => subtleComponents.some(component => spell.system.properties.has(component))));
@@ -166,13 +162,16 @@ async function useTransmuted({document, workflow}) {
     await recast(selection, workflow, getTransmutedUpdates(selection, oldType, newType));
 }
 function getTargetCount(spell, level) {
-    const formula = String(spell.system.target.affects.count ?? '');
-    if (!formula) return;
+    if (!spell.system.target.affects.count) return;
+    const formula = spell._source.system.target.affects.count;
     const rollData = genericUtils.mergeObject(spell.getRollData(), {item: {level}}, {inplace: false});
     return new Roll(formula, rollData).evaluateSync({strict: false}).total;
 }
-function isTwinnable(spell, level = spell.system.level) {
-    return getTargetCount(spell, level) === 1 && !spell.system.target.template.count;
+function isTwinnable(spell, level = spell.system.level, count = 1) {
+    return getTargetCount(spell, level) === count && !spell.system.target.template.count;
+}
+function hasAttack(spell) {
+    return spell.system.activities.some(activity => activity.hasAttack);
 }
 async function useTwinned({document, macroClass: {identifier, source}, workflow}) {
     const available = getAvailablePoints(workflow.actor);
@@ -188,8 +187,8 @@ async function useTwinned({document, macroClass: {identifier, source}, workflow}
     });
     if (!selection) return;
     const macros = [...(selection.flags.cat?.macros?.roll ?? []), {source: 'chris-premades', rules: '2014', identifier: 'twinned-spell-cast'}];
-    if (!selection.system.activities.some(activity => activity.hasAttack)) {
-        await recast(selection, workflow, {'system.target.affects.count': '2', 'flags.cat.macros.roll': macros});
+    if (!hasAttack(selection)) {
+        await recast(selection, workflow, {'system.target.affects.count': '(' + selection._source.system.target.affects.count + ') + 1', 'flags.cat.macros.roll': macros});
         return;
     }
     const targets = getTargets(workflow);
@@ -213,7 +212,7 @@ async function earlyTwinned({workflow}) {
     const metamagic = actorUtils.getItemByIdentifier(workflow.actor, 'twinned-spell');
     if (!metamagic) return Logging.addMacroWarning('chris-premades', 'twinned-spell-cast', 'Twinned Spell feature not found on actor.', {notify: 'warn'});
     const castLevel = workflowUtils.getCastLevel(workflow) ?? workflow.item.system.level;
-    if (!isTwinnable(workflow.item, castLevel)) {
+    if (!isTwinnable(workflow.item, castLevel, hasAttack(workflow.item) ? 1 : 2)) {
         return await abortTwinned(workflow, 'CHRISPREMADES.Macros.Legacy.Metamagic.TwinnedUpcastTargets');
     }
     const cost = Math.max(1, castLevel);
@@ -222,7 +221,7 @@ async function earlyTwinned({workflow}) {
 }
 export const carefulSpell = {
     name: 'Metamagic: Careful Spell',
-    version: '2.1.9',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: useCareful, priority: 50}
@@ -327,7 +326,7 @@ export const transmutedSpell = {
 };
 export const twinnedSpell = {
     name: 'Metamagic: Twinned Spell',
-    version: '2.1.13',
+    version: carefulSpell.version,
     rules: carefulSpell.rules,
     roll: [
         {pass: 'activityRollFinished', macro: useTwinned, priority: 50}

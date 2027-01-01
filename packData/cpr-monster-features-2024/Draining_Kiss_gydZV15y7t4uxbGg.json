@@ -1,7 +1,56 @@
 {
   "name": "Draining Kiss",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Draining Kiss",
+      "img": "icons/magic/life/heart-pink.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "DZ3ZrnJ5QPAknt90",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "reduceMaxHP",
+          "hidden": true
+        }
+      },
+      "showIcon": 2,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!gydZV15y7t4uxbGg.DZ3ZrnJ5QPAknt90"
+    }
+  ],
   "system": {
     "activities": {
       "sgnH44CTFHl9PFum": {
@@ -257,8 +306,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
-        "monsterIdentifier": "succubus"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:succubus"
+        ]
       }
     }
   },

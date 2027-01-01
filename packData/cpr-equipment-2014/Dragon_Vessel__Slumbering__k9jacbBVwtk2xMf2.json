@@ -200,12 +200,61 @@
     },
     "identifier": "dragon-vessel-slumbering"
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Dragon Vessel (Slumbering)",
+      "img": "icons/containers/kitchenware/goblet-jeweled-red.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "7bDbFVHdPezwCLvC",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": 86400,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "dragonVesselPotion",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!k9jacbBVwtk2xMf2.7bDbFVHdPezwCLvC"
+    }
+  ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.7"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

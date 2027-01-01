@@ -57,7 +57,6 @@ export const shieldGuardianSpellStoring = {
     name: 'Spell Storing',
     version: '2.1.14',
     rules: '2014',
-    monsterIdentifier: 'shield-guardian',
     roll
 };
 export const shieldGuardianSpellStoring2024 = {...shieldGuardianSpellStoring, rules: '2024'};

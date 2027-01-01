@@ -24,7 +24,7 @@ async function mark(effect, sensed) {
         sequence
             .effect()
                 .name(markerName(effect))
-                .file('jb2a.markers.light_orb.loop.yellow')
+                .file(animationUtils.pickFile('jb2a.markers.light_orb.loop.yellow', 'jb2a.markers.light_orb.loop.blue'))
                 .attachTo(token, {bindVisibility: false})
                 .scaleToObject(1.4)
                 .opacity(0.7)
@@ -66,7 +66,7 @@ async function refresh({document: effect}) {
  */
 export const senseCreatures = {
     rules: 'all',
-    version: '2.2.1',
+    version: '2.2.2',
     category: 'utility',
     generic: true,
     documents: ['activity', 'activeeffect'],

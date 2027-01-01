@@ -1,4 +1,4 @@
-import {dataUtils, dialogUtils, documentUtils, effectUtils, Logging, workflowUtils} from '../../../proxy.mjs';
+import {dialogUtils, documentUtils, effectUtils, Logging, workflowUtils} from '../../../proxy.mjs';
 async function checkCombatants({macroClass: {identifier, source}, workflow}) {
     const targets = workflow.targets.documents.filter(t => t.combatant);
     await  workflowUtils.updateTargets(workflow, targets);
@@ -6,12 +6,10 @@ async function checkCombatants({macroClass: {identifier, source}, workflow}) {
     Logging.addMacroWarning(source, identifier, _loc('CHRISPREMADES.Macros.Modern.Delay.Warn'), {notify: true});
     return true;
 }
-async function applyEffect({macroClass: {identifier, source}, workflow}) {
+async function applyEffect({workflow}) {
     if (!workflow.failedSaves.count) return;
-    const effect = documentUtils.getEffectByIdentifier(workflow.item, 'delay');
-    if (!effect) return Logging.addMacroWarning(source, identifier, `Delay could not locate its active effect. (activity) ${workflow.activity.uuid} (effect identifier) delay`);
-    const data = documentUtils.getEffectData(workflow.activity, effect.id);
-    dataUtils.setOrigin(data, workflow.activity);
+    const data = documentUtils.getEffectData(workflow.activity, {identifier: 'delay', required: true});
+    if (!data) return;
     const hide = game.settings.get('cat', 'hideNames');
     await Promise.all(workflow.failedSaves.documents.map(async (t, value) => {
         if (!t.actor || !t.combatant) return;
@@ -39,7 +37,7 @@ async function updateInitiativeFromEffect({combat, document: effect, macroClass:
 }
 export const delay = {
     name: 'Delay',
-    version: '2.2.1',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {

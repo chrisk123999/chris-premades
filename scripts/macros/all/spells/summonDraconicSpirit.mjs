@@ -8,18 +8,13 @@ async function preCreate({document, summon, updates}) {
     if (documentUtils.getRules(document) === '2024') {
         updates.items?.filter(itemData => itemData.system?.identifier === 'summon-draconic-spirit-breath-weapon').forEach(itemData => Object.values(itemData.system.activities).forEach(activityData => activityData.damage?.parts?.forEach(part => part.types = [choice])));
     }
-    const effectData = {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
-        system: {changes: [{key: 'system.traits.dr.value', type: 'add', value: choice, priority: 20}]}
-    };
+    const effectData = documentUtils.getEffectData(document, {identifier: 'summonDraconicSpirit', changes: [{key: 'system.traits.dr.value', type: 'add', value: choice, priority: 20}]});
     const effects = await effectUtils.createEffects(summon.owner, [effectData]);
     if (summon.parent && effects?.length) await documentUtils.makeDependent(summon.parent, effects);
 }
 export const summonDraconicSpirit = {
     name: 'Summon Draconic Spirit',
-    version: '2.1.3',
+    version: '2.2.2',
     rules: 'all',
     summon: [
         {pass: 'preCreate', macro: preCreate, priority: 50}

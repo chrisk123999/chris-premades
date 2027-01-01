@@ -556,13 +556,61 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!kde8PVLQLf0Jxyqz.oskyWYB3T77bQhdd"
+    },
+    {
+      "name": "Cosmic Omen",
+      "img": "icons/skills/trades/academics-astronomy-navigation-purple.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "a68qTGlWAkv1rsUa",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "cosmicOmenInitiative",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!kde8PVLQLf0Jxyqz.a68qTGlWAkv1rsUa"
     }
   ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

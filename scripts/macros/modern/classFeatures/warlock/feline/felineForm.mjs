@@ -1,5 +1,5 @@
 import {cpr} from '../../../../../module.mjs';
-import {automationUtils, compendiumUtils, constants, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging} from '../../../../../proxy.mjs';
+import {automationUtils, compendiumUtils, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging} from '../../../../../proxy.mjs';
 const srdActors = 'dnd5e.actors24';
 async function transformActor(document) {
     const name = automationUtils.getConfigValue(document, 'actorName');
@@ -29,14 +29,11 @@ async function use({document, macroClass: {identifier, source}, workflow}) {
     if (!featureData) return Logging.addMacroWarning(source, identifier, `Feline Form exited early without the Feline Form: Revert pack item. (item) ${document.uuid} (identifier) feline-form-revert`, {notify: 'warn'});
     const classIdentifier = automationUtils.getConfigValue(document, 'classIdentifier');
     const levels = workflow.actor.classes[classIdentifier]?.system.levels ?? 1;
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'felineFormActive',
         duration: {value: Math.floor(levels / 2), units: 'hours'},
         specialDuration: ['incapacitated', 'zeroHP'],
-        vae: [{type: 'use', name: featureData.name, identifier: 'feline-form-revert'}],
+        vae: [{type: 'use', name: featureData.name, itemIdentifier: 'feline-form-revert'}],
         macros: [
             {type: 'effect', macros: [{source: 'chris-premades', rules: '2024', identifier: 'feline-form-active'}]}
         ]
@@ -61,7 +58,7 @@ async function revert({document: effect}) {
 }
 export const felineForm = {
     name: 'Feline Form',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2024',
     roll: [
         {pass: 'itemPreTargeting', macro: early, priority: 50},

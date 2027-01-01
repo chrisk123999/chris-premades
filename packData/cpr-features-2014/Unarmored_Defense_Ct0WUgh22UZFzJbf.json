@@ -87,7 +87,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.11",
-        "sourceType": "class:monk"
+        "sourceType": [
+          "class:monk"
+        ]
       }
     }
   },

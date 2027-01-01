@@ -7,7 +7,7 @@ async function damaged({workflow}) {
         if (!actor) return;
         const exhaustion = actor.system.attributes.exhaustion ?? 0;
         if (!actorUtils.getEffectByIdentifier(actor, 'sickeningRadiance')) {
-            const effectData = documentUtils.getEffectData(workflow.activity, 'sickRadSickened1');
+            const effectData = documentUtils.getEffectData(workflow.activity, {identifier: 'sickeningRadiance'});
             genericUtils.setProperty(effectData, 'flags.chris-premades.sickeningRadiance.exhaustion', exhaustion);
             const [effect] = await effectUtils.createEffects(actor, [effectData]) ?? [];
             if (effect && concentration) await documentUtils.makeDependent(concentration, [effect]);
@@ -21,7 +21,7 @@ async function recovered({document: effect}) {
 }
 export const sickeningRadiance = {
     name: 'Sickening Radiance',
-    version: '2.1.3',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: damaged, priority: 50}

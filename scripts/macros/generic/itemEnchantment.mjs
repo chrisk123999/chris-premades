@@ -1,11 +1,13 @@
 import {actorUtils, automationUtils, documentUtils, itemUtils, Logging} from '../../proxy.mjs';
-export async function addItemEnchantment(feature, target, identifier, {name = feature?.name, img = feature?.img, changes = []} = {}) {
-    const existing = documentUtils.getEffectByIdentifier(target, identifier);
+export async function addItemEnchantment(feature, target, identifier, {name, img, changes = []} = {}) {
+    const current = documentUtils.getEffectByIdentifier(target, identifier, {excludeHidden: true});
+    const parent = current?.flags.dnd5e?.dependentOn;
+    const existing = parent && !fromUuidSync(parent, {strict: false}) ? undefined : current;
+    const effectData = feature && changes.length ? documentUtils.getEffectData(feature, {identifier, parentEntity: feature, changes, defaults: {name, img}}) : undefined;
     const pairs = list => list.map(change => [change.key, change.value]);
-    if (existing && foundry.utils.equals(pairs(existing.system.changes), pairs(changes))) return;
+    if (existing && foundry.utils.equals(pairs(existing.system.changes), pairs(effectData?.system.changes ?? []))) return;
     if (existing) await documentUtils.deleteDocument(existing);
-    if (!feature || !changes.length) return;
-    await itemUtils.enchantItem(target, documentUtils.getBaseEffectData(feature, {name, img, origin: feature.uuid, identifier, parentEntity: feature, changes}));
+    if (effectData) await itemUtils.enchantItem(target, effectData);
 }
 async function added({document, macroClass}) {
     const {identifier, effect: effectId} = automationUtils.getGenericConfigValues(document, 'chris-premades', 'itemEnchantment', configKeys);
@@ -20,7 +22,7 @@ async function added({document, macroClass}) {
  * enchantment is replaced when those changes differ.
  */
 export const itemEnchantment = {
-    version: '2.2.0',
+    version: '2.2.2',
     rules: 'all',
     category: 'mechanics',
     generic: true,

@@ -31,7 +31,7 @@ async function preCreate({document, actor, summon, updates}) {
         const selection = await dialogUtils.confirm(document.name, _loc('CHRISPREMADES.Macros.Generic.SummonModifier.Confirm.Prompt', {document: document.name, summon: sourceActor.name}), {userId: queryUtils.firstOwner(actor, true)});
         if (!selection) return;
     }
-    const effectData = documentUtils.getEffectData(document, config.effect);
+    const effectData = documentUtils.getEffectData(document, {id: config.effect});
     if (effectData) {
         updates.effects ??= sourceActor.effects.map(effect => effect.toObject());
         updates.effects.push(effectData);

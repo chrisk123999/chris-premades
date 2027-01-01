@@ -1,7 +1,56 @@
 {
   "name": "Proboscis",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Proboscis",
+      "img": "icons/creatures/abilities/mouth-teeth-long-red.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "xaH34RSo9HLEHIyC",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "reduceMaxHP",
+          "hidden": true
+        }
+      },
+      "showIcon": 2,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!ZdDJFw0QACjcMVEI.xaH34RSo9HLEHIyC"
+    }
+  ],
   "system": {
     "activities": {
       "zBPSU4AiD9MaujHI": {
@@ -267,8 +316,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0",
-        "monsterIdentifier": "chasme"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:chasme"
+        ]
       }
     }
   },

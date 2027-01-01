@@ -290,7 +290,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "fire-giant-dreadnought"
+        "sourceType": [
+          "npc:fire-giant-dreadnought"
+        ]
       }
     }
   },

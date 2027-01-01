@@ -111,7 +111,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.11",
-        "sourceType": "subclass:battle-master"
+        "sourceType": [
+          "subclass:battle-master"
+        ]
       },
       "macros": {
         "roll": [

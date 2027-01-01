@@ -9,7 +9,10 @@
     "source": {
       "custom": "",
       "revision": 1,
-      "rules": "2014"
+      "rules": "2014",
+      "book": "PHB",
+      "page": "",
+      "license": ""
     },
     "uses": {
       "max": "",
@@ -73,14 +76,14 @@
         "roll": [
           {
             "source": "chris-premades",
-            "rules": "2014",
+            "rules": "all",
             "identifier": "expert-divination"
           }
         ]
       },
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.0"
+        "version": "2.2.2"
       }
     }
   },
@@ -89,9 +92,9 @@
   "folder": "5DW39pBNCPMriELR",
   "_id": "qIjUpMXCFHPz7eqn",
   "_stats": {
-    "coreVersion": "14.369",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "6.0.6"
+    "systemVersion": "6.1.2"
   },
   "_key": "!items!qIjUpMXCFHPz7eqn"
 }

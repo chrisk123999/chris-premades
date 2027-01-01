@@ -41,6 +41,7 @@ function getSheetSpells(actor, maxLevel, rules) {
 async function selectSpell(item, config, rules) {
     if (hasRegisteredList(config.spellLists)) return (await compendiumUtils.selectSpellFromLists(config.spellLists, {
         filters: rules === '2024' ? [{k: 'system.materials.consumed', v: false}] : undefined,
+        minLevel: 1,
         maxLevel: config.maxLevel,
         title: item.name,
         icon: item.img,
@@ -107,12 +108,9 @@ async function store({macroClass: {identifier, source}, workflow}) {
     if (!item) return stop(workflow, source, identifier, 'Spell-Storing Item exited early due to a declined item choice prompt.');
     const spell = await selectSpell(workflow.item, config, rules);
     if (!spell) return stop(workflow, source, identifier, 'Spell-Storing Item exited early due to a declined spell choice prompt.');
-    const parent = (await effectUtils.createEffects(workflow.actor, [{
-        name: `[${item.actor.name}] ${workflow.item.name}`,
-        img: workflow.item.img,
-        origin: workflow.activity.uuid,
-        flags: {cat: {identifier}}
-    }]))?.[0];
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier});
+    effectData.name = `[${item.actor.name}] ${effectData.name}`;
+    const parent = (await effectUtils.createEffects(workflow.actor, [effectData]))?.[0];
     if (!parent) return stop(workflow, source, identifier, `Spell-Storing Item failed to create parent effect. (self uuid) ${workflow.actor.uuid} (target item) ${item.uuid}`);
     const created = await itemUtils.attachCastActivity(item, castActivity, spell, parent, {caster: workflow.actor, updates: {uses: {max: uses}}});
     if (!created) {
@@ -124,7 +122,7 @@ async function store({macroClass: {identifier, source}, workflow}) {
 }
 export const spellStoringItem = {
     name: 'Spell-Storing Item',
-    version: '2.1.10',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

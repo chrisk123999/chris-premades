@@ -11,15 +11,10 @@ async function preChecks({workflow}) {
 async function use({workflow}) {
     const ability = automationUtils.getConfigValue(workflow.item, 'spellcastingAbility') ?? 'int';
     const bonus = '+@abilities.' + ability + '.mod';
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: workflow.item.name,
-        img: workflow.item.img,
-        origin: workflow.item.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'bladesong',
         changes: [
             {key: 'system.attributes.ac.bonus', type: 'add', value: bonus, priority: 20},
-            {key: 'system.attributes.movement.speeds.walk', type: 'add', value: '+10', priority: 20},
-            {key: 'flags.midi-qol.advantage.skill.acr', type: 'custom', value: '1', priority: 20},
             {key: 'system.attributes.concentration.roll.bonus', type: 'add', value: bonus, priority: 20}
         ]
     });
@@ -34,7 +29,7 @@ async function use({workflow}) {
 }
 export const bladesong = {
     name: 'Bladesong',
-    version: '2.1.0',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

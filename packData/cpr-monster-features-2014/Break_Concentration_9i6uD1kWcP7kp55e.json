@@ -368,15 +368,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
-        "monsterIdentifier": "elder-brain"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:elder-brain"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2014",
-            "identifier": "break-concentration|elder-brain"
+            "identifier": "break-concentration|npc:elder-brain"
           }
         ]
       }

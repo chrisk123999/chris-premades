@@ -500,7 +500,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "werewolf"
+        "sourceType": [
+          "npc:werewolf"
+        ]
       }
     }
   },

@@ -1,4 +1,5 @@
 import {actorUtils, automationUtils, constants, dialogUtils, Logging, rollUtils, tokenUtils, workflowUtils} from '../../proxy.mjs';
+import {playSpellAnimationFirst} from './spellAnimation.mjs';
 const variants = {
     pullOnFail: {direction: -1, targets: 'failedSaves'},
     pullOnHit: {direction: -1, targets: 'hitTargets'},
@@ -41,6 +42,7 @@ async function finished({document: activity, macroClass: {identifier, source}, w
     const maximum = (await rollUtils.rollDice(config.distance, {workflow}))?.total ?? 5;
     const animation = automationUtils.getResolvedAnimation(activity, 'animation', {source: 'chris-premades', identifier});
     const damageType = workflowUtils.getDamageTypes(workflow.damageRolls ?? []).first();
+    await playSpellAnimationFirst(workflow);
     const move = token => moveTarget(activity, config, workflow.token.document, token.document, direction, maximum, animation, damageType);
     if (config.choose) for (const token of tokens) await move(token);
     else await Promise.all(tokens.map(move));

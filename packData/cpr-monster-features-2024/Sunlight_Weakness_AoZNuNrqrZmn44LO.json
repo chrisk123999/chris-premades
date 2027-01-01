@@ -31,12 +31,122 @@
       "subtype": ""
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Sunlight Weakness",
+      "img": "icons/magic/nature/root-vine-thorned-fire-purple.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "4EShF48uoHzgsoaJ",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.attributes.init.roll.mode",
+            "type": "add",
+            "value": "-1",
+            "phase": "initial"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": 1,
+        "units": "seconds",
+        "expiry": "combatStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "sunlightSensitivityInitiative",
+          "hidden": true
+        },
+        "dae": {
+          "specialDuration": [
+            "isInitiative"
+          ]
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!AoZNuNrqrZmn44LO.4EShF48uoHzgsoaJ"
+    },
+    {
+      "name": "Sunlight Weakness",
+      "img": "icons/magic/nature/root-vine-thorned-fire-purple.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "jMkj7tEqNq6I9g9x",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "sunlightSensitivityPassive",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!AoZNuNrqrZmn44LO.jMkj7tEqNq6I9g9x"
+    }
+  ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.2"
       },
       "macros": {
         "check": [

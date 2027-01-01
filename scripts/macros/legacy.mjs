@@ -388,8 +388,8 @@ export {chronalShift as 'chronal-shift'} from './legacy/classFeatures/wizard/chr
 export {benignTransposition as 'benign-transposition'} from './legacy/classFeatures/wizard/schoolOfConjuration/benignTransposition.mjs';
 export {minorConjuration as 'minor-conjuration', minorConjuredItem} from './legacy/classFeatures/wizard/schoolOfConjuration/minorConjuration.mjs';
 
-/*          Divination           */
-export {expertDivination as 'expert-divination'} from './legacy/classFeatures/wizard/schoolOfDivination/expertDivination.mjs';
+/*         Enchantment           */
+export {hypnoticGazeEffect, hypnoticGazeExtend} from './legacy/classFeatures/wizard/schoolOfEnchantment/hypnoticGaze.mjs';
 
 /*           Evocation           */
 export {overchannel as 'overchannel'} from './legacy/classFeatures/wizard/schoolOfEvocation/overchannel.mjs';
@@ -476,25 +476,25 @@ export {hungryJaws as 'hungry-jaws'} from './legacy/speciesFeatures/lizardfolk/h
 /*===============================*/
 export {deckOfIllusions2014 as 'deck-of-illusions'} from './all/equipment/deckOfIllusions.mjs';
 export {teleport} from './all/spells/teleport.mjs';
-export {breakConcentrationPsychicLink as 'break-concentration|elder-brain', psychicLink as 'psychic-link|elder-brain', psychicPulse as 'psychic-pulse|elder-brain', severPsychicLink as 'sever-psychic-link|elder-brain'} from './legacy/monsters/aberration/elderBrain/psychicLink.mjs';
-export {psionicRevitalization as 'psionic-revitalization|fragment-of-krokulmar'} from './legacy/monsters/aberration/fragmentOfKrokulmar/psionicRevitalization.mjs';
-export {devourIntellect as 'devour-intellect|intellect-devourer'} from './legacy/monsters/aberration/intellectDevourer/devourIntellect.mjs';
-export {shieldGuardianBound as 'bound|shield-guardian'} from './legacy/monsters/construct/shieldGuardian/bound.mjs';
-export {shieldGuardianShield as 'shield|shield-guardian'} from './legacy/monsters/construct/shieldGuardian/shield.mjs';
-export {shieldGuardianSpellStoring as 'spell-storing|shield-guardian'} from './legacy/monsters/construct/shieldGuardian/spellStoring.mjs';
-export {rugOfSmotheringDamageTransfer as 'damage-transfer|rug-of-smothering'} from './legacy/monsters/construct/rugOfSmothering/damageTransfer.mjs';
-export {salamanderTail as 'tail|salamander'} from './legacy/monsters/elemental/salamander/tail.mjs';
-export {earthElementalMyrmidonThunderousStrike as 'thunderous-strike|earth-elemental-myrmidon'} from './legacy/monsters/elemental/earthElementalMyrmidon/thunderousStrike.mjs';
-export {fireElementalFireForm as 'fire-form|fire-elemental'} from './legacy/monsters/elemental/fireElemental/fireForm.mjs';
-export {armyArcana as 'army-arcana|hobgoblin-devastator'} from './legacy/monsters/fey/hobgoblinDevastator/armyArcana.mjs';
-export {shamblingMoundSlam as 'slam|shambling-mound'} from './legacy/monsters/plant/shamblingMound/slam.mjs';
-export {evokerWizardSculptedExplosion as 'sculpted-explosion|evoker-wizard'} from './legacy/monsters/humanoid/evokerWizard/sculptedExplosion.mjs';
-export {soulThirst as 'soul-thirst|shadar-kai-soul-monger'} from './legacy/monsters/humanoid/shadarKaiSoulMonger/soulThirst.mjs';
-export {waveOfWeariness as 'wave-of-weariness|shadar-kai-soul-monger'} from './legacy/monsters/humanoid/shadarKaiSoulMonger/waveOfWeariness.mjs';
-export {adultOblexEatMemories as 'eat-memories|adult-oblex', elderOblexEatMemories as 'eat-memories|elder-oblex'} from './legacy/monsters/ooze/oblex/eatMemories.mjs';
-export {sufferingEchoes as 'suffering-echoes|gallows-speaker'} from './legacy/monsters/undead/gallowsSpeaker/sufferingEchoes.mjs';
-export {ghastTurningDefiance as 'turning-defiance|ghast'} from './legacy/monsters/undead/ghast/turningDefiance.mjs';
-export {nightwalkerFingerOfDoom as 'finger-of-doom|nightwalker'} from './legacy/monsters/undead/nightwalker/fingerOfDoom.mjs';
+export {breakConcentrationPsychicLink as 'break-concentration|npc:elder-brain', psychicLink as 'psychic-link|npc:elder-brain', psychicPulse as 'psychic-pulse|npc:elder-brain', severPsychicLink as 'sever-psychic-link|npc:elder-brain'} from './legacy/monsters/aberration/elderBrain/psychicLink.mjs';
+export {psionicRevitalization as 'psionic-revitalization|npc:fragment-of-krokulmar'} from './legacy/monsters/aberration/fragmentOfKrokulmar/psionicRevitalization.mjs';
+export {devourIntellect as 'devour-intellect|npc:intellect-devourer'} from './legacy/monsters/aberration/intellectDevourer/devourIntellect.mjs';
+export {shieldGuardianBound as 'bound|npc:shield-guardian'} from './legacy/monsters/construct/shieldGuardian/bound.mjs';
+export {shieldGuardianShield as 'shield|npc:shield-guardian'} from './legacy/monsters/construct/shieldGuardian/shield.mjs';
+export {shieldGuardianSpellStoring as 'spell-storing|npc:shield-guardian'} from './legacy/monsters/construct/shieldGuardian/spellStoring.mjs';
+export {rugOfSmotheringDamageTransfer as 'damage-transfer|npc:rug-of-smothering'} from './legacy/monsters/construct/rugOfSmothering/damageTransfer.mjs';
+export {salamanderTail as 'tail|npc:salamander'} from './legacy/monsters/elemental/salamander/tail.mjs';
+export {earthElementalMyrmidonThunderousStrike as 'thunderous-strike|npc:earth-elemental-myrmidon'} from './legacy/monsters/elemental/earthElementalMyrmidon/thunderousStrike.mjs';
+export {fireElementalFireForm as 'fire-form|npc:fire-elemental'} from './legacy/monsters/elemental/fireElemental/fireForm.mjs';
+export {armyArcana as 'army-arcana|npc:hobgoblin-devastator'} from './legacy/monsters/fey/hobgoblinDevastator/armyArcana.mjs';
+export {shamblingMoundSlam as 'slam|npc:shambling-mound'} from './legacy/monsters/plant/shamblingMound/slam.mjs';
+export {evokerWizardSculptedExplosion as 'sculpted-explosion|npc:evoker-wizard'} from './legacy/monsters/humanoid/evokerWizard/sculptedExplosion.mjs';
+export {soulThirst as 'soul-thirst|npc:shadar-kai-soul-monger'} from './legacy/monsters/humanoid/shadarKaiSoulMonger/soulThirst.mjs';
+export {waveOfWeariness as 'wave-of-weariness|npc:shadar-kai-soul-monger'} from './legacy/monsters/humanoid/shadarKaiSoulMonger/waveOfWeariness.mjs';
+export {adultOblexEatMemories as 'eat-memories|npc:adult-oblex', adultOblexEatMemories as 'eat-memories|npc:elder-oblex'} from './legacy/monsters/ooze/oblex/eatMemories.mjs';
+export {sufferingEchoes as 'suffering-echoes|npc:gallows-speaker'} from './legacy/monsters/undead/gallowsSpeaker/sufferingEchoes.mjs';
+export {ghastTurningDefiance as 'turning-defiance|npc:ghast'} from './legacy/monsters/undead/ghast/turningDefiance.mjs';
+export {nightwalkerFingerOfDoom as 'finger-of-doom|npc:nightwalker'} from './legacy/monsters/undead/nightwalker/fingerOfDoom.mjs';
 export {absorbElements as 'absorb-elements'} from './legacy/spells/absorbElements.mjs';
 export {animateObjects as 'animate-objects'} from './legacy/spells/animateObjects.mjs';
 export {antagonize} from './legacy/spells/antagonize.mjs';
@@ -509,6 +509,7 @@ export {findGreaterSteed as 'find-greater-steed', findSteed as 'find-steed', fin
 export {flockOfFamiliars as 'flock-of-familiars'} from './legacy/spells/flockOfFamiliars.mjs';
 export {healingSpiritHeal as 'healing-spirit-heal'} from './legacy/spells/healingSpirit.mjs';
 export {holyWeapon as 'holy-weapon'} from './legacy/spells/holyWeapon.mjs';
+export {hungerOfHadar as 'hunger-of-hadar'} from './legacy/spells/hungerOfHadar.mjs';
 export {huntersMark as 'hunters-mark', huntersMarkAttack as 'hunters-mark-attack'} from './legacy/spells/huntersMark.mjs';
 export {lifeTransference as 'life-transference'} from './legacy/spells/lifeTransference.mjs';
 export {lightningLure as 'lightning-lure'} from './legacy/spells/lightningLure.mjs';

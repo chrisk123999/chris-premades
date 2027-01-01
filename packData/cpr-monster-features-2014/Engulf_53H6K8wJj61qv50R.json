@@ -646,7 +646,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.1",
-        "monsterIdentifier": "shambling-mound"
+        "sourceType": [
+          "npc:shambling-mound"
+        ]
       }
     }
   },

@@ -252,7 +252,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "vampire-spawn"
+        "sourceType": [
+          "npc:vampire-spawn"
+        ]
       }
     }
   },

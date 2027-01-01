@@ -442,7 +442,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "ghast"
+        "sourceType": [
+          "npc:ghast"
+        ]
       }
     }
   },

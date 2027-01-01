@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, constants, documentUtils, effectUtils, genericUtils, rollUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, constants, documentUtils, effectUtils, rollUtils} from '../../proxy.mjs';
 function getReduction(document, token) {
     const suffix = document.documentName === 'Activity' ? '.Item.' + document.item.id + '.Activity.' + document.id : document.uuid;
     return documentUtils.getEffectByIdentifier(token.actor, 'reduceMaxHP', {multiple: true}).find(effect => effect.origin?.endsWith(suffix));
@@ -6,24 +6,18 @@ function getReduction(document, token) {
 export async function applyReduction(document, token, amount, {cure, parentEffect} = {}) {
     const totalMax = token.actor.system.attributes.hp.max;
     const effect = getReduction(document, token);
-    const change = value => [{key: 'system.attributes.hp.tempmax', type: 'add', value, priority: 20}];
+    const key = 'system.attributes.hp.tempmax';
     if (effect) {
-        await documentUtils.update(effect, {'system.changes': change(Math.max(-totalMax, parseInt(effect.system.changes[0].value) - amount))});
+        await documentUtils.update(effect, {'system.changes': effect.system.toObject().changes.map(change => change.key === key ? {...change, value: Math.max(-totalMax, parseInt(change.value) - amount)} : change)});
     } else {
         const item = document.item ?? document;
-        const effectData = {
-            name: item.name,
-            img: item.img,
+        const effectData = documentUtils.getEffectData(item, {
+            identifier: 'reduceMaxHP',
             origin: document.uuid,
-            system: {changes: change(-amount)},
-            showIcon: 2,
-            flags: {
-                cat: {
-                    identifier: 'reduceMaxHP'
-                }
-            }
-        };
-        if (cure) genericUtils.setProperty(effectData, 'flags.dae.specialDuration', [cure]);
+            changes: [{key, type: 'add', value: -amount, priority: 20}],
+            specialDuration: cure ? [cure] : undefined,
+            defaults: {showIcon: 2}
+        });
         const [created] = await effectUtils.createEffects(token.actor, [effectData]) ?? [];
         const parentSource = parentEffect && item.effects.get(parentEffect);
         const parent = parentSource && actorUtils.getEffects(token.actor).find(other => other.name === parentSource.name && other.origin?.includes('.Item.' + item.id + '.'));
@@ -76,7 +70,7 @@ async function use({document, workflow}) {
  */
 export const reduceMaxHP = {
     rules: 'all',
-    version: '2.2.1',
+    version: '2.2.2',
     category: 'mechanics',
     generic: true,
     documents: ['activity'],

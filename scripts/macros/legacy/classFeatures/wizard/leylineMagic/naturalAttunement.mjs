@@ -26,7 +26,7 @@ async function attune(item, activity, actor) {
     if (!sourceEffect) return Logging.addMacroWarning('chris-premades', 'natural-attunement', 'Attunement effect missing from activity.', {notify: 'warn'});
     const existing = actorUtils.getEffectByIdentifier(actor, 'natural-attunement');
     if (existing) await documentUtils.deleteDocument(existing);
-    const effectData = documentUtils.getEffectData(activity, sourceEffect.id, {macros: [{type: 'effect', macros: [{source: 'chris-premades', rules: '2014', identifier: 'natural-attunement-effect'}]}]});
+    const effectData = documentUtils.getEffectData(activity, {id: sourceEffect.id, macros: [{type: 'effect', macros: [{source: 'chris-premades', rules: '2014', identifier: 'natural-attunement-effect'}]}]});
     genericUtils.setProperty(effectData, 'flags.chris-premades.naturalAttunement', identifier);
     const effect = (await effectUtils.createEffects(actor, [effectData]))[0];
     const items = await documentUtils.createEmbeddedDocuments(actor, 'Item', spellDatas);

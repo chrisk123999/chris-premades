@@ -15,10 +15,11 @@ export function getWallPanelActor() {
  * @param {number} stats.ac Armor class of each panel.
  * @param {string[]} [stats.immune] Damage immunities.
  * @param {string[]} [stats.vulnerable] Damage vulnerabilities.
+ * @param {string} [stats.img] Image of each panel, bricks by default.
  * @returns {object}
  */
-export function wallPanel(name, {hp, ac, immune = [], vulnerable = []}) {
-    return {name, system: {attributes: {hp: {value: hp, max: hp}, ac: {flat: ac, override: ac}}, traits: {di: {value: immune}, dv: {value: vulnerable}}}};
+export function wallPanel(name, {hp, ac, immune = [], vulnerable = [], img}) {
+    return {name, ...(img ? {img, prototypeToken: {texture: {src: img}}} : {}), system: {attributes: {hp: {value: hp, max: hp}, ac: {flat: ac, override: ac}}, traits: {di: {value: immune}, dv: {value: vulnerable}}}};
 }
 /**
  * Tokens a wall's area covers: those its center line crosses plus those whose center lies inside its band.
@@ -102,7 +103,10 @@ export async function castWall(item, workflow, {shape, thickness, height, walls,
         });
     } else if (concentration) await documentUtils.makeDependent(concentration, [region]);
     else if (timer) await regionUtils.addRegionTimer(workflow.activity, region, timer);
-    if (designate) await designateCreatures(item, workflow, region);
+    if (designate) {
+        await designateCreatures(item, workflow, region);
+        if (!scene.regions.has(region.id)) return {aborted: true};
+    }
     const auraActivity = aura && itemUtils.getActivityByIdentifier(item, aura.identifier);
     await Promise.all([
         auraActivity && createAura(region, path, {name: `${item.name}: ${aura.name ?? ''}`, color: aura.color, elevation: elevation && region.toObject().elevation, width: thickness + aura.distance * 2, flags: {dnd5e: {...dnd5e, activity: auraActivity.uuid}}}),
@@ -110,9 +114,16 @@ export async function castWall(item, workflow, {shape, thickness, height, walls,
         panels && getWallPanelActor().then(sourceActor => sourceActor ? regionUtils.addWallPanels(region, {owner: workflow.actor, sourceActor, updates: panels, parent: region, sourceDocument: workflow.activity}) : Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(item), `Wall skipped panels: wall panel actor not found in the summons compendium. (item) ${item.uuid} (region) ${region.uuid}`, {notify: 'warn'}))
     ]);
     await workflowUtils.updateTargets(workflow, targets);
-    const {animation, options} = automationUtils.getResolvedAnimation(item, 'animation');
-    animation?.macros?.play?.(workflow.token?.document, region, {...options, path, side: sideRegion, flats});
+    drawWall(item, workflow.token?.document, region, {path, side: sideRegion, flats});
     return {path, region, side: sideRegion, flats};
+}
+async function drawWall(item, sourceToken, region, parts) {
+    const {animation, options} = automationUtils.getResolvedAnimation(item, 'animation');
+    if (!animation?.macros?.play) return;
+    await animation.macros.play(sourceToken, region, {...options, ...parts});
+    if (!region.parent.regions.has(region.id)) return;
+    const standing = regionUtils.getStandingPath(region);
+    if (standing !== region.flags.cat.path) await playWallReshape(item, region, standing);
 }
 async function createAura(region, path, {width, ...data}) {
     const [auraRegion] = await documentUtils.createEmbeddedDocuments(region.parent, 'Region', [{...data, shapes: regionUtils.pathBand(path, distanceUtils.toPixels(region.parent, width))}], {cat: {pathRegion: true}}) ?? [];
@@ -151,11 +162,13 @@ export function wallMacro({roll = [], config = {}, ...data}, {animation, shapes,
  * Build a help-panel summary for a wall preview: how many creatures the wall covers and, once a side is picked, how many are on it.
  * @param {string} wallKey Localization key with a `{count}` placeholder for creatures in the wall.
  * @param {string} [sideKey] Localization key with a `{count}` placeholder for creatures on the chosen side.
+ * @param {number} [pushThickness] Wall thickness in feet. Leaves out creatures a ring would not push.
  * @returns {Function}
  */
-export function wallSummary(wallKey, sideKey) {
-    return ({mode, points, segments, crossed, inSide}) => {
+export function wallSummary(wallKey, sideKey, pushThickness) {
+    return ({mode, points, segments, crossed, inSide, ring}) => {
         if ((points ?? segments ?? []).length < (segments ? 1 : 2)) return;
+        if (ring && pushThickness) crossed = crossed.filter(token => regionUtils.getRingPush(canvas.scene, ring, pushThickness, token));
         const text = _loc(wallKey, {count: crossed.length});
         return mode === 'side' && sideKey ? `${text} · ${_loc(sideKey, {count: inSide.length})}` : text;
     };
@@ -202,16 +215,21 @@ function wallAnimationConfig(identifier) {
  * @param {object} item The wall spell.
  * @param {object} region Wall region.
  * @param {object} path New path.
+ * @param {object} [overrides] Animation options to use instead of the item's own, such as `style`.
  * @returns {Promise<void>}
  */
-export async function playWallReshape(item, region, path) {
+export async function playWallReshape(item, region, path, overrides) {
     const {animation, options} = automationUtils.getResolvedAnimation(item, 'animation');
-    await animation?.macros?.reshape?.(region, {...options, path});
+    await animation?.macros?.reshape?.(region, {...options, ...overrides, path});
 }
-async function reshapeWallAnimation(region) {
+/**
+ * Redraw what is still standing of a wall.
+ * @param {object} region Wall region.
+ * @returns {Promise<void>}
+ */
+export async function redrawWall(region) {
     const item = regionUtils.getActivity(region)?.item;
-    const segments = region.parent.walls.filter(wall => wall.flags.cat?.pathRegion === region.uuid).map(wall => [{x: wall.c[0], y: wall.c[1]}, {x: wall.c[2], y: wall.c[3]}]);
-    if (item && segments.length) await playWallReshape(item, region, {segments});
+    if (item) await playWallReshape(item, region, regionUtils.getStandingPath(region));
 }
 /**
  * Keeps a destructible wall's animation in step with its remaining panels.
@@ -219,9 +237,9 @@ async function reshapeWallAnimation(region) {
  */
 export const wallPanels = {
     rules: 'all',
-    version: '2.1.3',
+    version: '2.2.2',
     region: [
-        {pass: 'panelBroken', macro: ({document}) => reshapeWallAnimation(document), priority: 60}
+        {pass: 'panelBroken', macro: ({document}) => redrawWall(document), priority: 60}
     ]
 };
 /**
@@ -263,7 +281,8 @@ export async function designateCreatures(item, workflow, document, prompt = 'CHR
             maxAmount: others.length,
             type: 'multiple',
             preselected
-        }))?.result;
+        }))?.result ?? [];
+        if (!fromUuidSync(document.uuid, {strict: false})) return;
     }
     const designated = [workflow.actor.uuid, ...picked.map(token => token.actor?.uuid).filter(Boolean)];
     await documentUtils.setFlag(document, 'chris-premades', key, designated);

@@ -2,19 +2,16 @@ import {automationUtils, documentUtils, effectUtils, tokenUtils} from '../../../
 async function use({document, workflow}) {
     const range = automationUtils.getConfigValue(document, 'range');
     await tokenUtils.teleportToken(workflow.token.document, {range});
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    const effectData = documentUtils.getEffectData(workflow.activity, {
+        identifier: 'mistyEscape',
         duration: {value: 1, units: 'rounds'},
         specialDuration: ['turnStart', '1Attack', '1Spell']
     });
-    effectData.statuses = ['invisible'];
     await effectUtils.createEffects(workflow.actor, [effectData]);
 }
 export const mistyEscape = {
     name: 'Misty Escape',
-    version: '2.0.0',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}

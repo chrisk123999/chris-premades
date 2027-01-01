@@ -51,7 +51,7 @@ async function teleOut(token) {
             .attachTo(token, {bindAlpha: false})
             .waitUntilFinished(-700)
         .play();
-    new Sequence()
+    new Sequence({softFail: true})
         .effect()
             .playIf(animationUtils.aseCheck())
             .file(pulse)
@@ -72,7 +72,7 @@ async function teleOut(token) {
 }
 async function teleIn(token) {
     /* eslint-disable indent */
-    new Sequence()
+    new Sequence({softFail: true})
         .effect()
             .copySprite(token)
             .atLocation(token)

@@ -310,7 +310,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.9",
-        "sourceType": "action:knock-out"
+        "sourceType": [
+          "action:knock-out"
+        ]
       },
       "macros": {
         "roll": [

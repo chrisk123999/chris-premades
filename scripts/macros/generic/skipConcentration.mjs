@@ -1,9 +1,4 @@
 import {actorUtils, automationUtils, constants, documentUtils, effectUtils, Logging} from '../../proxy.mjs';
-const effectData = name => ({
-    name, img: constants.tempConditionIcon,
-    flags: {dae: {expiryMode: 'delete', specialDuration: ['isConcentrationSave']}},
-    system: {changes: [{key: 'system.attributes.concentration.roll.success', type: 'override', value: true}]}
-});
 // TODO can this be done without v13-style temporary active effects?
 async function skip({ditem, document, macroClass: {source, identifier}, workflow}) {
     if (!ditem.isHit || !ditem.totalDamage) return;
@@ -15,7 +10,16 @@ async function skip({ditem, document, macroClass: {source, identifier}, workflow
     if (config.items.length && !concentration.some(item => config.items.includes(documentUtils.getIdentifier(item)))) return;
     if (config.damageTypes.length && !ditem.calculatedDamages.filter(d => d.value && config.damageTypes.includes(d.type)).length) return;
     if (config.spellSchools.length && !concentration.some(item => item.type === 'spell' && config.spellSchools.includes(item.system.school))) return;
-    const effect = (await effectUtils.createEffects(document.actor, [effectData(document.name)]))?.[0];
+    const effectData = documentUtils.getEffectData(document.item ?? document, {
+        identifier: 'skipConcentration',
+        defaults: {
+            name: document.name,
+            img: constants.tempConditionIcon,
+            changes: [{key: 'system.attributes.concentration.roll.success', type: 'override', value: true, priority: 20}],
+            specialDuration: ['isConcentrationSave']
+        }
+    });
+    const effect = (await effectUtils.createEffects(document.actor, [effectData]))?.[0];
     if (!effect) return Logging.addMacroWarning(source, identifier, `Skip Concentration failed to create its active effect. (document) ${document.uuid}`);
 }
 /**
@@ -23,7 +27,7 @@ async function skip({ditem, document, macroClass: {source, identifier}, workflow
  */
 export const skipConcentration = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.2.2',
     category: 'mechanics',
     generic: true,
     documents: ['activeeffect', 'activity', 'item'],

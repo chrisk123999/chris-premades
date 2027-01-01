@@ -9,8 +9,7 @@ async function skill({actor, document: item, macroClass: {identifier, source}, s
     if (!activity || !formula) return Logging.addMacroWarning(source, identifier, `Guidance skipped the bonus because the self-use activity or guidanceEffect is missing. (item) ${item.uuid}`);
     return new D20Bonus(activity, {formula, optional: mode === 'prompt'}).withOnUse(async () => {
         await workflowUtils.completeActivityUse(activity, token ? [token] : []);
-        const effectData = documentUtils.getEffectData(activity, sourceEffect.id, {parentEntity: effectUtils.getConcentrationEffect(actor, item)});
-        if (!effectData) return;
+        const effectData = documentUtils.getEffectData(activity, {id: sourceEffect.id, parentEntity: effectUtils.getConcentrationEffect(actor, item)});
         effectData.system.changes = effectData.system.changes.map(change => ({...change, key: change.key.replaceAll('{key}', 'skills.' + skillId)}));
         await effectUtils.createEffects(actor, [effectData]);
     });

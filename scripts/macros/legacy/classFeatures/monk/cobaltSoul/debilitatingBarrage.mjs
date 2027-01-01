@@ -1,5 +1,5 @@
-import {actorUtils, dialogUtils, documentUtils, effectUtils, Logging, queryUtils, workflowUtils} from '../../../../../proxy.mjs';
-async function use({macroClass: {identifier, source}, workflow}) {
+import {actorUtils, dialogUtils, documentUtils, effectUtils, queryUtils, workflowUtils} from '../../../../../proxy.mjs';
+async function use({workflow}) {
     if (workflow.activity.identifier !== 'use') return;
     const target = workflow.targets.documents[0]?.actor;
     if (!target || actorUtils.getEffects(target).some(effect => documentUtils.getIdentifier(effect) === 'debilitatingBarrageImmune')) {
@@ -12,14 +12,13 @@ async function use({macroClass: {identifier, source}, workflow}) {
         await workflowUtils.refundUse(workflow);
         return;
     }
-    const barrage = workflow.item.effects.find(effect => documentUtils.getIdentifier(effect) === 'debilitatingBarrageEffect');
-    const immune = workflow.item.effects.find(effect => documentUtils.getIdentifier(effect) === 'debilitatingBarrageImmune');
-    if (!barrage || !immune) return Logging.addMacroWarning(source, identifier, `Debilitating Barrage exited early without its barrage or immunity effect. (item) ${workflow.item.uuid}`);
+    const barrageData = documentUtils.getEffectData(workflow.activity, {identifier: 'debilitatingBarrageEffect', required: true});
+    const immuneData = documentUtils.getEffectData(workflow.activity, {identifier: 'debilitatingBarrageImmune', required: true});
+    if (!barrageData || !immuneData) return;
     const resistant = actorUtils.checkTrait(target, 'dr', type);
-    const barrageData = documentUtils.getEffectData(workflow.activity, barrage.id);
     barrageData.system.changes = [{key: resistant ? 'system.traits.dr.value' : 'system.traits.dv.value', type: 'add', value: resistant ? '-' + type : type, priority: 20}];
     barrageData.flags['chris-premades'] = {...barrageData.flags['chris-premades'], debilitatingBarrage: type};
-    await effectUtils.createEffects(target, [barrageData, documentUtils.getEffectData(workflow.activity, immune.id)]);
+    await effectUtils.createEffects(target, [barrageData, immuneData]);
 }
 async function hit({document: effect, workflow}) {
     const type = effect.flags['chris-premades']?.debilitatingBarrage;
@@ -33,7 +32,7 @@ async function turnEnd({document: effect}) {
 }
 export const debilitatingBarrage = {
     name: 'Debilitating Barrage',
-    version: '2.2.1',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

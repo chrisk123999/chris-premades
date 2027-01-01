@@ -10,7 +10,6 @@ export const incubusRestlessTouch = {
     name: 'Restless Touch',
     version: '2.1.14',
     rules: '2024',
-    monsterIdentifier: 'incubus',
     roll: [
         {
             pass: 'targetRollFinished',

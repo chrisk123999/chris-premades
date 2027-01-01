@@ -12,22 +12,16 @@ async function prepare({document: activity, workflow}) {
         warn('NoSummon');
         return;
     }
-    const effectData = macros => documentUtils.getBaseEffectData(activity, {
-        name: activity.item.name + ': ' + activity.name,
-        img: activity.item.img,
-        origin: activity.uuid,
+    const effectData = macros => documentUtils.getEffectData(activity.item, {
         identifier: 'touchDelivery',
-        duration: {value: 1, units: 'seconds'},
+        origin: activity.uuid,
         specialDuration: [config.specialDuration],
         macros,
-        changes: [
-            {
-                key: 'flags.midi-qol.rangeOverride.attack.all',
-                type: 'custom',
-                value: 1,
-                priority: 20
-            }
-        ]
+        defaults: {
+            name: activity.item.name + ': ' + activity.name,
+            duration: {value: 1, units: 'seconds'},
+            changes: [{key: 'flags.midi-qol.rangeOverride.attack.all', type: 'custom', value: 1, priority: 20}]
+        }
     });
     const [casterEffect] = await effectUtils.createEffects(workflow.actor, [effectData([{type: 'roll', macros: [{source: 'chris-premades', rules: 'all', identifier: 'touchDeliveryEffect'}]}])]);
     await Promise.all(summons.map(summon => effectUtils.createEffects(summon.actor, [effectData()], {parentEntity: casterEffect})));
@@ -62,7 +56,7 @@ async function deliver({document: effect, macroClass: {identifier, source}, work
  */
 export const touchDelivery = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.2',
     category: 'summons',
     generic: true,
     documents: ['activity'],

@@ -640,7 +640,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13"
+        "version": "2.1.13",
+        "sourceType": [
+          "race:dhampir"
+        ]
       },
       "macros": {
         "roll": [

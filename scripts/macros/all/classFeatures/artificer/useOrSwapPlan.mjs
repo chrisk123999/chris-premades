@@ -3,7 +3,6 @@ import {cpr} from '../../../../module.mjs';
 const keys = {
     swapActivity: 'swap-plan',
     createActivity: 'create-plan',
-    infusionIdentifier: 'infusion',
     itemHolder: 'artificerItemHolder',
     planIdentifier: 'magic-item-plans',
     createdItemFlag: 'artificerMagicItem',
@@ -54,7 +53,7 @@ async function swapPlan({macroClass: {identifier, source}, workflow}) {
     if (!plan) return;
     let planData;
     const options = {};
-    const planIsInfusion = documentUtils.getIdentifier(plan).startsWith(keys.infusionIdentifier);
+    const planIsInfusion = isInfusion(plan);
     if (planIsInfusion) {
         planData = plan.toObject();
         options.recursive = false;
@@ -76,7 +75,7 @@ async function swapPlan({macroClass: {identifier, source}, workflow}) {
         }
         await itemUtils.createItems(workflow.actor, [planData]);
     } else {
-        if (!planIsInfusion && documentUtils.getIdentifier(selected).startsWith(keys.infusionIdentifier)) {
+        if (!planIsInfusion && isInfusion(selected)) {
             const template = await getPlanTemplate(identifier, source);
             if (!template) return;
             planData.name = `${template.name}: ${plan.name}`;
@@ -113,7 +112,7 @@ async function usePlan({macroClass: {identifier, source}, workflow}) {
     if (!selected) return;
     const itemHolder = await fromUuid(workflowUtils.getWorkflowProperty(workflow, keys.itemHolder)) ?? workflow.targets.documents[0] ?? workflow.token?.document;
     if (!itemHolder) Logging.addMacroWarning(source, identifier, 'Feature was used without a token on a scene.');
-    if (documentUtils.getIdentifier(selected).startsWith(keys.infusionIdentifier)) {
+    if (isInfusion(selected)) {
         const infusionActivity = itemUtils.getActivityByIdentifier(selected, keys.createActivity);
         if (!infusionActivity)
             return Logging.addMacroWarning(source, identifier, `Artificer infusion failed due to missing create activity with identifier: ${keys.createActivity}`);
@@ -128,15 +127,14 @@ async function usePlan({macroClass: {identifier, source}, workflow}) {
     const targetActor = itemHolder?.actor ?? workflow.actor;
     const createdItem = (await itemUtils.createItems(targetActor, [data]))?.[0];
     if (!createdItem) return Logging.addMacroWarning(source, identifier, `Artificer replicate item failed to create item. (plan name) ${selected.name} (plan uuid) ${selected.uuid}`);
-    const parentEffect = (await effectUtils.createEffects(workflow.actor, [{
+    const effectData = documentUtils.getEffectData(workflow.item, {
+        identifier: keys.createdEffectIdentifier,
         name: `[${targetActor.name}] ${createdItem.name}`,
         img: selected.img,
         origin: selected.uuid,
-        flags: {
-            cat: {identifier: keys.createdEffectIdentifier},
-            dae: {stackable: 'noneName'}
-        }
-    }], {parentEntity: createdItem}))?.[0];
+        parentEntity: createdItem
+    });
+    const parentEffect = (await effectUtils.createEffects(workflow.actor, [effectData]))?.[0];
     if (!parentEffect) return Logging.addMacroWarning(source, identifier, `Artificer replicate item failed to create parent effect. (plan name) ${selected.name} (plan uuid) ${selected.uuid}`);
     await documentUtils.makeDependent(parentEffect, [createdItem]);
 }
@@ -172,6 +170,9 @@ async function preInfusion({workflow}) {
     workflowUtils.setWorkflowProperty(workflow, keys.infusionOptionsMarker, uniqueItems.map(item => item.uuid));
 }
 // helpers
+function isInfusion(item) {
+    return item.system.activities.some(activity => activity.flags.cat?.macros?.roll?.some(macro => macro.identifier === 'infusionPrechecks'));
+}
 async function getConfig(workflow, source, identifier) {
     const config = automationUtils.getConfigValues(workflow.item, Object.keys(swapArtificerPlan.config));
     const data = {
@@ -197,7 +198,7 @@ function getPlansAndInfusions(actor, source) {
             all.push(item);
             continue;
         }
-        if (id.startsWith(keys.infusionIdentifier)) all.push(item);
+        if (isInfusion(item)) all.push(item);
     }
     return all;
 }
@@ -243,7 +244,7 @@ async function rollFeature(actor, activityID, plan, targets) {
     return true;
 }
 export const swapArtificerPlan = {
-    version: '2.1.13',
+    version: '2.2.2',
     rules: 'all',
     notes: 'Target a willing creature to create an item or infusion in their inventory. The item is otherwise made on this character.\n\nUse the "actorArtificerPlanFilter" called event (async) to modify the compendium filters used to present plans to learn.\n\tData available: classIdentifier, createdLimit, itemTypes, known, packIds, tab.\nSet additional required filters under "lockedFilters.additional".\nReturn an item or array of items from the "actorInfusionItems" called event (async) to create the list of items available for an infusion.\n\tData available: infusionIdentifier, targetActor.',
     keys,

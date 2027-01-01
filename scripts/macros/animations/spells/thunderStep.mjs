@@ -22,7 +22,7 @@ function addCrack(sequence, token) {
 async function preAnimation(token) {
     const hasAse = animationUtils.aseCheck();
     const isPatreon = animationUtils.jb2aCheck() === 'patreon';
-    const sequence = new Sequence();
+    const sequence = new Sequence({softFail: true});
     /* eslint-disable indent */
     sequence
         .effect()
@@ -60,7 +60,7 @@ async function preAnimation(token) {
     await sequence.play();
 }
 async function postAnimation(token) {
-    const sequence = new Sequence();
+    const sequence = new Sequence({softFail: true});
     /* eslint-disable indent */
     sequence
         .animation()

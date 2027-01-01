@@ -15,12 +15,12 @@ async function provoke({workflow}) {
                 continue;
             }
         }
-        await effectUtils.createEffects(actor, [documentUtils.getEffectData(workflow.activity, 'antagonizeDisadv')]);
+        await effectUtils.createEffects(actor, [documentUtils.getEffectData(workflow.activity, {identifier: 'antagonize'})]);
     }
 }
 export const antagonize = {
     name: 'Antagonize',
-    version: '2.1.9',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: provoke, priority: 50}

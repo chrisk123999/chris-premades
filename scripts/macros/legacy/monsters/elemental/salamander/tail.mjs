@@ -17,7 +17,6 @@ export const salamanderTail = {
     name: 'Tail',
     version: '2.1.14',
     rules: '2014',
-    monsterIdentifier: 'salamander',
     roll: [
         {
             pass: 'activityPreambleComplete',

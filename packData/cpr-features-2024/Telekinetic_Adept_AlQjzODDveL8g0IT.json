@@ -569,6 +569,7 @@
                 "teleport": {
                   "targets": "failedSaves",
                   "range": "10",
+                  "rangeFromTarget": true,
                   "requireSight": false
                 }
               }
@@ -776,7 +777,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0"
+        "version": "2.2.2"
       }
     }
   },

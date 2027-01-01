@@ -708,7 +708,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.3"
+        "version": "2.2.2"
       },
       "macros": {
         "move": [
@@ -773,7 +773,63 @@
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Attacking from Echo",
+      "img": "icons/magic/control/sihouette-hold-beam-green.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "f3uxSpWGJ7Ez47aJ",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "flags.midi-qol.rangeOverride.attack.all",
+            "type": "custom",
+            "value": "1"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "echoRangeOverride",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!ZRGzH3FVEZJI6QPX.f3uxSpWGJ7Ez47aJ"
+    }
+  ],
   "img": "icons/magic/control/sihouette-hold-beam-green.webp",
   "folder": "echoKnightFold01",
   "_id": "ZRGzH3FVEZJI6QPX",

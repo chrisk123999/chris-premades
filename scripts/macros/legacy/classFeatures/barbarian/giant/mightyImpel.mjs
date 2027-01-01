@@ -11,27 +11,27 @@ function exit(workflow, source, id, msg, notify) {
 async function hurlTargeting({document: activity, macroClass: {identifier, source}, workflow}) {
     const rage = actorUtils.getEffectByIdentifier(activity.actor, 'rage');
     const config = rage?.flags[source]?.rage;
-    if (!config.giantReach || !config?.impelSize)
+    if (!config?.giantReach || !config?.impelSize)
         return exit(workflow, source, identifier, `Mighty Impel exited early due to missing configs on the rage effect. (effect) ${rage?.uuid}`);
     const reach = 5 + config.giantReach;
     const sizeLimit = CONFIG.DND5E.actorSizes[config.impelSize]?.numerical ?? 2;
     const isSmallEnough = t => t.actor && actorUtils.getSize(t.actor) <= sizeLimit;
-    if (workflow.targets.documents.every(t => isSmallEnough(t) && t.object && tokenUtils.isWithinDistance(t, workflow.token.document, reach))) return;
+    if (workflow.targets.count && workflow.targets.documents.every(t => isSmallEnough(t) && t.object && tokenUtils.isWithinDistance(t, workflow.token.document, reach))) return;
     const targets = tokenUtils.findNearby(workflow.token.document, reach, {disposition: 'all'}).filter(isSmallEnough);
     if (!targets.length) return exit(workflow, source, identifier, 'CHRISPREMADES.Macros.Modern.HuntersMark.NoTargets', true);
     const choice = await dialogUtils.selectTargetDialog(activity.item.name, 'CHRISPREMADES.Generic.SelectTarget', targets, {skipDeadAndUnconscious: false});
-    if (!choice?.result) return exit(source, identifier, `Mighty Impel exited early due to a declined target prompt. (activity) ${activity.uuid}`);
+    if (!choice?.result) return exit(workflow, source, identifier, `Mighty Impel exited early due to a declined target prompt. (activity) ${activity.uuid}`);
     await workflowUtils.updateTargets(workflow, [choice.result]);
 }
 async function hurl({document: activity, workflow}) {
     if (!workflow.failedSaves.count) return;
     const range = automationUtils.getConfigValue(activity.item, 'range');
     for (const target of workflow.failedSaves.tokens)
-        await tokenUtils.displaceToken(target.document, {range, sourceToken: workflow.token.document});
+        await tokenUtils.displaceToken(target.document, {range, rangeToken: workflow.token.document, sourceToken: workflow.token.document});
 }
 export const mightyImpel = {
     name: 'Mighty Impel',
-    version: '2.1.5',
+    version: '2.2.2',
     rules: '2014',
     called: [
         {

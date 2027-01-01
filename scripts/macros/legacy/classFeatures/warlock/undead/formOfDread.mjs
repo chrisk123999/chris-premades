@@ -1,11 +1,8 @@
 import {actorUtils, automationUtils, combatUtils, dialogUtils, documentUtils, effectUtils, itemUtils, Logging, workflowUtils} from '../../../../../proxy.mjs';
 async function use({document, workflow}) {
     if (workflow.activity.identifier !== 'form-of-dread') return;
-    const sourceEffect = documentUtils.getEffectByIdentifier(document, 'formOfDreadActive');
-    if (!sourceEffect) return Logging.addMacroWarning('chris-premades', 'form-of-dread', 'Form of Dread effect missing from item.', {notify: 'warn'});
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {
-        activityUuid: workflow.activity.uuid
-    });
+    const effectData = documentUtils.getEffectData(workflow.activity, {identifier: 'formOfDreadActive', required: true});
+    if (!effectData) return;
     effectUtils.pushImageChanges(effectData, document);
     const createEffect = async () => await effectUtils.createEffects(workflow.actor, [effectData]);
     const {animation, options} = automationUtils.getResolvedAnimation(document, 'animation');
@@ -25,7 +22,7 @@ async function late({workflow}) {
 }
 export const formOfDread = {
     name: 'Form of Dread',
-    version: '2.0.0',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}

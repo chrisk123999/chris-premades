@@ -273,15 +273,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0",
-        "monsterIdentifier": "incubus"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:incubus"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2024",
-            "identifier": "restless-touch|incubus"
+            "identifier": "restless-touch|npc:incubus"
           }
         ]
       }

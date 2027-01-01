@@ -1,10 +1,7 @@
 import {actorUtils, automationUtils, documentUtils, effectUtils, genericUtils, Logging, rollUtils, workflowUtils} from '../../../proxy.mjs';
-function getEffectId(item, identifier) {
-    return item.effects.find(effect => effect.flags.cat?.identifier === identifier)?.id;
-}
 async function createEffect(actor, item, identifier, {flags, ...options} = {}) {
-    const effectData = documentUtils.getEffectData(item, getEffectId(item, identifier), options);
-    if (!effectData) return Logging.addMacroWarning('chris-premades', 'hold-breath', `Hold Breath skipped a missing effect on the item. (item) ${item.uuid} (effect identifier) ${identifier}`);
+    const effectData = documentUtils.getEffectData(item, {identifier, required: true, ...options});
+    if (!effectData) return;
     if (flags) genericUtils.mergeObject(effectData, {flags});
     await effectUtils.createEffects(actor, [effectData]);
 }
@@ -61,7 +58,7 @@ async function turnStart({document: effect, token}) {
 }
 const holdBreath = {
     name: 'Hold Breath',
-    version: '2.1.14',
+    version: '2.2.2',
     roll: [
         {
             pass: 'itemRollFinished',

@@ -18,16 +18,14 @@ async function use({document, workflow}) {
         return;
     }
     const concentrationEffect = effectUtils.getConcentrationEffect(workflow.actor, workflow.item);
-    const sourceEffect = documentUtils.getEffectByIdentifier(document, 'compelledDuelSource');
-    const targetEffect = documentUtils.getEffectByIdentifier(document, 'compelledDuelTarget');
-    if (!sourceEffect || !targetEffect) return Logging.addMacroWarning('chris-premades', 'compelled-duel', 'Compelled Duel effects missing from item.', {notify: 'warn'});
-    const sourceEffectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id, {parentEntity: concentrationEffect, activityUuid: workflow.activity.uuid});
+    const sourceEffectData = documentUtils.getEffectData(workflow.activity, {identifier: 'compelledDuelSource', required: true, parentEntity: concentrationEffect});
+    const targetEffectData = documentUtils.getEffectData(workflow.activity, {identifier: 'compelledDuelTarget', required: true});
+    if (!sourceEffectData || !targetEffectData) return;
     genericUtils.setProperty(sourceEffectData, 'flags.chris-premades.compelledDuel.targets', workflow.failedSaves.uuids);
     const [casterEffect] = await effectUtils.createEffects(workflow.actor, [sourceEffectData]);
     if (!casterEffect) return;
-    const targetEffectData = documentUtils.getEffectData(workflow.activity, targetEffect.id, {parentEntity: casterEffect, activityUuid: workflow.activity.uuid});
     genericUtils.setProperty(targetEffectData, 'flags.chris-premades.compelledDuel.sourceUuid', workflow.token?.document.uuid);
-    await Promise.all(workflow.failedSaves.documents.map(token => effectUtils.createEffects(token.actor, [targetEffectData])));
+    await Promise.all(workflow.failedSaves.documents.map(token => effectUtils.createEffects(token.actor, [targetEffectData], {parentEntity: casterEffect})));
 }
 async function sourceRoll({document: effect, workflow}) {
     if (!workflow.token || !workflow.targets.count) return;
@@ -87,7 +85,7 @@ async function removed({document: effect}) {
 }
 export const compelledDuel = {
     name: 'Compelled Duel',
-    version: '2.1.3',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

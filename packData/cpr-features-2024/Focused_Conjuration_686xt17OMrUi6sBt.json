@@ -1,7 +1,69 @@
 {
   "name": "Focused Conjuration",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Focused Conjuration",
+      "img": "icons/magic/time/arrows-circling-green.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "WAPrQSKTawnORD0V",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 20,
+            "key": "system.attributes.concentration.roll.success",
+            "type": "override",
+            "value": true
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "skipConcentration",
+          "hidden": true
+        },
+        "dae": {
+          "expiryMode": "delete",
+          "specialDuration": [
+            "isConcentrationSave"
+          ]
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!686xt17OMrUi6sBt.WAPrQSKTawnORD0V"
+    }
+  ],
   "system": {
     "activities": {},
     "uses": {
@@ -41,7 +103,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0"
+        "version": "2.2.2"
       },
       "genericConfig": {
         "chris-premades": {

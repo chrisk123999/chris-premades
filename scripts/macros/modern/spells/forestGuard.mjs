@@ -1,4 +1,4 @@
-import {automationUtils, constants, distanceUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, summonUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
+import {automationUtils, constants, distanceUtils, documentUtils, effectUtils, itemUtils, Logging, summonUtils, tokenUtils, workflowUtils} from '../../../proxy.mjs';
 import {getDamageType} from '../../generic/spellAnimation.mjs';
 function getNearbyShrubs(item, targetToken) {
     return summonUtils.getSummonsBySource(item)
@@ -12,8 +12,7 @@ async function created({document, summon}) {
     const sourceEffect = documentUtils.getEffectByIdentifier(document, 'forestGuardThorns');
     const lash = itemUtils.getActivityByIdentifier(document, 'forest-guard-lash');
     if (!sourceEffect || !lash) return Logging.addMacroWarning('chris-premades', 'forest-guard', 'Thorns effect or lash activity missing from item.', {notify: 'warn'});
-    const effectData = documentUtils.getEffectData(document, sourceEffect.id, {activityUuid: lash.uuid});
-    genericUtils.setProperty(effectData, 'flags.cat.identifier', 'forestGuardThorns' + summon.actor.id);
+    const effectData = documentUtils.getEffectData(document, {id: sourceEffect.id, identifier: 'forestGuardThorns' + summon.actor.id, activityUuid: lash.uuid});
     await effectUtils.createEffects(summon.actor, [effectData]);
     await itemUtils.unhideActivities(document, ['forest-guard-attack'], {favorite: true});
 }

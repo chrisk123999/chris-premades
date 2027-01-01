@@ -9,7 +9,7 @@ async function create(effect, targetToken, {variant = 'warm'} = {}) {
     const isPatreon = animationUtils.jb2aCheck() === 'patreon';
     const shield = 'jb2a.shield_themed.{side}.' + files.theme + (isPatreon ? '.03.' : '.01.') + files.color;
     /* eslint-disable indent */
-    await new Sequence()
+    await new Sequence({softFail: true})
         .effect()
             .file(files.crack)
             .atLocation(targetToken)

@@ -23,11 +23,13 @@ async function bind(item, workflow) {
         return;
     }
     const fixed = await dialogUtils.confirm(item.name, _loc('CHRISPREMADES.Macros.Modern.Manacles.Fixed', {target: dialogUtils.getTokenName(target)}), {userId: queryUtils.firstOwner(item.actor, true)});
-    const effectData = documentUtils.getEffectData(workflow.activity, sourceEffect.id);
-    effectData.system.changes.push(
-        escapeChange(_loc('CHRISPREMADES.Macros.Modern.Manacles.Escape'), 'slt', config.escapeDC),
-        escapeChange(_loc('CHRISPREMADES.Macros.Modern.Manacles.Burst'), 'ath', config.burstDC)
-    );
+    const effectData = documentUtils.getEffectData(workflow.activity, {
+        id: sourceEffect.id,
+        changes: [
+            escapeChange(_loc('CHRISPREMADES.Macros.Modern.Manacles.Escape'), 'slt', config.escapeDC),
+            escapeChange(_loc('CHRISPREMADES.Macros.Modern.Manacles.Burst'), 'ath', config.burstDC)
+        ]
+    });
     if (fixed) effectData.statuses = [...effectData.statuses, 'restrained'];
     await effectUtils.createEffects(target.actor, [effectData]);
 }

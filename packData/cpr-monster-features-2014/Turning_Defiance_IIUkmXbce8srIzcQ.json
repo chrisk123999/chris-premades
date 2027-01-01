@@ -8,7 +8,28 @@
       "img": "icons/magic/holy/barrier-shield-winged-blue.webp",
       "transfer": false,
       "system": {
-        "changes": [],
+        "changes": [
+          {
+            "key": "flags.cat.FR.turn-undead",
+            "type": "custom",
+            "value": true,
+            "phase": "initial",
+            "_id": "rsdTUMS2AcDKYtil",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.cat.FR.turn-the-unholy",
+            "type": "custom",
+            "value": true,
+            "phase": "initial",
+            "_id": "bDfCXVFHu4S2sfL1",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
         "origin": {
           "actor": null,
           "behavior": null,
@@ -39,28 +60,7 @@
       "sort": 0,
       "flags": {
         "cat": {
-          "identifier": "turning-defiance",
-          "macros": {
-            "save": [
-              {
-                "source": "chris-premades",
-                "rules": "all",
-                "identifier": "conditionAutoSave"
-              }
-            ]
-          },
-          "genericConfig": {
-            "chris-premades": {
-              "conditionAutoSave": {
-                "activityIdentifiers": [
-                  "turn-undead",
-                  "turn-the-unholy"
-                ],
-                "mode": "advantage",
-                "display": false
-              }
-            }
-          }
+          "identifier": "turning-defiance"
         }
       },
       "_stats": {
@@ -109,8 +109,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.1",
-        "monsterIdentifier": "ghast"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:ghast"
+        ]
       },
       "macros": {
         "aura": [
@@ -133,7 +135,7 @@
               "undead"
             ],
             "effect": "zvXMAbOvqCfrnk3T",
-            "filter": "chris-premades|2014|turning-defiance|ghast",
+            "filter": "chris-premades|2014|turning-defiance|npc:ghast",
             "sourceDisable": [
               "dead"
             ]

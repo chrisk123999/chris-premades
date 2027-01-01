@@ -217,7 +217,11 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.1",
-        "monsterIdentifier": "hobgoblin-warlord"
+        "sourceType": [
+          "npc:drow-house-captain",
+          "npc:hobgoblin-warlord",
+          "npc:summer-eladrin"
+        ]
       }
     }
   },

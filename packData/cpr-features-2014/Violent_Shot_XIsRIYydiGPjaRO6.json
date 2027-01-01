@@ -102,7 +102,19 @@
           "autoTargetType": "any",
           "autoTargetAction": "default"
         },
-        "flags": {}
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
+                }
+              ]
+            }
+          }
+        }
       }
     },
     "type": {
@@ -188,8 +200,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11",
-        "sourceType": "subclass:gunslinger"
+        "version": "2.2.2",
+        "sourceType": [
+          "subclass:gunslinger"
+        ]
       }
     }
   },

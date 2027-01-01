@@ -1,0 +1,101 @@
+{
+  "name": "Split Enchantment",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "split-enchantment",
+    "source": {
+      "book": "PHB",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 10,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "genericConfig": {
+        "chris-premades": {
+          "additionalTargets": {
+            "damageType": [],
+            "healingType": [],
+            "identifiers": [],
+            "itemType": [
+              "spell"
+            ],
+            "spellLevel": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "sourceClasses": "",
+            "spellSchool": [
+              "enc"
+            ],
+            "firstCastOnly": true,
+            "disposition": "enemy",
+            "range": 0,
+            "rangeFrom": "attacker",
+            "rollActivity": "",
+            "rollItem": true,
+            "originalTargets": 1,
+            "targets": 1
+          }
+        }
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "identifier": "additionalTargets",
+            "rules": "all"
+          }
+        ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.2.2"
+      }
+    }
+  },
+  "img": "icons/magic/fire/explosion-embers-orange.webp",
+  "folder": "lamGeBcnev56vlS3",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2"
+  },
+  "_id": "tJY0FFJecTA1zg1G",
+  "_key": "!items!tJY0FFJecTA1zg1G"
+}

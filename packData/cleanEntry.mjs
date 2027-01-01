@@ -77,14 +77,10 @@ function getType(entry) {
     if (entry._key?.startsWith('!actors!')) return 'actor';
     if (entry._key?.startsWith('!folders!')) return 'folder';
 }
-function makeKey(data, pack) {
-    const identifier = data.system?.identifier || data.flags.cat?.identifier;
-    const monsterIdentifier = data.flags.cat?.automation?.monsterIdentifier;
-    const sourceType = data.flags.cat?.automation?.sourceType;
-    const rules = data.system?.source.rules;
-    const type = data.type;
-    const key = `${rules}|${type}|${identifier}|${sourceType}|${monsterIdentifier}`;
-    return {key, identifier, rules, pack, name: data.name, _id: data._id};
+function makeKeys(data, identifier) {
+    const sourceTypes = data.flags.cat?.automation?.sourceType ?? [];
+    const baseKey = `${data.system?.source.rules}|${data.type}|${identifier}`;
+    return sourceTypes.length ? sourceTypes.map(sourceType => `${baseKey}|${sourceType}`) : [baseKey];
 }
 function getHash(entry) {
     const copy = structuredClone(entry);
@@ -160,10 +156,13 @@ function cleanEntry(entry, {pack, warnings, duplicates, versions, counter} = {})
     }
     if (!pack || pack === 'cpr-automation-items') return;
     if (!['item', 'actor'].includes(type)) return;
-    const keyData = makeKey(entry, pack);
-    const list = duplicates.get(keyData.key) ?? [];
-    list.push(keyData);
-    duplicates.set(keyData.key, list);
+    const identifier = entry.system?.identifier || entry.flags.cat?.identifier;
+    const summary = {identifier, rules: entry.system?.source.rules, pack, name: entry.name, _id: entry._id};
+    makeKeys(entry, identifier).forEach(key => {
+        const list = duplicates.get(key) ?? [];
+        list.push(summary);
+        duplicates.set(key, list);
+    });
     if (['cpr-summons-2014', 'cpr-summons-2024'].includes(pack)) return;
     const missingInfo = verifyAutomationInfo(entry, pack);
     if (missingInfo) warnings.push(missingInfo);
@@ -172,7 +171,7 @@ function cleanEntry(entry, {pack, warnings, duplicates, versions, counter} = {})
     const newVersion = entry.flags.cat?.automation?.version;
     if (version && version === newVersion && hash !== undefined && hash !== newHash) warnings.push([
         `An automation may have been changed without a version bump.`,
-        `${entry.name} > ${keyData.identifier} (Version ${version})`,
+        `${entry.name} > ${identifier} (Version ${version})`,
         `Pack: ${pack} | ID: ${entry._id}`
     ]);
 }

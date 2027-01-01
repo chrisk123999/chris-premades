@@ -19,18 +19,13 @@ async function hemorrhage({document: item, workflow}) {
     if (!isFirearm(workflow) || !workflow.isCritical || !workflow.hitTargets.count) return;
     const damage = Math.floor((workflow.damageTotal ?? 0) / 2);
     if (!damage) return;
-    const effects = workflow.hitTargets.documents.filter(token => token.actor).map(token => ({actor: token.actor, data: documentUtils.getBaseEffectData(item, {
-        name: item.name,
-        img: item.img,
-        origin: item.uuid,
+    const effectData = documentUtils.getEffectData(item, {
         identifier: 'hemorrhagingCritical',
-        duration: {value: 2, units: 'rounds', expiry: 'turnEnd'}
-    })}));
-    for (const {actor, data} of effects) {
-        genericUtils.setProperty(data, 'flags.chris-premades.hemorrhagingCritical', {damage, type: workflow.defaultDamageType});
-        genericUtils.setProperty(data, 'flags.cat.macros.combat', [{source: 'chris-premades', identifier: 'hemorrhaging-critical-effect', rules: '2014'}]);
-        await effectUtils.createEffects(actor, [data]);
-    }
+        duration: {value: 2, units: 'rounds', expiry: 'turnEnd'},
+        macros: [{type: 'combat', macros: [{source: 'chris-premades', identifier: 'hemorrhaging-critical-effect', rules: '2014'}]}]
+    });
+    genericUtils.setProperty(effectData, 'flags.chris-premades.hemorrhagingCritical', {damage, type: workflow.defaultDamageType});
+    for (const token of workflow.hitTargets.documents) if (token.actor) await effectUtils.createEffects(token.actor, [effectData]);
 }
 async function bleed({document: effect, token}) {
     const {damage, type} = effect.flags['chris-premades']?.hemorrhagingCritical ?? {};
@@ -63,7 +58,7 @@ export const viciousIntent = {
 };
 export const hemorrhagingCritical = {
     name: 'Hemorrhaging Critical',
-    version: '2.1.11',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

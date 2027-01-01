@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, documentUtils, effectUtils, Logging, workflowUtils} from '../../proxy.mjs';
+import {actorUtils, automationUtils, documentUtils, effectUtils, genericUtils, Logging, workflowUtils} from '../../proxy.mjs';
 function isAffected(actor, item) {
     return actorUtils.getEffects(actor).some(effect => effect.origin?.startsWith(item.uuid));
 }
@@ -7,7 +7,7 @@ async function grantImmunity(activity, actors) {
     if (!actors.length) return;
     const {effect: effectId, untilLongRest} = automationUtils.getGenericConfigValues(activity, 'chris-premades', 'effectImmunity', ['effect', 'untilLongRest']);
     const duration = untilLongRest ? activity.item.effects.get(effectId)?.toObject().duration : undefined;
-    const effectData = effectId ? documentUtils.getEffectData(activity, effectId, {duration}) : undefined;
+    const effectData = documentUtils.getEffectData(activity, {id: effectId, duration});
     if (!effectData) {
         Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(activity.item), 'Configured immunity effect not found.');
         return;
@@ -23,16 +23,17 @@ async function track(activity, actors, immunity) {
         await documentUtils.setFlag(tracker, 'chris-premades', 'effectImmunity.actors', [...tracked]);
         return;
     }
-    const effectData = {
-        name: activity.item.name,
-        img: activity.item.img,
+    const effectData = documentUtils.getEffectData(activity.item, {
+        identifier: 'effectImmunityTracker',
         origin: activity.uuid,
-        flags: {
-            cat: {identifier: 'effectImmunityTracker'},
-            'chris-premades': {effectImmunity: {actors: uuids, immunity}}
+        defaults: {
+            specialDuration: ['longRest'],
+            macros: [{type: 'effect', macros: [{source: 'chris-premades', rules: 'all', identifier: 'effectImmunityTracker'}]}]
         }
-    };
-    await effectUtils.createEffects(activity.actor, [effectData], {specialDuration: ['longRest'], macros: [{type: 'effect', macros: [{source: 'chris-premades', rules: 'all', identifier: 'effectImmunityTracker'}]}]});
+    });
+    genericUtils.setProperty(effectData, 'flags.chris-premades.effectImmunity', {actors: uuids, immunity});
+    genericUtils.setProperty(effectData, 'flags.dae.expiryMode', 'delete');
+    await effectUtils.createEffects(activity.actor, [effectData]);
 }
 function immuneTargets(activity, workflow, {effect: effectId, skipAffected, anySource}) {
     const immunityUuid = activity.item.effects.get(effectId)?.uuid;
@@ -78,7 +79,7 @@ async function ended({document: effect}) {
  */
 export const effectImmunity = {
     rules: 'all',
-    version: '2.2.0',
+    version: '2.2.2',
     category: 'conditions',
     generic: true,
     documents: ['activity'],

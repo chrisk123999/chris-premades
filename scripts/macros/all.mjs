@@ -16,7 +16,7 @@ export {genericActions as 'generic-actions'} from './all/actions/genericActions.
 export {help, helpAlly} from './all/actions/help.mjs';
 export {suffocationHoldingBreath} from './all/actions/holdBreath.mjs';
 export {jump, longJump} from './all/actions/jump.mjs';
-export {knockOut as 'knock-out', knockOutPrompt as 'knock-out-prompt', knockOutEffect} from './all/actions/knockOut.mjs';
+export {knockOut as 'knock-out', knockOut as 'knock-out|action:knock-out', knockOutPrompt as 'knock-out-prompt', knockOutEffect} from './all/actions/knockOut.mjs';
 export {mount, mounted, ridden} from './all/actions/mount.mjs';
 export {prone} from './all/actions/prone.mjs';
 export {readyItem as ready, readySpell as 'ready-spell', readySpellHeld as 'ready-spell-held', readySpellRelease as 'ready-spell-release'} from './all/actions/readySpell.mjs';
@@ -178,6 +178,13 @@ export {spellMastery as 'spell-mastery'} from './all/classFeatures/wizard/spellM
 export {arcaneWard as 'arcane-ward', arcaneWardAddHP} from './all/classFeatures/wizard/abjuration/arcaneWard.mjs';
 export {projectedWard as 'projected-ward'} from './all/classFeatures/wizard/abjuration/projectedWard.mjs';
 
+/*          Divination           */
+export {expertDivination as 'expert-divination'} from './all/classFeatures/wizard/divination/expertDivination.mjs';
+export {portent, usePortent} from './all/classFeatures/wizard/divination/portent.mjs';
+
+/*          Enchantment          */
+export {hypnoticGazeEndDistance, hypnoticGazeSourceEffect} from './all/classFeatures/wizard/enchantment/hypnoticGaze.mjs';
+
 /*===============================*/
 /*           EQUIPMENT           */
 /*===============================*/
@@ -242,7 +249,7 @@ export {unarmedFighting} from './all/fightingStyles/unarmedFighting.mjs';
 export {amorphous} from './all/speciesFeatures/plasmoid/amorphous.mjs';
 
 /*            Dhampir            */
-export {vampiricBite as 'vampiric-bite'} from './all/speciesFeatures/dhampir/vampiricBite.mjs';
+export {vampiricBite as 'vampiric-bite', vampiricBite as 'vampiric-bite|race:dhampir'} from './all/speciesFeatures/dhampir/vampiricBite.mjs';
 
 /*            Shifter            */
 export {shiftingRevert as 'shifting-revert'} from './all/speciesFeatures/shifter/shifting.mjs';

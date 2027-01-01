@@ -415,15 +415,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
-        "monsterIdentifier": "earth-elemental-myrmidon"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:earth-elemental-myrmidon"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2014",
-            "identifier": "thunderous-strike|earth-elemental-myrmidon"
+            "identifier": "thunderous-strike|npc:earth-elemental-myrmidon"
           }
         ]
       }

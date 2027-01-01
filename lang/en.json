@@ -761,9 +761,6 @@
                     "NoSpeed": "You have no speed to mount or dismount.",
                     "TooSmall": "{mount} must be at least one size larger than you.",
                     "Occupied": "{mount} already has a rider.",
-                    "Mounted": "Mounted: {mount}",
-                    "Ridden": "Ridden by {rider}",
-                    "Dismounted": "Dismounted",
                     "LandOnFeet": "{mount} falls prone. Use your reaction to dismount and land on your feet?"
                 },
                 "Piercer": {
@@ -772,8 +769,7 @@
                 "Prone": {
                     "CannotStand": "Something keeps you from standing up.",
                     "NoSpeed": "You can't stand up with a speed of 0.",
-                    "NotProne": "You aren't prone.",
-                    "StoodUp": "Stood Up"
+                    "NotProne": "You aren't prone."
                 },
                 "SavageAttacker": {
                     "Use": "Use {name}? (Weapon Damage: {total}; Average Damage: {average})"
@@ -845,9 +841,6 @@
                 "RobeOfUsefulItems": {
                     "Gold": "Bag of 100 GP",
                     "NoPatch": "The Patch item is missing from the CPR equipment compendium."
-                },
-                "WingsOfFlying": {
-                    "Recharging": "Recharging"
                 },
                 "GauntletsOfEldritchFerocity": {
                     "ExtraBeam": "Create an extra beam? Rolling a 1 or 2 on its attack deals 3d12 necrotic damage to you."
@@ -948,6 +941,7 @@
                     "Water": "Into Water"
                 },
                 "FindFamiliar": {
+                    "AlreadySummoned": "You already have a familiar.",
                     "Ask": "Ask Each Time",
                     "Choose": "Choose a familiar.",
                     "CreatureType": {
@@ -996,6 +990,18 @@
                 "MantleOfInspiration": "Use your reaction to move up to your speed?",
                 "OneWithShadows": {
                     "Bright": "You can only use this in dim light or darkness."
+                },
+                "Portent": {
+                    "ActivityName": "Use Portent",
+                    "Ally": "Ally Threshold",
+                    "AllyHint": "Prompt on self or ally rolls only when you have a portent equal to or greater than this value.",
+                    "AllyType": "Ally Roll Types",
+                    "AllyTypeHint": "Prompt on self or ally rolls of these types.",
+                    "Enemy": "Enemy Threshold",
+                    "EnemyHint": "Prompt on enemy rolls only when you have a portent equal to or less than this value.",
+                    "EnemyType": "Enemy Roll Types",
+                    "EnemyTypeHint": "Prompt on enemy rolls of these types.",
+                    "PromptHint": "Disabling this option prevents all prompts."
                 },
                 "Protection": "Spend a reaction to protect {name}?",
                 "ProtectionFromEvilAndGood": {
@@ -1386,6 +1392,7 @@
                     }
                 },
                 "AttackerSave": {
+                    "Name": "Attacker Save",
                     "Failed": "The attacker failed the save. It must choose a different target, or the attack misses.",
                     "SaveActivity": {
                         "Label": "Save Activity",
@@ -1400,8 +1407,21 @@
                     },
                     "ConsumeUses": {
                         "Label": "Consume Uses",
-                        "Hint": "The attacker rolls only while the save activity has uses, and each roll spends one."
-                    }
+                        "Hint": "The attacker rolls the save only while the save activity has uses, and each roll spends one."
+                    },
+                    "CheckRange": {
+                        "Label": "Check Range",
+                        "Hint": "The attacker must be within the range configured on the save activity."
+                    },
+                    "RequireAltTarget": {
+                        "Label": "Require Another Target",
+                        "Hint": "The attacker rolls the save only if another target is within range of the attack."
+                    },
+                    "CanSee": {
+                        "Label": "Attacker Must Be Visible",
+                        "Hint": "The attacker rolls the save only if the target can see them."
+                    },
+                    "Disposition": "Creatures with this disposition toward the attacker are considered as alternate targets."
                 },
                 "AttackWithWeapon": {
                     "Melee": {
@@ -1996,7 +2016,7 @@
                         "Hint": "Which tokens can be added, judged against the token range is measured from."
                     },
                     "Range": {
-                        "Hint": "Distance in feet within which tokens can be added."
+                        "Hint": "Distance in feet within which tokens can be added. A blank or zero value for this setting uses the range from the original activity."
                     }
                 },
                 "AuraDesignation": {
@@ -3296,6 +3316,10 @@
                     "RangeFromRoll": {
                         "Label": "Range From Utility Roll",
                         "Hint": "Use the activity's utility roll total as the maximum teleport distance. Falls back to Range, then the activity's own range, when nothing was rolled."
+                    },
+                    "RangeFromTarget": {
+                        "Label": "Range From Target",
+                        "Hint": "Measure the distance from each target that failed its save instead of from the user."
                     },
                     "RequireSight": {
                         "Label": "Require Sight",
@@ -4613,8 +4637,7 @@
                     "GraspingHand": "Grasping Hand",
                     "InterposingHand": "Interposing Hand",
                     "Big": "The target is too large to grasp.",
-                    "NoGrapple": "The hand is not grappling a creature.",
-                    "HalfCover": "Half Cover (Bigby's Hand)"
+                    "NoGrapple": "The hand is not grappling a creature."
                 },
                 "PotionOfAdvantage": {
                     "Use": "Gain advantage on this roll?"

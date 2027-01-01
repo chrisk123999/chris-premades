@@ -298,7 +298,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [
@@ -311,7 +311,104 @@
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Hex",
+      "img": "icons/magic/unholy/strike-hand-glow-pink.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "9IAdDPyvXBDXFbo1",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "hex",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!Hx2024aBcDeFgH01.9IAdDPyvXBDXFbo1"
+    },
+    {
+      "name": "Hexed",
+      "img": "icons/magic/unholy/strike-hand-glow-pink.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "bo64mPefoEZQU44G",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "hexed",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!Hx2024aBcDeFgH01.bo64mPefoEZQU44G"
+    }
+  ],
   "img": "icons/magic/unholy/strike-hand-glow-pink.webp",
   "folder": "CVVxOC68UMmmK5zv",
   "_id": "Hx2024aBcDeFgH01",

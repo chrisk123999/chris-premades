@@ -217,7 +217,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.1",
+        "version": "2.2.2",
         "aliases": [
           "maneuvers-brace"
         ]
@@ -240,7 +240,56 @@
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Maneuvers: Brace",
+      "img": "icons/skills/melee/weapons-crossed-swords-yellow.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "PSGKAXaQTfHRY6Wq",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "maneuverStrike",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!m0Cfl66T0IsgC2L3.PSGKAXaQTfHRY6Wq"
+    }
+  ],
   "img": "icons/skills/melee/weapons-crossed-swords-yellow.webp",
   "folder": "D6f7JKP7GIgPb8sj",
   "_id": "m0Cfl66T0IsgC2L3",

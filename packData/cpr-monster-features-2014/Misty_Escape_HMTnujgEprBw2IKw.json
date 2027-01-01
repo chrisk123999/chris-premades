@@ -366,7 +366,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "vampire"
+        "sourceType": [
+          "npc:vampire"
+        ]
       },
       "macros": {
         "roll": [

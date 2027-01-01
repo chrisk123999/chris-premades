@@ -43,12 +43,8 @@ async function use({document, workflow}) {
         }
     };
     if (upgrades) genericUtils.setProperty(updates, 'system.attributes.movement.speeds.fly', 40);
-    const markerEffectData = documentUtils.getBaseEffectData(workflow.activity, {
-        name: document.name,
-        img: document.img,
-        origin: document.uuid,
+    const markerEffectData = documentUtils.getEffectData(workflow.activity, {
         identifier: 'drakeCompanion',
-        activityUuid: workflow.activity.uuid,
         changes: upgrades ? [{key: 'system.traits.dr.value', value: damageType, priority: 20, type: 'add'}] : [],
         macros: upgrades > 1 ? [{type: 'roll', macros: [{source: 'chris-premades', rules: '2014', identifier: 'drake-companion-resistance'}]}] : undefined,
         unhideActivities: ['drake-companion-command'],
@@ -102,13 +98,9 @@ async function resistance({document, macroClass: {identifier, source}, workflow}
         selection = confirmed ? (hitOwner ? 'self' : 'summon') : false;
     }
     if (!selection) return;
-    const effectData = documentUtils.getBaseEffectData(activity, {
-        name: activity.name,
-        img: sourceItem.img,
-        origin: sourceItem.uuid,
+    const effectData = documentUtils.getEffectData(activity, {
         identifier: 'drakeCompanionReflexiveResistance',
-        specialDuration: ['damaged'],
-        changes: [{key: 'system.traits.dr.value', value: 'ALL', priority: 20, type: 'add'}]
+        specialDuration: ['damaged']
     });
     await effectUtils.createEffects(selection === 'self' ? actor : summonToken.actor, [effectData]);
     await actorUtils.setReactionUsed(actor);
@@ -142,7 +134,7 @@ const imageConfig = damageType => ({
 });
 export const drakeCompanionSummon = {
     name: 'Drake Companion: Summon',
-    version: '2.0.0',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {pass: 'itemRollFinished', macro: use, priority: 50}
@@ -175,7 +167,7 @@ export const drakeCompanionSummon = {
 };
 export const drakeCompanionResistance = {
     name: 'Drake Companion: Reflexive Resistance',
-    version: '2.2.1',
+    version: '2.2.2',
     rules: drakeCompanionSummon.rules,
     roll: [
         {pass: 'sceneAttackRollComplete', macro: resistance, priority: 50, canOverlap: true},

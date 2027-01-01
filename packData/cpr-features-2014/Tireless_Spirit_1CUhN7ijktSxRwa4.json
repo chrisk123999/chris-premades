@@ -38,13 +38,66 @@
     "advancement": [],
     "crewed": false
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Tireless Spirit",
+      "img": "icons/magic/life/heart-cross-strong-flame-purple-orange.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "FgsUt7uHoyygCdCJ",
+      "type": "enchantment",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "activities": [],
+          "effects": [],
+          "items": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "recovery-tireless-spirit",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!1CUhN7ijktSxRwa4.FgsUt7uHoyygCdCJ"
+    }
+  ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11",
-        "sourceType": "subclass:samurai"
+        "version": "2.2.2",
+        "sourceType": [
+          "subclass:samurai"
+        ]
       },
       "macros": {
         "item": [

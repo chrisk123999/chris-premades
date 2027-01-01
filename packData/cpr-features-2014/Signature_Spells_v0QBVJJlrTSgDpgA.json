@@ -1,7 +1,56 @@
 {
   "name": "Signature Spells",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Signature Spells",
+      "img": "icons/sundries/books/book-eye-purple.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "n3Tl1X4qpe1vLoek",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "signatureSpells",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!v0QBVJJlrTSgDpgA.n3Tl1X4qpe1vLoek"
+    }
+  ],
   "system": {
     "activities": {
       "0FpDIQcvduT0lYqJ": {
@@ -550,7 +599,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0"
+        "version": "2.2.2"
       }
     }
   },

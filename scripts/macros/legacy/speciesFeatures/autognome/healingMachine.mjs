@@ -1,4 +1,4 @@
-import {actorUtils, automationUtils, dataUtils, dialogUtils, documentUtils, effectUtils, Logging, queryUtils, workflowUtils} from '../../../../proxy.mjs';
+import {actorUtils, automationUtils, dialogUtils, documentUtils, effectUtils, Logging, queryUtils, workflowUtils} from '../../../../proxy.mjs';
 async function targeted({document: activity, workflow}) {
     if (workflow.item.type !== 'spell') return;
     const id = documentUtils.getIdentifier(workflow.item);
@@ -10,18 +10,7 @@ async function targeted({document: activity, workflow}) {
         else return;
     }
     if (config.spells.length && !config.spells.includes(id)) return;
-    const data = {
-        img: activity.item.img,
-        name: activity.item.name,
-        flags: {
-            cat: {noAnimation: true},
-            dae: {expiryMode: 'delete'}
-        },
-        duration: {value: 1, units: 'seconds'},
-        system: {changes: [{key: 'system.details.type.value', type: 'override', value: 'humanoid'}]}
-    };
-    dataUtils.setOrigin(data, activity);
-    await effectUtils.createEffects(activity.actor, [data], {specialDuration: ['endOfWorkflow']});
+    await effectUtils.createEffects(activity.actor, [documentUtils.getEffectData(activity.item, {identifier: 'healingMachine', origin: activity.uuid})]);
 }
 async function doMending({document: activity, macroClass: {identifier, source}, workflow}) {
     const hd = activity.actor.system.attributes.hd;
@@ -40,7 +29,7 @@ async function doMending({document: activity, macroClass: {identifier, source}, 
 }
 export const healingMachine = {
     name: 'Healing Machine',
-    version: '2.1.12',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

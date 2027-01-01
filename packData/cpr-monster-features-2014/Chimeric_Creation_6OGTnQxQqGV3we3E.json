@@ -82,7 +82,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "chimeric-fox"
+        "sourceType": [
+          "npc:chimeric-fox"
+        ]
       }
     }
   },

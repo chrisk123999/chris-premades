@@ -111,7 +111,7 @@
           "visible": false
         },
         "sort": 0,
-        "useConditionText": "false",
+        "useConditionText": "",
         "effectConditionText": "",
         "name": "Know Your Enemy",
         "img": "icons/skills/melee/weapons-crossed-swords-yellow.webp",
@@ -291,7 +291,7 @@
           "visible": false
         },
         "sort": 1,
-        "useConditionText": "false",
+        "useConditionText": "",
         "effectConditionText": "",
         "name": "Restore Use",
         "img": "icons/skills/melee/weapons-crossed-swords-yellow.webp",
@@ -406,7 +406,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

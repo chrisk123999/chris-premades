@@ -314,7 +314,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.12",
-        "monsterIdentifier": "adult-red-dragon"
+        "sourceType": [
+          "npc:adult-red-dragon"
+        ]
       }
     }
   },

@@ -15,7 +15,7 @@ async function play(sourceToken, region, {color = 'blue', cast = true} = {}) {
     const center = {x: area.x, y: area.y};
     const sequence = new Sequence();
     if (cast && sourceToken) addCast(sequence, sourceToken, center, {file: getPalette(casts, color), wait: -750});
-    addFill(sequence, region, animationUtils.pickFile('jb2a.sleet_storm.01.' + color, 'jb2a.sleet_storm.01.blue', 'jb2a.sleet_storm.blue'), {prefix: 'sleetStorm', belowTokens: false, fadeIn: 1500});
+    addFill(sequence, region, animationUtils.pickFile('jb2a.sleet_storm.01.' + color, 'jb2a.sleet_storm.01.blue', 'jb2a.sleet_storm.blue'), {prefix: 'sleetStorm', fadeIn: 1500});
     await sequence.play();
 }
 export const sleetStorm = {

@@ -28,8 +28,8 @@ function makeEffect(actor, data, selections) {
             data.system.changes.push({key: 'system.traits.weaponProf.value', type: 'add', value: selection.key});
             continue;
         }
-        const change = data.system.changes.find(c => c.key.includes('{key}'));
-        if (change) change.key = change.key.replaceAll('{key}', selection.id);
+        const changes = data.system.changes.filter(c => c.key.includes('{key}'));
+        if (changes.length) changes.forEach(c => c.key = c.key.replaceAll('{key}', selection.id));
         else switch (selection.trait) {
             case 'skills':
             case 'tools': data.system.changes.push({key: `system.${selection.id}.value`, type: 'override', value: 1}); break;
@@ -65,7 +65,7 @@ async function use({document: activity, macroClass: {identifier, source}, workfl
         const selection = await dialogUtils.selectDocumentDialog(activity.item.name, _loc('CHRISPREMADES.Macros.Generic.ProficiencyChoice.Prompt', {name: actor.name}), choices, dialogOptions);
         if (!selection) continue;
         const selections = config.count == 1 ? [selection] : selection.map(s => s.document);
-        const effectData = makeEffect(actor, documentUtils.getEffectData(activity, config.effect), selections);
+        const effectData = makeEffect(actor, documentUtils.getEffectData(activity, {id: config.effect}), selections);
         await effectUtils.createEffects(actor, [effectData], {parentEntity});
     }
 }

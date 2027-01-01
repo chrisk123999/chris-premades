@@ -257,15 +257,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
-        "monsterIdentifier": "elder-brain"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:elder-brain"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2014",
-            "identifier": "sever-psychic-link|elder-brain"
+            "identifier": "sever-psychic-link|npc:elder-brain"
           }
         ]
       }

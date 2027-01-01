@@ -825,6 +825,11 @@
       },
       "img": "icons/magic/control/buff-flight-wings-runes-blue-white.webp",
       "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null
+      },
       "_key": "!actors.items!EDtQ8aYcJnT0f0OL.1YBgO76PA6ztOB1M"
     },
     {
@@ -875,6 +880,11 @@
       },
       "img": "icons/magic/defensive/barrier-shield-dome-pink.webp",
       "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null
+      },
       "_key": "!actors.items!EDtQ8aYcJnT0f0OL.8dvQVlWcv7Fgz4Lg"
     },
     {
@@ -1171,6 +1181,11 @@
       },
       "img": "icons/skills/melee/blood-slash-foam-red.webp",
       "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null
+      },
       "_key": "!actors.items!EDtQ8aYcJnT0f0OL.EhJ3H54XzPn8EAJG"
     }
   ],
@@ -1185,5 +1200,10 @@
     }
   },
   "folder": "tpSummonsFolder0",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": null,
+    "systemVersion": null
+  },
   "_key": "!actors!EDtQ8aYcJnT0f0OL"
 }

@@ -41,7 +41,10 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "yeti"
+        "sourceType": [
+          "npc:yeti",
+          "npc:yeti-tyke"
+        ]
       },
       "macros": {
         "skill": [

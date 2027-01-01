@@ -913,9 +913,11 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.1",
-        "sourceType": "class:cleric",
         "aliases": [
           "channel-divinity-cleric"
+        ],
+        "sourceType": [
+          "class:cleric"
         ]
       }
     }

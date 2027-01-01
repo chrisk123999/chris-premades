@@ -1,10 +1,15 @@
-import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, genericUtils, Logging, queryUtils, rollUtils, workflowUtils} from '../../../../proxy.mjs';
+import {activityUtils, actorUtils, automationUtils, constants, dialogUtils, genericUtils, Logging, queryUtils, rollUtils, tokenUtils, workflowUtils} from '../../../../proxy.mjs';
 async function reroll({config, dialog, document: item, macroClass: {identifier, source}, message, roll, token}) {
     if (workflowUtils.getWorkflowProperty(config, 'countercharm')) return;
     if (!roll.options.target || roll.isSuccess) return;
-    if (actorUtils.hasUsedReaction(item.parent)) return Logging.addMacroWarning(source, identifier, `Countercharm skipped with a spent reaction. (item) ${item.uuid}, (target) ${token.uuid}`);
     const activity = workflowUtils.getSaveSource(config)?.activity;
     if (!activity) return;
+    const self = actorUtils.getFirstToken(item.actor);
+    if (!self)
+        return Logging.addMacroWarning(source, identifier, `Countercharm skipped for a caster without a placed token. (item) ${item.uuid}, (target) ${token.uuid}`);
+    if (tokenUtils.isEnemy(self, token)) return;
+    if (actorUtils.hasUsedReaction(item.parent))
+        return Logging.addMacroWarning(source, identifier, `Countercharm skipped with a spent reaction. (item) ${item.uuid}, (target) ${token.uuid}`);
     const validConditions = automationUtils.getConfigValue(item, 'conditions');
     if (!activityUtils.getConditions(activity).some(c => validConditions.includes(c))) return;
     if (!await dialogUtils.confirmUseForRollTotal(item, token.actor.name, roll.total, {userId: queryUtils.firstOwner(item.parent, true)})) return;
@@ -26,7 +31,8 @@ export const countercharm = {
             macro: reroll,
             priority: 400,
             configDistance: 'distance',
-            canOverlap: true
+            canOverlap: true,
+            thirdParty: true
         }
     ],
     config: {

@@ -431,7 +431,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.12"
+        "version": "2.2.2"
       },
       "macros": {
         "move": [
@@ -460,6 +460,7 @@
                 "profile": "bigbysHand000000",
                 "name": "CHRISPREMADES.Summons.CreatureNames.BigbysHand",
                 "initiative": "none",
+                "dismissAtZero": true,
                 "animation": {
                   "source": "chris-premades",
                   "identifier": "bigbysHandSummon"

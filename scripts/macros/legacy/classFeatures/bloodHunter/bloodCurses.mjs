@@ -28,7 +28,7 @@ async function fallenPuppet({document: item, macroClass: {identifier, source}, w
     const amplified = activity.identifier === 'amplify';
     if (amplified) {
         const speed = Math.floor((puppet.actor.system.attributes.movement.speeds.walk ?? 0) / 2);
-        if (speed) await tokenUtils.displaceToken(puppet, {sourceToken: puppet, range: speed, action: 'walk'});
+        if (speed) await tokenUtils.displaceToken(puppet, {sourceToken: puppet, range: speed, action: 'walk', userId});
     }
     const weapons = puppet.actor.items.filter(weapon => weapon.type === 'weapon' && weapon.system.equipped && weapon.system.activities.some(entry => entry.type === 'attack'));
     if (!weapons.length) return Logging.addMacroWarning(source, identifier, `Blood Curse of the Fallen Puppet skipped the attack, puppet has no equipped weapon. (item) ${item.uuid}, (target) ${puppet.uuid}`);
@@ -43,7 +43,7 @@ async function fallenPuppet({document: item, macroClass: {identifier, source}, w
     if (amplified) {
         const bonus = String(hemocraftModifier(owner));
         const changes = ['mwak', 'rwak', 'msak', 'rsak'].map(key => ({key: 'system.rolls.attack.' + key + '.bonus', type: 'add', value: bonus, priority: 20}));
-        const effectData = {name: item.name, img: item.img, system: {changes}, flags: {dae: {specialDuration: ['1Attack']}}};
+        const effectData = documentUtils.getEffectData(item, {identifier: 'fallenPuppetBonus', changes, specialDuration: ['1Attack']});
         [bonusEffect] = await effectUtils.createEffects(puppet.actor, [effectData]);
     }
     await workflowUtils.completeActivityUse(weapon.system.activities.find(entry => entry.type === 'attack'), [target], {userId: queryUtils.gmID()});
@@ -150,7 +150,7 @@ async function howl({document: item, workflow}) {
 }
 export const bloodCurseOfTheFallenPuppet = {
     name: 'Blood Curse of the Fallen Puppet',
-    version: '2.2.1',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

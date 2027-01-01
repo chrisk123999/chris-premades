@@ -4,7 +4,7 @@ import {prePlace, preRemove} from '../generic/summons.mjs';
 async function postPlace(summon, location, token) {
     const hasAse = animationUtils.aseCheck();
     /* eslint-disable indent */
-    await new Sequence()
+    await new Sequence({softFail: true})
         .wait(50)
         .effect()
             .atLocation(token)

@@ -7,7 +7,7 @@ async function whispersCost({activity, config}) {
 async function psychicWhispers({macroClass: {identifier, source}, workflow}) {
     const sourceEffect = workflow.item.effects.contents?.[0];
     if (!sourceEffect) return Logging.addMacroWarning(source, identifier, `Psionic Power: Psychic Whispers exited early without locating its effect. (item) ${workflow.item.uuid}`);
-    const effectData = documentUtils.getEffectData(workflow.item, sourceEffect.id, {duration: {value: workflow.utilityRolls[0].total, units: 'hours'}});
+    const effectData = documentUtils.getEffectData(workflow.item, {id: sourceEffect.id, duration: {value: workflow.utilityRolls[0].total, units: 'hours'}});
     const targets = new MidiQOL.TokenDocumentSet(workflow.targets);
     targets.add(workflow.token);
     await Promise.all(targets.documents.filter(token => token.actor).map(token => effectUtils.createEffects(token.actor, [effectData])));

@@ -1,4 +1,4 @@
-import {automationUtils, constants, dialogUtils, effectUtils, genericUtils, itemUtils, Logging, workflowUtils} from '../../../../proxy.mjs';
+import {automationUtils, constants, dialogUtils, documentUtils, effectUtils, genericUtils, itemUtils, Logging, workflowUtils} from '../../../../proxy.mjs';
 async function rest({document: activity}) {
     if (!automationUtils.getConfigValue(activity.item, 'auto')) return;
     await workflowUtils.syntheticActivityRoll(activity);
@@ -17,22 +17,18 @@ async function use({document: activity, macroClass: {identifier, source}}) {
     if (!items.length) return Logging.addMacroWarning('chris-premades', 'dedicated-weapon', 'CHRISPREMADES.Macros.Legacy.DedicatedWeapon.NoValid', {notify: 'info'});
     const choice = await dialogUtils.selectDocumentDialog(activity.item.name, '', items, {displayTooltips: true, addNoneDocument: true, tags});
     if (!choice) return;
-    const enchantData = activity.item.effects.contents[0]?.toObject();
+    const enchantData = documentUtils.getEffectData(activity.item, {id: activity.item.effects.contents[0]?.id});
     if (!enchantData) return Logging.addMacroWarning(source, identifier, `Dedicated Weapon exited early without its enchantment effect. (activity) ${activity.uuid}`);
-    const parentEffect = (await effectUtils.createEffects(activity.actor, [{
-        name: activity.item.name,
-        description: choice.name,
-        img: activity.item.img,
-        origin: activity.item.uuid,
-        flags: {dae: { stackable: 'noneName'}}
-    }]))?.[0];
+    const effectData = documentUtils.getEffectData(activity.item, {identifier: 'dedicatedWeapon'});
+    effectData.description = choice.name;
+    const parentEffect = (await effectUtils.createEffects(activity.actor, [effectData]))?.[0];
     if (!parentEffect) return;
     genericUtils.setProperty(enchantData, 'flags.dnd5e.dependentOn', parentEffect.uuid);
     await itemUtils.enchantItem(choice, enchantData);
 }
 export const dedicatedWeapon = {
     name: 'Dedicated Weapon',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2014',
     rest: [
         {

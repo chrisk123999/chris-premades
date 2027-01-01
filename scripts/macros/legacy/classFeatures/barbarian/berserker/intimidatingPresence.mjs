@@ -32,13 +32,11 @@ async function extend({document: activity, macroClass: {identifier, source}}) {
 }
 async function immune({document: activity, workflow}) {
     if (!workflow.saves.count) return;
-    const data = {
-        name: `${activity.item.name}: ${_loc('CHRISPREMADES.Macros.Legacy.IntimidatingPresence.Immune')}`,
+    const data = documentUtils.getEffectData(activity, {
+        identifier: 'intimidatingPresenceImmune',
         duration: {value: automationUtils.getConfigValue(activity.item, 'duration'), units: 'seconds'},
-        system: {changes: [{key: 'flags.cat.FI.' + activity.identifier, type: 'override', value: true}]},
-        img: activity.item.img
-    };
-    dataUtils.setOrigin(data, activity);
+        changes: [{key: 'flags.cat.FI.' + activity.identifier, type: 'override', value: true}]
+    });
     await Promise.all(workflow.saves.documents.map(t => {
         if (t.actor.flags.cat?.FI?.[activity.identifier]) return;
         return effectUtils.createEffects(t.actor, [data]);
@@ -46,7 +44,7 @@ async function immune({document: activity, workflow}) {
 }
 export const intimidatingPresence = {
     name: 'Intimidating Presence',
-    version: '2.1.4',
+    version: '2.2.2',
     rules: '2014',
     combat: [
         {

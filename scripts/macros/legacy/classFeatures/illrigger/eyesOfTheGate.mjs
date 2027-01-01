@@ -46,10 +46,11 @@ async function perceive(item, workflow) {
     const users = game.users.filter(user => !user.isGM && actor.testUserPermission(user, 'OWNER'));
     const prior = Object.fromEntries(users.map(user => [user.id, bondToken.actor.ownership[user.id] ?? null]));
     await documentUtils.update(bondToken.actor, {ownership: Object.fromEntries(users.map(user => [user.id, Math.max(prior[user.id] ?? 0, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER)]))});
-    const effectData = documentUtils.getBaseEffectData(workflow.activity, {name: item.name, img: item.img, origin: item.uuid, identifier: perceiveIdentifier});
-    effectData.statuses = ['blinded', 'deafened'];
+    const effectData = documentUtils.getEffectData(workflow.activity, {
+        identifier: perceiveIdentifier,
+        macros: [{type: 'effect', macros: [{source: 'chris-premades', identifier: 'eyes-of-the-gate-perceiving', rules: '2014'}]}]
+    });
     genericUtils.setProperty(effectData, 'flags.chris-premades.eyesOfTheGate', {actor: bondToken.actor.uuid, prior});
-    genericUtils.setProperty(effectData, 'flags.cat.macros.effect', [{source: 'chris-premades', identifier: 'eyes-of-the-gate-perceiving', rules: '2014'}]);
     await effectUtils.createEffects(actor, [effectData]);
     canvas.tokens.releaseAll();
     if (bondToken.object) await canvas.animatePan(bondToken.object.center);
@@ -115,7 +116,7 @@ async function breakBond({document: item, workflow}) {
 }
 export const eyesOfTheGate = {
     name: 'Interdict Boons: Eyes of the Gate',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {

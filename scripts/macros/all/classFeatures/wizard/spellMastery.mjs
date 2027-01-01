@@ -47,12 +47,11 @@ async function chooseMastery({document: activity, macroClass: {identifier, sourc
     }, {});
     let parent, effect;
     if (config.alwaysPrepared) {
-        effect = documentUtils.getBaseEffectData(activity, {name: activity.item.name});
-        genericUtils.setProperty(effect, 'flags.dae.stackable', 'noneName');
-        parent = (await effectUtils.createEffects(activity.actor, [genericUtils.duplicate(effect)]))?.[0];
+        const parentData = documentUtils.getEffectData(activity, {identifier: 'spellMastery', name: activity.item.name});
+        genericUtils.setProperty(parentData, 'flags.dae.stackable', 'noneName');
+        parent = (await effectUtils.createEffects(activity.actor, [parentData]))?.[0];
         if (!parent) return Logging.addMacroWarning(source, identifier, `Spell Mastery failed to create its parent effect. (activity) ${activity.uuid}`);
-        effect.system.changes = [{key: 'system.prepared', type: 'override', value: 2}];
-        genericUtils.setProperty(effect, 'flags.dnd5e.dependentOn', parent.uuid);
+        effect = documentUtils.getEffectData(activity, {identifier: 'spellMasteryPrepared', parentEntity: parent});
     }
     await Promise.all(results.map(async spell => {
         const uuid = await compendiumUtils.getSpellUuid(spell.system.identifier) ?? spell.uuid;
@@ -65,7 +64,7 @@ async function chooseMastery({document: activity, macroClass: {identifier, sourc
 }
 export const spellMastery = {
     name: 'Spell Mastery',
-    version: '2.2.0',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

@@ -1,19 +1,12 @@
 import {actorUtils, documentUtils, effectUtils, genericUtils} from '../../../proxy.mjs';
-export async function spendHalfSpeed(actor, name, origin) {
+export async function spendHalfSpeed(actor, item) {
     if (!actor.inCombat) return;
     const spent = actorUtils.getEffectByIdentifier(actor, 'half-speed-spent');
     if (spent) {
-        await documentUtils.update(spent, {'system.changes': spent.system.toObject().changes.map(change => ({...change, value: 0}))});
+        await documentUtils.update(spent, {'system.changes': spent.system.toObject().changes.map(change => change.key === 'system.attributes.movement.multiplier' ? {...change, value: 0} : change)});
         return;
     }
-    await effectUtils.createEffects(actor, [{
-        name,
-        img: 'icons/skills/movement/feet-winged-boots-brown.webp',
-        origin,
-        duration: {value: 0, units: 'rounds', expiry: 'turnEnd'},
-        system: {changes: [{key: 'system.attributes.movement.multiplier', type: 'multiply', value: 0.5, priority: 20, phase: 'initial'}]},
-        flags: {cat: {identifier: 'half-speed-spent'}}
-    }]);
+    await effectUtils.createEffects(actor, [documentUtils.getEffectData(item, {identifier: 'half-speed-spent'})]);
 }
 async function check({activity, actor}) {
     if (activity.identifier !== 'stand-up') return;
@@ -34,11 +27,11 @@ async function use({workflow}) {
     if (workflow.activity.identifier === 'drop-prone') return await actorUtils.applyConditions(actor, ['prone']);
     if (workflow.activity.identifier !== 'stand-up') return;
     await Promise.all((actorUtils.getStatusSources(actor, ['prone']) ?? []).map(effect => documentUtils.deleteDocument(effect)));
-    await spendHalfSpeed(actor, _loc('CHRISPREMADES.Macros.All.Prone.StoodUp'), workflow.item.uuid);
+    await spendHalfSpeed(actor, workflow.item);
 }
 export const prone = {
     name: 'Prone',
-    version: '2.1.13',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

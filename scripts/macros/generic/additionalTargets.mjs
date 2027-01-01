@@ -3,6 +3,7 @@ import {damageTypeConfig, matchesItem, rollFilterConfig} from './rollFilter.mjs'
 async function extraTarget({document: item, macroClass: {identifier, source}, workflow}) {
     if (!workflow.targets.count || workflow.activity.target.template.size > 0) return;
     const config = automationUtils.getGenericConfigValues(item, 'chris-premades', 'additionalTargets', Object.keys(additionalTargets.genericConfig));
+    config.range ||= workflowUtils.getRange(workflow);
     if (config.originalTargets >= 1 && workflow.targets.count > config.originalTargets) return;
     if (config.damageType.length) {
         const damage = workflow.activity.damage ?? workflow.activity.otherActivity?.damage;
@@ -12,13 +13,14 @@ async function extraTarget({document: item, macroClass: {identifier, source}, wo
     if (config.sourceClasses && !config.sourceClasses.split(',').some(value => value.trim() === workflow.item.system.classIdentifier)) return;
     if (!matchesItem(config, workflow)) return;
     const nearby = new Set();
+    const add = t => !workflow.targets.has(t) && nearby.add(t);
     const options = {disposition: config.disposition, includeIncapacitated: true};
     if (config.rangeFrom === 'target') {
         for (const token of workflow.targets.tokens) {
-            tokenUtils.findNearby(token.document, config.range, options).forEach(t => nearby.add(t));
+            tokenUtils.findNearby(token.document, config.range, options).forEach(add);
         }
     } else {
-        tokenUtils.findNearby(workflow.token.document, config.range, options).forEach(t => nearby.add(t));
+        tokenUtils.findNearby(workflow.token.document, config.range, options).forEach(add);
     }
     if (!nearby.size) return Logging.addMacroWarning(source, identifier, `Additional Targets skipped: no creatures within range. (activity) ${workflow.activity.uuid} (range) ${config.range} (from) ${config.rangeFrom}`);
     const selection = (await dialogUtils.selectTargetDialog(

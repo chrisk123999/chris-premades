@@ -722,7 +722,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "sourceType": "subclass:psi-warrior"
+        "sourceType": [
+          "subclass:psi-warrior"
+        ]
       },
       "macros": {
         "roll": [

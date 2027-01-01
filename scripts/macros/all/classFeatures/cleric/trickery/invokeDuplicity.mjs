@@ -56,15 +56,11 @@ async function spell({document: activity}) {
         {skipDeadAndUnconscious: false}
     ))?.result;
     if (!summon) return;
-    const effectData = documentUtils.getBaseEffectData(activity, {
-        img: activity.img,
-        name: activity.name,
-        specialDuration: ['1Spell'],
+    const effectData = documentUtils.getEffectData(activity, {
         identifier: 'invokeDuplicitySpell',
-        duration: {value: 1, units: 'seconds'},
-        changes: [{key: 'flags.midi-qol.rangeOverride.attack.all', type: 'custom', value: 1}]
+        specialDuration: ['1Spell'],
+        duration: {value: 1, units: 'seconds'}
     });
-    dataUtils.setOrigin(effectData, activity);
     genericUtils.setProperty(effectData, 'flags.dae.expiryMode', 'delete');
     genericUtils.setProperty(effectData, 'flags.dae.stackable', 'noneName');
     const [casterEffect] = await effectUtils.createEffects(activity.actor, [effectData]);
@@ -72,7 +68,7 @@ async function spell({document: activity}) {
 }
 export const invokeDuplicity = {
     name: 'Invoke Duplicity',
-    version: '2.1.9',
+    version: '2.2.2',
     rules: 'all',
     summon: [
         {

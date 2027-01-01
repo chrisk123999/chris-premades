@@ -1,4 +1,4 @@
-import {animationUtils, regionUtils} from '../../../proxy.mjs';
+import {animationUtils, distanceUtils, regionUtils} from '../../../proxy.mjs';
 import {addCast, casts, getPalette, partOption, persistName} from './spellParts.mjs';
 /**
  * Stretch a looping wall asset along every segment of a wall, persisting until the region is deleted.
@@ -40,6 +40,39 @@ export function addStrips(sequence, region, path, file, {prefix, scale = 1, belo
     });
 }
 /**
+ * Line both sides of every segment of a wall with a looping asset that shows half a wall, its base on the image's left edge. Persists until the region is deleted.
+ * @param {Sequence} sequence Sequence to add to.
+ * @param {object} region Wall region the effects are tied to.
+ * @param {object} path Drawn wall path.
+ * @param {string} file Asset placed on each side.
+ * @param {string} prefix Persist name prefix.
+ */
+export function addSpikes(sequence, region, path, file, prefix) {
+    const grid = region.parent.grid.size;
+    regionUtils.splitSegments(regionUtils.pathSegments(path), distanceUtils.toPixels(region.parent, 10)).forEach(([start, end]) => {
+        const delta = {x: end.x - start.x, y: end.y - start.y};
+        const length = Math.hypot(delta.x, delta.y);
+        if (!length) return;
+        const point = {x: (start.x + end.x) / 2, y: (start.y + end.y) / 2};
+        for (const side of [1, -1]) {
+            /* eslint-disable indent */
+            sequence
+                .effect()
+                    .name(persistName(prefix, region))
+                    .file(file)
+                    .atLocation(point)
+                    .rotateTowards({x: point.x + delta.y * side, y: point.y - delta.x * side})
+                    .anchor({x: 0, y: 0.5})
+                    .size({width: grid * 0.9, height: length * 1.9})
+                    .fadeIn(500)
+                    .fadeOut(1000)
+                    .persist()
+                    .tieToDocuments(region);
+            /* eslint-enable indent */
+        }
+    });
+}
+/**
  * Fill a region with a looping asset, masked to the region's shape and persisting until it is deleted.
  * @param {Sequence} sequence Sequence to add to.
  * @param {object} region Region to fill.
@@ -51,16 +84,17 @@ export function addStrips(sequence, region, path, file, {prefix, scale = 1, belo
  * @param {number} [options.fadeIn] Fade-in time in milliseconds.
  * @param {number} [options.zIndex] Draw order among effects.
  * @param {string} [options.tint] Hex color to tint the fill.
+ * @param {{x: number, y: number}} [options.scale] Size as a multiple of the region's bounds, for assets with empty margins.
  */
-export function addFill(sequence, region, file, {prefix, opacity = 1, belowTokens = true, fadeIn = 1000, zIndex = 0, tint}) {
-    const {x, y, width, height} = region.bounds;
+export function addFill(sequence, region, file, {prefix, opacity = 1, belowTokens = true, fadeIn = 1000, zIndex = 0, tint, scale = {x: 1, y: 1}}) {
+    const {x, y, width, height} = regionUtils.getUncutBounds(region);
     /* eslint-disable indent */
     const effect = sequence
         .effect()
             .name(persistName(prefix, region))
             .file(file)
             .atLocation({x: x + width / 2, y: y + height / 2})
-            .size({width, height})
+            .size({width: width * scale.x, height: height * scale.y})
             .mask(region)
             .opacity(opacity)
             .belowTokens(belowTokens)
@@ -81,7 +115,7 @@ export function addFill(sequence, region, file, {prefix, opacity = 1, belowToken
 export async function moveFill(region, prefix) {
     const [effect] = Sequencer.EffectManager.getEffects({name: persistName(prefix, region)});
     if (!effect) return false;
-    const {x, y, width, height} = region.bounds;
+    const {x, y, width, height} = regionUtils.getUncutBounds(region);
     await effect.update({source: {...effect.data.source, x: x + width / 2, y: y + height / 2}, size: {...effect.data.size, width, height}});
     return true;
 }
@@ -126,6 +160,23 @@ export function addTiles(sequence, region, path, file, prefix) {
     });
 }
 /**
+ * Pie slices that cover the remaining parts of a broken ring, for masking its dome.
+ * @param {{x: number, y: number}} ring Ring center in canvas pixels.
+ * @param {object[][]} segments Remaining segments of the ring, in order.
+ * @returns {object[][]} Polygon points relative to the center.
+ */
+function ringSlices(ring, segments) {
+    const joined = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < 1;
+    const arcs = [];
+    for (const [start, end] of segments) {
+        const arc = arcs.at(-1);
+        if (arc && joined(arc.at(-1), start)) arc.push(end);
+        else arcs.push([start, end]);
+    }
+    if (arcs.length > 1 && joined(arcs.at(-1).at(-1), arcs[0][0])) arcs[0].unshift(...arcs.pop().slice(0, -1));
+    return arcs.map(arc => [{x: 0, y: 0}, ...arc.map(point => ({x: (point.x - ring.x) * 1.5, y: (point.y - ring.y) * 1.5}))]);
+}
+/**
  * Place a looping dome or globe asset over a ring wall, persisting until the region is deleted.
  * @param {Sequence} sequence Sequence to add to.
  * @param {object} region Wall region the effect is tied to.
@@ -135,21 +186,26 @@ export function addTiles(sequence, region, path, file, prefix) {
  * @param {string} options.prefix Persist name prefix.
  * @param {number} [options.scale] Size as a multiple of the ring diameter.
  * @param {number} [options.opacity] Effect opacity.
+ * @param {object[][]} [options.segments] Remaining segments of a broken ring. The dome is only drawn over these.
  */
-export function addDome(sequence, region, ring, file, {prefix, scale = 1.1, opacity = 1}) {
-    /* eslint-disable indent */
-    sequence
-        .effect()
-            .name(persistName(prefix, region))
-            .file(file)
-            .atLocation({x: ring.x, y: ring.y})
-            .size(ring.radius * 2 * scale)
-            .opacity(opacity)
-            .fadeIn(500)
-            .fadeOut(1000)
-            .persist()
-            .tieToDocuments(region);
-    /* eslint-enable indent */
+export function addDome(sequence, region, ring, file, {prefix, scale = 1.1, opacity = 1, segments}) {
+    const slices = segments ? ringSlices(ring, segments) : [undefined];
+    slices.forEach(slice => {
+        /* eslint-disable indent */
+        const effect = sequence
+            .effect()
+                .name(persistName(prefix, region))
+                .file(file)
+                .atLocation({x: ring.x, y: ring.y})
+                .size(ring.radius * 2 * scale)
+                .opacity(opacity)
+                .fadeIn(500)
+                .fadeOut(1000)
+                .persist()
+                .tieToDocuments(region);
+        /* eslint-enable indent */
+        if (slice) effect.shape('polygon', {points: slice, isMask: true});
+    });
 }
 /**
  * Play a one-shot asset along each segment of a wall, staggered from start to end.
@@ -189,7 +245,7 @@ export function castPoint(path) {
     const segment = regionUtils.pathSegments(path)[0];
     if (segment) return segment[0];
     const flat = path.flats?.[0];
-    return flat ? {x: flat.x + flat.size / 2, y: flat.y + flat.size / 2} : undefined;
+    return flat ? {x: flat.x + flat.width / 2, y: flat.y + flat.height / 2} : undefined;
 }
 /** Asset sets for each wall style, keyed by the style option. */
 const wallStyles = {
@@ -209,9 +265,9 @@ const wallStyles = {
     },
     wallOfSnow: {
         castColor: 'grey',
-        strips: ['jb2a.ice_spikes.wall.loop.white', 'jb2a.ice_spikes.wall.loop.blue'],
+        spikes: ['jb2a.ice_spikes.wall.loop.white', 'jb2a.ice_spikes.wall.loop.blue'],
         domes: ['jb2a.ice_spikes.radial.loop.white'],
-        stripOptions: {scale: 0.35}
+        domeScale: 1.7
     },
     wallOfDeath: {
         castColor: 'dark_purple',
@@ -234,13 +290,16 @@ const wallStyles = {
         castColor: 'grey',
         bursts: ['jb2a.falling_rocks.top.2x1.grey'],
         strips: ['jb2a.falling_rocks.endframe.top.2x1.grey'],
-        stripOptions: {scale: 0.3}
+        stripOptions: {scale: 0.3},
+        flatScale: {x: 1.7, y: 2.5}
     },
     wallOfIce: {
         castColor: 'blue',
-        strips: ['jb2a.ice_spikes.wall.loop.blue', 'jb2a.ice_spikes.wall.loop.white'],
+        spikes: ['jb2a.ice_spikes.wall.loop.blue', 'jb2a.ice_spikes.wall.loop.white'],
         domes: ['jb2a.ice_spikes.radial.loop.blue', 'jb2a.ice_spikes.radial.loop.white'],
-        stripOptions: {scale: 0.35}
+        domeScale: 1.7,
+        flats: ['jb2a.ice_spikes.radial.loop.blue', 'jb2a.ice_spikes.radial.loop.white'],
+        flatScale: {x: 2, y: 2}
     },
     wallOfThorns: {
         castColor: 'green',
@@ -261,22 +320,24 @@ const wallStyles = {
         stripOptions: {scale: 0.6, opacity: 0.85}
     }
 };
-function addWall(sequence, region, path, flats, {strips = [], freeStrips = [], domes = [], fills = [], freeFills = [], freeTint, tiles = [], stripOptions = {}, fillOptions = {}}) {
+function addWall(sequence, region, path, flats, {strips = [], freeStrips = [], spikes = [], domes = [], fills = [], freeFills = [], freeTint, tiles = [], stripOptions = {}, fillOptions = {}, flats: flatFiles = [], flatScale, domeScale}) {
     const prefix = 'wall';
     const dome = path.ring && animationUtils.pickFile(...domes);
     const patreonFill = animationUtils.pickFile(...fills);
     const fill = patreonFill ?? animationUtils.pickFile(...freeFills);
     const patreonStrip = animationUtils.pickFile(...strips);
     const strip = patreonStrip ?? (patreonFill ? undefined : animationUtils.pickFile(...freeStrips));
+    const spike = animationUtils.pickFile(...spikes);
     const tile = animationUtils.pickFile(...tiles);
     const fillTint = patreonFill ? undefined : freeTint;
     const stripTint = patreonStrip ? undefined : freeTint;
-    if (dome) addDome(sequence, region, path.ring, dome, {prefix});
+    if (dome) addDome(sequence, region, path.ring, dome, {prefix, scale: domeScale, segments: path.segments});
     else if (strip) addStrips(sequence, region, path, strip, {prefix, ...stripOptions, tint: stripTint});
+    else if (spike) addSpikes(sequence, region, path, spike, prefix);
     if (tile) addTiles(sequence, region, path, tile, prefix);
     if (fill) addFill(sequence, region, fill, {prefix, ...fillOptions, tint: fillTint});
-    const flatFile = fill ?? strip ?? tile;
-    if (flatFile) flats.forEach(flat => addFill(sequence, flat, flatFile, {prefix, opacity: 0.6, belowTokens: false, tint: fill ? fillTint : stripTint}));
+    const flatFile = animationUtils.pickFile(...flatFiles) ?? fill ?? strip ?? tile;
+    if (flatFile) flats.forEach(flat => addFill(sequence, flat, flatFile, {prefix, opacity: 0.6, belowTokens: false, tint: fill ? fillTint : stripTint, scale: flatScale}));
 }
 async function play(sourceToken, region, {style = 'wallOfForce', cast = true, path, flats = []} = {}) {
     if (!region || !path) return;

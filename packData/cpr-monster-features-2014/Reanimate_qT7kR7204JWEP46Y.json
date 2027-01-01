@@ -228,7 +228,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "corpse-flower"
+        "sourceType": [
+          "npc:corpse-flower"
+        ]
       },
       "macros": {
         "move": [

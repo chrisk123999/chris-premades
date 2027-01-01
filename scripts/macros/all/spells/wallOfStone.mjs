@@ -33,7 +33,7 @@ async function escape({document: item, macroClass: {identifier, source}, workflo
 }
 export const wallOfStone = wallMacro({
     name: 'Wall of Stone',
-    version: '2.1.13',
+    version: '2.2.2',
     roll: [
         {pass: 'itemRollFinished', macro: escape, priority: 50}
     ]
@@ -41,7 +41,7 @@ export const wallOfStone = wallMacro({
     animation: 'wall',
     shapes: {
         'wall-of-stone': {shape: {panels: {count: 10, size: 10, flat: true}}},
-        'wall-of-stone-thin': {shape: {panels: {count: 10, size: 20, flat: true}}}
+        'wall-of-stone-thin': {shape: {panels: {count: 10, size: 20, flat: true, flatWidth: 10}}}
     },
     options: (item, identifier) => ({
         thickness: 1,

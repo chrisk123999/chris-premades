@@ -9,7 +9,7 @@ export async function getMonsters(identifiers, rules) {
 }
 async function preventRecast({document: activity}) {
     if (!summonUtils.getSummonsBySource(activity.item).length) return;
-    Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(activity.item), 'A familiar is already summoned.');
+    Logging.addMacroWarning('chris-premades', documentUtils.getIdentifier(activity.item), 'CHRISPREMADES.Macros.All.FindFamiliar.AlreadySummoned', {notify: 'info'});
     return true;
 }
 function creatureTypeConfig(defaultValue) {
@@ -64,7 +64,7 @@ async function pocket({workflow}) {
 }
 export const findFamiliar = {
     name: 'Find Familiar',
-    version: '2.2.0',
+    version: '2.2.2',
     rules: 'all',
     roll: [
         {

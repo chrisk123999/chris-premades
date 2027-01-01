@@ -556,13 +556,61 @@
         "systemVersion": "6.0.6"
       },
       "_key": "!items.effects!YeLZfmdQ3J28Luhe.xPvin0S310rrzzOf"
+    },
+    {
+      "name": "Cosmic Omen",
+      "img": "icons/magic/nature/leaf-glow-green.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "IXBwvWoX59SH00Xg",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "cosmicOmenInitiative",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!YeLZfmdQ3J28Luhe.IXBwvWoX59SH00Xg"
     }
   ],
   "flags": {
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.11"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [

@@ -824,6 +824,11 @@
       },
       "img": "icons/magic/defensive/barrier-shield-dome-pink.webp",
       "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null
+      },
       "_key": "!actors.items!M94wUI3i9YwQA6Hg.cNAwWxesfszhiZam"
     },
     {
@@ -1120,6 +1125,11 @@
       },
       "img": "icons/skills/melee/blood-slash-foam-red.webp",
       "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null
+      },
       "_key": "!actors.items!M94wUI3i9YwQA6Hg.q05uUU02Y02cOGeL"
     },
     {
@@ -1503,14 +1513,15 @@
           "duration": {
             "value": null,
             "units": "seconds",
-            "expiry": "turnEnd"
+            "expiry": "turnEnd",
+            "expired": false
           },
           "system": {
             "changes": [
               {
                 "key": "flags.gambits-premades.oaImmunity",
                 "type": "override",
-                "value": "1",
+                "value": 1,
                 "priority": 20,
                 "phase": "initial"
               }
@@ -1527,6 +1538,17 @@
               "identifier": "prowl"
             }
           },
+          "_stats": {
+            "coreVersion": "14.371",
+            "systemId": null,
+            "systemVersion": null
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
           "_key": "!actors.items.effects!M94wUI3i9YwQA6Hg.FNxhq6YR7yhHydbf.ndoTsTosUiNztLIH"
         }
       ],
@@ -1540,6 +1562,11 @@
       },
       "img": "icons/creatures/abilities/cougar-pounce-stalk-black.webp",
       "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null
+      },
       "_key": "!actors.items!M94wUI3i9YwQA6Hg.FNxhq6YR7yhHydbf"
     }
   ],
@@ -1554,5 +1581,10 @@
     }
   },
   "folder": "tpSummonsFolder0",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": null,
+    "systemVersion": null
+  },
   "_key": "!actors!M94wUI3i9YwQA6Hg"
 }

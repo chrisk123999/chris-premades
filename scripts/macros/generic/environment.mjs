@@ -39,18 +39,18 @@ async function getActionItem(actor, identifier) {
 }
 async function getUnderwaterData(actor, flags) {
     const item = await getActionItem(actor, 'underwater');
-    const effect = item?.effects.find(effect => effect.flags.cat?.identifier === 'underwater');
-    if (!effect) return Logging.addMacroWarning('chris-premades', 'environment', `Environment skipped underwater: Underwater action or its effect not found. (actor) ${actor.uuid}`, {notify: 'warn'});
-    const effectData = documentUtils.getEffectData(item, effect.id, {macros: effectMacros});
+    if (!item) return Logging.addMacroWarning('chris-premades', 'environment', `Environment skipped underwater: Underwater action not found. (actor) ${actor.uuid}`, {notify: 'warn'});
     const {config} = documentUtils.getRules(item) === '2014' ? underwaterLegacy : underwaterModern;
-    genericUtils.mergeObject(effectData, {flags: {...flags, cat: {config: automationUtils.getConfigValues(item, Object.keys(config))}}});
+    const effectData = documentUtils.getEffectData(item, {identifier: 'underwater', required: true, macros: effectMacros, copyConfigs: automationUtils.getConfigValues(item, Object.keys(config))});
+    if (!effectData) return;
+    genericUtils.mergeObject(effectData, {flags});
     return effectData;
 }
 function getExposureData(environment, area, flags) {
-    const effectData = documentUtils.getBaseEffectData(area, {
-        name: _loc('CHRISPREMADES.Macros.Generic.Environment.' + environment.capitalize()),
-        img: exposureImages[environment],
-        macros: effectMacros
+    const effectData = documentUtils.getEffectData(area, {
+        identifier: 'environment' + environment.capitalize(),
+        macros: effectMacros,
+        defaults: {name: _loc('CHRISPREMADES.Macros.Generic.Environment.' + environment.capitalize()), img: exposureImages[environment]}
     });
     genericUtils.mergeObject(effectData, {flags: {'chris-premades': {...flags['chris-premades'], environmentStart: game.time.worldTime}}});
     return effectData;
@@ -141,7 +141,7 @@ async function exposure({document: effect, worldTime}) {
  */
 export const environment = {
     rules: 'all',
-    version: '2.1.13',
+    version: '2.2.2',
     category: 'mechanics',
     generic: true,
     documents: ['scene', 'level', 'region'],

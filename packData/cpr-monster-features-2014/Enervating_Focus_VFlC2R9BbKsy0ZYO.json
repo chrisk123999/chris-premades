@@ -1,7 +1,56 @@
 {
   "name": "Enervating Focus",
   "type": "feat",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Enervating Focus",
+      "img": "icons/magic/unholy/hand-claw-fire-blue.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "38DsI5o4j2d9YOMI",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "reduceMaxHP",
+          "hidden": true
+        }
+      },
+      "showIcon": 2,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2"
+      },
+      "_key": "!items.effects!VFlC2R9BbKsy0ZYO.38DsI5o4j2d9YOMI"
+    }
+  ],
   "system": {
     "activities": {
       "2MphZlqlGRRqRSsh": {
@@ -414,8 +463,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0",
-        "monsterIdentifier": "nightwalker"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:nightwalker"
+        ]
       }
     }
   },

@@ -18,7 +18,6 @@ export const sufferingEchoes = {
     name: 'Suffering Echoes',
     version: '2.1.14',
     rules: '2014',
-    monsterIdentifier: 'gallows-speaker',
     roll: [
         {
             pass: 'activityRollFinished',

@@ -77,6 +77,11 @@
                   "source": "chris-premades",
                   "rules": "all",
                   "identifier": "proneOnFail"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "scalingPicker"
                 }
               ]
             },
@@ -266,7 +271,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.1"
+        "version": "2.2.2"
       }
     }
   },

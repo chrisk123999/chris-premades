@@ -51,7 +51,7 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.9"
+        "version": "2.2.2"
       },
       "macros": {
         "roll": [
@@ -64,7 +64,64 @@
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Relentless",
+      "img": "icons/magic/death/undead-zombie-grave-green.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "BBPm0Vbq0qgNlWUc",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "priority": 50,
+            "key": "flags.chris-premades.superiorityDie",
+            "type": "override",
+            "value": "1d8",
+            "phase": "initial"
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "relentless",
+          "hidden": true
+        }
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!i0ImRS422UNW9C1p.BBPm0Vbq0qgNlWUc"
+    }
+  ],
   "img": "icons/magic/death/undead-zombie-grave-green.webp",
   "folder": "PMKHxdPybWt7cow4",
   "_id": "i0ImRS422UNW9C1p",

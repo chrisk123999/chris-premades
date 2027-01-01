@@ -250,7 +250,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "dune-mimic"
+        "sourceType": [
+          "npc:dune-mimic"
+        ]
       }
     }
   },

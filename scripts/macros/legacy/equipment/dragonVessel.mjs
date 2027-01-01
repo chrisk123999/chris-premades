@@ -23,12 +23,12 @@ async function fill({document: item, workflow}) {
     const itemData = await findPotion(selection);
     if (!itemData) return genericUtils.notify('CHRISPREMADES.Macros.Legacy.DragonVessel.Missing', {type: 'warn'});
     itemData.name = item.name + ': ' + itemData.name;
-    const [effect] = await effectUtils.createEffects(workflow.actor, [{name: item.name, img: item.img, origin: item.uuid, duration: {value: 86400, units: 'seconds'}}]);
+    const [effect] = await effectUtils.createEffects(workflow.actor, [documentUtils.getEffectData(item, {identifier: 'dragonVesselPotion'})]);
     if (effect) await itemUtils.createItems(workflow.actor, [itemData], {favorite: true, parentEntity: effect});
 }
 export const dragonVessel = {
     name: 'Dragon Vessel',
-    version: '2.1.7',
+    version: '2.2.2',
     rules: '2014',
     roll: [
         {
