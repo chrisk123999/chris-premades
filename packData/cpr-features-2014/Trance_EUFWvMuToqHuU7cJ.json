@@ -284,7 +284,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.12",
-        "sourceType": "race:eladrin"
+        "sourceType": [
+          "race:eladrin"
+        ]
       }
     }
   },

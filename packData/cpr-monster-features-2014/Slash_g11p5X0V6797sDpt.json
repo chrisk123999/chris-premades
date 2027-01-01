@@ -229,7 +229,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "skeletal-swarm"
+        "sourceType": [
+          "npc:skeletal-swarm"
+        ]
       }
     }
   },

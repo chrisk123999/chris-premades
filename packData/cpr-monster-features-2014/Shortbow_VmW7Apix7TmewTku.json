@@ -750,7 +750,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.13",
-        "monsterIdentifier": "sprite"
+        "sourceType": [
+          "npc:sprite"
+        ]
       }
     }
   },

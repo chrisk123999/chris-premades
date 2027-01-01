@@ -324,7 +324,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.11",
-        "sourceType": "subclass:gunslinger"
+        "sourceType": [
+          "subclass:gunslinger"
+        ]
       }
     }
   },

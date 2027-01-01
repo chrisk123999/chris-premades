@@ -209,7 +209,13 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.12",
-        "monsterIdentifier": "gray-slaad"
+        "sourceType": [
+          "npc:blue-slaad",
+          "npc:death-slaad",
+          "npc:gray-slaad",
+          "npc:green-slaad",
+          "npc:red-slaad"
+        ]
       },
       "macros": {
         "roll": [

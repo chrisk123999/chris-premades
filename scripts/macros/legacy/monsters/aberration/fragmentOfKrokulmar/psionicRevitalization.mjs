@@ -12,7 +12,6 @@ export const psionicRevitalization = {
     name: 'Psionic Revitalization',
     version: '2.1.13',
     rules: '2014',
-    monsterIdentifier: 'fragment-of-krokulmar',
     roll: [
         {
             pass: 'itemRollFinished',

@@ -252,7 +252,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "bugbear-warrior"
+        "sourceType": [
+          "npc:bugbear-warrior"
+        ]
       }
     }
   },

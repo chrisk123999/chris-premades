@@ -237,7 +237,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.12",
-        "sourceType": "spell:summon-fey"
+        "sourceType": [
+          "spell:summon-fey"
+        ]
       },
       "macros": {
         "roll": [

@@ -215,15 +215,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.13",
-        "monsterIdentifier": "elder-brain"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:elder-brain"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2014",
-            "identifier": "psychic-pulse|elder-brain"
+            "identifier": "psychic-pulse|npc:elder-brain"
           },
           {
             "source": "chris-premades",

@@ -1,20 +1,18 @@
 # 2.2.2 Release:
 ## Update Notes:
-- Effects that automations create now ship on the item as hidden effects, so they can be customized with the CatKit.
-## Bug Fixes:
-- Visual Active Effects buttons work for Harkon's Bite, Amulet of the Lycanthrope, Form of the Beast (Warlock) and Feline Form.
-- Infuse Item finds artificer infusions again.
-- Dedicated Weapon enchants the chosen weapon.
-- Deleting Martial Adept or Superior Technique no longer loses the other's superiority die.
-- The 2024 Blackrazor grants its devoured soul benefits again.
-- `ignoreCover` set to ignore total cover works on the first use.
-- Spell-Storing Item no longer offers cantrips.
-- Ancestral Protectors no longer gives a marked creature Resistance when it heals itself.
-- All-Purpose Tool +2 and +3 have their correct rarity.
-- 2014 Bigby's Hand can be dismissed when the hand drops to 0 HP, and its Interposing Hand effect is removed when the spell ends.
+- Effects that automations create are now hidden effects on the item, and you can customize them with the CatKit.
+- Monsters that share a feature now share one compendium item for it.
 ## Automated Class Features:
 - 2014 Wizard: School of Divination and School of Enchantment.
 - 2024 Wizard: Diviner.
+## Bug Fixes:
+- Fixed 2014 Ancestral Protectors, Bigby's Hand, Dedicated Weapon, Infuse Item, Martial Adept, Spell-Storing Item and Superior Technique.
+- Fixed 2024 Blackrazor, Psionic Power (Soulknife), Spell-Storing Item and Vampiric Bite.
+- Knock Out's options show in the CatKit.
+- Visual Active Effects buttons work for Harkon's Bite, Amulet of the Lycanthrope, Form of the Beast (Warlock) and Feline Form.
+- `ignoreCover` works on the first use when set to ignore total cover.
+- All-Purpose Tool +2 and +3 have the right rarity.
+- The chat card names Feature Resistance as the source of advantage from Turn Resistance and Turning Defiance.
 
 # 2.2.1 Release:
 ## Update Notes

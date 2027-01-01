@@ -107,12 +107,10 @@ function infoFetcherCallback(_document, defaultInfo) {
     const rules = defaultInfo.rules || 'all';
     const collection = getMacroCollection(rules);
     const baseID = defaultInfo.identifier;
-    const suffix = defaultInfo.monsterIdentifier ?? defaultInfo.sourceType;
-    const key = suffix ? baseID + '|' + suffix : baseID;
-    const macro = collection[key];
-    const allMacro = all[key];
+    const keys = defaultInfo.sourceType.length ? defaultInfo.sourceType.map(sourceType => baseID + '|' + sourceType) : [baseID];
+    const macro = keys.map(key => collection[key]).find(Boolean);
+    const allMacro = keys.map(key => all[key]).find(Boolean);
     if (macro || allMacro) return {
-        monsterIdentifier: macro?.monsterIdentifier ?? allMacro?.monsterIdentifier,
         scales: getScale(macro, rules) ?? getScale(allMacro, 'all'),
         config: macro?.config ?? allMacro?.config,
         notes: macro?.notes ?? allMacro?.notes

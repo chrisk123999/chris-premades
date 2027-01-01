@@ -10,7 +10,6 @@ export const vampireShapeShift = {
     name: 'Shape-Shift',
     version: '2.1.14',
     rules: '2024',
-    monsterIdentifier: 'vampire',
     roll: [
         {
             pass: 'activityRollFinished',

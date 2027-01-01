@@ -35,7 +35,6 @@ export const shieldGuardianBound = {
     name: 'Bound',
     version: '2.2.1',
     rules: '2024',
-    monsterIdentifier: 'shield-guardian',
     roll: [
         {
             pass: 'itemRollFinished',
@@ -68,7 +67,6 @@ export const shieldGuardianProtection = {
     name: 'Protection',
     version: shieldGuardianBound.version,
     rules: shieldGuardianBound.rules,
-    monsterIdentifier: shieldGuardianBound.monsterIdentifier,
     roll: [
         {
             pass: 'sceneAttackRoll',

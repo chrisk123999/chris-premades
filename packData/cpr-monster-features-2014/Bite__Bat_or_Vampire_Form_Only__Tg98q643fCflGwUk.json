@@ -344,9 +344,11 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "vampire",
         "aliases": [
           "bite-bat-or-vampire-form-only"
+        ],
+        "sourceType": [
+          "npc:vampire"
         ]
       }
     }

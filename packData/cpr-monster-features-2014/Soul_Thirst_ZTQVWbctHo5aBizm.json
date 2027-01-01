@@ -88,15 +88,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
-        "monsterIdentifier": "shadar-kai-soul-monger"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:shadar-kai-soul-monger"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2014",
-            "identifier": "soul-thirst|shadar-kai-soul-monger"
+            "identifier": "soul-thirst|npc:shadar-kai-soul-monger"
           }
         ]
       }

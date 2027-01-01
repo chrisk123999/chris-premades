@@ -463,7 +463,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "crag-cat"
+        "sourceType": [
+          "npc:crag-cat"
+        ]
       }
     }
   },

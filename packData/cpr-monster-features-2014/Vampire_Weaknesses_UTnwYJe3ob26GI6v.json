@@ -759,7 +759,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "vampire"
+        "sourceType": [
+          "npc:vampire"
+        ]
       },
       "macros": {
         "check": [

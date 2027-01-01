@@ -98,14 +98,16 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "hobgoblin-devastator"
+        "sourceType": [
+          "npc:hobgoblin-devastator"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2014",
-            "identifier": "army-arcana|hobgoblin-devastator"
+            "identifier": "army-arcana|npc:hobgoblin-devastator"
           }
         ]
       }

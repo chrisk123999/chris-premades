@@ -262,7 +262,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "mud-mephit"
+        "sourceType": [
+          "npc:mud-mephit"
+        ]
       }
     }
   },

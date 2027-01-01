@@ -359,7 +359,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "troll"
+        "sourceType": [
+          "npc:troll"
+        ]
       },
       "macros": {
         "roll": [

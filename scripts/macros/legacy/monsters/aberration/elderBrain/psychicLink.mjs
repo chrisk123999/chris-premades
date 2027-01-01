@@ -54,7 +54,6 @@ export const psychicLink = {
     name: 'Psychic Link',
     version: '2.1.13',
     rules: '2014',
-    monsterIdentifier: 'elder-brain',
     roll: [
         {
             pass: 'itemPreambleComplete',
@@ -67,7 +66,6 @@ export const breakConcentrationPsychicLink = {
     name: 'Break Concentration',
     version: psychicLink.version,
     rules: psychicLink.rules,
-    monsterIdentifier: psychicLink.monsterIdentifier,
     roll: [
         gatePass,
         {
@@ -81,7 +79,6 @@ export const psychicPulse = {
     name: 'Psychic Pulse',
     version: psychicLink.version,
     rules: psychicLink.rules,
-    monsterIdentifier: psychicLink.monsterIdentifier,
     roll: [
         gatePass,
         {
@@ -95,7 +92,6 @@ export const severPsychicLink = {
     name: 'Sever Psychic Link',
     version: psychicLink.version,
     rules: psychicLink.rules,
-    monsterIdentifier: psychicLink.monsterIdentifier,
     roll: [
         gatePass,
         {

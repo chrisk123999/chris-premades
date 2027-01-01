@@ -462,7 +462,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "boar"
+        "sourceType": [
+          "npc:boar"
+        ]
       }
     }
   },

@@ -1251,7 +1251,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "death-slaad"
+        "sourceType": [
+          "npc:death-slaad"
+        ]
       }
     }
   },

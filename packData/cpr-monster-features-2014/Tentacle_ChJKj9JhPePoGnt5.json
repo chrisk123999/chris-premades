@@ -299,7 +299,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "dybbuk"
+        "sourceType": [
+          "npc:dybbuk"
+        ]
       }
     }
   },

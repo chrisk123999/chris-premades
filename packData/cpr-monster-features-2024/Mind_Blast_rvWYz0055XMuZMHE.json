@@ -287,7 +287,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.13",
-        "monsterIdentifier": "mind-flayer"
+        "sourceType": [
+          "npc:mind-flayer"
+        ]
       },
       "macros": {
         "roll": [

@@ -247,7 +247,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "winter-wolf"
+        "sourceType": [
+          "npc:winter-wolf"
+        ]
       }
     }
   },

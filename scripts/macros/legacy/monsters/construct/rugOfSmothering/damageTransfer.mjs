@@ -14,7 +14,6 @@ export const rugOfSmotheringDamageTransfer = {
     name: 'Damage Transfer',
     version: '2.1.14',
     rules: '2014',
-    monsterIdentifier: 'rug-of-smothering',
     roll: [
         {
             pass: 'targetDamageFlatReductions',
@@ -27,7 +26,6 @@ export const animatedRugOfSmotheringSmother = {
     name: 'Smother',
     version: '2.1.14',
     rules: '2024',
-    monsterIdentifier: 'animated-rug-of-smothering',
     roll: [
         {
             pass: 'targetDamageFlatReductions',

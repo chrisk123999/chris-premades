@@ -229,7 +229,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "sourceType": "subclass:great-old-one-patron"
+        "sourceType": [
+          "subclass:great-old-one-patron"
+        ]
       },
       "macros": {
         "roll": [

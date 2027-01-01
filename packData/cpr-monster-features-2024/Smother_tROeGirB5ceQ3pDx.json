@@ -676,15 +676,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.0",
-        "monsterIdentifier": "animated-rug-of-smothering"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:animated-rug-of-smothering"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2024",
-            "identifier": "smother|animated-rug-of-smothering"
+            "identifier": "smother|npc:animated-rug-of-smothering"
           }
         ]
       }

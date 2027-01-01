@@ -328,7 +328,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.12",
-        "monsterIdentifier": "horned-devil"
+        "sourceType": [
+          "npc:horned-devil"
+        ]
       }
     }
   },

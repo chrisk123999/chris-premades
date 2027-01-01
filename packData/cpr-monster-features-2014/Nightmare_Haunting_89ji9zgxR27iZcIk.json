@@ -289,7 +289,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "night-hag"
+        "sourceType": [
+          "npc:night-hag"
+        ]
       }
     }
   },

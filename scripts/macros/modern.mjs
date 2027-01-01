@@ -260,7 +260,7 @@ export {stealBlood as 'steal-blood'} from './modern/classFeatures/rogue/sanguine
 export {stolenPower as 'stolen-power'} from './modern/classFeatures/rogue/sanguineThief/stolenPower.mjs';
 
 /*           Soulknife           */
-export {psionicPower as 'psionic-power'} from './modern/classFeatures/rogue/soulknife/psionicPower.mjs';
+export {psionicPower as 'psionic-power', psionicPower as 'psionic-power|subclass:soulknife'} from './modern/classFeatures/rogue/soulknife/psionicPower.mjs';
 
 /*             Thief             */
 export {supremeSneak as 'supreme-sneak'} from './modern/classFeatures/rogue/thief/supremeSneak.mjs';
@@ -345,17 +345,17 @@ export {unarmedStrike as 'unarmed-strike'} from './modern/misc/unarmedStrike.mjs
 /*===============================*/
 
 /*           Construct           */
-export {shieldGuardianBound as 'bound|shield-guardian', shieldGuardianProtection as 'protection|shield-guardian'} from './modern/monsters/construct/shieldGuardian/bound.mjs';
-export {animatedRugOfSmotheringSmother as 'smother|animated-rug-of-smothering'} from './legacy/monsters/construct/rugOfSmothering/damageTransfer.mjs';
-export {shieldGuardianSpellStoring2024 as 'spell-storing|shield-guardian'} from './legacy/monsters/construct/shieldGuardian/spellStoring.mjs';
+export {shieldGuardianBound as 'bound|npc:shield-guardian', shieldGuardianProtection as 'protection|npc:shield-guardian'} from './modern/monsters/construct/shieldGuardian/bound.mjs';
+export {animatedRugOfSmotheringSmother as 'smother|npc:animated-rug-of-smothering'} from './legacy/monsters/construct/rugOfSmothering/damageTransfer.mjs';
+export {shieldGuardianSpellStoring2024 as 'spell-storing|npc:shield-guardian'} from './legacy/monsters/construct/shieldGuardian/spellStoring.mjs';
 /*           Elemental           */
-export {fireElementalFireForm2024 as 'fire-form|fire-elemental'} from './legacy/monsters/elemental/fireElemental/fireForm.mjs';
+export {fireElementalFireForm2024 as 'fire-form|npc:fire-elemental'} from './legacy/monsters/elemental/fireElemental/fireForm.mjs';
 /*           Undead           */
-export {vampireShapeShift as 'shape-shift|vampire'} from './modern/monsters/undead/vampire/shapeShift.mjs';
+export {vampireShapeShift as 'shape-shift|npc:vampire'} from './modern/monsters/undead/vampire/shapeShift.mjs';
 
 /*             Fiend             */
-export {incubusNightmare as 'nightmare|incubus'} from './modern/monsters/fiend/incubus/nightmare.mjs';
-export {incubusRestlessTouch as 'restless-touch|incubus'} from './modern/monsters/fiend/incubus/restlessTouch.mjs';
+export {incubusNightmare as 'nightmare|npc:incubus'} from './modern/monsters/fiend/incubus/nightmare.mjs';
+export {incubusRestlessTouch as 'restless-touch|npc:incubus'} from './modern/monsters/fiend/incubus/restlessTouch.mjs';
 
 /*===============================*/
 /*        OTHER FEATURES         */

@@ -40,15 +40,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
-        "monsterIdentifier": "shield-guardian"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:shield-guardian"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2014",
-            "identifier": "shield|shield-guardian"
+            "identifier": "shield|npc:shield-guardian"
           }
         ]
       }

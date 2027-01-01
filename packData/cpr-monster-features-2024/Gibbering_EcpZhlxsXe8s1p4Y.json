@@ -389,7 +389,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.13",
-        "monsterIdentifier": "gibbering-mouther"
+        "sourceType": [
+          "npc:gibbering-mouther"
+        ]
       },
       "macros": {
         "aura": [

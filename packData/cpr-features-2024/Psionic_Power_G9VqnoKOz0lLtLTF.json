@@ -373,7 +373,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "sourceType": "subclass:soulknife"
+        "sourceType": [
+          "subclass:soulknife"
+        ]
       },
       "macros": {
         "skill": [

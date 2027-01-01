@@ -225,7 +225,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "fire-giant-of-evil-fire"
+        "sourceType": [
+          "npc:fire-giant-of-evil-fire"
+        ]
       },
       "macros": {
         "effect": [

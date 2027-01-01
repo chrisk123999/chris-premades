@@ -287,7 +287,7 @@
                 {
                   "source": "chris-premades",
                   "rules": "2024",
-                  "identifier": "shape-shift|vampire"
+                  "identifier": "shape-shift|npc:vampire"
                 }
               ]
             }
@@ -452,7 +452,7 @@
                 {
                   "source": "chris-premades",
                   "rules": "2024",
-                  "identifier": "shape-shift|vampire"
+                  "identifier": "shape-shift|npc:vampire"
                 }
               ]
             }
@@ -618,8 +618,10 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
-        "monsterIdentifier": "vampire"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:vampire"
+        ]
       },
       "macros": {
         "roll": [

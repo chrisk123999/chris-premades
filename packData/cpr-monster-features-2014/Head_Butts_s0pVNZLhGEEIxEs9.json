@@ -229,7 +229,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "swarm-of-campestris"
+        "sourceType": [
+          "npc:swarm-of-campestris"
+        ]
       }
     }
   },

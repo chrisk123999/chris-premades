@@ -311,7 +311,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.0",
-        "monsterIdentifier": "gallows-speaker"
+        "sourceType": [
+          "npc:gallows-speaker"
+        ]
       }
     }
   },

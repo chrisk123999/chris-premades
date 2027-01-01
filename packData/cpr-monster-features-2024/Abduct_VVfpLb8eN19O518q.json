@@ -82,7 +82,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.13",
-        "monsterIdentifier": "grell"
+        "sourceType": [
+          "npc:grell"
+        ]
       }
     }
   },

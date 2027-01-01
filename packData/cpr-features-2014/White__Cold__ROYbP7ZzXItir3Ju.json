@@ -279,7 +279,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.1",
-        "sourceType": "race:chromatic-dragonborn"
+        "sourceType": [
+          "race:chromatic-dragonborn"
+        ]
       }
     }
   },

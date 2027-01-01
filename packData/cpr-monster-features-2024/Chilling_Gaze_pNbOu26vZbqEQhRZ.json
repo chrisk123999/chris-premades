@@ -361,7 +361,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "abominable-yeti"
+        "sourceType": [
+          "npc:abominable-yeti"
+        ]
       }
     }
   },

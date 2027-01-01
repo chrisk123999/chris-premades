@@ -11,7 +11,6 @@ export const evokerWizardSculptedExplosion = {
     name: 'Sculpted Explosion',
     version: '2.1.14',
     rules: '2014',
-    monsterIdentifier: 'evoker-wizard',
     roll: [
         {
             pass: 'activityPreambleComplete',

@@ -357,7 +357,10 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "vegepygmy-chief"
+        "sourceType": [
+          "npc:thorny-vegepygmy",
+          "npc:vegepygmy-chief"
+        ]
       },
       "macros": {
         "roll": [

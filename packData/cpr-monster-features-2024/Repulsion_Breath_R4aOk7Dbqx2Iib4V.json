@@ -272,7 +272,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.12",
-        "monsterIdentifier": "bronze-dragon-wyrmling"
+        "sourceType": [
+          "npc:bronze-dragon-wyrmling"
+        ]
       }
     }
   },

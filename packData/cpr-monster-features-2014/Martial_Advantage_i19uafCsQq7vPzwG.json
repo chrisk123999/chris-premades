@@ -37,7 +37,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.1.14",
-        "monsterIdentifier": "hobgoblin-warlord"
+        "sourceType": [
+          "npc:hobgoblin-warlord"
+        ]
       },
       "macros": {
         "roll": [

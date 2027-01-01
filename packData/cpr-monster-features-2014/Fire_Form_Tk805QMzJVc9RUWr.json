@@ -472,15 +472,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.2.1",
-        "monsterIdentifier": "fire-elemental"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:fire-elemental"
+        ]
       },
       "macros": {
         "move": [
           {
             "source": "chris-premades",
             "rules": "2014",
-            "identifier": "fire-form|fire-elemental"
+            "identifier": "fire-form|npc:fire-elemental"
           }
         ]
       }

@@ -40,15 +40,17 @@
     "cat": {
       "automation": {
         "source": "chris-premades",
-        "version": "2.1.14",
-        "monsterIdentifier": "rug-of-smothering"
+        "version": "2.2.2",
+        "sourceType": [
+          "npc:rug-of-smothering"
+        ]
       },
       "macros": {
         "roll": [
           {
             "source": "chris-premades",
             "rules": "2014",
-            "identifier": "damage-transfer|rug-of-smothering"
+            "identifier": "damage-transfer|npc:rug-of-smothering"
           }
         ]
       }

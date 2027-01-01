@@ -200,7 +200,7 @@
                 {
                   "source": "chris-premades",
                   "rules": "2014",
-                  "identifier": "eat-memories|elder-oblex"
+                  "identifier": "eat-memories|npc:elder-oblex"
                 }
               ]
             }
@@ -395,7 +395,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "monsterIdentifier": "elder-oblex"
+        "sourceType": [
+          "npc:elder-oblex"
+        ]
       }
     }
   },

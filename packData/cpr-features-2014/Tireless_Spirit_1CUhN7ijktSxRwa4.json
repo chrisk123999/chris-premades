@@ -95,7 +95,9 @@
       "automation": {
         "source": "chris-premades",
         "version": "2.2.2",
-        "sourceType": "subclass:samurai"
+        "sourceType": [
+          "subclass:samurai"
+        ]
       },
       "macros": {
         "item": [
